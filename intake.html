@@ -117,6 +117,37 @@
             margin-top: 4px;
         }
 
+        .tier-booking-actions {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-navy-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 15px;
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+            background: #ffffff;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-navy-outline:hover {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
         .guideline-callout {
             background-color: #fefcf3;
             border: 1px solid var(--gold);
@@ -233,8 +264,8 @@
                 <a href="index.html?chamber=services">Pillars</a>
                 <a href="index.html?chamber=courtroom-101">Courts 101</a>
                 <a href="index.html?chamber=resources">Resources</a>
-                <a href="index.html?chamber=forms">Forms</a>
-                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="btn-gold">Book Session</a>
+                <a href="index.html?chamber=courtroom-101&amp;feedback=1">Feedback</a>
+                <a href="index.html?chamber=courtroom-101&amp;book=1" class="btn-gold">Book Session</a>
             </nav>
         </div>
     </header>
@@ -278,6 +309,15 @@
                 <div class="tier-title">3. Shield Partner <span class="tier-price">($450 – $1,000 / month)</span></div>
                 <div class="tier-desc"><strong>Coverage:</strong> Lead Intercessory Watch Team. Full-spectrum legislative coverage over personal, family, and enterprise dockets. Includes priority pastoral consultations, monthly legal court session alignment, and dedicated territorial warfare shields.</div>
             </div>
+
+            <div class="tier-booking-actions">
+                <a href="index.html?chamber=courtroom-101&amp;book=1" class="btn-gold" style="padding: 9px 16px; font-size: 0.85rem;">
+                    📅 Schedule Courtroom Alignment Session &rarr;
+                </a>
+                <a href="index.html?chamber=courtroom-101&amp;feedback=1" class="btn-navy-outline">
+                    📝 Submit Session Feedback / Covenant Seed
+                </a>
+            </div>
         </div>
 
         <!-- GIVING GUIDELINE -->
@@ -290,7 +330,7 @@
         <form action="https://formspree.io/f/mppapvnl" method="POST">
 
             <input type="hidden" name="_subject" value="New Aaron &amp; Hur Covenant Partner Intake">
-            <input type="hidden" name="_next" value="https://kindomekklesias2052.github.io/kek-ministry/index.html">
+            <input type="hidden" name="_next" value="https://kingdomekklesiaskoinonia.org/index.html?chamber=courtroom-101&amp;book=1">
             <input type="text" name="_gotcha" style="display:none">
 
             <div class="section-divider">1. Partner Identification &amp; Standing</div>
