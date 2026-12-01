@@ -546,38 +546,48 @@
   if (window.__KEK_RADIO_INITIALIZED__) return;
   window.__KEK_RADIO_INITIALIZED__ = true;
 
+  // Standardized 8 Biblical Watches anchored to Jerusalem Time (Asia/Jerusalem),
+  // beginning at Sunset (18:00) per Genesis 1:5 and mapped to matching GCS audio tracks.
   const GOOGLE_CLOUD_WATCH_STREAMS = {
     1: {
-      title: "1st Watch: Midnight Courts & Gates (00:00–03:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-01-midnight-courts.mp3"
-    },
-    2: {
-      title: "2nd Watch: Breaking & Dawn Legislation (03:00–06:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-02-dawn-legislation.mp3"
-    },
-    3: {
-      title: "3rd Watch: Morning Alignment & Scroll (06:00–09:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-03-morning-scroll.mp3"
-    },
-    4: {
-      title: "4th Watch: Marketplace & Goshen Mandate (09:00–12:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-04-goshen-mandate.mp3"
-    },
-    5: {
-      title: "5th Watch: Noon Altar & Melchizedek Order (12:00–15:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-05-melchizedek-order.mp3"
-    },
-    6: {
-      title: "6th Watch: 3:00 PM Hour of Prayer & Decrees (15:00–18:00 EAT)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-06-hour-of-prayer.mp3"
-    },
-    7: {
-      title: "7th Watch: Evening Sacrifice & Family Altar (18:00–21:00 EAT)",
+      title: "1st Watch: Evening Gate & Sacrifice (18:00–21:00 Jerusalem)",
+      shortLabel: "1st Watch • Evening Gate (18:00–21:00 Jerusalem)",
       url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-07-evening-sacrifice.mp3"
     },
-    8: {
-      title: "8th Watch: Night Threshold & Territorial Shield (21:00–00:00 EAT)",
+    2: {
+      title: "2nd Watch: Night Shield & Perimeter (21:00–00:00 Jerusalem)",
+      shortLabel: "2nd Watch • Night Shield (21:00–00:00 Jerusalem)",
       url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-08-night-threshold.mp3"
+    },
+    3: {
+      title: "3rd Watch: Midnight Courtroom (00:00–03:00 Jerusalem)",
+      shortLabel: "3rd Watch • Midnight Courtroom (00:00–03:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-01-midnight-courts.mp3"
+    },
+    4: {
+      title: "4th Watch: Breaking of Day (03:00–06:00 Jerusalem)",
+      shortLabel: "4th Watch • Breaking of Day (03:00–06:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-02-dawn-legislation.mp3"
+    },
+    5: {
+      title: "5th Watch: Dawn Commissioning (06:00–09:00 Jerusalem)",
+      shortLabel: "5th Watch • Dawn Commissioning (06:00–09:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-03-morning-scroll.mp3"
+    },
+    6: {
+      title: "6th Watch: Melchizedek Council (09:00–12:00 Jerusalem)",
+      shortLabel: "6th Watch • Melchizedek Council (09:00–12:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-04-goshen-mandate.mp3"
+    },
+    7: {
+      title: "7th Watch: Noonday Gate (12:00–15:00 Jerusalem)",
+      shortLabel: "7th Watch • Noonday Gate (12:00–15:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-05-melchizedek-order.mp3"
+    },
+    8: {
+      title: "8th Watch: 9th Hour Prayer Gate (15:00–18:00 Jerusalem)",
+      shortLabel: "8th Watch • 9th Hour Gate (15:00–18:00 Jerusalem)",
+      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-06-hour-of-prayer.mp3"
     }
   };
 
@@ -591,65 +601,127 @@
     return url ? url.trim().replace(/^http:\/\//i, "https://") : "";
   }
 
+  function formatUtcOffset(offsetMinutesEast) {
+    const sign = offsetMinutesEast >= 0 ? "+" : "-";
+    const abs = Math.abs(offsetMinutesEast);
+    const hh = String(Math.floor(abs / 60)).padStart(2, "0");
+    const mm = String(abs % 60).padStart(2, "0");
+    return mm === "00" ? `UTC${sign}${hh}` : `UTC${sign}${hh}:${mm}`;
+  }
+
+  function formatTimeInZone(now, timeZone) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      const map = {};
+      for (const p of parts) {
+        if (p.type !== "literal") map[p.type] = p.value;
+      }
+      const hour = (parseInt(map.hour, 10) || 0) % 24;
+      const time = `${String(hour).padStart(2, "0")}:${map.minute || "00"}:${map.second || "00"}`;
+
+      let shortTz = "";
+      try {
+        const tzParts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          timeZoneName: "short"
+        }).formatToParts(now);
+        shortTz = tzParts.find((p) => p.type === "timeZoneName")?.value || "";
+      } catch (_) {}
+
+      return { time, hour, shortTz };
+    } catch (_) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return {
+        time: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
+        hour: now.getHours(),
+        shortTz: formatUtcOffset(-now.getTimezoneOffset())
+      };
+    }
+  }
+
+  function getThreeTimezones(now = new Date()) {
+    const jer = formatTimeInZone(now, "Asia/Jerusalem");
+    const eat = formatTimeInZone(now, "Africa/Nairobi");
+
+    let resolvedTz = "";
+    try {
+      resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (_) {}
+
+    const localOffset = formatUtcOffset(-now.getTimezoneOffset());
+    const localFormatted = resolvedTz
+      ? formatTimeInZone(now, resolvedTz)
+      : formatTimeInZone(now, undefined);
+    const localZoneLabel = resolvedTz || "Local Device Time";
+    const localBadge =
+      localFormatted.shortTz && localFormatted.shortTz !== localOffset
+        ? `${localZoneLabel} (${localFormatted.shortTz}, ${localOffset})`
+        : `${localZoneLabel} (${localOffset})`;
+
+    return {
+      jerusalem: {
+        id: "Asia/Jerusalem",
+        label: "Jerusalem",
+        time: jer.time,
+        hour: jer.hour,
+        zoneLabel: jer.shortTz || "IST/IDT"
+      },
+      nairobi: {
+        id: "Africa/Nairobi",
+        label: "Nairobi",
+        time: eat.time,
+        hour: eat.hour,
+        zoneLabel: eat.shortTz || "EAT (UTC+03)"
+      },
+      local: {
+        id: resolvedTz || "local",
+        label: resolvedTz || "Local Device Time",
+        offset: localOffset,
+        shortTz: localFormatted.shortTz || localOffset,
+        badge: localBadge,
+        time: localFormatted.time,
+        hour: localFormatted.hour
+      }
+    };
+  }
+
+  function getJerusalemWatchIndex(jerHour) {
+    return Math.floor((((jerHour % 24) + 24) % 24 - 18 + 24) % 24 / 3) + 1;
+  }
+
   function getActiveWatchInfo(now = new Date()) {
-    const eatHour =
-      parseInt(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Africa/Nairobi",
-          hour: "2-digit",
-          hour12: false
-        }).format(now),
-        10
-      ) || 0;
-
-    const jerHour =
-      parseInt(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Jerusalem",
-          hour: "2-digit",
-          hour12: false
-        }).format(now),
-        10
-      ) || 0;
-
-    const eatTime = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Africa/Nairobi",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    }).format(now);
-
-    const jerTime = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Jerusalem",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    }).format(now);
-
-    const watchIndex = Math.floor(eatHour / 3) + 1;
-    const jerWatchIndex = Math.floor(jerHour / 3) + 1;
-    const isPeakCorporateWatch = eatHour === 15 || eatHour === 0;
+    const tz = getThreeTimezones(now);
+    const jerHour = tz.jerusalem.hour;
+    const watchIndex = getJerusalemWatchIndex(jerHour);
+    const isPeakCorporateWatch = watchIndex === 3 || watchIndex === 8;
 
     const watchNames = {
-      1: "1st Watch (00:00–03:00)",
-      2: "2nd Watch (03:00–06:00)",
-      3: "3rd Watch (06:00–09:00)",
-      4: "4th Watch (09:00–12:00)",
-      5: "5th Watch (12:00–15:00)",
-      6: "6th Watch (15:00–18:00)",
-      7: "7th Watch (18:00–21:00)",
-      8: "8th Watch (21:00–00:00)"
+      1: "1st Watch (18:00–21:00 Jerusalem)",
+      2: "2nd Watch (21:00–00:00 Jerusalem)",
+      3: "3rd Watch (00:00–03:00 Jerusalem)",
+      4: "4th Watch (03:00–06:00 Jerusalem)",
+      5: "5th Watch (06:00–09:00 Jerusalem)",
+      6: "6th Watch (09:00–12:00 Jerusalem)",
+      7: "7th Watch (12:00–15:00 Jerusalem)",
+      8: "8th Watch (15:00–18:00 Jerusalem)"
     };
 
     return {
       watchIndex,
-      jerWatchIndex,
+      jerWatchIndex: watchIndex,
       watchName: watchNames[watchIndex],
-      jerWatchName: watchNames[jerWatchIndex],
-      eatTime,
-      jerTime,
+      jerWatchName: watchNames[watchIndex],
+      eatTime: tz.nairobi.time,
+      jerTime: tz.jerusalem.time,
+      localTime: tz.local.time,
+      localZone: tz.local.badge,
+      timezones: tz,
       isPeakCorporateWatch,
       stream: GOOGLE_CLOUD_WATCH_STREAMS[watchIndex]
     };
@@ -787,15 +859,15 @@
       </div>
       <div class="kek-radio-right">
         <select class="kek-radio-source-select" id="kek-radio-watch-select" aria-label="Select Watch Audio">
-          <option value="auto">Auto-Sync Current Watch</option>
-          <option value="1">1st Watch (00:00–03:00 EAT)</option>
-          <option value="2">2nd Watch (03:00–06:00 EAT)</option>
-          <option value="3">3rd Watch (06:00–09:00 EAT)</option>
-          <option value="4">4th Watch (09:00–12:00 EAT)</option>
-          <option value="5">5th Watch (12:00–15:00 EAT)</option>
-          <option value="6">6th Watch (15:00–18:00 EAT)</option>
-          <option value="7">7th Watch (18:00–21:00 EAT)</option>
-          <option value="8">8th Watch (21:00–00:00 EAT)</option>
+          <option value="auto">Auto-Sync Jerusalem Watch</option>
+          <option value="1">1st Watch (18:00–21:00 Jerusalem)</option>
+          <option value="2">2nd Watch (21:00–00:00 Jerusalem)</option>
+          <option value="3">3rd Watch (00:00–03:00 Jerusalem)</option>
+          <option value="4">4th Watch (03:00–06:00 Jerusalem)</option>
+          <option value="5">5th Watch (06:00–09:00 Jerusalem)</option>
+          <option value="6">6th Watch (09:00–12:00 Jerusalem)</option>
+          <option value="7">7th Watch (12:00–15:00 Jerusalem)</option>
+          <option value="8">8th Watch (15:00–18:00 Jerusalem)</option>
         </select>
         <a href="watch-hub.html" class="kek-radio-btn-secondary" title="Open Live Watch Hub">📺 Watch Hub</a>
         <input type="range" class="kek-radio-vol" id="kek-radio-vol" min="0" max="1" step="0.05" value="0.85" aria-label="Radio Volume">
@@ -842,8 +914,9 @@
     const activeStream = getSelectedStream(info);
     const peakTag = info.isPeakCorporateWatch ? " [CORPORATE ALTAR HOUR]" : "";
 
+    const tz = info.timezones;
     trackInfo.innerHTML = `
-      <strong>EAT:</strong> ${info.eatTime} &bull; <strong>Jerusalem:</strong> ${info.jerTime} &bull; ${activeStream.title}${peakTag}
+      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>Local:</strong> ${tz.local.time} (${tz.local.label}, ${tz.local.offset}) &bull; ${activeStream.title}${peakTag}
     `;
 
     window.dispatchEvent(
@@ -916,6 +989,38 @@
     if (!audio.paused) loadAndPlay();
     else updateClockAndWatchDisplay();
   });
+
+  function renderThreeTimezoneStrip(containerEl, now = new Date()) {
+    if (!containerEl) return null;
+    const info = getActiveWatchInfo(now);
+    const tz = info.timezones;
+    containerEl.innerHTML = `
+      <div class="kek-tz-card kek-tz-jerusalem">
+        <div class="kek-tz-label">Jerusalem (Zion Standard)</div>
+        <div class="kek-tz-time">${tz.jerusalem.time}</div>
+        <div class="kek-tz-meta">Asia/Jerusalem &bull; ${tz.jerusalem.zoneLabel} &bull; ${info.watchName}</div>
+      </div>
+      <div class="kek-tz-card kek-tz-nairobi">
+        <div class="kek-tz-label">Nairobi (Apostolic Hub)</div>
+        <div class="kek-tz-time">${tz.nairobi.time}</div>
+        <div class="kek-tz-meta">Africa/Nairobi &bull; ${tz.nairobi.zoneLabel}</div>
+      </div>
+      <div class="kek-tz-card kek-tz-local">
+        <div class="kek-tz-label">Your Login / Local Timezone</div>
+        <div class="kek-tz-time">${tz.local.time}</div>
+        <div class="kek-tz-meta">${tz.local.badge}</div>
+      </div>
+    `;
+    return info;
+  }
+
+  window.KEKTimezones = {
+    WATCH_STREAMS: GOOGLE_CLOUD_WATCH_STREAMS,
+    getJerusalemWatchIndex,
+    getThreeTimezones,
+    getActiveWatchInfo,
+    renderThreeTimezoneStrip
+  };
 
   window.KEKRadio = {
     play: (watchNum) => {
