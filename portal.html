@@ -78,14 +78,14 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .nav-links a {
             color: #e2e8f0;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
         }
 
@@ -93,12 +93,12 @@
 
         .btn-gold {
             background: linear-gradient(135deg, #d4ab38 0%, #b5891b 100%);
-            color: var(--navy);
+            color: var(--navy) !important;
             border: none;
             padding: 11px 18px;
             border-radius: 7px;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             cursor: pointer;
             font-family: 'Montserrat', sans-serif;
             text-decoration: none;
@@ -116,7 +116,7 @@
 
         .btn-navy {
             background: var(--navy);
-            color: var(--gold-bright);
+            color: var(--gold-bright) !important;
             border: 1px solid var(--navy);
             padding: 9px 16px;
             border-radius: 7px;
@@ -133,8 +133,31 @@
 
         .btn-navy:hover {
             background: var(--gold);
-            color: var(--navy);
+            color: var(--navy) !important;
             border-color: var(--gold);
+        }
+
+        .btn-outline-gold {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--gold-bright) !important;
+            border: 1px solid var(--gold);
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.83rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--navy) !important;
         }
 
         /* HERO */
@@ -536,6 +559,8 @@
             <div class="nav-links">
                 <a href="index.html">Main Sanctuary</a>
                 <a href="watch-hub.html">24/7 Watch &amp; Live Hub</a>
+                <a href="index.html?chamber=courtroom-101&amp;book=1" style="color: var(--gold-bright);">Book Session</a>
+                <a href="index.html?chamber=courtroom-101&amp;feedback=1">Session Feedback</a>
                 <button type="button" id="logout-btn" class="btn-gold" style="display: none; padding: 8px 14px; font-size: 0.8rem;">Sign Out</button>
             </div>
         </div>
@@ -634,9 +659,11 @@
                 <p style="margin: 0; color: #cbd5e1; font-size: 0.88rem;" id="dash-meta">Member &bull; Kingdom Ekklesias Koinonia</p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="watch-hub.html" class="btn-gold">🛡️ Enter 24/7 Watch Hub</a>
+                <a href="index.html?chamber=courtroom-101&amp;book=1" class="btn-gold">📅 Book Judicial Session</a>
+                <a href="index.html?chamber=courtroom-101&amp;feedback=1" class="btn-outline-gold">📝 Session Feedback &amp; Blessing</a>
+                <a href="watch-hub.html" class="btn-outline-gold">🛡️ 24/7 Watch Hub</a>
                 <button type="button" id="dash-download-qr-btn" class="btn-navy" style="border-color: var(--gold);">
-                    📱 Save Sanctuary QR Pass
+                    📱 Save QR Pass
                 </button>
             </div>
         </div>
@@ -1032,7 +1059,7 @@
             return newProfile;
         }
 
-        // 7. EKKLESIAS ACADEMY COURSES & ENROLLMENT
+        // 7. EKKLESIAS ACADEMY COURSES & ENROLLMENT (Wired to KEK In-Page Booking Engine)
         const CORE_COURSES = [
             {
                 class_id: "KEK-101",
@@ -1040,8 +1067,8 @@
                 title: "Courts of Heaven 101: Foundational Protocol",
                 instructor: "Apostle Elizaphan Kamau Mwangi",
                 schedule: "Thursdays • 8:00 PM – 9:30 PM EAT",
-                meet_link: "https://calendar.app.google/xPmrk5LuasqAE9rw7",
-                drive_url: "https://kingdomekklesiaskoinonia.org/#resources",
+                meet_link: "index.html?chamber=courtroom-101&book=1",
+                drive_url: "index.html?chamber=resources",
                 description: "Master biblical courtroom protocol, silencing bloodline accusations, and presenting petitions before the Righteous Judge."
             },
             {
@@ -1050,8 +1077,8 @@
                 title: "Goshen 8 Pillars: Kingdom Economics & Dominion",
                 instructor: "Apostle Elizaphan Kamau Mwangi",
                 schedule: "Saturdays • 10:00 AM – 11:30 AM EAT",
-                meet_link: "https://calendar.app.google/xPmrk5LuasqAE9rw7",
-                drive_url: "https://kingdomekklesiaskoinonia.org/#goshen-pillars",
+                meet_link: "index.html?chamber=courtroom-101&book=1",
+                drive_url: "index.html?chamber=goshen-pillars",
                 description: "Build resilient family-enterprise structures, covenant wealth architecture, and territorial transformation models."
             },
             {
@@ -1089,6 +1116,8 @@
 
             grid.innerHTML = courses.map(c => {
                 const isEnrolled = enrolledIds.has(c.class_id);
+                const isExternal = /^https?:\/\//i.test(c.meet_link);
+                const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
                 return `
                     <div class="course-card">
                         <div>
@@ -1105,8 +1134,8 @@
                             </div>
                             ${isEnrolled ? `
                                 <div style="display: flex; gap: 8px;">
-                                    <a href="${c.meet_link}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="flex: 1;">Enter Classroom</a>
-                                    <a href="${c.drive_url}" target="_blank" rel="noopener noreferrer" class="btn-navy">Materials</a>
+                                    <a href="${c.meet_link}" ${targetAttr} class="btn-gold" style="flex: 1;">Schedule / Enter</a>
+                                    <a href="${c.drive_url}" class="btn-navy">Materials</a>
                                 </div>
                             ` : `
                                 <button type="button" class="btn-gold enroll-btn" data-id="${c.class_id}" data-title="${c.title}" style="width: 100%;">
