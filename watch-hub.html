@@ -1179,7 +1179,8 @@
                 <div class="clock-cluster">
                     <span class="jerusalem-time-display" id="jerusalem-clock">00:00:00 JERUSALEM</span>
                     <span class="time-sub-pill" id="biblical-hour-pill">Biblical Time: --</span>
-                    <span class="time-sub-pill" id="local-clock-pill">Your Local Time: 00:00</span>
+                    <span class="time-sub-pill" id="nairobi-clock-pill">Nairobi (EAT): 00:00</span>
+                    <span class="time-sub-pill" id="local-clock-pill">Login Zone: 00:00</span>
                 </div>
             </div>
 
@@ -2031,6 +2032,14 @@
 
             const pad = n => String(n).padStart(2, "0");
             const localTimeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+            const nairobiTimeStr = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Africa/Nairobi",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(now);
+            const loginZoneIana = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+            const loginZoneShort = loginZoneIana.split("/").pop().replace(/_/g, " ");
 
             return {
                 hours: hr,
@@ -2041,7 +2050,10 @@
                 biblicalUnixDay,
                 hebrew,
                 biblicalHourLabel,
-                localTimeStr
+                localTimeStr,
+                nairobiTimeStr,
+                loginZoneIana,
+                loginZoneShort
             };
         };
 
@@ -2202,17 +2214,19 @@
 
         function tickJerusalemClock() {
             const info = window.getJerusalemInfo();
-            const { hours, minutes, seconds, tzLabel, biblicalHourLabel, localTimeStr, hebrew } = info;
+            const { hours, minutes, seconds, tzLabel, biblicalHourLabel, localTimeStr, nairobiTimeStr, loginZoneShort, hebrew } = info;
             const pad = n => String(n).padStart(2, "0");
             const active = window.getActiveWatch();
 
             const clockEl = document.getElementById("jerusalem-clock");
             const hourPillEl = document.getElementById("biblical-hour-pill");
+            const nairobiEl = document.getElementById("nairobi-clock-pill");
             const localEl = document.getElementById("local-clock-pill");
 
             if (clockEl) clockEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)} JERUSALEM (${tzLabel})`;
             if (hourPillEl) hourPillEl.textContent = `Biblical Time: ${biblicalHourLabel}`;
-            if (localEl) localEl.textContent = `Your Local Time: ${localTimeStr}`;
+            if (nairobiEl) nairobiEl.textContent = `Nairobi (EAT): ${nairobiTimeStr}`;
+            if (localEl) localEl.textContent = `Login Zone (${loginZoneShort}): ${localTimeStr}`;
 
             const heroWindowEl = document.getElementById("hero-watch-window");
             const heroNameEl = document.getElementById("hero-watch-name");
@@ -2413,49 +2427,44 @@
 
         const DEFAULT_FALLBACK_TRACKS = [
             {
-                title: "1st Watch: Midnight Courts & Gates (00:00–03:00 EAT)",
+                title: "1st Watch: Evening Gate & Altar Consecration (18:00–21:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-01-midnight-courts.mp3"
             },
             {
-                title: "2nd Watch: Breaking & Dawn Legislation (03:00–06:00 EAT)",
+                title: "2nd Watch: Night Shield & Perimeter Guard (21:00–00:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-02-dawn-legislation.mp3"
             },
             {
-                title: "3rd Watch: Morning Alignment & Scroll (06:00–09:00 EAT)",
+                title: "3rd Watch: Midnight Courts & Gates (00:00–03:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-03-morning-scroll.mp3"
             },
             {
-                title: "4th Watch: Marketplace & Goshen Mandate (09:00–12:00 EAT)",
+                title: "4th Watch: Breaking of Day & Morning Command (03:00–06:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-04-goshen-mandate.mp3"
             },
             {
-                title: "5th Watch: Noon Altar & Melchizedek Order (12:00–15:00 EAT)",
+                title: "5th Watch: Dawn Commissioning & Goshen Mandate (06:00–09:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-05-melchizedek-order.mp3"
             },
             {
-                title: "6th Watch: 3:00 PM Hour of Prayer & Decrees (15:00–18:00 EAT)",
+                title: "6th Watch: Melchizedek Council & Governance (09:00–12:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-06-hour-of-prayer.mp3"
             },
             {
-                title: "7th Watch: Evening Sacrifice & Family Altar (18:00–21:00 EAT)",
+                title: "7th Watch: Noonday Gate & Covenant Immunity (12:00–15:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-07-evening-sacrifice.mp3"
             },
             {
-                title: "8th Watch: Night Threshold & Territorial Shield (21:00–00:00 EAT)",
+                title: "8th Watch: 9th Hour Prayer & Harvest Decrees (15:00–18:00 Jerusalem)",
                 url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-08-night-threshold.mp3"
             }
         ];
 
-        function getInitialEatWatchTrackIndex() {
-            const eatHour = parseInt(
-                new Intl.DateTimeFormat("en-GB", {
-                    timeZone: "Africa/Nairobi",
-                    hour: "2-digit",
-                    hour12: false
-                }).format(new Date()),
-                10
-            ) || 0;
-            return Math.floor(eatHour / 3);
+        function getInitialJerusalemWatchTrackIndex() {
+            const activeWatch = window.getActiveWatch ? window.getActiveWatch() : null;
+            if (!activeWatch || !Array.isArray(window.KEK_WATCHES)) return 0;
+            const idx = window.KEK_WATCHES.findIndex(w => w.id === activeWatch.id);
+            return idx >= 0 ? idx : 0;
         }
 
         let currentUser = null;
@@ -2465,7 +2474,7 @@
         let heartbeatTimer = null;
         let remoteLiveState = { is_live: false };
         let ALTAR_PLAYLIST = [...DEFAULT_FALLBACK_TRACKS];
-        let currentTrackIndex = getInitialEatWatchTrackIndex();
+        let currentTrackIndex = getInitialJerusalemWatchTrackIndex();
         let masterVolume = 0.85;
 
         let audioCtx = null;
@@ -2656,7 +2665,6 @@
                 return;
             }
 
-            // Pause footer radio bar so both audio engines never overlap
             if (window.KEKRadio && typeof window.KEKRadio.pause === "function") {
                 window.KEKRadio.pause();
             }
@@ -2698,7 +2706,6 @@
         listenerBtn.addEventListener("click", toggleListenerStream);
         if (heroListenBtn) heroListenBtn.addEventListener("click", toggleListenerStream);
 
-        // If the footer radio bar starts playing, pause the page-level player automatically
         window.addEventListener("kek:watch-tick", (e) => {
             if (e.detail && e.detail.isPlaying && listenerTunedIn) {
                 listenerTunedIn = false;
