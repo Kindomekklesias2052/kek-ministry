@@ -395,7 +395,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             box-shadow: 0 12px 30px rgba(12, 27, 51, 0.16);
         }
 
@@ -410,6 +410,44 @@
             padding: 5px 12px;
             border-radius: 6px;
             margin-bottom: 8px;
+        }
+
+        /* 3-TIMEZONE LOGIN STRIP */
+        .kek-tz-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .kek-tz-card {
+            background: var(--white);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 12px rgba(12, 27, 51, 0.05);
+        }
+
+        .kek-tz-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--slate);
+        }
+
+        .kek-tz-time {
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 4px 0;
+        }
+
+        .kek-tz-meta {
+            font-size: 0.78rem;
+            color: var(--slate);
         }
 
         .dash-tabs {
@@ -603,6 +641,9 @@
             </div>
         </div>
 
+        <!-- LIVE 3-TIMEZONE LOGIN STRIP (JERUSALEM • NAIROBI • YOUR LOGIN ZONE) -->
+        <div id="login-timezone-strip" aria-live="polite"></div>
+
         <div class="dash-tabs">
             <button type="button" class="dash-tab-btn active" data-tab="academy">📚 Ekklesias Academy Classes</button>
             <button type="button" class="dash-tab-btn" data-tab="dossier">🪪 My KEK Dossier &amp; Profile</button>
@@ -708,6 +749,76 @@
         let currentUser = null;
         let currentProfile = null;
         let qrAutoTriggered = false;
+        let loginTzTimer = null;
+
+        function formatInZone(date, timeZone) {
+            try {
+                const timeStr = new Intl.DateTimeFormat("en-GB", {
+                    timeZone,
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }).format(date);
+                const parts = new Intl.DateTimeFormat("en-US", {
+                    timeZone,
+                    timeZoneName: "short"
+                }).formatToParts(date);
+                const tzAbbr = parts.find(p => p.type === "timeZoneName")?.value || "";
+                return { timeStr, tzAbbr };
+            } catch (_) {
+                return { timeStr: date.toTimeString().slice(0, 8), tzAbbr: "" };
+            }
+        }
+
+        function formatLocalOffset(date) {
+            const offsetMin = -date.getTimezoneOffset();
+            const sign = offsetMin >= 0 ? "+" : "-";
+            const abs = Math.abs(offsetMin);
+            const hh = String(Math.floor(abs / 60)).padStart(2, "0");
+            const mm = String(abs % 60).padStart(2, "0");
+            return `UTC${sign}${hh}:${mm}`;
+        }
+
+        function renderLoginThreeTimezones() {
+            const container = document.getElementById("login-timezone-strip");
+            if (!container) return;
+
+            if (window.KEKTimezones && typeof window.KEKTimezones.renderThreeTimezoneStrip === "function") {
+                window.KEKTimezones.renderThreeTimezoneStrip(container, new Date());
+                return;
+            }
+
+            const now = new Date();
+            const jer = formatInZone(now, "Asia/Jerusalem");
+            const nbo = formatInZone(now, "Africa/Nairobi");
+            let localZone = "Local Timezone";
+            try {
+                localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Timezone";
+            } catch (_) {}
+            const localTime = now.toTimeString().slice(0, 8);
+            const localOffset = formatLocalOffset(now);
+
+            container.innerHTML = `
+                <div class="kek-tz-strip">
+                    <div class="kek-tz-card">
+                        <div class="kek-tz-label">Jerusalem (Primary Altar)</div>
+                        <div class="kek-tz-time">${jer.timeStr}</div>
+                        <div class="kek-tz-meta">Asia/Jerusalem${jer.tzAbbr ? ` (${jer.tzAbbr})` : ""}</div>
+                    </div>
+                    <div class="kek-tz-card">
+                        <div class="kek-tz-label">Nairobi (Hub)</div>
+                        <div class="kek-tz-time">${nbo.timeStr}</div>
+                        <div class="kek-tz-meta">Africa/Nairobi (${nbo.tzAbbr || "EAT"})</div>
+                    </div>
+                    <div class="kek-tz-card">
+                        <div class="kek-tz-label">Your Login / Local Timezone</div>
+                        <div class="kek-tz-time">${localTime}</div>
+                        <div class="kek-tz-meta">${localZone} (${localOffset})</div>
+                    </div>
+                </div>
+            `;
+        }
 
         function showStatus(elId, msg, type) {
             const el = document.getElementById(elId);
@@ -1096,6 +1207,10 @@
             if (!user) {
                 currentUser = null;
                 currentProfile = null;
+                if (loginTzTimer) {
+                    clearInterval(loginTzTimer);
+                    loginTzTimer = null;
+                }
                 document.getElementById("auth-view").style.display = "block";
                 document.getElementById("dashboard-view").style.display = "none";
                 document.getElementById("logout-btn").style.display = "none";
@@ -1120,6 +1235,10 @@
             document.getElementById("auth-view").style.display = "none";
             document.getElementById("dashboard-view").style.display = "block";
             document.getElementById("logout-btn").style.display = "inline-flex";
+
+            renderLoginThreeTimezones();
+            if (loginTzTimer) clearInterval(loginTzTimer);
+            loginTzTimer = setInterval(renderLoginThreeTimezones, 1000);
 
             document.getElementById("dash-kek-id").textContent = currentProfile.kek_id;
             document.getElementById("dash-name").textContent = currentProfile.full_name;
