@@ -541,13 +541,13 @@
   }
 
   // =========================================================================
-  // PART B: 100% FREE GOOGLE CLOUD / GOOGLE DRIVE 24/7 WATCH RADIO FOOTER
+  // PART B: 24/7 WATCH RADIO FOOTER & 3-TIMEZONE ENGINE (JERUSALEM PRIMARY)
   // =========================================================================
   if (window.__KEK_RADIO_INITIALIZED__) return;
   window.__KEK_RADIO_INITIALIZED__ = true;
 
   // Standardized 8 Biblical Watches anchored to Jerusalem Time (Asia/Jerusalem),
-  // beginning at Sunset (18:00) per Genesis 1:5 and mapped to matching GCS audio tracks.
+  // beginning at Sunset (18:00) per Genesis 1:5.
   const GOOGLE_CLOUD_WATCH_STREAMS = {
     1: {
       title: "1st Watch: Evening Gate & Sacrifice (18:00–21:00 Jerusalem)",
@@ -832,6 +832,37 @@
         font-size: 0.71rem;
         font-weight: 600;
       }
+      .kek-tz-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .kek-tz-card {
+        background: #0c1b33;
+        border: 1px solid rgba(197, 155, 39, 0.45);
+        border-radius: 10px;
+        padding: 11px 13px;
+        color: #f8fafc;
+      }
+      .kek-tz-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #e3bc4b;
+      }
+      .kek-tz-time {
+        font-family: monospace;
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin: 3px 0;
+        color: #ffffff;
+      }
+      .kek-tz-meta {
+        font-size: 0.73rem;
+        color: #cbd5e1;
+      }
       @media (max-width: 760px) {
         body { padding-bottom: 104px; }
         .kek-radio-vol { display: none; }
@@ -852,9 +883,9 @@
         <button type="button" class="kek-radio-btn-secondary" id="kek-radio-mute-btn" title="Mute / Unmute">🔊</button>
       </div>
       <div class="kek-radio-status-wrap">
-        <span class="kek-radio-pill" id="kek-radio-status-pill">● GOOGLE CLOUD 24/7</span>
+        <span class="kek-radio-pill" id="kek-radio-status-pill">● ALTAR 24/7</span>
         <div class="kek-radio-meta" id="kek-radio-track-info">
-          <strong>KEK Altar Radio:</strong> Synchronizing EAT &amp; Jerusalem Watches...
+          <strong>KEK Altar Radio:</strong> Synchronizing Jerusalem, Nairobi &amp; Local Watches...
         </div>
       </div>
       <div class="kek-radio-right">
@@ -934,7 +965,7 @@
   function loadAndPlay() {
     const info = getActiveWatchInfo();
     const activeStream = getSelectedStream(info);
-    setStatus(false, "● CONNECTING CLOUD...");
+    setStatus(false, "● CONNECTING...");
     audio.src = enforceHttps(activeStream.url);
     audio.load();
 
@@ -945,9 +976,10 @@
         setStatus(false, `● ON AIR • WATCH ${activeStream.watchNumber}`);
         updateClockAndWatchDisplay();
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err && err.name === "AbortError") return;
         playBtn.textContent = "▶ Listen 24/7";
-        setStatus(true, "● STREAM STANDBY — UPLOAD MP3");
+        setStatus(true, "● STREAM STANDBY — RECONNECT");
       });
   }
 
@@ -995,20 +1027,22 @@
     const info = getActiveWatchInfo(now);
     const tz = info.timezones;
     containerEl.innerHTML = `
-      <div class="kek-tz-card kek-tz-jerusalem">
-        <div class="kek-tz-label">Jerusalem (Zion Standard)</div>
-        <div class="kek-tz-time">${tz.jerusalem.time}</div>
-        <div class="kek-tz-meta">Asia/Jerusalem &bull; ${tz.jerusalem.zoneLabel} &bull; ${info.watchName}</div>
-      </div>
-      <div class="kek-tz-card kek-tz-nairobi">
-        <div class="kek-tz-label">Nairobi (Apostolic Hub)</div>
-        <div class="kek-tz-time">${tz.nairobi.time}</div>
-        <div class="kek-tz-meta">Africa/Nairobi &bull; ${tz.nairobi.zoneLabel}</div>
-      </div>
-      <div class="kek-tz-card kek-tz-local">
-        <div class="kek-tz-label">Your Login / Local Timezone</div>
-        <div class="kek-tz-time">${tz.local.time}</div>
-        <div class="kek-tz-meta">${tz.local.badge}</div>
+      <div class="kek-tz-strip">
+        <div class="kek-tz-card kek-tz-jerusalem">
+          <div class="kek-tz-label">Jerusalem (Zion Standard)</div>
+          <div class="kek-tz-time">${tz.jerusalem.time}</div>
+          <div class="kek-tz-meta">Asia/Jerusalem &bull; ${tz.jerusalem.zoneLabel} &bull; ${info.watchName}</div>
+        </div>
+        <div class="kek-tz-card kek-tz-nairobi">
+          <div class="kek-tz-label">Nairobi (Apostolic Hub)</div>
+          <div class="kek-tz-time">${tz.nairobi.time}</div>
+          <div class="kek-tz-meta">Africa/Nairobi &bull; ${tz.nairobi.zoneLabel}</div>
+        </div>
+        <div class="kek-tz-card kek-tz-local">
+          <div class="kek-tz-label">Your Login / Local Timezone</div>
+          <div class="kek-tz-time">${tz.local.time}</div>
+          <div class="kek-tz-meta">${tz.local.badge}</div>
+        </div>
       </div>
     `;
     return info;
