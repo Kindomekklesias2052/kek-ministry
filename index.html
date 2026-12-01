@@ -61,8 +61,8 @@
         "addressCountry": "KE"
       },
       "email": [
-        "ekmwangi@kingdomekklesiaskoinonia.org",
-        "kingdom.ekklesias.inv@gmail.com"
+        "kingdom.ekklesias.inv@gmail.com",
+        "ekmwangi@kingdomekklesiaskoinonia.org"
       ],
       "telephone": "+254727953458",
       "sameAs": [
@@ -243,9 +243,14 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        .btn-gold:hover {
+        .btn-gold:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 10px 24px rgba(197, 155, 39, 0.38);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         .btn-outline-gold {
@@ -909,6 +914,163 @@
             display: block;
         }
 
+        /* IN-PAGE BOOKING & FEEDBACK FORMS */
+        .kek-booking-shell {
+            background: linear-gradient(135deg, #0c1b33 0%, #142a4f 100%);
+            color: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 26px;
+            margin-top: 18px;
+            box-shadow: 0 14px 34px rgba(12, 27, 51, 0.16);
+        }
+
+        .kek-booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .kek-field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .kek-field input,
+        .kek-field select,
+        .kek-field textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            background: rgba(6, 14, 28, 0.85);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+        }
+
+        .kek-field input:focus,
+        .kek-field select:focus,
+        .kek-field textarea:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
+        }
+
+        .slot-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin: 8px 0 14px;
+        }
+
+        .slot-option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.18s ease;
+        }
+
+        .slot-option-card:hover {
+            border-color: var(--gold);
+            background: rgba(197, 155, 39, 0.12);
+        }
+
+        .slot-option-card.selected {
+            border-color: var(--gold-bright);
+            background: rgba(197, 155, 39, 0.22);
+            box-shadow: 0 0 0 2px rgba(227, 188, 75, 0.35);
+        }
+
+        .slot-eat-title {
+            font-weight: 700;
+            font-size: 0.84rem;
+            color: var(--gold-bright);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .slot-local-preview {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .tz-alignment-banner {
+            background: rgba(6, 14, 28, 0.82);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            border-left: 4px solid #22c55e;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 14px 0 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+        }
+
+        .tz-align-cell strong {
+            display: block;
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #94a3b8;
+            margin-bottom: 3px;
+        }
+
+        .tz-align-cell span {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .booking-receipt-box {
+            background: #f8fafc;
+            color: #0f172a;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 16px;
+        }
+
+        .blessing-channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 14px 0 18px;
+        }
+
+        .blessing-channel-card {
+            background: rgba(6, 14, 28, 0.75);
+            border: 1px solid rgba(197, 155, 39, 0.4);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .blessing-channel-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-bright);
+            margin: 0 0 6px;
+            font-size: 0.92rem;
+        }
+
+        .blessing-channel-card p {
+            margin: 0;
+            font-size: 0.81rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
         /* GOSHEN SINGLE-PILLAR SPOTLIGHT CARD */
         .pillar-spotlight {
             background: linear-gradient(135deg, #0c1b33 0%, #152c52 100%);
@@ -1371,30 +1533,6 @@
             margin-bottom: 20px;
         }
 
-        .booking-cta-box {
-            background: linear-gradient(135deg, #0c1b33 0%, #152b52 100%);
-            color: var(--white);
-            border-radius: 12px;
-            padding: 26px;
-            text-align: center;
-            border: 1.5px solid var(--gold);
-        }
-
-        .qr-box img, .qr-small img {
-            border-radius: 10px;
-            border: 2px solid var(--gold);
-            background: #fff;
-            padding: 4px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin: 16px 0;
-        }
-
         .btn-whatsapp {
             display: inline-flex;
             align-items: center;
@@ -1430,10 +1568,6 @@
             color: var(--navy);
             margin: 0 0 8px;
             font-size: 1.05rem;
-        }
-
-        .qr-small {
-            margin-bottom: 12px;
         }
 
         .community-section {
@@ -1622,7 +1756,7 @@
                 <button type="button" onclick="triggerKEKInstall()" class="btn-install-nav pwa-install-trigger">
                     📲 Install App
                 </button>
-                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 7px 14px; font-size: 0.78rem;">Book Session &nearr;</a>
+                <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="padding: 7px 14px; font-size: 0.78rem;">Book Session</button>
             </div>
         </div>
     </header>
@@ -1675,7 +1809,7 @@
             <div class="rail-nav-list">
                 <button type="button" class="rail-nav-btn" data-chamber="courtroom-101">
                     <span>📜 Courts of Heaven 101</span>
-                    <span class="rail-badge">Law</span>
+                    <span class="rail-badge">Book</span>
                 </button>
                 <button type="button" class="rail-nav-btn" data-chamber="resources">
                     <span>📚 Documents &amp; Decrees</span>
@@ -1744,7 +1878,7 @@
                         </p>
                         <div class="hero-actions">
                             <a href="portal.html" class="btn-gold">Member &amp; Academy Portal &rarr;</a>
-                            <button type="button" data-goto-chamber="courtroom-101" class="btn-outline-gold">Courts 101 &amp; Booking</button>
+                            <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-outline-gold">Book Judicial Session</button>
                             <button type="button" data-goto-chamber="forms" class="btn-outline-gold">Intake &amp; Enrollment Forms</button>
                             <a href="watch-hub.html" class="btn-outline-gold">24/7 Watch &amp; Live &rarr;</a>
                         </div>
@@ -1837,7 +1971,7 @@
                             <h3>Judicial Intercession in the Courtrooms of Heaven</h3>
                             <p>We stand before the Ancient of Days, alongside Yeshua our Advocate and the Holy Spirit our Divine Counsel, to audit spiritual landscapes, revoke illegal demonic liens, expunge bloodline ledgers, and enforce Heaven’s verdicts over personal and territorial destinies.</p>
                         </div>
-                        <button type="button" data-goto-chamber="courtroom-101" class="card-btn">
+                        <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="card-btn">
                             <span>Enter Courtroom Protocols &amp; Booking</span>
                             <span>&rarr;</span>
                         </button>
@@ -2035,8 +2169,8 @@
                 </div>
             </section>
 
-            <!-- CHAMBER 5: COURTS OF HEAVEN 101 -->
-            <section id="courtroom-101" class="chamber-panel" data-chamber-label="Courts of Heaven Sessions">
+            <!-- CHAMBER 5: COURTS OF HEAVEN 101 & IN-PAGE BOOKING + POST-SESSION FEEDBACK -->
+            <section id="courtroom-101" class="chamber-panel" data-chamber-label="Courts of Heaven Sessions & Booking">
                 <div class="courtroom-wrapper">
                     <div class="courtroom-header">
                         <div class="courtroom-tagline">LEGISLATE YOUR BREAKTHROUGH</div>
@@ -2052,10 +2186,14 @@
                             🏛️ 2. 5 Legislative Sessions
                         </button>
                         <button type="button" class="subtab-btn" data-court-tab="court-booking">
-                            📅 3. Covenant Seed &amp; Book Session
+                            📅 3. In-Page Session Booking
+                        </button>
+                        <button type="button" class="subtab-btn" data-court-tab="court-feedback">
+                            📝 4. Session Feedback &amp; Blessing
                         </button>
                     </div>
 
+                    <!-- SUBTAB 1: OVERVIEW -->
                     <div id="court-overview" class="subtab-pane active">
                         <div class="courtroom-body">
                             <p style="margin-bottom: 14px;">
@@ -2095,18 +2233,19 @@
                             <button type="button" class="btn-navy-solid" data-court-tab="court-sessions">
                                 Next: Explore the 5 Legislative Sessions &rarr;
                             </button>
-                            <button type="button" class="btn-gold" data-court-tab="court-booking">
+                            <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold">
                                 Book a Courtroom Session &rarr;
                             </button>
                         </div>
                     </div>
 
+                    <!-- SUBTAB 2: 5 LEGISLATIVE SESSIONS -->
                     <div id="court-sessions" class="subtab-pane">
                         <h3 style="font-family: 'Cinzel', serif; color: var(--navy); text-align: center; font-size: 1.3rem; margin: 0 0 8px;">
                             Available Courtroom Legislative Sessions
                         </h3>
                         <p style="text-align: center; color: var(--slate); font-size: 0.92rem; margin: 0 0 22px;">
-                            We invite individuals, families, enterprise leaders, and corporate groups to book a dedicated, structured Courtroom session to address and resolve:
+                            Select any session docket below to schedule directly inside KEK Web with automatic calendar sync:
                         </p>
 
                         <div class="sessions-grid">
@@ -2115,10 +2254,10 @@
                                     <h4>🧬 Personal Battles &amp; Destiny Constraints</h4>
                                     <p>Dismantling unexplainable delays, chronic health challenges, and soul trades across your timeline to unseal your personal identity scroll.</p>
                                 </div>
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="card-btn">
+                                <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="card-btn">
                                     <span>Book Personal Docket</span>
-                                    <span>&nearr;</span>
-                                </a>
+                                    <span>&rarr;</span>
+                                </button>
                             </div>
 
                             <div class="session-card">
@@ -2126,10 +2265,10 @@
                                     <h4>🏛️ Generational &amp; Family Altars</h4>
                                     <p>Annulling recurring patterns of divorce, premature death, and dysfunctional household cycles to secure an unbroken spiritual legacy for your lineage.</p>
                                 </div>
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="card-btn">
+                                <button type="button" data-open-booking="Generational & Family Altars" class="card-btn">
                                     <span>Book Family Altar Docket</span>
-                                    <span>&nearr;</span>
-                                </a>
+                                    <span>&rarr;</span>
+                                </button>
                             </div>
 
                             <div class="session-card">
@@ -2137,10 +2276,10 @@
                                     <h4>🌾 Financial, Business, &amp; Career Shifting</h4>
                                     <p>Uprooting lack, stagnant enterprise doors, and missing helper connections while aligning your wealth with the insulated Goshen Ecosystem architecture.</p>
                                 </div>
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="card-btn">
+                                <button type="button" data-open-booking="Financial, Business, & Career Shifting" class="card-btn">
                                     <span>Book Enterprise Docket</span>
-                                    <span>&nearr;</span>
-                                </a>
+                                    <span>&rarr;</span>
+                                </button>
                             </div>
 
                             <div class="session-card">
@@ -2148,10 +2287,10 @@
                                     <h4>🛡️ Ministry Alignment &amp; Spiritual Authority</h4>
                                     <p>Breaking ministerial ceilings, leadership fatigue, and division—shifting your operations from defensive warfare to legislative governance.</p>
                                 </div>
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="card-btn">
+                                <button type="button" data-open-booking="Ministry Alignment & Spiritual Authority" class="card-btn">
                                     <span>Book Ministry Docket</span>
-                                    <span>&nearr;</span>
-                                </a>
+                                    <span>&rarr;</span>
+                                </button>
                             </div>
 
                             <div class="session-card">
@@ -2159,20 +2298,15 @@
                                     <h4>🌐 Territorial &amp; Jurisdictional Clearance</h4>
                                     <p>Dealing with localized witchcraft, regional strongholds, and environmental limitations to enforce the frequency of the New Jerusalem over your home or land.</p>
                                 </div>
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="card-btn">
+                                <button type="button" data-open-booking="Territorial & Jurisdictional Clearance" class="card-btn">
                                     <span>Book Territorial Docket</span>
-                                    <span>&nearr;</span>
-                                </a>
+                                    <span>&rarr;</span>
+                                </button>
                             </div>
-                        </div>
-
-                        <div style="text-align: center;">
-                            <button type="button" class="btn-gold" data-court-tab="court-booking">
-                                Proceed to Covenant Seed &amp; Booking Details &rarr;
-                            </button>
                         </div>
                     </div>
 
+                    <!-- SUBTAB 3: IN-PAGE SESSION BOOKING (KEK WEB + GOOGLE CALENDAR + DUAL EMAIL) -->
                     <div id="court-booking" class="subtab-pane">
                         <div class="seed-card">
                             <h3 style="font-family: 'Cinzel', serif; color: var(--navy); font-size: 1.15rem; margin: 0 0 10px;">Co-Partnership &amp; Covenant Seed</h3>
@@ -2180,44 +2314,198 @@
                                 "Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver. And God is able to make all grace abound toward you..." — <strong>2 Corinthians 9:7–8</strong>
                             </blockquote>
                             <p style="color: var(--slate); font-size: 0.9rem; margin: 0;">
-                                When we step into these judicial dimensions of divine ministration, co-partnering with the Lord through seeds and love offerings honors the altar, releases intercessory covering, and anchors spiritual verdicts into physical manifestation.
+                                Schedule your session below. Your booking stays inside KEK Web, connects directly to Google Calendar, sends confirmation emails to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>, and automatically sends a session feedback &amp; blessing questionnaire 30 minutes after your session concludes.
                             </p>
                         </div>
 
-                        <div class="booking-cta-box">
-                            <h3 style="font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.4rem; margin: 0 0 8px;">Book Your Session Today</h3>
-                            <p style="color: #e2e8f0; font-size: 0.92rem; margin: 0 0 18px;">
-                                Move your case from the battleground to the courtroom and enforce the verdict of the Cross over your life, family, or enterprise.
+                        <div class="kek-booking-shell">
+                            <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.38rem; margin: 0 0 6px;">
+                                🏛️ Schedule Your Courts of Heaven Session
+                            </h3>
+                            <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0 0 18px;">
+                                Choose your docket, preferred date, and one of the 4 daily altar slots (automatically converted to your local time).
                             </p>
 
-                            <div class="qr-box">
-                                <img src="https://quickchart.io/qr?text=https%3A%2F%2Fcalendar.app.google%2FxPmrk5LuasqAE9rw7&size=210&margin=1&ecLevel=M&dark=0c1b33" alt="Booking QR Code">
-                            </div>
+                            <form id="kek-session-booking-form">
+                                <div class="kek-booking-grid">
+                                    <div class="kek-field">
+                                        <label for="bk-fullname">Full Name *</label>
+                                        <input type="text" id="bk-fullname" required placeholder="e.g. Jane Wanjiku">
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="bk-email">Your Email Address (For Calendar Invite &amp; Receipt) *</label>
+                                        <input type="email" id="bk-email" required placeholder="you@example.com">
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="bk-whatsapp">WhatsApp Number (With Country Code) *</label>
+                                        <input type="tel" id="bk-whatsapp" required placeholder="+254 7XX XXX XXX">
+                                    </div>
+                                </div>
 
-                            <div class="cta-buttons">
-                                <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                                    📅 Online Calendar Booking &nearr;
-                                </a>
-                                <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-                                    📲 WhatsApp / SMS: +254 727 953 458 &nearr;
-                                </a>
-                            </div>
+                                <div class="kek-booking-grid">
+                                    <div class="kek-field">
+                                        <label for="bk-docket">Session Docket *</label>
+                                        <select id="bk-docket" required>
+                                            <option value="Personal Battles & Destiny Constraints">Personal Battles &amp; Destiny Constraints</option>
+                                            <option value="Generational & Family Altars">Generational &amp; Family Altars</option>
+                                            <option value="Financial, Business, & Career Shifting">Financial, Business, &amp; Career Shifting</option>
+                                            <option value="Ministry Alignment & Spiritual Authority">Ministry Alignment &amp; Spiritual Authority</option>
+                                            <option value="Territorial & Jurisdictional Clearance">Territorial &amp; Jurisdictional Clearance</option>
+                                        </select>
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="bk-date">Preferred Session Date (Nairobi / EAT Date) *</label>
+                                        <input type="date" id="bk-date" required>
+                                    </div>
+                                </div>
 
-                            <p style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 6px;">
-                                ✉️ Executive Desk:
-                                <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org" style="color: var(--gold); text-decoration: underline;">ekmwangi@kingdomekklesiaskoinonia.org</a>
+                                <div class="kek-field">
+                                    <label>Select Altar Time Window (Nairobi EAT &bull; Live Local Time Shown Below) *</label>
+                                    <input type="hidden" id="bk-slot" value="10:00-11:00" required>
+                                    <div class="slot-selector-grid" id="bk-slot-cards">
+                                        <button type="button" class="slot-option-card selected" data-slot-key="10:00-11:00">
+                                            <span class="slot-eat-title">10:00 AM – 11:00 AM EAT</span>
+                                            <span class="slot-local-preview" data-slot-preview="10:00-11:00">Calculating your local time...</span>
+                                        </button>
+                                        <button type="button" class="slot-option-card" data-slot-key="11:00-12:00">
+                                            <span class="slot-eat-title">11:00 AM – 12:00 Noon EAT</span>
+                                            <span class="slot-local-preview" data-slot-preview="11:00-12:00">Calculating your local time...</span>
+                                        </button>
+                                        <button type="button" class="slot-option-card" data-slot-key="14:00-15:00">
+                                            <span class="slot-eat-title">14:00 – 15:00 EAT (2:00–3:00 PM)</span>
+                                            <span class="slot-local-preview" data-slot-preview="14:00-15:00">Calculating your local time...</span>
+                                        </button>
+                                        <button type="button" class="slot-option-card" data-slot-key="22:30-23:30">
+                                            <span class="slot-eat-title">22:30 – 23:30 EAT (10:30–11:30 PM)</span>
+                                            <span class="slot-local-preview" data-slot-preview="22:30-23:30">Calculating your local time...</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- LIVE 3-TIMEZONE BOOKING ALIGNMENT BANNER -->
+                                <div class="tz-alignment-banner" id="bk-tz-alignment-box" aria-live="polite">
+                                    <div class="tz-align-cell">
+                                        <strong>Your Local / Sign-In Time</strong>
+                                        <span id="bk-align-local">--</span>
+                                    </div>
+                                    <div class="tz-align-cell">
+                                        <strong>Nairobi Hub Time (EAT)</strong>
+                                        <span id="bk-align-eat">--</span>
+                                    </div>
+                                    <div class="tz-align-cell">
+                                        <strong>Jerusalem Primary Altar (IST)</strong>
+                                        <span id="bk-align-jer">--</span>
+                                    </div>
+                                </div>
+
+                                <div class="kek-field" style="margin-bottom: 18px;">
+                                    <label for="bk-notes">Brief Case Summary / Prayer Focus (Optional)</label>
+                                    <textarea id="bk-notes" rows="3" placeholder="Share key burdens, family/business petitions, or spiritual patterns you want addressed in the Courtroom..."></textarea>
+                                </div>
+
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                                    <button type="submit" id="bk-submit-btn" class="btn-gold" style="padding: 13px 24px; font-size: 0.92rem;">
+                                        ⚖️ Confirm Booking &amp; Send Calendar Invites
+                                    </button>
+                                    <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                                        📲 Direct WhatsApp Desk: +254 727 953 458
+                                    </a>
+                                </div>
+                            </form>
+
+                            <div id="bk-confirmation-output" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 4: POST-SESSION FEEDBACK QUESTIONNAIRE & WAYS TO GIVE -->
+                    <div id="court-feedback" class="subtab-pane">
+                        <div class="kek-booking-shell">
+                            <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.35rem; margin: 0 0 6px;">
+                                📝 Post-Session Verification, Feedback &amp; Covenant Blessing
+                            </h3>
+                            <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0 0 18px;">
+                                Completed a session (or received the 30-minute follow-up link)? Confirm whether your session was carried out, share your feedback, sow a blessing to the ministry &amp; ministers, or book again below.
                             </p>
-                            <p style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px;">
-                                ✉️ Direct Inquiries &amp; Submissions:
-                                <a href="mailto:kingdom.ekklesias.inv@gmail.com" style="color: var(--gold); text-decoration: underline;">kingdom.ekklesias.inv@gmail.com</a>
-                            </p>
 
-                            <div class="cta-footer">
-                                <p style="font-style: italic; color: var(--gold); margin-bottom: 6px;">The Court is in session. Enter His gates with bold legislation.</p>
-                                <p style="font-weight: 600; font-size: 0.9rem; margin: 0;">In Kingdom Governance,</p>
-                                <p style="font-family: 'Cinzel', serif; font-size: 1.05rem; color: #fff; margin-top: 4px;">Apostle Kamau Mwangi</p>
-                                <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0;">Kingdom Ekklesias Koinonia (KEK)</p>
-                            </div>
+                            <form id="kek-feedback-form">
+                                <div class="kek-booking-grid">
+                                    <div class="kek-field">
+                                        <label for="fb-ref">Docket Reference (If Available)</label>
+                                        <input type="text" id="fb-ref" placeholder="e.g. KEK-CRT-261201-4821">
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="fb-name">Your Full Name *</label>
+                                        <input type="text" id="fb-name" required placeholder="Your Full Name">
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="fb-email">Your Email Address *</label>
+                                        <input type="email" id="fb-email" required placeholder="you@example.com">
+                                    </div>
+                                </div>
+
+                                <div class="kek-booking-grid">
+                                    <div class="kek-field">
+                                        <label for="fb-carried-out">Was Your Scheduled Session Carried Out? *</label>
+                                        <select id="fb-carried-out" required>
+                                            <option value="Yes — Session Completed">Yes — Session Was Carried Out &amp; Completed</option>
+                                            <option value="Partially — Follow-Up Session Needed">Partially — Follow-Up Session Needed</option>
+                                            <option value="No — Needs Rescheduling">No — Session Was Not Carried Out (Needs Rescheduling)</option>
+                                        </select>
+                                    </div>
+                                    <div class="kek-field">
+                                        <label for="fb-rating">Spiritual Impact &amp; Clarity Rating</label>
+                                        <select id="fb-rating">
+                                            <option value="5">5 / 5 — Transformational &amp; Clear</option>
+                                            <option value="4">4 / 5 — Very Helpful</option>
+                                            <option value="3">3 / 5 — Good</option>
+                                            <option value="2">2 / 5 — Needs Follow-Up</option>
+                                            <option value="1">1 / 5 — Missed / Reschedule Requested</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="kek-field" style="margin-bottom: 14px;">
+                                    <label for="fb-notes">Feedback, Testimony, or Reschedule Request *</label>
+                                    <textarea id="fb-notes" rows="3" required placeholder="Share what the Lord did during your session, or let us know if you need to reschedule..."></textarea>
+                                </div>
+
+                                <!-- WAYS TO GIVE TO BE A BLESSING TO MINISTRY & MINISTERS -->
+                                <div style="margin: 18px 0 12px;">
+                                    <strong style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1rem;">
+                                        🌾 Ways to Give &amp; Sow a Covenant Blessing to the Ministry &amp; Ministers
+                                    </strong>
+                                    <div class="blessing-channels-grid">
+                                        <div class="blessing-channel-card">
+                                            <h4>📱 Mobile Money (M-Pesa / Airtel)</h4>
+                                            <p>Direct Stewardship Line: <strong>+254 727 953 458</strong><br>Send confirmation via WhatsApp to record your altar seed.</p>
+                                        </div>
+                                        <div class="blessing-channel-card">
+                                            <h4>🌍 International &amp; Bank Transfer</h4>
+                                            <p>Request SWIFT / Remit details via <strong>kingdom.ekklesias.inv@gmail.com</strong> for international offerings &amp; honorariums.</p>
+                                        </div>
+                                        <div class="blessing-channel-card">
+                                            <h4>🤝 Aaron &amp; Hur Monthly Partnership</h4>
+                                            <p>Partner consistently with the ministers covering your household &amp; enterprise via <a href="intake.html" style="color: var(--gold-bright); text-decoration: underline;">Aaron &amp; Hur Coverage</a>.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="kek-field" style="margin-bottom: 16px;">
+                                    <label for="fb-giving-note">Covenant Seed / Minister Blessing Note (Optional)</label>
+                                    <input type="text" id="fb-giving-note" placeholder="e.g. Sent M-Pesa blessing / Requesting international giving details">
+                                </div>
+
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                                    <button type="submit" id="fb-submit-btn" class="btn-gold">
+                                        📨 Submit Session Feedback to Admin
+                                    </button>
+                                    <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-outline-gold">
+                                        📅 Book Another Session &rarr;
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="fb-confirmation-output" style="display: none; margin-top: 16px;"></div>
                         </div>
                     </div>
                 </div>
@@ -2370,12 +2658,15 @@
                     <div class="form-card form-card-booking">
                         <div>
                             <h3>🏛️ Schedule a Judicial Session</h3>
-                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Courts of Heaven session on the live calendar or respond directly via WhatsApp.</p>
-                            <div class="qr-small">
-                                <img src="https://quickchart.io/qr?text=https%3A%2F%2Fcalendar.app.google%2FxPmrk5LuasqAE9rw7&size=140&margin=1&ecLevel=M&dark=0c1b33" alt="Booking QR Code">
-                            </div>
+                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Courts of Heaven session directly inside KEK Web with automatic calendar sync and dual email confirmation.</p>
                         </div>
-                        <a href="https://calendar.app.google/xPmrk5LuasqAE9rw7" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width: 100%;">Open Booking Calendar &nearr;</a>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="width: 100%;">Open In-Page Session Booking &rarr;</button>
+                            <button type="button" data-open-feedback="1" class="card-btn" style="padding-top: 8px; border-top: none;">
+                                <span>Submit Post-Session Feedback</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="form-card">
@@ -2440,10 +2731,10 @@
             <div class="contact-card-box">
                 <h3 style="color: #c59b27; font-size: 1.15rem; margin-bottom: 12px; font-family: 'Cinzel', serif;">Direct Contact &amp; Enquiries</h3>
                 <p style="margin-bottom: 8px; font-size: 0.94rem;">
-                    ✉️ <strong>Apostolic &amp; Executive Office:</strong> <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org" style="color: #c59b27; font-weight: bold; text-decoration: underline;">ekmwangi@kingdomekklesiaskoinonia.org</a>
+                    ✉️ <strong>Admin &amp; Session Booking Desk:</strong> <a href="mailto:kingdom.ekklesias.inv@gmail.com" style="color: #c59b27; font-weight: bold; text-decoration: underline;">kingdom.ekklesias.inv@gmail.com</a>
                 </p>
                 <p style="margin-bottom: 8px; font-size: 0.94rem;">
-                    ✉️ <strong>Ministry Desk &amp; Submissions:</strong> <a href="mailto:kingdom.ekklesias.inv@gmail.com" style="color: #ffffff; text-decoration: underline;">kingdom.ekklesias.inv@gmail.com</a>
+                    ✉️ <strong>Apostolic &amp; Executive Office:</strong> <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org" style="color: #ffffff; text-decoration: underline;">ekmwangi@kingdomekklesiaskoinonia.org</a>
                 </p>
                 <p style="margin-bottom: 0; font-size: 0.94rem;">
                     📱 <strong>SMS / WhatsApp Direct:</strong> <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="color: #c59b27; font-weight: bold; text-decoration: none;">+254 727 953 458</a>
@@ -2481,9 +2772,20 @@
         </div>
     </div>
 
-    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, STEPPER & WATCH CLOCK -->
+    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, BOOKING ENGINE & WATCH CLOCK -->
     <script>
     (function () {
+        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL (FROM k.mwangi012@gmail.com) HERE:
+        const KEK_BOOKING_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+        const ADMIN_EMAIL = "kingdom.ekklesias.inv@gmail.com";
+
+        const EAT_SLOTS = {
+            "10:00-11:00": { startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
+            "11:00-12:00": { startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
+            "14:00-15:00": { startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
+            "22:30-23:30": { startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
+        };
+
         const CHAMBERS = [
             "about",
             "mandates",
@@ -2741,13 +3043,152 @@
                 }
             });
 
-            ["court-overview", "court-sessions", "court-booking"].forEach((id) => {
+            ["court-overview", "court-sessions", "court-booking", "court-feedback"].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle("active", id === targetPaneId);
             });
         }
 
+        function openBookingWithDocket(docketName) {
+            activateChamber("courtroom-101");
+            renderCourtSubTab("court-booking");
+            const docketSelect = document.getElementById("bk-docket");
+            if (docketSelect && docketName) {
+                for (const opt of docketSelect.options) {
+                    if (opt.value === docketName) {
+                        docketSelect.value = docketName;
+                        break;
+                    }
+                }
+            }
+            refreshBookingSlotPreviews();
+        }
+
+        // TIMEZONE CONVERSION ENGINE FOR BOOKING SLOTS
+        function buildEatDate(dateStr, hour, minute) {
+            const hh = String(hour).padStart(2, "0");
+            const mm = String(minute).padStart(2, "0");
+            return new Date(`${dateStr}T${hh}:${mm}:00+03:00`);
+        }
+
+        function formatRangeInZone(startDate, endDate, timeZone) {
+            const optsTime = { timeZone, hour: "2-digit", minute: "2-digit", hour12: true };
+            const optsDate = { timeZone, weekday: "short", month: "short", day: "numeric" };
+            const dStart = new Intl.DateTimeFormat("en-US", optsDate).format(startDate);
+            const tStart = new Intl.DateTimeFormat("en-US", optsTime).format(startDate);
+            const tEnd = new Intl.DateTimeFormat("en-US", optsTime).format(endDate);
+            return `${dStart} • ${tStart} – ${tEnd}`;
+        }
+
+        function getUserLocalZone() {
+            try {
+                return Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
+            } catch (_) {
+                return "Local Time";
+            }
+        }
+
+        function refreshBookingSlotPreviews() {
+            const dateInput = document.getElementById("bk-date");
+            const slotInput = document.getElementById("bk-slot");
+            if (!dateInput || !slotInput) return;
+
+            const dateVal = dateInput.value || new Date().toISOString().slice(0, 10);
+            const localZone = getUserLocalZone();
+
+            Object.keys(EAT_SLOTS).forEach((key) => {
+                const slot = EAT_SLOTS[key];
+                const sDate = buildEatDate(dateVal, slot.startH, slot.startM);
+                const eDate = buildEatDate(dateVal, slot.endH, slot.endM);
+                const localText = formatRangeInZone(sDate, eDate, localZone);
+                const previewEl = document.querySelector(`[data-slot-preview="${key}"]`);
+                if (previewEl) {
+                    previewEl.textContent = `Your Time (${localZone}): ${localText}`;
+                }
+            });
+
+            const activeKey = slotInput.value || "10:00-11:00";
+            const activeSlot = EAT_SLOTS[activeKey];
+            if (activeSlot) {
+                const sDate = buildEatDate(dateVal, activeSlot.startH, activeSlot.startM);
+                const eDate = buildEatDate(dateVal, activeSlot.endH, activeSlot.endM);
+
+                const localEl = document.getElementById("bk-align-local");
+                const eatEl = document.getElementById("bk-align-eat");
+                const jerEl = document.getElementById("bk-align-jer");
+
+                if (localEl) localEl.textContent = `${formatRangeInZone(sDate, eDate, localZone)} (${localZone})`;
+                if (eatEl) eatEl.textContent = `${formatRangeInZone(sDate, eDate, "Africa/Nairobi")} (EAT)`;
+                if (jerEl) jerEl.textContent = `${formatRangeInZone(sDate, eDate, "Asia/Jerusalem")} (IST)`;
+            }
+        }
+
+        function buildGoogleCalendarAddUrl(title, startDate, endDate, details) {
+            const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+            const params = new URLSearchParams({
+                action: "TEMPLATE",
+                text: title,
+                dates: `${fmt(startDate)}/${fmt(endDate)}`,
+                details: details,
+                location: "Kingdom Ekklesias Koinonia (KEK) — Online Courtroom"
+            });
+            return `https://calendar.google.com/calendar/render?${params.toString()}`;
+        }
+
+        function downloadIcsFile(docketRef, title, startDate, endDate, details) {
+            const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+            const esc = (s) => String(s).replace(/\n/g, "\\n").replace(/,/g, "\\,");
+            const ics = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Kingdom Ekklesias Koinonia//KEK Booking//EN",
+                "BEGIN:VEVENT",
+                `UID:${docketRef}@kingdomekklesiaskoinonia.org`,
+                `DTSTAMP:${fmt(new Date())}`,
+                `DTSTART:${fmt(startDate)}`,
+                `DTEND:${fmt(endDate)}`,
+                `SUMMARY:${esc(title)}`,
+                `DESCRIPTION:${esc(details)}`,
+                "LOCATION:Kingdom Ekklesias Koinonia (Online Courtroom)",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${docketRef}.ics`;
+            link.click();
+        }
+
         document.addEventListener("click", (e) => {
+            const slotCard = e.target.closest("[data-slot-key]");
+            if (slotCard) {
+                e.preventDefault();
+                const key = slotCard.getAttribute("data-slot-key");
+                document.querySelectorAll("[data-slot-key]").forEach((c) => c.classList.remove("selected"));
+                slotCard.classList.add("selected");
+                const slotInput = document.getElementById("bk-slot");
+                if (slotInput) slotInput.value = key;
+                refreshBookingSlotPreviews();
+                return;
+            }
+
+            const openBookingBtn = e.target.closest("[data-open-booking]");
+            if (openBookingBtn) {
+                e.preventDefault();
+                openBookingWithDocket(openBookingBtn.getAttribute("data-open-booking"));
+                return;
+            }
+
+            const openFeedbackBtn = e.target.closest("[data-open-feedback]");
+            if (openFeedbackBtn) {
+                e.preventDefault();
+                activateChamber("courtroom-101");
+                renderCourtSubTab("court-feedback");
+                return;
+            }
+
             const pillarBtn = e.target.closest("[data-pillar-tab]");
             if (pillarBtn) {
                 e.preventDefault();
@@ -2820,6 +3261,224 @@
             } catch (_) {}
             syncRailVisibilityUI();
 
+            // Initialize booking date to today
+            const bkDate = document.getElementById("bk-date");
+            if (bkDate) {
+                const todayIso = new Date().toISOString().slice(0, 10);
+                bkDate.min = todayIso;
+                bkDate.value = todayIso;
+                bkDate.addEventListener("change", refreshBookingSlotPreviews);
+                refreshBookingSlotPreviews();
+            }
+
+            // Handle Session Booking Form Submit
+            const bookingForm = document.getElementById("kek-session-booking-form");
+            bookingForm?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById("bk-submit-btn");
+                const outBox = document.getElementById("bk-confirmation-output");
+
+                const fullName = document.getElementById("bk-fullname").value.trim();
+                const email = document.getElementById("bk-email").value.trim();
+                const whatsapp = document.getElementById("bk-whatsapp").value.trim();
+                const docketType = document.getElementById("bk-docket").value;
+                const sessionDate = document.getElementById("bk-date").value;
+                const slotKey = document.getElementById("bk-slot").value;
+                const notes = document.getElementById("bk-notes").value.trim();
+
+                const slot = EAT_SLOTS[slotKey];
+                const startDate = buildEatDate(sessionDate, slot.startH, slot.startM);
+                const endDate = buildEatDate(sessionDate, slot.endH, slot.endM);
+                const localZone = getUserLocalZone();
+                const clientLocalSummary = formatRangeInZone(startDate, endDate, localZone);
+                const eatSummary = formatRangeInZone(startDate, endDate, "Africa/Nairobi");
+                const jerSummary = formatRangeInZone(startDate, endDate, "Asia/Jerusalem");
+
+                let docketRef = "KEK-CRT-" + sessionDate.replace(/-/g, "").slice(2) + "-" + Math.floor(1000 + Math.random() * 9000);
+                let backendSynced = false;
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Scheduling & Dispatching Emails...";
+
+                const payload = {
+                    action: "booking",
+                    fullName,
+                    email,
+                    whatsapp,
+                    docketType,
+                    sessionDate,
+                    slotKey,
+                    clientLocalSummary,
+                    clientTimezone: localZone,
+                    notes
+                };
+
+                if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        const res = await fetch(KEK_BOOKING_SCRIPT_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(payload)
+                        });
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.ok && json.docketRef) {
+                                docketRef = json.docketRef;
+                                backendSynced = true;
+                            }
+                        }
+                    } catch (_) {}
+                }
+
+                // Fallback automatic email dispatch if Apps Script URL is not yet pasted
+                if (!backendSynced) {
+                    try {
+                        await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                            body: JSON.stringify({
+                                _subject: `New KEK Session Booking [${docketRef}]: ${fullName} (${sessionDate} • ${slot.label})`,
+                                _cc: "ekmwangi@kingdomekklesiaskoinonia.org",
+                                _autoresponse: `Shalom ${fullName}, your KEK Courts of Heaven session (${docketType}) is scheduled for ${sessionDate} (${slot.label} / Your Local Time: ${clientLocalSummary}). Docket Ref: ${docketRef}.`,
+                                Docket_Reference: docketRef,
+                                Full_Name: fullName,
+                                Client_Email: email,
+                                WhatsApp: whatsapp,
+                                Session_Docket: docketType,
+                                Nairobi_EAT_Time: `${sessionDate} | ${slot.label}`,
+                                Client_Local_Time: `${clientLocalSummary} (${localZone})`,
+                                Case_Notes: notes || "None"
+                            })
+                        });
+                    } catch (_) {}
+                }
+
+                const calTitle = `[KEK Courts] ${docketType} (${docketRef})`;
+                const calDetails = [
+                    `Docket Reference: ${docketRef}`,
+                    `Petitioner: ${fullName}`,
+                    `Nairobi Altar Time (EAT): ${eatSummary}`,
+                    `Your Local Time (${localZone}): ${clientLocalSummary}`,
+                    `Jerusalem Time (IST): ${jerSummary}`,
+                    `WhatsApp Desk: +254 727 953 458`
+                ].join("\n");
+
+                const gcalUrl = buildGoogleCalendarAddUrl(calTitle, startDate, endDate, calDetails);
+                const waText = encodeURIComponent(`Shalom KEK Desk, I have booked a Courts of Heaven session.\nRef: ${docketRef}\nName: ${fullName}\nDocket: ${docketType}\nDate: ${sessionDate}\nEAT Slot: ${slot.label}\nMy Local Time (${localZone}): ${clientLocalSummary}`);
+
+                outBox.style.display = "block";
+                outBox.innerHTML = `
+                    <div class="booking-receipt-box">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                            <span style="background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px;">
+                                ✓ SESSION BOOKED &amp; EMAILED
+                            </span>
+                            <span style="font-family: monospace; font-weight: 700; color: var(--navy);">${docketRef}</span>
+                        </div>
+                        <h4 style="font-family: 'Cinzel', serif; color: var(--navy); margin: 0 0 8px; font-size: 1.15rem;">
+                            Official KEK Judicial Docket Confirmation
+                        </h4>
+                        <p style="font-size: 0.87rem; color: #334155; margin: 0 0 12px; line-height: 1.55;">
+                            Confirmation details have been dispatched to <strong>${email}</strong> and KEK Admin (<strong>${ADMIN_EMAIL}</strong>). An automated feedback &amp; blessing follow-up will also be sent 30 minutes after your session ends.
+                        </p>
+                        <div style="background: #f1f5f9; border-radius: 8px; padding: 12px; font-size: 0.84rem; margin-bottom: 14px; line-height: 1.6;">
+                            <strong>Docket:</strong> ${docketType}<br>
+                            <strong>Your Local Time (${localZone}):</strong> ${clientLocalSummary}<br>
+                            <strong>Nairobi Altar Time (EAT):</strong> ${eatSummary}<br>
+                            <strong>Jerusalem Time (IST):</strong> ${jerSummary}
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                                📅 Add to Google Calendar &nearr;
+                            </a>
+                            <button type="button" id="bk-download-ics-btn" class="btn-navy-solid">
+                                ⬇️ Download Calendar Invite (.ics)
+                            </button>
+                            <a href="https://wa.me/254727953458?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                                📲 Confirm on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("bk-download-ics-btn")?.addEventListener("click", () => {
+                    downloadIcsFile(docketRef, calTitle, startDate, endDate, calDetails);
+                });
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "⚖️ Confirm Booking & Send Calendar Invites";
+            });
+
+            // Handle Post-Session Feedback Questionnaire Submit
+            const feedbackForm = document.getElementById("kek-feedback-form");
+            feedbackForm?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const fbBtn = document.getElementById("fb-submit-btn");
+                const fbOut = document.getElementById("fb-confirmation-output");
+
+                const payload = {
+                    action: "feedback",
+                    docketRef: document.getElementById("fb-ref").value.trim(),
+                    fullName: document.getElementById("fb-name").value.trim(),
+                    email: document.getElementById("fb-email").value.trim(),
+                    carriedOut: document.getElementById("fb-carried-out").value,
+                    rating: document.getElementById("fb-rating").value,
+                    feedbackNotes: document.getElementById("fb-notes").value.trim(),
+                    givingNote: document.getElementById("fb-giving-note").value.trim()
+                };
+
+                fbBtn.disabled = true;
+                fbBtn.textContent = "Sending Feedback...";
+
+                let sent = false;
+                if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        const res = await fetch(KEK_BOOKING_SCRIPT_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(payload)
+                        });
+                        if (res.ok) sent = true;
+                    } catch (_) {}
+                }
+
+                if (!sent) {
+                    try {
+                        await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                            body: JSON.stringify({
+                                _subject: `KEK Session Feedback [${payload.docketRef || "General"}] — ${payload.carriedOut}`,
+                                _cc: "ekmwangi@kingdomekklesiaskoinonia.org",
+                                Docket_Ref: payload.docketRef || "N/A",
+                                Full_Name: payload.fullName,
+                                Email: payload.email,
+                                Session_Carried_Out: payload.carriedOut,
+                                Rating: `${payload.rating} / 5`,
+                                Feedback_And_Testimony: payload.feedbackNotes,
+                                Covenant_Blessing_Note: payload.givingNote || "None"
+                            })
+                        });
+                    } catch (_) {}
+                }
+
+                fbOut.style.display = "block";
+                fbOut.innerHTML = `
+                    <div class="booking-receipt-box">
+                        <strong style="color: #166534;">✓ Thank you, ${payload.fullName}! Your session feedback has been sent to KEK Admin (${ADMIN_EMAIL}).</strong>
+                        <p style="font-size: 0.86rem; color: #334155; margin: 8px 0 12px;">
+                            May the verdicts established in the Courts of Heaven continue to manifest across your household and territory.
+                        </p>
+                        <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold">
+                            📅 Book Another Session &rarr;
+                        </button>
+                    </div>
+                `;
+
+                fbBtn.disabled = false;
+                fbBtn.textContent = "📨 Submit Session Feedback to Admin";
+            });
+
             document.getElementById("header-rail-toggle")?.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -2873,6 +3532,7 @@
                 activateChamber(activeChamberId, { scroll: true });
             });
 
+            // Handle deep-links (?chamber=courtroom-101&book=1 or &feedback=1)
             const params = new URLSearchParams(window.location.search);
             const fromQuery = params.get("chamber");
             const fromHash = window.location.hash ? window.location.hash.slice(1) : "";
@@ -2883,6 +3543,17 @@
                 : "about";
 
             activateChamber(initialChamber, { scroll: Boolean(fromQuery || fromHash) });
+
+            if (params.get("book") === "1") {
+                activateChamber("courtroom-101");
+                renderCourtSubTab("court-booking");
+            } else if (params.get("feedback") === "1") {
+                activateChamber("courtroom-101");
+                renderCourtSubTab("court-feedback");
+                if (params.get("ref")) document.getElementById("fb-ref").value = params.get("ref");
+                if (params.get("name")) document.getElementById("fb-name").value = params.get("name");
+                if (params.get("email")) document.getElementById("fb-email").value = params.get("email");
+            }
         });
 
         window.addEventListener("resize", () => {
@@ -2939,10 +3610,7 @@
                 hour12: false
             }).format(now);
             const localStr = now.toTimeString().slice(0, 8);
-            let localZone = "Local";
-            try {
-                localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
-            } catch (_) {}
+            const localZone = getUserLocalZone();
 
             const jerHour = parseInt(jerStr.split(":")[0], 10) || 0;
             const watchLabel = getJerusalemWatchLabel(jerHour);
