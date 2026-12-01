@@ -22,6 +22,7 @@
 
     const MAIN_PAGES = [
       { icon: "🏛️", label: "Main Sanctuary", badge: "Home", href: "index.html", pageMatch: "index.html" },
+      { icon: "📅", label: "Book Judicial Session", badge: "Book", href: "index.html?chamber=courtroom-101&book=1", pageMatch: "" },
       { icon: "⏱️", label: "24/7 Watch & Hebrew Cal", badge: "Live", href: "watch-hub.html", pageMatch: "watch-hub.html" },
       { icon: "🎓", label: "Member & Classes Portal", badge: "Portal", href: "portal.html", pageMatch: "portal.html" },
       { icon: "📋", label: "Aaron & Hur Coverage Page", badge: "Watch", href: "intake.html", pageMatch: "intake.html" },
@@ -42,6 +43,7 @@
         heading: "COURTS, LIBRARY & ACTION PAGES",
         items: [
           { icon: "📜", label: "Courts of Heaven 101", badge: "Law", chamber: "courtroom-101", href: "index.html?chamber=courtroom-101" },
+          { icon: "📝", label: "Session Feedback & Seed", badge: "Post", chamber: "courtroom-101", href: "index.html?chamber=courtroom-101&feedback=1" },
           { icon: "📚", label: "Documents & Decrees", badge: "10", chamber: "resources", href: "index.html?chamber=resources" },
           { icon: "🗂️", label: "Work Log & Milestones", badge: "Log", chamber: "logs", href: "index.html?chamber=logs" },
           { icon: "🎥", label: "Teachings & Video", badge: "Live", chamber: "videos", href: "index.html?chamber=videos" },
@@ -900,6 +902,7 @@
           <option value="7">7th Watch (12:00–15:00 Jerusalem)</option>
           <option value="8">8th Watch (15:00–18:00 Jerusalem)</option>
         </select>
+        <a href="index.html?chamber=courtroom-101&amp;book=1" class="kek-radio-btn-secondary" title="Book Judicial Session">📅 Book</a>
         <a href="watch-hub.html" class="kek-radio-btn-secondary" title="Open Live Watch Hub">📺 Watch Hub</a>
         <input type="range" class="kek-radio-vol" id="kek-radio-vol" min="0" max="1" step="0.05" value="0.85" aria-label="Radio Volume">
       </div>
