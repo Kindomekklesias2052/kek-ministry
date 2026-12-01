@@ -1764,7 +1764,7 @@
                     <div class="watch-live-meta">
                         <span class="watch-live-badge">● 24/7 WATCH ACTIVE</span>
                         <span class="watch-live-clocks" id="live-watch-readout">
-                            <strong>EAT:</strong> --:--:-- &bull; <strong>Jerusalem:</strong> --:--:-- &bull; <strong>Watch:</strong> Loading...
+                            <strong>Jerusalem:</strong> --:--:-- &bull; <strong>Nairobi (EAT):</strong> --:--:-- &bull; <strong>Your Local:</strong> --:--:-- &bull; <strong>Watch:</strong> Loading...
                         </span>
                         <span class="watch-live-clocks" id="live-hebrew-readout">
                             <strong>Hebrew Year:</strong> 5787
@@ -2001,7 +2001,7 @@
                         <div>
                             <div class="service-number">04</div>
                             <h3>Territorial Watches &amp; Legislation</h3>
-                            <p>Consecrated daily watches (including 3:00 PM and Midnight EAT) standing at geographic gates to execute warfare, enforce prophetic scrolls, and dismantle unrighteous altars.</p>
+                            <p>Consecrated 3-hour biblical watches anchored to Jerusalem Standard Time (18:00–06:00 Night Watches &amp; 06:00–18:00 Day Watches) standing at geographic gates to execute warfare, enforce prophetic scrolls, and dismantle unrighteous altars.</p>
                         </div>
                         <a href="watch-hub.html" class="card-btn">
                             <span>Open 24/7 Watch &amp; Hebrew Hub</span>
@@ -2341,8 +2341,8 @@
 
                     <div class="log-item">
                         <div class="log-date">Ongoing / Daily</div>
-                        <div class="log-title">Daily Territorial Watches (3:00 PM &amp; Midnight EAT)</div>
-                        <div class="log-desc">Active execution of daily legislative prayer watches covering national gates, bloodline deliverance, and Courts of Heaven petitioning.</div>
+                        <div class="log-title">Daily Biblical Watches (Jerusalem Standard Time 18:00–18:00)</div>
+                        <div class="log-desc">Active execution of 3-hour biblical watches anchored to Jerusalem Standard Time (1st Night Watch starting at 18:00 IST through 4th Day Watch ending at 18:00 IST) covering national gates, bloodline deliverance, and Courts of Heaven petitioning.</div>
                     </div>
                 </div>
             </section>
@@ -2910,26 +2910,20 @@
             }
         }, { passive: true });
 
-        function getWatchWindowLabel(hour24) {
-            if (hour24 >= 0 && hour24 < 3) return "1st Watch (Midnight – 3 AM)";
-            if (hour24 >= 3 && hour24 < 6) return "2nd Watch (3 AM – 6 AM)";
-            if (hour24 >= 6 && hour24 < 9) return "3rd Watch (6 AM – 9 AM)";
-            if (hour24 >= 9 && hour24 < 12) return "4th Watch (9 AM – 12 PM)";
-            if (hour24 >= 12 && hour24 < 15) return "5th Watch (12 PM – 3 PM)";
-            if (hour24 >= 15 && hour24 < 18) return "6th Watch (3 PM – 6 PM)";
-            if (hour24 >= 18 && hour24 < 21) return "7th Watch (6 PM – 9 PM)";
-            return "8th Watch (9 PM – Midnight)";
+        // Biblical Watch numbering anchored to Jerusalem Standard Time (18:00–06:00 Night Watches, 06:00–18:00 Day Watches)
+        function getJerusalemWatchLabel(jerHour24) {
+            if (jerHour24 >= 18 && jerHour24 < 21) return "1st Night Watch (18:00 – 21:00 IST • Evening Gate)";
+            if (jerHour24 >= 21 && jerHour24 < 24) return "2nd Night Watch (21:00 – 00:00 IST • Midnight Gate)";
+            if (jerHour24 >= 0 && jerHour24 < 3) return "3rd Night Watch (00:00 – 03:00 IST • Cockcrow Gate)";
+            if (jerHour24 >= 3 && jerHour24 < 6) return "4th Night Watch (03:00 – 06:00 IST • Morning Gate)";
+            if (jerHour24 >= 6 && jerHour24 < 9) return "1st Day Watch (06:00 – 09:00 IST • 3rd Hour Gate)";
+            if (jerHour24 >= 9 && jerHour24 < 12) return "2nd Day Watch (09:00 – 12:00 IST • 6th Hour Gate)";
+            if (jerHour24 >= 12 && jerHour24 < 15) return "3rd Day Watch (12:00 – 15:00 IST • 9th Hour Gate)";
+            return "4th Day Watch (15:00 – 18:00 IST • 12th Hour Gate)";
         }
 
         function updateLiveWatchAndHebrewDate() {
             const now = new Date();
-            const eatStr = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Africa/Nairobi",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }).format(now);
             const jerStr = new Intl.DateTimeFormat("en-GB", {
                 timeZone: "Asia/Jerusalem",
                 hour: "2-digit",
@@ -2937,24 +2931,37 @@
                 second: "2-digit",
                 hour12: false
             }).format(now);
-            const eatHour = parseInt(eatStr.split(":")[0], 10) || 0;
-            const watchLabel = getWatchWindowLabel(eatHour);
+            const eatStr = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Africa/Nairobi",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).format(now);
+            const localStr = now.toTimeString().slice(0, 8);
+            let localZone = "Local";
+            try {
+                localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+            } catch (_) {}
+
+            const jerHour = parseInt(jerStr.split(":")[0], 10) || 0;
+            const watchLabel = getJerusalemWatchLabel(jerHour);
 
             const watchReadout = document.getElementById("live-watch-readout");
             if (watchReadout) {
-                watchReadout.innerHTML = `<strong>EAT:</strong> ${eatStr} &bull; <strong>Jerusalem:</strong> ${jerStr} &bull; <strong>Active Watch:</strong> ${watchLabel}`;
+                watchReadout.innerHTML = `<strong>Jerusalem:</strong> ${jerStr} &bull; <strong>Nairobi (EAT):</strong> ${eatStr} &bull; <strong>Your Local (${localZone}):</strong> ${localStr} &bull; <strong>Active Watch:</strong> ${watchLabel}`;
             }
 
             const hebrewReadout = document.getElementById("live-hebrew-readout");
             if (hebrewReadout) {
                 try {
                     const hebStr = new Intl.DateTimeFormat("en-u-ca-hebrew", {
-                        timeZone: "Africa/Nairobi",
+                        timeZone: "Asia/Jerusalem",
                         day: "numeric",
                         month: "long",
                         year: "numeric"
                     }).format(now);
-                    hebrewReadout.innerHTML = `<strong>Hebrew Date:</strong> ${hebStr}`;
+                    hebrewReadout.innerHTML = `<strong>Hebrew Date (Jerusalem):</strong> ${hebStr}`;
                 } catch (_) {
                     hebrewReadout.innerHTML = `<strong>Hebrew Cycle:</strong> Year 5787`;
                 }
