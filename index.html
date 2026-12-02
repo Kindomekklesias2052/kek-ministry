@@ -914,7 +914,7 @@
             display: block;
         }
 
-        /* IN-PAGE BOOKING & FEEDBACK FORMS */
+        /* IN-PAGE BOOKING, FEEDBACK & ADMIN DESK FORMS */
         .kek-booking-shell {
             background: linear-gradient(135deg, #0c1b33 0%, #142a4f 100%);
             color: var(--white);
@@ -2213,7 +2213,7 @@
                 </div>
             </section>
 
-            <!-- CHAMBER 5: COURTS OF HEAVEN 101 & IN-PAGE BOOKING + POST-SESSION FEEDBACK -->
+            <!-- CHAMBER 5: COURTS OF HEAVEN 101 & IN-PAGE BOOKING + FEEDBACK + ADMIN DESK -->
             <section id="courtroom-101" class="chamber-panel" data-chamber-label="Courts of Heaven Sessions & Booking">
                 <div class="courtroom-wrapper">
                     <div class="courtroom-header">
@@ -2234,6 +2234,9 @@
                         </button>
                         <button type="button" class="subtab-btn" data-court-tab="court-feedback">
                             📝 4. Session Feedback &amp; Blessing
+                        </button>
+                        <button type="button" class="subtab-btn" data-court-tab="court-admin">
+                            🔐 5. Admin Desk (Edit / Cancel)
                         </button>
                     </div>
 
@@ -2289,7 +2292,7 @@
                             Available Courtroom Legislative Sessions
                         </h3>
                         <p style="text-align: center; color: var(--slate); font-size: 0.92rem; margin: 0 0 22px;">
-                            Select any session docket below to schedule directly inside KEK Web with automatic calendar sync (Monday – Friday):
+                            Select any session docket below to schedule directly inside KEK Web with automatic calendar sync (Monday – Friday, minimum 48 hours in advance):
                         </p>
 
                         <div class="sessions-grid">
@@ -2350,7 +2353,7 @@
                         </div>
                     </div>
 
-                    <!-- SUBTAB 3: IN-PAGE SESSION BOOKING (MON–FRI + DOUBLE-BOOKING PROTECTION) -->
+                    <!-- SUBTAB 3: IN-PAGE SESSION BOOKING (MON–FRI + 48-HR NOTICE + DOUBLE-BOOKING PROTECTION) -->
                     <div id="court-booking" class="subtab-pane">
                         <div class="seed-card">
                             <h3 style="font-family: 'Cinzel', serif; color: var(--navy); font-size: 1.15rem; margin: 0 0 10px;">Co-Partnership &amp; Covenant Seed</h3>
@@ -2358,16 +2361,16 @@
                                 "Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver. And God is able to make all grace abound toward you..." — <strong>2 Corinthians 9:7–8</strong>
                             </blockquote>
                             <p style="color: var(--slate); font-size: 0.9rem; margin: 0;">
-                                Judicial sessions operate <strong>Monday through Friday</strong> with real-time slot locking so no two sessions can ever be double-booked. Confirmation emails are sent to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>, followed by a post-session feedback link 30 minutes after your session concludes.
+                                Judicial sessions operate <strong>Monday through Friday</strong> and must be scheduled <strong>at least 48 hours in advance</strong> from the current time, with real-time slot locking so no two sessions can ever be double-booked. Confirmation emails are sent to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>, followed by a post-session feedback link 30 minutes after your session concludes.
                             </p>
                         </div>
 
                         <div class="kek-booking-shell">
                             <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.38rem; margin: 0 0 6px;">
-                                🏛️ Schedule Your Courts of Heaven Session (Mon – Fri)
+                                🏛️ Schedule Your Courts of Heaven Session (Mon – Fri &bull; 48-Hr Advance)
                             </h3>
                             <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0 0 18px;">
-                                Choose your docket, preferred weekday (Monday–Friday), and one of the 4 daily altar slots (automatically converted to your local time).
+                                Choose your docket, preferred weekday (Monday–Friday, at least 48 hours ahead), and one of the 4 daily altar slots (automatically converted to your local time).
                             </p>
 
                             <form id="kek-session-booking-form">
@@ -2398,14 +2401,14 @@
                                         </select>
                                     </div>
                                     <div class="kek-field">
-                                        <label for="bk-date">Preferred Session Date (Monday – Friday, EAT) *</label>
+                                        <label for="bk-date">Preferred Session Date (Monday – Friday, 48+ Hrs Ahead) *</label>
                                         <input type="date" id="bk-date" required>
                                         <div id="bk-weekday-notice" class="weekday-notice-banner" role="alert"></div>
                                     </div>
                                 </div>
 
                                 <div class="kek-field">
-                                    <label>Select Open Altar Time Window (Nairobi EAT &bull; Booked Slots Automatically Locked) *</label>
+                                    <label>Select Open Altar Time Window (Nairobi EAT &bull; Booked &amp; &lt;48-Hr Slots Locked) *</label>
                                     <input type="hidden" id="bk-slot" value="slot-1000" required>
                                     <div class="slot-selector-grid" id="bk-slot-cards">
                                         <button type="button" class="slot-option-card selected" data-slot-key="slot-1000">
@@ -2476,7 +2479,7 @@
                                 <div class="kek-booking-grid">
                                     <div class="kek-field">
                                         <label for="fb-ref">Docket Reference (If Available)</label>
-                                        <input type="text" id="fb-ref" placeholder="e.g. KEK-BK-20261202100000">
+                                        <input type="text" id="fb-ref" placeholder="e.g. KEK-BK-20261202-1234">
                                     </div>
                                     <div class="kek-field">
                                         <label for="fb-name">Your Full Name *</label>
@@ -2551,6 +2554,33 @@
                             </form>
 
                             <div id="fb-confirmation-output" style="display: none; margin-top: 16px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 5: ADMIN DESK (EDIT, RESCHEDULE, CANCEL, DELETE APPOINTMENTS) -->
+                    <div id="court-admin" class="subtab-pane">
+                        <div class="kek-booking-shell">
+                            <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.35rem; margin: 0 0 6px;">
+                                🔐 KEK Admin Appointment Control Desk
+                            </h3>
+                            <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0 0 16px;">
+                                Enter your Admin Passcode to view all scheduled sessions, reschedule dates/slots, cancel appointments, or permanently delete bookings (automatically updates Google Calendar, notifies the participant, and frees the time slot).
+                            </p>
+
+                            <div class="kek-booking-grid" style="align-items: end;">
+                                <div class="kek-field">
+                                    <label for="admin-passcode-input">Admin Passcode *</label>
+                                    <input type="password" id="admin-passcode-input" placeholder="Enter Admin PIN">
+                                </div>
+                                <div>
+                                    <button type="button" id="admin-load-bookings-btn" class="btn-gold" style="width: 100%; padding: 11px 16px;">
+                                        🔓 Unlock &amp; Load Appointments
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="admin-status-banner" style="margin-top: 12px; font-size: 0.86rem;"></div>
+                            <div id="admin-bookings-list" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;"></div>
                         </div>
                     </div>
                 </div>
@@ -2703,7 +2733,7 @@
                     <div class="form-card form-card-booking">
                         <div>
                             <h3>🏛️ Schedule a Judicial Session</h3>
-                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Monday–Friday Courts of Heaven session directly inside KEK Web with automatic calendar sync and double-booking protection.</p>
+                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Monday–Friday Courts of Heaven session (minimum 48 hours in advance) directly inside KEK Web with automatic calendar sync and double-booking protection.</p>
                         </div>
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="width: 100%;">Open In-Page Session Booking &rarr;</button>
@@ -2817,12 +2847,13 @@
         </div>
     </div>
 
-    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, MON-FRI BOOKING ENGINE & WATCH CLOCK -->
+    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, 48-HR MON-FRI BOOKING ENGINE, ADMIN DESK & WATCH CLOCK -->
     <script>
     (function () {
-        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL (FROM k.mwangi012@gmail.com) HERE:
+        // Deployed Google Apps Script Web App URL (Note: use your /exec production deployment URL for public visitors)
         const KEK_BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKb-Uc7T2UkLKAk0NTQQIyxXn8JPY9vOJnR_ngeEwm/dev";
         const ADMIN_EMAIL = "kingdom.ekklesias.inv@gmail.com";
+        const MIN_ADVANCE_HOURS = 48;
 
         const EAT_SLOTS = {
             "slot-1000": { startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
@@ -3090,13 +3121,20 @@
                 }
             });
 
-            ["court-overview", "court-sessions", "court-booking", "court-feedback"].forEach((id) => {
+            ["court-overview", "court-sessions", "court-booking", "court-feedback", "court-admin"].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle("active", id === targetPaneId);
             });
         }
 
-        // MONDAY – FRIDAY ENFORCEMENT & NEXT WEEKDAY HELPER
+        // TIMEZONE CONVERSION ENGINE FOR BOOKING SLOTS
+        function buildEatDate(dateStr, hour, minute) {
+            const hh = String(hour).padStart(2, "0");
+            const mm = String(minute).padStart(2, "0");
+            return new Date(`${dateStr}T${hh}:${mm}:00+03:00`);
+        }
+
+        // MONDAY – FRIDAY + 48-HOUR MINIMUM ADVANCE ENFORCEMENT
         function getNextValidWeekdayIso(dateStr) {
             const parts = String(dateStr || "").split("-").map(Number);
             if (parts.length !== 3 || parts.some(isNaN)) {
@@ -3109,15 +3147,55 @@
             return d.toISOString().slice(0, 10);
         }
 
+        function getEarliestAllowedWeekdayIso() {
+            const thresholdMs = Date.now() + MIN_ADVANCE_HOURS * 3600 * 1000;
+            const eatProbe = new Date(thresholdMs + 3 * 3600 * 1000);
+            let dateStr = eatProbe.toISOString().slice(0, 10);
+
+            for (let attempt = 0; attempt < 10; attempt++) {
+                dateStr = getNextValidWeekdayIso(dateStr);
+                const hasValidSlot = Object.values(EAT_SLOTS).some((s) => {
+                    return buildEatDate(dateStr, s.startH, s.startM).getTime() >= thresholdMs;
+                });
+                if (hasValidSlot) return dateStr;
+                const nextDay = new Date(`${dateStr}T12:00:00Z`);
+                nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+                dateStr = nextDay.toISOString().slice(0, 10);
+            }
+            return dateStr;
+        }
+
+        function isSlotWithin48Hours(dateStr, slotKey) {
+            const slot = EAT_SLOTS[slotKey];
+            if (!dateStr || !slot) return true;
+            const startMs = buildEatDate(dateStr, slot.startH, slot.startM).getTime();
+            return startMs < Date.now() + MIN_ADVANCE_HOURS * 3600 * 1000;
+        }
+
         function enforceWeekdayDateInput(dateInputEl) {
             if (!dateInputEl || !dateInputEl.value) return true;
             const noticeEl = document.getElementById("bk-weekday-notice");
-            const original = dateInputEl.value;
-            const snapped = getNextValidWeekdayIso(original);
-            if (snapped !== original) {
-                dateInputEl.value = snapped;
+            const minAllowedDate = getEarliestAllowedWeekdayIso();
+            dateInputEl.min = minAllowedDate;
+
+            let chosen = dateInputEl.value;
+            let adjustedReason = "";
+
+            if (chosen < minAllowedDate) {
+                chosen = minAllowedDate;
+                adjustedReason = `Sessions must be booked at least 48 hours in advance. Date adjusted to ${chosen}.`;
+            }
+
+            const snappedWeekday = getNextValidWeekdayIso(chosen);
+            if (snappedWeekday !== chosen) {
+                chosen = snappedWeekday;
+                adjustedReason = `Courtroom sessions run Monday – Friday only. Weekend date adjusted to Monday (${chosen}).`;
+            }
+
+            if (chosen !== dateInputEl.value) {
+                dateInputEl.value = chosen;
                 if (noticeEl) {
-                    noticeEl.textContent = `Courtroom sessions run Monday – Friday only. Weekend date adjusted to Monday (${snapped}).`;
+                    noticeEl.textContent = adjustedReason;
                     noticeEl.style.display = "block";
                 }
                 return false;
@@ -3126,29 +3204,35 @@
             return true;
         }
 
-        // LIVE SLOT AVAILABILITY LOCKING (PREVENTS DOUBLE BOOKING)
+        // LIVE SLOT AVAILABILITY LOCKING (LOCKS BOOKED SLOTS & <48-HR SLOTS)
         function applyBookedSlotStates(bookedIdsArray) {
             bookedSlotsForSelectedDate = new Set(bookedIdsArray || []);
+            const dateVal = document.getElementById("bk-date")?.value || getEarliestAllowedWeekdayIso();
             const slotInput = document.getElementById("bk-slot");
             const submitBtn = document.getElementById("bk-submit-btn");
             let firstAvailableKey = null;
+            let unavailableCount = 0;
 
             Object.keys(EAT_SLOTS).forEach((key) => {
                 const card = document.querySelector(`[data-slot-key="${key}"]`);
                 if (!card) return;
                 const isBooked = bookedSlotsForSelectedDate.has(key);
-                card.disabled = isBooked;
-                card.classList.toggle("slot-booked", isBooked);
+                const isTooSoon = isSlotWithin48Hours(dateVal, key);
+                const isDisabled = isBooked || isTooSoon;
+
+                if (isDisabled) unavailableCount++;
+                card.disabled = isDisabled;
+                card.classList.toggle("slot-booked", isDisabled);
 
                 let tag = card.querySelector(".slot-booked-tag");
-                if (isBooked) {
+                if (isDisabled) {
                     card.classList.remove("selected");
                     if (!tag) {
                         tag = document.createElement("span");
                         tag.className = "slot-booked-tag";
-                        tag.textContent = "Already Booked";
                         card.appendChild(tag);
                     }
+                    tag.textContent = isBooked ? "Already Booked" : "48-Hr Notice Required";
                 } else {
                     if (tag) tag.remove();
                     if (!firstAvailableKey) firstAvailableKey = key;
@@ -3156,7 +3240,12 @@
             });
 
             if (slotInput) {
-                if (bookedSlotsForSelectedDate.has(slotInput.value)) {
+                const currentInvalid =
+                    !slotInput.value ||
+                    bookedSlotsForSelectedDate.has(slotInput.value) ||
+                    isSlotWithin48Hours(dateVal, slotInput.value);
+
+                if (currentInvalid) {
                     slotInput.value = firstAvailableKey || "";
                 }
                 document.querySelectorAll("[data-slot-key]").forEach((c) => {
@@ -3165,17 +3254,16 @@
             }
 
             if (submitBtn) {
-                const allFull = bookedSlotsForSelectedDate.size >= Object.keys(EAT_SLOTS).length;
+                const allFull = unavailableCount >= Object.keys(EAT_SLOTS).length;
                 submitBtn.disabled = allFull;
                 submitBtn.textContent = allFull
-                    ? "All Slots Booked on This Date — Pick Another Weekday"
+                    ? "No Open 48-Hr Slots on This Date — Pick Another Weekday"
                     : "⚖️ Confirm Booking & Send Calendar Invites";
             }
         }
 
         async function fetchBookedSlotsForDate(dateVal) {
             if (!dateVal) return;
-            // Local storage fallback tracking for immediate browser session protection
             let localBooked = [];
             try {
                 const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
@@ -3210,6 +3298,30 @@
             } catch (_) {}
         }
 
+        function removeLocalBookedSlot(dateVal, slotId) {
+            try {
+                const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
+                if (Array.isArray(store[dateVal])) {
+                    store[dateVal] = store[dateVal].filter((s) => s !== slotId);
+                    localStorage.setItem("kek_booked_slots_v1", JSON.stringify(store));
+                }
+            } catch (_) {}
+        }
+
+        function getLocalBookingsMirror() {
+            try {
+                return JSON.parse(localStorage.getItem("kek_admin_bookings_mirror_v1") || "[]");
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveLocalBookingsMirror(list) {
+            try {
+                localStorage.setItem("kek_admin_bookings_mirror_v1", JSON.stringify(list));
+            } catch (_) {}
+        }
+
         function openBookingWithDocket(docketName) {
             activateChamber("courtroom-101");
             renderCourtSubTab("court-booking");
@@ -3228,13 +3340,6 @@
                 fetchBookedSlotsForDate(dateInput.value);
             }
             refreshBookingSlotPreviews();
-        }
-
-        // TIMEZONE CONVERSION ENGINE FOR BOOKING SLOTS
-        function buildEatDate(dateStr, hour, minute) {
-            const hh = String(hour).padStart(2, "0");
-            const mm = String(minute).padStart(2, "0");
-            return new Date(`${dateStr}T${hh}:${mm}:00+03:00`);
         }
 
         function formatRangeInZone(startDate, endDate, timeZone) {
@@ -3259,7 +3364,7 @@
             const slotInput = document.getElementById("bk-slot");
             if (!dateInput || !slotInput) return;
 
-            const dateVal = dateInput.value || getNextValidWeekdayIso(new Date().toISOString().slice(0, 10));
+            const dateVal = dateInput.value || getEarliestAllowedWeekdayIso();
             const localZone = getUserLocalZone();
 
             Object.keys(EAT_SLOTS).forEach((key) => {
@@ -3428,12 +3533,12 @@
             } catch (_) {}
             syncRailVisibilityUI();
 
-            // Initialize booking date to next valid Monday–Friday weekday and check booked slots
+            // Initialize booking date to earliest valid Mon–Fri weekday >= 48 hours ahead
             const bkDate = document.getElementById("bk-date");
             if (bkDate) {
-                const todayValidWeekday = getNextValidWeekdayIso(new Date().toISOString().slice(0, 10));
-                bkDate.min = todayValidWeekday;
-                bkDate.value = todayValidWeekday;
+                const earliestValidWeekday = getEarliestAllowedWeekdayIso();
+                bkDate.min = earliestValidWeekday;
+                bkDate.value = earliestValidWeekday;
                 bkDate.addEventListener("change", () => {
                     enforceWeekdayDateInput(bkDate);
                     refreshBookingSlotPreviews();
@@ -3443,7 +3548,7 @@
                 fetchBookedSlotsForDate(bkDate.value);
             }
 
-            // Handle Session Booking Form Submit (Mon–Fri + Atomic Anti-Double-Booking)
+            // Handle Session Booking Form Submit (Mon–Fri + 48-Hr Notice + Anti-Double-Booking)
             const bookingForm = document.getElementById("kek-session-booking-form");
             bookingForm?.addEventListener("submit", async (e) => {
                 e.preventDefault();
@@ -3465,9 +3570,10 @@
                 const slotId = document.getElementById("bk-slot").value;
                 const notes = document.getElementById("bk-notes").value.trim();
 
-                if (!slotId || bookedSlotsForSelectedDate.has(slotId)) {
+                if (!slotId || bookedSlotsForSelectedDate.has(slotId) || isSlotWithin48Hours(dateStr, slotId)) {
                     outBox.style.display = "block";
-                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Unavailable:</strong> Please choose an open Monday–Friday altar time slot above.</div>`;
+                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Unavailable:</strong> Sessions must be booked at least 48 hours in advance on an open Monday–Friday slot. Please select an available slot above.</div>`;
+                    applyBookedSlotStates(Array.from(bookedSlotsForSelectedDate));
                     return;
                 }
 
@@ -3483,7 +3589,7 @@
                 let backendSynced = false;
 
                 submitBtn.disabled = true;
-                submitBtn.textContent = "Verifying Slot & Scheduling...";
+                submitBtn.textContent = "Verifying 48-Hr Window & Scheduling...";
 
                 const payload = {
                     action: "createBooking",
@@ -3506,9 +3612,9 @@
                         });
                         if (res.ok) {
                             const json = await res.json();
-                            if (!json.ok && (json.status === "slot_taken" || json.status === "weekend_blocked" || json.status === "busy")) {
+                            if (!json.ok && (json.status === "slot_taken" || json.status === "weekend_blocked" || json.status === "too_soon" || json.status === "busy")) {
                                 outBox.style.display = "block";
-                                outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Unable to Confirm Slot:</strong> ${json.message || "That slot was just booked by another petitioner. Please select another open weekday time slot."}</div>`;
+                                outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Unable to Confirm Slot:</strong> ${json.message || "That slot is unavailable. Please select another open weekday slot at least 48 hours ahead."}</div>`;
                                 await fetchBookedSlotsForDate(dateStr);
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = "⚖️ Confirm Booking & Send Calendar Invites";
@@ -3522,7 +3628,7 @@
                     } catch (_) {}
                 }
 
-                // Fallback automatic email dispatch if Apps Script URL is not yet pasted
+                // Fallback automatic email dispatch if Apps Script URL is unreachable
                 if (!backendSynced) {
                     try {
                         await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
@@ -3545,7 +3651,24 @@
                     } catch (_) {}
                 }
 
-                // Immediately lock the booked slot on the UI so it cannot be double-booked
+                // Save to local mirror for Admin Desk visibility & lock slot immediately
+                const mirror = getLocalBookingsMirror();
+                mirror.unshift({
+                    bookingId: docketRef,
+                    createdAt: new Date().toISOString(),
+                    status: "CONFIRMED",
+                    date: dateStr,
+                    slotId: slotId,
+                    slotLabel: slot.label,
+                    fullName: fullName,
+                    email: email,
+                    whatsapp: whatsapp,
+                    clientTimezone: localZone,
+                    docket: docket,
+                    notes: notes
+                });
+                saveLocalBookingsMirror(mirror);
+
                 recordLocalBookedSlot(dateStr, slotId);
                 await fetchBookedSlotsForDate(dateStr);
 
@@ -3680,6 +3803,200 @@
 
                 fbBtn.disabled = false;
                 fbBtn.textContent = "📨 Submit Session Feedback to Admin";
+            });
+
+            // ADMIN DESK: LOAD, EDIT/RESCHEDULE, CANCEL & DELETE APPOINTMENTS
+            let cachedAdminPasscode = "";
+
+            async function loadAdminBookings() {
+                const passInput = document.getElementById("admin-passcode-input");
+                const statusBanner = document.getElementById("admin-status-banner");
+                const listContainer = document.getElementById("admin-bookings-list");
+                const passcode = (passInput?.value || cachedAdminPasscode).trim();
+
+                if (!passcode) {
+                    statusBanner.innerHTML = `<span style="color:#fca5a5;">Please enter your Admin Passcode.</span>`;
+                    return;
+                }
+                cachedAdminPasscode = passcode;
+                statusBanner.innerHTML = `<span style="color:#fde68a;">Loading appointments...</span>`;
+
+                let bookings = [];
+                let loadedFromRemote = false;
+
+                if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        const res = await fetch(KEK_BOOKING_SCRIPT_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify({ action: "adminListBookings", adminPasscode: passcode })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (!data.ok) {
+                                statusBanner.innerHTML = `<span style="color:#fca5a5;">${data.message || "Invalid Admin Passcode."}</span>`;
+                                listContainer.innerHTML = "";
+                                return;
+                            }
+                            bookings = data.bookings || [];
+                            saveLocalBookingsMirror(bookings);
+                            loadedFromRemote = true;
+                        }
+                    } catch (_) {}
+                }
+
+                if (!loadedFromRemote) {
+                    if (passcode !== "KEK-ADMIN-2026") {
+                        statusBanner.innerHTML = `<span style="color:#fca5a5;">Invalid Admin Passcode.</span>`;
+                        listContainer.innerHTML = "";
+                        return;
+                    }
+                    bookings = getLocalBookingsMirror();
+                }
+
+                statusBanner.innerHTML = `<span style="color:#86efac;">✓ Admin Desk Unlocked — ${bookings.length} appointment(s) found.</span>`;
+
+                if (bookings.length === 0) {
+                    listContainer.innerHTML = `<div style="padding:14px; background:rgba(255,255,255,0.05); border-radius:8px; color:#cbd5e1;">No active appointments recorded yet.</div>`;
+                    return;
+                }
+
+                listContainer.innerHTML = bookings.map((b) => `
+                    <div style="background:rgba(6,14,28,0.85); border:1px solid rgba(197,155,39,0.45); border-radius:10px; padding:16px;" data-admin-card="${b.bookingId}" data-orig-date="${b.date}" data-orig-slot="${b.slotId}">
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <strong style="color:var(--gold-bright); font-family:monospace;">${b.bookingId}</strong>
+                            <span style="padding:2px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; background:${b.status === "CANCELLED" ? "rgba(239,68,68,0.2)" : "rgba(34,197,94,0.2)"}; color:${b.status === "CANCELLED" ? "#fca5a5" : "#86efac"};">
+                                ${b.status}
+                            </span>
+                        </div>
+                        <div style="font-size:0.86rem; color:#e2e8f0; line-height:1.6; margin-bottom:12px;">
+                            <strong>Petitioner:</strong> ${b.fullName} (${b.email} | ${b.whatsapp})<br>
+                            <strong>Docket:</strong> ${b.docket}<br>
+                            <strong>Current Schedule:</strong> ${b.date} &bull; ${b.slotLabel || b.slotId}
+                        </div>
+                        <div class="kek-booking-grid" style="margin-bottom:10px;">
+                            <div class="kek-field">
+                                <label>Edit Date (Mon–Fri)</label>
+                                <input type="date" class="adm-edit-date" value="${b.date}">
+                            </div>
+                            <div class="kek-field">
+                                <label>Edit Altar Slot (EAT)</label>
+                                <select class="adm-edit-slot">
+                                    <option value="slot-1000" ${b.slotId === "slot-1000" ? "selected" : ""}>10:00 AM – 11:00 AM EAT</option>
+                                    <option value="slot-1100" ${b.slotId === "slot-1100" ? "selected" : ""}>11:00 AM – 12:00 Noon EAT</option>
+                                    <option value="slot-1400" ${b.slotId === "slot-1400" ? "selected" : ""}>14:00 – 15:00 EAT</option>
+                                    <option value="slot-2230" ${b.slotId === "slot-2230" ? "selected" : ""}>22:30 – 23:30 EAT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <button type="button" class="btn-gold adm-save-btn" data-id="${b.bookingId}" style="padding:8px 14px; font-size:0.78rem;">
+                                💾 Save / Reschedule
+                            </button>
+                            <button type="button" class="btn-outline-gold adm-cancel-btn" data-id="${b.bookingId}" style="padding:8px 14px; font-size:0.78rem; border-color:#f59e0b; color:#fde68a;">
+                                🚫 Cancel Appointment
+                            </button>
+                            <button type="button" class="btn-outline-gold adm-delete-btn" data-id="${b.bookingId}" style="padding:8px 14px; font-size:0.78rem; border-color:#ef4444; color:#fca5a5;">
+                                🗑️ Delete Permanently
+                            </button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            document.getElementById("admin-load-bookings-btn")?.addEventListener("click", loadAdminBookings);
+
+            document.getElementById("admin-bookings-list")?.addEventListener("click", async (e) => {
+                const saveBtn = e.target.closest(".adm-save-btn");
+                const cancelBtn = e.target.closest(".adm-cancel-btn");
+                const deleteBtn = e.target.closest(".adm-delete-btn");
+                if (!saveBtn && !cancelBtn && !deleteBtn) return;
+
+                const bookingId = (saveBtn || cancelBtn || deleteBtn).getAttribute("data-id");
+                const card = document.querySelector(`[data-admin-card="${bookingId}"]`);
+                const origDate = card?.getAttribute("data-orig-date") || "";
+                const origSlot = card?.getAttribute("data-orig-slot") || "";
+                const statusBanner = document.getElementById("admin-status-banner");
+
+                const payload = { adminPasscode: cachedAdminPasscode, bookingId };
+
+                if (saveBtn) {
+                    let newDate = card.querySelector(".adm-edit-date").value;
+                    newDate = getNextValidWeekdayIso(newDate);
+                    const newSlot = card.querySelector(".adm-edit-slot").value;
+                    payload.action = "adminUpdateBooking";
+                    payload.date = newDate;
+                    payload.slotId = newSlot;
+                } else if (cancelBtn) {
+                    const reason = prompt("Optional cancellation note to include in client email:") || "";
+                    payload.action = "adminCancelBooking";
+                    payload.reason = reason;
+                } else if (deleteBtn) {
+                    if (!confirm(`Permanently delete appointment ${bookingId} and free its time slot?`)) return;
+                    payload.action = "adminDeleteBooking";
+                }
+
+                statusBanner.innerHTML = `<span style="color:#fde68a;">Applying admin update...</span>`;
+
+                let remoteHandled = false;
+                if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        const res = await fetch(KEK_BOOKING_SCRIPT_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(payload)
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            statusBanner.innerHTML = `<span style="color:${data.ok ? "#86efac" : "#fca5a5"};">${data.message}</span>`;
+                            if (!data.ok) return;
+                            remoteHandled = true;
+                        }
+                    } catch (_) {}
+                }
+
+                // Update local mirror & slot locks immediately
+                let mirror = getLocalBookingsMirror();
+                if (saveBtn) {
+                    removeLocalBookedSlot(origDate, origSlot);
+                    recordLocalBookedSlot(payload.date, payload.slotId);
+                    mirror = mirror.map((item) =>
+                        item.bookingId === bookingId
+                            ? {
+                                  ...item,
+                                  status: "CONFIRMED",
+                                  date: payload.date,
+                                  slotId: payload.slotId,
+                                  slotLabel: EAT_SLOTS[payload.slotId]?.label || payload.slotId
+                              }
+                            : item
+                    );
+                    if (!remoteHandled) {
+                        statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment updated to ${payload.date} (${EAT_SLOTS[payload.slotId]?.label}).</span>`;
+                    }
+                } else if (cancelBtn) {
+                    removeLocalBookedSlot(origDate, origSlot);
+                    mirror = mirror.map((item) =>
+                        item.bookingId === bookingId ? { ...item, status: "CANCELLED" } : item
+                    );
+                    if (!remoteHandled) {
+                        statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment cancelled and slot freed.</span>`;
+                    }
+                } else if (deleteBtn) {
+                    removeLocalBookedSlot(origDate, origSlot);
+                    mirror = mirror.filter((item) => item.bookingId !== bookingId);
+                    if (!remoteHandled) {
+                        statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment permanently deleted and slot freed.</span>`;
+                    }
+                }
+                saveLocalBookingsMirror(mirror);
+
+                await loadAdminBookings();
+                const currentBkDate = document.getElementById("bk-date")?.value;
+                if (currentBkDate) {
+                    await fetchBookedSlotsForDate(currentBkDate);
+                    refreshBookingSlotPreviews();
+                }
             });
 
             document.getElementById("header-rail-toggle")?.addEventListener("click", (e) => {
