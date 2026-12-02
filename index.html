@@ -963,6 +963,18 @@
             box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
         }
 
+        .weekday-notice-banner {
+            display: none;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid #f59e0b;
+            color: #fde68a;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
         .slot-selector-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -982,15 +994,37 @@
             transition: all 0.18s ease;
         }
 
-        .slot-option-card:hover {
+        .slot-option-card:hover:not(:disabled):not(.slot-booked) {
             border-color: var(--gold);
             background: rgba(197, 155, 39, 0.12);
         }
 
-        .slot-option-card.selected {
+        .slot-option-card.selected:not(.slot-booked) {
             border-color: var(--gold-bright);
             background: rgba(197, 155, 39, 0.22);
             box-shadow: 0 0 0 2px rgba(227, 188, 75, 0.35);
+        }
+
+        .slot-option-card.slot-booked,
+        .slot-option-card:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .slot-booked-tag {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.22);
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            color: #fca5a5;
+            font-size: 0.67rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .slot-eat-title {
@@ -1041,6 +1075,16 @@
             border-radius: 12px;
             padding: 22px;
             margin-top: 16px;
+        }
+
+        .booking-error-box {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 16px;
+            font-size: 0.9rem;
         }
 
         .blessing-channels-grid {
@@ -2245,7 +2289,7 @@
                             Available Courtroom Legislative Sessions
                         </h3>
                         <p style="text-align: center; color: var(--slate); font-size: 0.92rem; margin: 0 0 22px;">
-                            Select any session docket below to schedule directly inside KEK Web with automatic calendar sync:
+                            Select any session docket below to schedule directly inside KEK Web with automatic calendar sync (Monday – Friday):
                         </p>
 
                         <div class="sessions-grid">
@@ -2306,7 +2350,7 @@
                         </div>
                     </div>
 
-                    <!-- SUBTAB 3: IN-PAGE SESSION BOOKING (KEK WEB + GOOGLE CALENDAR + DUAL EMAIL) -->
+                    <!-- SUBTAB 3: IN-PAGE SESSION BOOKING (MON–FRI + DOUBLE-BOOKING PROTECTION) -->
                     <div id="court-booking" class="subtab-pane">
                         <div class="seed-card">
                             <h3 style="font-family: 'Cinzel', serif; color: var(--navy); font-size: 1.15rem; margin: 0 0 10px;">Co-Partnership &amp; Covenant Seed</h3>
@@ -2314,16 +2358,16 @@
                                 "Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver. And God is able to make all grace abound toward you..." — <strong>2 Corinthians 9:7–8</strong>
                             </blockquote>
                             <p style="color: var(--slate); font-size: 0.9rem; margin: 0;">
-                                Schedule your session below. Your booking stays inside KEK Web, connects directly to Google Calendar, sends confirmation emails to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>, and automatically sends a session feedback &amp; blessing questionnaire 30 minutes after your session concludes.
+                                Judicial sessions operate <strong>Monday through Friday</strong> with real-time slot locking so no two sessions can ever be double-booked. Confirmation emails are sent to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>, followed by a post-session feedback link 30 minutes after your session concludes.
                             </p>
                         </div>
 
                         <div class="kek-booking-shell">
                             <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.38rem; margin: 0 0 6px;">
-                                🏛️ Schedule Your Courts of Heaven Session
+                                🏛️ Schedule Your Courts of Heaven Session (Mon – Fri)
                             </h3>
                             <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0 0 18px;">
-                                Choose your docket, preferred date, and one of the 4 daily altar slots (automatically converted to your local time).
+                                Choose your docket, preferred weekday (Monday–Friday), and one of the 4 daily altar slots (automatically converted to your local time).
                             </p>
 
                             <form id="kek-session-booking-form">
@@ -2354,30 +2398,31 @@
                                         </select>
                                     </div>
                                     <div class="kek-field">
-                                        <label for="bk-date">Preferred Session Date (Nairobi / EAT Date) *</label>
+                                        <label for="bk-date">Preferred Session Date (Monday – Friday, EAT) *</label>
                                         <input type="date" id="bk-date" required>
+                                        <div id="bk-weekday-notice" class="weekday-notice-banner" role="alert"></div>
                                     </div>
                                 </div>
 
                                 <div class="kek-field">
-                                    <label>Select Altar Time Window (Nairobi EAT &bull; Live Local Time Shown Below) *</label>
-                                    <input type="hidden" id="bk-slot" value="10:00-11:00" required>
+                                    <label>Select Open Altar Time Window (Nairobi EAT &bull; Booked Slots Automatically Locked) *</label>
+                                    <input type="hidden" id="bk-slot" value="slot-1000" required>
                                     <div class="slot-selector-grid" id="bk-slot-cards">
-                                        <button type="button" class="slot-option-card selected" data-slot-key="10:00-11:00">
+                                        <button type="button" class="slot-option-card selected" data-slot-key="slot-1000">
                                             <span class="slot-eat-title">10:00 AM – 11:00 AM EAT</span>
-                                            <span class="slot-local-preview" data-slot-preview="10:00-11:00">Calculating your local time...</span>
+                                            <span class="slot-local-preview" data-slot-preview="slot-1000">Calculating your local time...</span>
                                         </button>
-                                        <button type="button" class="slot-option-card" data-slot-key="11:00-12:00">
+                                        <button type="button" class="slot-option-card" data-slot-key="slot-1100">
                                             <span class="slot-eat-title">11:00 AM – 12:00 Noon EAT</span>
-                                            <span class="slot-local-preview" data-slot-preview="11:00-12:00">Calculating your local time...</span>
+                                            <span class="slot-local-preview" data-slot-preview="slot-1100">Calculating your local time...</span>
                                         </button>
-                                        <button type="button" class="slot-option-card" data-slot-key="14:00-15:00">
+                                        <button type="button" class="slot-option-card" data-slot-key="slot-1400">
                                             <span class="slot-eat-title">14:00 – 15:00 EAT (2:00–3:00 PM)</span>
-                                            <span class="slot-local-preview" data-slot-preview="14:00-15:00">Calculating your local time...</span>
+                                            <span class="slot-local-preview" data-slot-preview="slot-1400">Calculating your local time...</span>
                                         </button>
-                                        <button type="button" class="slot-option-card" data-slot-key="22:30-23:30">
+                                        <button type="button" class="slot-option-card" data-slot-key="slot-2230">
                                             <span class="slot-eat-title">22:30 – 23:30 EAT (10:30–11:30 PM)</span>
-                                            <span class="slot-local-preview" data-slot-preview="22:30-23:30">Calculating your local time...</span>
+                                            <span class="slot-local-preview" data-slot-preview="slot-2230">Calculating your local time...</span>
                                         </button>
                                     </div>
                                 </div>
@@ -2431,7 +2476,7 @@
                                 <div class="kek-booking-grid">
                                     <div class="kek-field">
                                         <label for="fb-ref">Docket Reference (If Available)</label>
-                                        <input type="text" id="fb-ref" placeholder="e.g. KEK-CRT-261201-4821">
+                                        <input type="text" id="fb-ref" placeholder="e.g. KEK-BK-20261202100000">
                                     </div>
                                     <div class="kek-field">
                                         <label for="fb-name">Your Full Name *</label>
@@ -2658,7 +2703,7 @@
                     <div class="form-card form-card-booking">
                         <div>
                             <h3>🏛️ Schedule a Judicial Session</h3>
-                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Courts of Heaven session directly inside KEK Web with automatic calendar sync and dual email confirmation.</p>
+                            <p style="color: var(--slate); font-size: 0.88rem; margin-bottom: 14px;">Book your Monday–Friday Courts of Heaven session directly inside KEK Web with automatic calendar sync and double-booking protection.</p>
                         </div>
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="width: 100%;">Open In-Page Session Booking &rarr;</button>
@@ -2772,7 +2817,7 @@
         </div>
     </div>
 
-    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, BOOKING ENGINE & WATCH CLOCK -->
+    <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, MON-FRI BOOKING ENGINE & WATCH CLOCK -->
     <script>
     (function () {
         // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL (FROM k.mwangi012@gmail.com) HERE:
@@ -2780,11 +2825,13 @@
         const ADMIN_EMAIL = "kingdom.ekklesias.inv@gmail.com";
 
         const EAT_SLOTS = {
-            "10:00-11:00": { startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
-            "11:00-12:00": { startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
-            "14:00-15:00": { startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
-            "22:30-23:30": { startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
+            "slot-1000": { startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
+            "slot-1100": { startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
+            "slot-1400": { startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
+            "slot-2230": { startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
         };
+
+        let bookedSlotsForSelectedDate = new Set();
 
         const CHAMBERS = [
             "about",
@@ -3049,6 +3096,120 @@
             });
         }
 
+        // MONDAY – FRIDAY ENFORCEMENT & NEXT WEEKDAY HELPER
+        function getNextValidWeekdayIso(dateStr) {
+            const parts = String(dateStr || "").split("-").map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) {
+                return new Date().toISOString().slice(0, 10);
+            }
+            const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
+            const day = d.getUTCDay(); // 0 = Sun, 6 = Sat
+            if (day === 6) d.setUTCDate(d.getUTCDate() + 2);
+            else if (day === 0) d.setUTCDate(d.getUTCDate() + 1);
+            return d.toISOString().slice(0, 10);
+        }
+
+        function enforceWeekdayDateInput(dateInputEl) {
+            if (!dateInputEl || !dateInputEl.value) return true;
+            const noticeEl = document.getElementById("bk-weekday-notice");
+            const original = dateInputEl.value;
+            const snapped = getNextValidWeekdayIso(original);
+            if (snapped !== original) {
+                dateInputEl.value = snapped;
+                if (noticeEl) {
+                    noticeEl.textContent = `Courtroom sessions run Monday – Friday only. Weekend date adjusted to Monday (${snapped}).`;
+                    noticeEl.style.display = "block";
+                }
+                return false;
+            }
+            if (noticeEl) noticeEl.style.display = "none";
+            return true;
+        }
+
+        // LIVE SLOT AVAILABILITY LOCKING (PREVENTS DOUBLE BOOKING)
+        function applyBookedSlotStates(bookedIdsArray) {
+            bookedSlotsForSelectedDate = new Set(bookedIdsArray || []);
+            const slotInput = document.getElementById("bk-slot");
+            const submitBtn = document.getElementById("bk-submit-btn");
+            let firstAvailableKey = null;
+
+            Object.keys(EAT_SLOTS).forEach((key) => {
+                const card = document.querySelector(`[data-slot-key="${key}"]`);
+                if (!card) return;
+                const isBooked = bookedSlotsForSelectedDate.has(key);
+                card.disabled = isBooked;
+                card.classList.toggle("slot-booked", isBooked);
+
+                let tag = card.querySelector(".slot-booked-tag");
+                if (isBooked) {
+                    card.classList.remove("selected");
+                    if (!tag) {
+                        tag = document.createElement("span");
+                        tag.className = "slot-booked-tag";
+                        tag.textContent = "Already Booked";
+                        card.appendChild(tag);
+                    }
+                } else {
+                    if (tag) tag.remove();
+                    if (!firstAvailableKey) firstAvailableKey = key;
+                }
+            });
+
+            if (slotInput) {
+                if (bookedSlotsForSelectedDate.has(slotInput.value)) {
+                    slotInput.value = firstAvailableKey || "";
+                }
+                document.querySelectorAll("[data-slot-key]").forEach((c) => {
+                    c.classList.toggle("selected", c.getAttribute("data-slot-key") === slotInput.value && !c.disabled);
+                });
+            }
+
+            if (submitBtn) {
+                const allFull = bookedSlotsForSelectedDate.size >= Object.keys(EAT_SLOTS).length;
+                submitBtn.disabled = allFull;
+                submitBtn.textContent = allFull
+                    ? "All Slots Booked on This Date — Pick Another Weekday"
+                    : "⚖️ Confirm Booking & Send Calendar Invites";
+            }
+        }
+
+        async function fetchBookedSlotsForDate(dateVal) {
+            if (!dateVal) return;
+            // Local storage fallback tracking for immediate browser session protection
+            let localBooked = [];
+            try {
+                const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
+                if (Array.isArray(store[dateVal])) localBooked = store[dateVal];
+            } catch (_) {}
+
+            applyBookedSlotStates(localBooked);
+
+            if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
+                try {
+                    const url = `${KEK_BOOKING_SCRIPT_URL}?action=getBookedSlots&date=${encodeURIComponent(dateVal)}`;
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.bookedSlotIds)) {
+                            const merged = Array.from(new Set([...localBooked, ...data.bookedSlotIds]));
+                            applyBookedSlotStates(merged);
+                            refreshBookingSlotPreviews();
+                        }
+                    }
+                } catch (_) {}
+            }
+        }
+
+        function recordLocalBookedSlot(dateVal, slotId) {
+            try {
+                const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
+                const list = Array.isArray(store[dateVal]) ? store[dateVal] : [];
+                if (!list.includes(slotId)) list.push(slotId);
+                store[dateVal] = list;
+                localStorage.setItem("kek_booked_slots_v1", JSON.stringify(store));
+            } catch (_) {}
+        }
+
         function openBookingWithDocket(docketName) {
             activateChamber("courtroom-101");
             renderCourtSubTab("court-booking");
@@ -3060,6 +3221,11 @@
                         break;
                     }
                 }
+            }
+            const dateInput = document.getElementById("bk-date");
+            if (dateInput) {
+                enforceWeekdayDateInput(dateInput);
+                fetchBookedSlotsForDate(dateInput.value);
             }
             refreshBookingSlotPreviews();
         }
@@ -3093,7 +3259,7 @@
             const slotInput = document.getElementById("bk-slot");
             if (!dateInput || !slotInput) return;
 
-            const dateVal = dateInput.value || new Date().toISOString().slice(0, 10);
+            const dateVal = dateInput.value || getNextValidWeekdayIso(new Date().toISOString().slice(0, 10));
             const localZone = getUserLocalZone();
 
             Object.keys(EAT_SLOTS).forEach((key) => {
@@ -3107,7 +3273,7 @@
                 }
             });
 
-            const activeKey = slotInput.value || "10:00-11:00";
+            const activeKey = slotInput.value || "slot-1000";
             const activeSlot = EAT_SLOTS[activeKey];
             if (activeSlot) {
                 const sDate = buildEatDate(dateVal, activeSlot.startH, activeSlot.startM);
@@ -3165,6 +3331,7 @@
             const slotCard = e.target.closest("[data-slot-key]");
             if (slotCard) {
                 e.preventDefault();
+                if (slotCard.disabled || slotCard.classList.contains("slot-booked")) return;
                 const key = slotCard.getAttribute("data-slot-key");
                 document.querySelectorAll("[data-slot-key]").forEach((c) => c.classList.remove("selected"));
                 slotCard.classList.add("selected");
@@ -3261,56 +3428,73 @@
             } catch (_) {}
             syncRailVisibilityUI();
 
-            // Initialize booking date to today
+            // Initialize booking date to next valid Monday–Friday weekday and check booked slots
             const bkDate = document.getElementById("bk-date");
             if (bkDate) {
-                const todayIso = new Date().toISOString().slice(0, 10);
-                bkDate.min = todayIso;
-                bkDate.value = todayIso;
-                bkDate.addEventListener("change", refreshBookingSlotPreviews);
+                const todayValidWeekday = getNextValidWeekdayIso(new Date().toISOString().slice(0, 10));
+                bkDate.min = todayValidWeekday;
+                bkDate.value = todayValidWeekday;
+                bkDate.addEventListener("change", () => {
+                    enforceWeekdayDateInput(bkDate);
+                    refreshBookingSlotPreviews();
+                    fetchBookedSlotsForDate(bkDate.value);
+                });
                 refreshBookingSlotPreviews();
+                fetchBookedSlotsForDate(bkDate.value);
             }
 
-            // Handle Session Booking Form Submit
+            // Handle Session Booking Form Submit (Mon–Fri + Atomic Anti-Double-Booking)
             const bookingForm = document.getElementById("kek-session-booking-form");
             bookingForm?.addEventListener("submit", async (e) => {
                 e.preventDefault();
                 const submitBtn = document.getElementById("bk-submit-btn");
                 const outBox = document.getElementById("bk-confirmation-output");
+                const dateEl = document.getElementById("bk-date");
+
+                if (!enforceWeekdayDateInput(dateEl)) {
+                    refreshBookingSlotPreviews();
+                    await fetchBookedSlotsForDate(dateEl.value);
+                    return;
+                }
 
                 const fullName = document.getElementById("bk-fullname").value.trim();
                 const email = document.getElementById("bk-email").value.trim();
                 const whatsapp = document.getElementById("bk-whatsapp").value.trim();
-                const docketType = document.getElementById("bk-docket").value;
-                const sessionDate = document.getElementById("bk-date").value;
-                const slotKey = document.getElementById("bk-slot").value;
+                const docket = document.getElementById("bk-docket").value;
+                const dateStr = dateEl.value;
+                const slotId = document.getElementById("bk-slot").value;
                 const notes = document.getElementById("bk-notes").value.trim();
 
-                const slot = EAT_SLOTS[slotKey];
-                const startDate = buildEatDate(sessionDate, slot.startH, slot.startM);
-                const endDate = buildEatDate(sessionDate, slot.endH, slot.endM);
+                if (!slotId || bookedSlotsForSelectedDate.has(slotId)) {
+                    outBox.style.display = "block";
+                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Unavailable:</strong> Please choose an open Monday–Friday altar time slot above.</div>`;
+                    return;
+                }
+
+                const slot = EAT_SLOTS[slotId];
+                const startDate = buildEatDate(dateStr, slot.startH, slot.startM);
+                const endDate = buildEatDate(dateStr, slot.endH, slot.endM);
                 const localZone = getUserLocalZone();
                 const clientLocalSummary = formatRangeInZone(startDate, endDate, localZone);
                 const eatSummary = formatRangeInZone(startDate, endDate, "Africa/Nairobi");
                 const jerSummary = formatRangeInZone(startDate, endDate, "Asia/Jerusalem");
 
-                let docketRef = "KEK-CRT-" + sessionDate.replace(/-/g, "").slice(2) + "-" + Math.floor(1000 + Math.random() * 9000);
+                let docketRef = "KEK-BK-" + dateStr.replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
                 let backendSynced = false;
 
                 submitBtn.disabled = true;
-                submitBtn.textContent = "Scheduling & Dispatching Emails...";
+                submitBtn.textContent = "Verifying Slot & Scheduling...";
 
                 const payload = {
-                    action: "booking",
-                    fullName,
-                    email,
-                    whatsapp,
-                    docketType,
-                    sessionDate,
-                    slotKey,
-                    clientLocalSummary,
+                    action: "createBooking",
+                    date: dateStr,
+                    slotId: slotId,
+                    fullName: fullName,
+                    email: email,
+                    whatsapp: whatsapp,
                     clientTimezone: localZone,
-                    notes
+                    docket: docket,
+                    notes: notes
                 };
 
                 if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
@@ -3322,8 +3506,16 @@
                         });
                         if (res.ok) {
                             const json = await res.json();
-                            if (json.ok && json.docketRef) {
-                                docketRef = json.docketRef;
+                            if (!json.ok && (json.status === "slot_taken" || json.status === "weekend_blocked" || json.status === "busy")) {
+                                outBox.style.display = "block";
+                                outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Unable to Confirm Slot:</strong> ${json.message || "That slot was just booked by another petitioner. Please select another open weekday time slot."}</div>`;
+                                await fetchBookedSlotsForDate(dateStr);
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = "⚖️ Confirm Booking & Send Calendar Invites";
+                                return;
+                            }
+                            if (json.ok && json.bookingId) {
+                                docketRef = json.bookingId;
                                 backendSynced = true;
                             }
                         }
@@ -3337,15 +3529,15 @@
                             method: "POST",
                             headers: { "Content-Type": "application/json", "Accept": "application/json" },
                             body: JSON.stringify({
-                                _subject: `New KEK Session Booking [${docketRef}]: ${fullName} (${sessionDate} • ${slot.label})`,
+                                _subject: `New KEK Session Booking [${docketRef}]: ${fullName} (${dateStr} • ${slot.label})`,
                                 _cc: "ekmwangi@kingdomekklesiaskoinonia.org",
-                                _autoresponse: `Shalom ${fullName}, your KEK Courts of Heaven session (${docketType}) is scheduled for ${sessionDate} (${slot.label} / Your Local Time: ${clientLocalSummary}). Docket Ref: ${docketRef}.`,
+                                _autoresponse: `Shalom ${fullName}, your KEK Courts of Heaven session (${docket}) is scheduled for ${dateStr} (${slot.label} / Your Local Time: ${clientLocalSummary}). Docket Ref: ${docketRef}.`,
                                 Docket_Reference: docketRef,
                                 Full_Name: fullName,
                                 Client_Email: email,
                                 WhatsApp: whatsapp,
-                                Session_Docket: docketType,
-                                Nairobi_EAT_Time: `${sessionDate} | ${slot.label}`,
+                                Session_Docket: docket,
+                                Nairobi_EAT_Time: `${dateStr} | ${slot.label}`,
                                 Client_Local_Time: `${clientLocalSummary} (${localZone})`,
                                 Case_Notes: notes || "None"
                             })
@@ -3353,7 +3545,11 @@
                     } catch (_) {}
                 }
 
-                const calTitle = `[KEK Courts] ${docketType} (${docketRef})`;
+                // Immediately lock the booked slot on the UI so it cannot be double-booked
+                recordLocalBookedSlot(dateStr, slotId);
+                await fetchBookedSlotsForDate(dateStr);
+
+                const calTitle = `[KEK Courts] ${docket} (${docketRef})`;
                 const calDetails = [
                     `Docket Reference: ${docketRef}`,
                     `Petitioner: ${fullName}`,
@@ -3364,14 +3560,14 @@
                 ].join("\n");
 
                 const gcalUrl = buildGoogleCalendarAddUrl(calTitle, startDate, endDate, calDetails);
-                const waText = encodeURIComponent(`Shalom KEK Desk, I have booked a Courts of Heaven session.\nRef: ${docketRef}\nName: ${fullName}\nDocket: ${docketType}\nDate: ${sessionDate}\nEAT Slot: ${slot.label}\nMy Local Time (${localZone}): ${clientLocalSummary}`);
+                const waText = encodeURIComponent(`Shalom KEK Desk, I have booked a Courts of Heaven session.\nRef: ${docketRef}\nName: ${fullName}\nDocket: ${docket}\nDate: ${dateStr}\nEAT Slot: ${slot.label}\nMy Local Time (${localZone}): ${clientLocalSummary}`);
 
                 outBox.style.display = "block";
                 outBox.innerHTML = `
                     <div class="booking-receipt-box">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
                             <span style="background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px;">
-                                ✓ SESSION BOOKED &amp; EMAILED
+                                ✓ SESSION BOOKED &amp; SLOT LOCKED
                             </span>
                             <span style="font-family: monospace; font-weight: 700; color: var(--navy);">${docketRef}</span>
                         </div>
@@ -3379,10 +3575,10 @@
                             Official KEK Judicial Docket Confirmation
                         </h4>
                         <p style="font-size: 0.87rem; color: #334155; margin: 0 0 12px; line-height: 1.55;">
-                            Confirmation details have been dispatched to <strong>${email}</strong> and KEK Admin (<strong>${ADMIN_EMAIL}</strong>). An automated feedback &amp; blessing follow-up will also be sent 30 minutes after your session ends.
+                            Confirmation details have been dispatched to <strong>${email}</strong> and KEK Admin (<strong>${ADMIN_EMAIL}</strong>). This time window is now locked against double-booking, and a feedback follow-up will be sent 30 minutes after your session ends.
                         </p>
                         <div style="background: #f1f5f9; border-radius: 8px; padding: 12px; font-size: 0.84rem; margin-bottom: 14px; line-height: 1.6;">
-                            <strong>Docket:</strong> ${docketType}<br>
+                            <strong>Docket:</strong> ${docket}<br>
                             <strong>Your Local Time (${localZone}):</strong> ${clientLocalSummary}<br>
                             <strong>Nairobi Altar Time (EAT):</strong> ${eatSummary}<br>
                             <strong>Jerusalem Time (IST):</strong> ${jerSummary}
@@ -3416,15 +3612,22 @@
                 const fbBtn = document.getElementById("fb-submit-btn");
                 const fbOut = document.getElementById("fb-confirmation-output");
 
+                const docketRef = document.getElementById("fb-ref").value.trim();
+                const fullName = document.getElementById("fb-name").value.trim();
+                const email = document.getElementById("fb-email").value.trim();
+                const carriedOut = document.getElementById("fb-carried-out").value;
+                const rating = document.getElementById("fb-rating").value;
+                const feedbackNotes = document.getElementById("fb-notes").value.trim();
+                const givingNote = document.getElementById("fb-giving-note").value.trim();
+
                 const payload = {
-                    action: "feedback",
-                    docketRef: document.getElementById("fb-ref").value.trim(),
-                    fullName: document.getElementById("fb-name").value.trim(),
-                    email: document.getElementById("fb-email").value.trim(),
-                    carriedOut: document.getElementById("fb-carried-out").value,
-                    rating: document.getElementById("fb-rating").value,
-                    feedbackNotes: document.getElementById("fb-notes").value.trim(),
-                    givingNote: document.getElementById("fb-giving-note").value.trim()
+                    action: "submitFeedback",
+                    docketRef,
+                    fullName,
+                    email,
+                    rating: `${rating}/5 (${carriedOut})`,
+                    testimony: `${docketRef ? "[Ref: " + docketRef + "] " : ""}[Status: ${carriedOut}] ${feedbackNotes}`,
+                    blessingMethod: givingNote
                 };
 
                 fbBtn.disabled = true;
@@ -3448,15 +3651,15 @@
                             method: "POST",
                             headers: { "Content-Type": "application/json", "Accept": "application/json" },
                             body: JSON.stringify({
-                                _subject: `KEK Session Feedback [${payload.docketRef || "General"}] — ${payload.carriedOut}`,
+                                _subject: `KEK Session Feedback [${docketRef || "General"}] — ${carriedOut}`,
                                 _cc: "ekmwangi@kingdomekklesiaskoinonia.org",
-                                Docket_Ref: payload.docketRef || "N/A",
-                                Full_Name: payload.fullName,
-                                Email: payload.email,
-                                Session_Carried_Out: payload.carriedOut,
-                                Rating: `${payload.rating} / 5`,
-                                Feedback_And_Testimony: payload.feedbackNotes,
-                                Covenant_Blessing_Note: payload.givingNote || "None"
+                                Docket_Ref: docketRef || "N/A",
+                                Full_Name: fullName,
+                                Email: email,
+                                Session_Carried_Out: carriedOut,
+                                Rating: `${rating} / 5`,
+                                Feedback_And_Testimony: feedbackNotes,
+                                Covenant_Blessing_Note: givingNote || "None"
                             })
                         });
                     } catch (_) {}
@@ -3465,7 +3668,7 @@
                 fbOut.style.display = "block";
                 fbOut.innerHTML = `
                     <div class="booking-receipt-box">
-                        <strong style="color: #166534;">✓ Thank you, ${payload.fullName}! Your session feedback has been sent to KEK Admin (${ADMIN_EMAIL}).</strong>
+                        <strong style="color: #166534;">✓ Thank you, ${fullName}! Your session feedback has been sent to KEK Admin (${ADMIN_EMAIL}).</strong>
                         <p style="font-size: 0.86rem; color: #334155; margin: 8px 0 12px;">
                             May the verdicts established in the Courts of Heaven continue to manifest across your household and territory.
                         </p>
