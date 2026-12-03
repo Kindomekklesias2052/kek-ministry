@@ -2402,7 +2402,7 @@
                                     </div>
                                     <div class="kek-field">
                                         <label for="bk-date">Preferred Session Date (Monday – Friday, 48+ Hrs Ahead) *</label>
-                                        <input type="date" id="bk-date" required>
+                                        <input type="date" id="bk-date" onclick="if(this.showPicker) this.showPicker();" style="color-scheme: dark; cursor: pointer;" required>
                                         <div id="bk-weekday-notice" class="weekday-notice-banner" role="alert"></div>
                                     </div>
                                 </div>
@@ -3877,7 +3877,7 @@
                         <div class="kek-booking-grid" style="margin-bottom:10px;">
                             <div class="kek-field">
                                 <label>Edit Date (Mon–Fri)</label>
-                                <input type="date" class="adm-edit-date" value="${b.date}">
+                                <input type="date" class="adm-edit-date" value="${b.date}" onclick="if(this.showPicker) this.showPicker();" style="color-scheme: dark; cursor: pointer;">
                             </div>
                             <div class="kek-field">
                                 <label>Edit Altar Slot (EAT)</label>
