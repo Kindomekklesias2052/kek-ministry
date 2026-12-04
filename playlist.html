@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#0c1b33">
+    <title>24/7 Altar Master Playlist &amp; Archive (500+ Broadcasts) | Kingdom Ekklesias Koinonia</title>
+    <link rel="icon" type="image/png" href="kek-emblem.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0c1b33;
+            --navy-deep: #060e1c;
+            --gold: #c59b27;
+            --gold-bright: #e3bc4b;
+            --slate: #475569;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --live-green: #22c55e;
+            --live-red: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background: var(--light-bg);
+            color: #1e293b;
+        }
+        header {
+            background: var(--navy);
+            border-bottom: 2px solid rgba(197, 155, 39, 0.55);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--white);
+        }
+        .logo img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1.5px solid var(--gold);
+        }
+        .logo span { color: var(--gold); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--gold-bright); }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4ab38 0%, #b5891b 100%);
+            color: var(--navy);
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-navy {
+            background: var(--navy);
+            color: var(--gold-bright);
+            border: 1px solid var(--navy);
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-navy:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+        .hero-bar {
+            background: radial-gradient(circle at top, #162f59 0%, #0c1b33 70%, #060e1c 100%);
+            color: var(--white);
+            padding: 26px 24px;
+            border-bottom: 4px solid var(--gold);
+            text-align: center;
+        }
+        .hero-bar h1 {
+            font-family: 'Cinzel', serif;
+            margin: 0 0 6px;
+            font-size: 1.65rem;
+            color: var(--gold-bright);
+        }
+        .hero-bar p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 26px 24px 80px;
+        }
+        .gate-card {
+            background: var(--white);
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid var(--live-red);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            max-width: 580px;
+            margin: 40px auto;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.65fr;
+            gap: 22px;
+            align-items: start;
+        }
+        .panel-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(12, 27, 51, 0.05);
+        }
+        .panel-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--navy);
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 10px 0 4px;
+        }
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+        }
+        .search-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .search-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+        .stats-pill {
+            background: var(--navy);
+            color: var(--gold-bright);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .track-table-wrap {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .track-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            background: var(--white);
+            font-size: 0.82rem;
+        }
+        .track-row:nth-child(even) { background: #f8fafc; }
+        .track-row.on-air-now {
+            background: #fefce8;
+            border-left: 4px solid var(--gold);
+        }
+        .track-title {
+            font-weight: 600;
+            color: var(--navy);
+            word-break: break-word;
+        }
+        .track-meta {
+            font-size: 0.72rem;
+            color: var(--slate);
+            margin-top: 2px;
+        }
+        .track-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .pagination-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+        .preview-player-bar {
+            background: var(--navy);
+            color: var(--white);
+            border: 1.5px solid var(--gold);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 16px;
+        }
+        .preview-player-bar audio {
+            width: 100%;
+            margin-top: 8px;
+            height: 36px;
+        }
+        @media (max-width: 900px) {
+            .admin-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="kek-emblem.png" alt="KEK Emblem">
+                KINGDOM EKKLESIAS <span>KOINONIA</span>
+            </a>
+            <div class="nav-links">
+                <a href="watch-hub.html">← Back to Watch &amp; Radio Hub</a>
+                <a href="admin.html">Executive Desk</a>
+                <a href="portal.html" style="color: var(--gold-bright);">Member Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-bar">
+        <h1>KEK 24/7 Master Broadcast Playlist (Admin Console)</h1>
+        <p>Manage 500+ Archive.org broadcasts, sync new Archive.org items automatically, and control the synchronized global stream heard by all members.</p>
+    </section>
+
+    <div class="container">
+        <div id="access-gate" class="gate-card">
+            <h2 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">Executive &amp; Admin Access Only</h2>
+            <p id="gate-message" style="color: var(--slate); font-size: 0.88rem; line-height: 1.6;">
+                Verifying Executive credentials... Only authorized KEK Administrators can view and manage the 500+ broadcast master playlist.
+            </p>
+            <a href="portal.html" class="btn-gold">Sign In with Admin Account &rarr;</a>
+        </div>
+
+        <div id="admin-workspace" style="display: none;">
+            <div class="preview-player-bar">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <strong style="color: var(--gold-bright); font-size: 0.84rem;" id="admin-preview-label">Admin Monitor: Select any track below to audition</strong>
+                    <span style="font-size: 0.74rem; color: #86efac;" id="global-live-track-badge">Global Radio Sync: Active</span>
+                </div>
+                <audio id="admin-audition-audio" controls preload="none"></audio>
+            </div>
+
+            <div class="admin-grid">
+                <!-- LEFT: ADD / BULK IMPORT FROM ARCHIVE.ORG -->
+                <div class="panel-card">
+                    <h3>Import Archive.org Item (500+ Ready)</h3>
+                    <p style="font-size: 0.8rem; color: var(--slate); margin: 0 0 10px; line-height: 1.5;">
+                        Enter an <strong>Archive.org Item Identifier</strong> (for example: <code>2023-05-13-22.15.46-kingdom-ekklesias-koinonia</code>) to automatically import all audio tracks and exact durations into the 24/7 global rotation.
+                    </p>
+
+                    <label class="field-label" for="archive-item-input">Archive.org Item Identifier or URL</label>
+                    <input type="text" id="archive-item-input" value="2023-05-13-22.15.46-kingdom-ekklesias-koinonia" placeholder="e.g. 2023-05-13-22.15.46-kingdom-ekklesias-koinonia">
+
+                    <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" id="sync-archive-btn" class="btn-gold">🔄 Fetch &amp; Save Item to Master Playlist</button>
+                    </div>
+                    <div id="sync-status-msg" style="font-size: 0.78rem; color: var(--navy); font-weight: 600; margin-top: 8px;"></div>
+
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 18px 0;">
+
+                    <h3>Add Single Direct Audio URL</h3>
+                    <label class="field-label" for="single-title-input">Broadcast Title</label>
+                    <input type="text" id="single-title-input" placeholder="e.g. 2026-12-04 Midnight Courtroom Legislation">
+
+                    <label class="field-label" for="single-url-input">Direct MP3 / Archive.org Download URL</label>
+                    <input type="text" id="single-url-input" placeholder="https://archive.org/download/...">
+
+                    <label class="field-label" for="single-dur-input">Duration (Minutes)</label>
+                    <input type="number" id="single-dur-input" value="45" min="1" max="600">
+
+                    <button type="button" id="add-single-track-btn" class="btn-navy" style="margin-top: 10px; width: 100%;">+ Add Track to Global Rotation</button>
+                </div>
+
+                <!-- RIGHT: SEARCHABLE MASTER PLAYLIST (500+ TRACKS) -->
+                <div class="panel-card">
+                    <div class="search-toolbar">
+                        <h3 style="margin: 0; margin-right: auto;">Master 24/7 Rotation</h3>
+                        <span class="stats-pill" id="total-tracks-pill">0 Broadcasts</span>
+                    </div>
+
+                    <div class="search-toolbar">
+                        <input type="text" id="playlist-search-input" placeholder="Search 500+ broadcasts by date, title, or topic...">
+                    </div>
+
+                    <div class="track-table-wrap" id="master-track-list">
+                        <div style="padding: 18px; text-align: center; color: var(--slate); font-size: 0.84rem;">Loading master rotation...</div>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <button type="button" id="prev-page-btn" class="btn-navy">← Previous</button>
+                        <span id="page-indicator">Page 1 of 1</span>
+                        <button type="button" id="next-page-btn" class="btn-navy">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db, onAuthStateChanged, writeAuditLog } from "./firebase-config.js";
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            deleteDoc,
+            collection,
+            getDocs,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+        const PAGE_SIZE = 25;
+
+        const SEED_TRACKS = [
+            { id: "kek-01", title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600, orderIndex: 1 },
+            { id: "kek-02", title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000, orderIndex: 2 },
+            { id: "kek-03", title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100, orderIndex: 3 },
+            { id: "kek-04", title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700, orderIndex: 4 },
+            { id: "kek-05", title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000, orderIndex: 5 },
+            { id: "kek-06", title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900, orderIndex: 6 },
+            { id: "kek-07", title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100, orderIndex: 7 },
+            { id: "kek-08", title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200, orderIndex: 8 },
+            { id: "kek-09", title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700, orderIndex: 9 }
+        ];
+
+        let currentUser = null;
+        let currentProfile = null;
+        let allTracks = [];
+        let filteredTracks = [];
+        let currentPage = 1;
+
+        function isAdminUser(user, profile) {
+            if (!user) return false;
+            const email = (user.email || "").toLowerCase();
+            const role = (profile?.role || "").toLowerCase();
+            return ADMIN_EMAILS.includes(email) || role === "admin" || role === "executive" || profile?.is_admin === true;
+        }
+
+        async function loadMasterTracks() {
+            const items = [];
+            try {
+                const snap = await getDocs(collection(db, "altar_playlist"));
+                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+            } catch (_) {}
+
+            if (items.length === 0) {
+                allTracks = [...SEED_TRACKS];
+            } else {
+                items.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+                allTracks = items;
+            }
+            applySearchAndPagination();
+        }
+
+        function applySearchAndPagination() {
+            const q = (document.getElementById("playlist-search-input").value || "").trim().toLowerCase();
+            filteredTracks = q
+                ? allTracks.filter(t => (t.title || "").toLowerCase().includes(q))
+                : [...allTracks];
+
+            document.getElementById("total-tracks-pill").textContent = `${allTracks.length} Broadcasts`;
+
+            const totalPages = Math.max(1, Math.ceil(filteredTracks.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const pageItems = filteredTracks.slice(start, start + PAGE_SIZE);
+
+            document.getElementById("page-indicator").textContent = `Page ${currentPage} of ${totalPages} (${filteredTracks.length} matching)`;
+            document.getElementById("prev-page-btn").disabled = currentPage <= 1;
+            document.getElementById("next-page-btn").disabled = currentPage >= totalPages;
+
+            const listEl = document.getElementById("master-track-list");
+            if (pageItems.length === 0) {
+                listEl.innerHTML = '<div style="padding: 18px; text-align: center; color: var(--slate); font-size: 0.84rem;">No broadcasts match your filter.</div>';
+                return;
+            }
+
+            listEl.innerHTML = pageItems.map((t, idx) => {
+                const globalIndex = allTracks.findIndex(x => x.id === t.id);
+                const mins = Math.round((Number(t.durationSec) || 2700) / 60);
+                return `
+                    <div class="track-row">
+                        <div>
+                            <div class="track-title">${start + idx + 1}. ${t.title}</div>
+                            <div class="track-meta">Duration: ~${mins} min &bull; Archive Stream Ready</div>
+                        </div>
+                        <div class="track-actions">
+                            <button type="button" class="btn-navy audition-btn" data-url="${t.url}" data-title="${t.title}">▶ Audition</button>
+                            <button type="button" class="btn-gold broadcast-now-btn" data-index="${globalIndex}" data-title="${t.title}">📡 Broadcast to All</button>
+                            <button type="button" class="btn-navy delete-track-btn" data-id="${t.id}" style="background:#fee2e2; color:#991b1b; border-color:#fecaca;">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            listEl.querySelectorAll(".audition-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const audio = document.getElementById("admin-audition-audio");
+                    audio.src = btn.getAttribute("data-url");
+                    audio.play();
+                    document.getElementById("admin-preview-label").textContent = `Admin Monitor: ${btn.getAttribute("data-title")}`;
+                });
+            });
+
+            listEl.querySelectorAll(".broadcast-now-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const idx = Number(btn.getAttribute("data-index"));
+                    const title = btn.getAttribute("data-title");
+                    try {
+                        await setDoc(doc(db, "altar_live", "playlist_sync"), {
+                            forced_track_index: idx,
+                            forced_track_title: title,
+                            started_at_ms: Date.now(),
+                            updated_by: currentProfile?.full_name || "Admin"
+                        });
+                        document.getElementById("global-live-track-badge").textContent = `Now Synced to All Listeners: ${title}`;
+                        alert(`All tuned-in members are now synchronized to: "${title}"`);
+                    } catch (err) {
+                        alert("Error updating global sync: " + err.message);
+                    }
+                });
+            });
+
+            listEl.querySelectorAll(".delete-track-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-id");
+                    if (!confirm("Remove this track from the master rotation?")) return;
+                    try {
+                        await deleteDoc(doc(db, "altar_playlist", id));
+                        await loadMasterTracks();
+                    } catch (err) {
+                        alert("Error deleting track: " + err.message);
+                    }
+                });
+            });
+        }
+
+        document.getElementById("playlist-search-input").addEventListener("input", () => {
+            currentPage = 1;
+            applySearchAndPagination();
+        });
+
+        document.getElementById("prev-page-btn").addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage--;
+                applySearchAndPagination();
+            }
+        });
+
+        document.getElementById("next-page-btn").addEventListener("click", () => {
+            currentPage++;
+            applySearchAndPagination();
+        });
+
+        document.getElementById("sync-archive-btn").addEventListener("click", async () => {
+            const raw = (document.getElementById("archive-item-input").value || "").trim();
+            const statusEl = document.getElementById("sync-status-msg");
+            const itemId = raw.replace(/^https?:\/\/archive\.org\/(details|download)\//i, "").split(/[/?#]/)[0];
+            if (!itemId) {
+                statusEl.textContent = "Please enter a valid Archive.org identifier.";
+                return;
+            }
+
+            statusEl.textContent = `Fetching metadata from Archive.org (${itemId})...`;
+            try {
+                const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(itemId)}`);
+                const data = await res.json();
+                const files = data.files || [];
+                const audioFiles = files.filter(f =>
+                    f.source === "original" &&
+                    !/\.(xml|sqlite|torrent|jpg|png|gif|txt|json)$/i.test(f.name || "")
+                );
+
+                if (audioFiles.length === 0) {
+                    statusEl.textContent = "No original audio files found in that Archive.org item.";
+                    return;
+                }
+
+                let importedCount = 0;
+                for (const f of audioFiles) {
+                    const cleanTitle = (f.name || "").replace(/\.(mp3|m4a|wav|ogg|aac)$/i, "");
+                    const safeDocId = `${itemId}_${cleanTitle}`.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120);
+                    const durSec = Math.max(60, Math.round(Number(f.length) || (Number(f.size || 45000000) / 16000)));
+                    await setDoc(doc(db, "altar_playlist", safeDocId), {
+                        title: cleanTitle,
+                        url: `https://archive.org/download/${encodeURIComponent(itemId)}/${encodeURIComponent(f.name)}`,
+                        durationSec: durSec,
+                        archive_item: itemId,
+                        created_at_iso: new Date().toISOString()
+                    }, { merge: true });
+                    importedCount++;
+                }
+
+                await writeAuditLog(currentUser.uid, currentProfile?.kek_id || "ADMIN", "PLAYLIST_ARCHIVE_IMPORT", itemId, `Imported ${importedCount} tracks from Archive.org`).catch(() => {});
+                statusEl.textContent = `✓ Imported ${importedCount} tracks from "${itemId}" into Master Rotation!`;
+                await loadMasterTracks();
+            } catch (err) {
+                statusEl.textContent = "Error fetching Archive.org metadata: " + err.message;
+            }
+        });
+
+        document.getElementById("add-single-track-btn").addEventListener("click", async () => {
+            const title = (document.getElementById("single-title-input").value || "").trim();
+            const url = (document.getElementById("single-url-input").value || "").trim();
+            const mins = Math.max(1, Number(document.getElementById("single-dur-input").value) || 45);
+            if (!title || !url) {
+                alert("Please enter both a Broadcast Title and a direct URL.");
+                return;
+            }
+            const safeId = `manual_${Date.now()}`;
+            try {
+                await setDoc(doc(db, "altar_playlist", safeId), {
+                    title,
+                    url,
+                    durationSec: mins * 60,
+                    created_at_iso: new Date().toISOString()
+                });
+                document.getElementById("single-title-input").value = "";
+                document.getElementById("single-url-input").value = "";
+                await loadMasterTracks();
+            } catch (err) {
+                alert("Error saving track: " + err.message);
+            }
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                document.getElementById("gate-message").textContent = "You are not signed in. Please sign in with your Executive Admin account.";
+                return;
+            }
+            currentUser = user;
+            try {
+                const snap = await getDoc(doc(db, "members", user.uid));
+                currentProfile = snap.exists() ? snap.data() : {};
+            } catch (_) {
+                currentProfile = {};
+            }
+
+            if (!isAdminUser(user, currentProfile)) {
+                document.getElementById("gate-message").textContent = "Access Restricted: The 500+ Broadcast Master Playlist is visible to KEK Administrators only. Please use the main 24/7 Altar stream on the Watch Hub.";
+                return;
+            }
+
+            document.getElementById("access-gate").style.display = "none";
+            document.getElementById("admin-workspace").style.display = "block";
+            await loadMasterTracks();
+        });
+    </script>
+</body>
+</html>
