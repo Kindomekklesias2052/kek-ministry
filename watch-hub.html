@@ -1260,7 +1260,7 @@
         <!-- STATION 1: 3-LAYER LIVE MEDIA & 24/7 RADIO -->
         <section class="hub-station station-visible" id="station-media">
             <h2 class="section-heading" id="radio">3-Layer Live Media &amp; Automated Broadcast Altar</h2>
-            <p class="section-sub">Multi-channel transmission uniting Zoom-to-YouTube live video broadcasts, continuous Google Drive playlist audio with live watchman takeover, and interactive war-room gates.</p>
+            <p class="section-sub">Multi-channel transmission uniting Zoom-to-YouTube live video broadcasts, continuous 24/7 audio altar rotation with live watchman takeover, and interactive war-room gates.</p>
 
             <div class="media-hub-grid">
 
@@ -1326,7 +1326,7 @@
                         <span class="layer-tag">Layer 02 &bull; Automated 24/7 + Live Watch Radio</span>
                         <h3>Continuous Altar Stream &amp; Live Prayer Takeover</h3>
                         <p style="color: var(--slate); font-size: 0.84rem; margin: 0 0 10px;">
-                            Streams your Google Drive (<code>KEK_Radio_Audio</code>) 24/7 watch rotation automatically. When a watchman goes live, listeners switch to live prayer and return to the playlist on sign-off.
+                            Streams your KEK 24/7 watch rotation automatically. When a watchman goes live, listeners switch to live prayer and return to the playlist on sign-off.
                         </p>
 
                         <div class="radio-box" id="radio-box">
@@ -1358,7 +1358,7 @@
                             </div>
 
                             <div class="playlist-drawer" id="playlist-drawer">
-                                <div style="color: #94a3b8; font-size: 0.74rem;">24/7 Google Drive Queue (KEK_Radio_Audio): Loading tracks...</div>
+                                <div style="color: #94a3b8; font-size: 0.74rem;">24/7 Altar Queue: Loading tracks...</div>
                             </div>
 
                             <audio id="altar-playlist-audio" preload="none"></audio>
@@ -2405,7 +2405,7 @@
     </script>
 
     <!-- =========================================================================
-         PART 2: ISOLATED FIREBASE & AUDIBLE 24/7 SANCTUARY RADIO ENGINE (GOOGLE DRIVE)
+         PART 2: ISOLATED FIREBASE & AUDIBLE 24/7 SANCTUARY RADIO ENGINE (ARCHIVE.ORG)
     ========================================================================== -->
     <script type="module">
         import { auth, db, onAuthStateChanged, writeAuditLog } from "./firebase-config.js";
@@ -2425,9 +2425,55 @@
         const ALTAR_ROOM_ID = "KEKAltarWatch2026";
         const HEARTBEAT_TTL_MS = 90000;
 
-        // Deployed Google Apps Script Web App URL for KEK_Radio_Audio
-        const DRIVE_PLAYLIST_FEED_URL = "https://script.google.com/macros/s/AKfycbwBnjGa3zh3Fc16sCwOMaeJ0rmAShg3jk0rG2lSDoF-YaW5BHsdxZ49N40HGb0n0K2xwA/exec";
-        const DEFAULT_FALLBACK_TRACKS = [];
+        // Direct Archive.org 24/7 Broadcast Feed (No 25MB Google Drive streaming limit)
+        const DRIVE_PLAYLIST_FEED_URL = "";
+        const DEFAULT_FALLBACK_TRACKS = [
+            {
+                id: "kek-1",
+                title: "2023-03-14 21.14.55 Governing Lord",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord"
+            },
+            {
+                id: "kek-2",
+                title: "2023-03-19 07.54.07 AFRICA",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA"
+            },
+            {
+                id: "kek-3",
+                title: "2023-03-19 21.46.56 AFRICA",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA"
+            },
+            {
+                id: "kek-4",
+                title: "2023-04-22 22.06.35 Kingdom Equipping Center",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center"
+            },
+            {
+                id: "kek-5",
+                title: "2023-04-29 22.20.34 Kingdom Equipping Center",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center"
+            },
+            {
+                id: "kek-6",
+                title: "2023-05-04 20.21.23 KEF",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF"
+            },
+            {
+                id: "kek-7",
+                title: "2023-05-06 21.52.19 Kingdom Equipping Center",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center"
+            },
+            {
+                id: "kek-8",
+                title: "2023-05-13 22.15.46 Kingdom Equipping Center",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center"
+            },
+            {
+                id: "kek-9",
+                title: "2023-05-27 21.37.53 Kingdom Equipping Center",
+                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center"
+            }
+        ];
 
         function getInitialJerusalemWatchTrackIndex() {
             const activeWatch = window.getActiveWatch ? window.getActiveWatch() : null;
@@ -2533,7 +2579,7 @@
 
         function renderPlaylistDrawer() {
             if (ALTAR_PLAYLIST.length === 0) {
-                playlistDrawer.innerHTML = '<div style="color: #94a3b8; font-size: 0.74rem;">24/7 Google Drive Queue (KEK_Radio_Audio): Awaiting uploaded MP3 tracks (&lt; 98 MB)...</div>';
+                playlistDrawer.innerHTML = '<div style="color: #94a3b8; font-size: 0.74rem;">24/7 Altar Queue: Awaiting audio tracks...</div>';
                 return;
             }
 
@@ -2572,11 +2618,12 @@
             const track = ALTAR_PLAYLIST[currentTrackIndex % ALTAR_PLAYLIST.length];
             playlistAudio.src = track.url.replace(/^http:\/\//i, "https://");
             playlistAudio.volume = masterVolume;
+            nowPlayingText.textContent = `⏳ Buffering KEK 24/7 Altar: ${track.title}...`;
             playlistAudio.play().then(() => {
-                nowPlayingText.textContent = `🔊 Google Drive 24/7: ${track.title}`;
+                nowPlayingText.textContent = `🔊 KEK 24/7 Altar: ${track.title}`;
             }).catch(async () => {
                 await startAmbientSoakingPad();
-                nowPlayingText.textContent = `🔊 Audio pending in KEK_Radio_Audio (${track.title}) — Playing Sanctuary Harmonic Fallback`;
+                nowPlayingText.textContent = `🔊 Stream buffering (${track.title}) — Playing Sanctuary Harmonic Fallback`;
             });
         }
 
@@ -2706,16 +2753,20 @@
             micFrameBox.style.display = "block";
 
             if (!joiningExisting) {
-                await setDoc(doc(db, "altar_live", "status"), {
-                    is_live: true,
-                    host_uid: currentUser.uid,
-                    host_kek_id: currentProfile.kek_id,
-                    host_name: currentProfile.full_name,
-                    watch_name: activeWatch.name,
-                    room_id: ALTAR_ROOM_ID,
-                    started_at_iso: new Date().toISOString(),
-                    last_heartbeat_ms: Date.now()
-                });
+                try {
+                    await setDoc(doc(db, "altar_live", "status"), {
+                        is_live: true,
+                        host_uid: currentUser.uid,
+                        host_kek_id: currentProfile.kek_id,
+                        host_name: currentProfile.full_name,
+                        watch_name: activeWatch.name,
+                        room_id: ALTAR_ROOM_ID,
+                        started_at_iso: new Date().toISOString(),
+                        last_heartbeat_ms: Date.now()
+                    });
+                } catch (err) {
+                    alert("Firestore permission error on altar_live/status: " + err.message);
+                }
 
                 heartbeatTimer = setInterval(() => {
                     if (isHostingLive) {
@@ -2785,6 +2836,8 @@
             }
             if (loaded.length > 0) {
                 ALTAR_PLAYLIST = loaded;
+            } else {
+                ALTAR_PLAYLIST = [...DEFAULT_FALLBACK_TRACKS];
             }
             renderPlaylistDrawer();
         }
