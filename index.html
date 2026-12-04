@@ -3,171 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <meta name="theme-color" content="#0c1b33">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="KEK Portal">
-
-    <title>Kingdom Ekklesias Koinonia (KEK) | Manifesting the Sons of God &amp; Goshen Ecosystem</title>
-    <meta name="description" content="An Apostolic-Prophetic Governance Assembly equipping mature sons and territorial Ekklesias to legislate in the Courts of Heaven and build the Goshen Cities Ecosystem. Led by Apostle Elizaphan Kamau Mwangi.">
-    <meta name="keywords" content="Kingdom Ekklesias Koinonia, KEK, Courts of Heaven, Spiritual Legislation, Kingdom Governance, Melchizedek Order, Goshen Cities Ecosystem, Apostle Kamau Mwangi, Nairobi Ministry, Bloodline Cleansing">
-    <meta name="author" content="Apostle Elizaphan Kamau Mwangi">
-
-    <meta property="og:title" content="Kingdom Ekklesias Koinonia (KEK) | Seated in Heavenly Places, Building on Earth">
-    <meta property="og:description" content="An Apostolic-Prophetic Governance Assembly legislating in the Courtrooms and Councils of Heaven and establishing the 8 Pillars of the Goshen Cities Ecosystem.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/">
-    <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
-
-    <link rel="icon" type="image/png" href="kek-emblem.png">
-    <link rel="apple-touch-icon" href="kek-emblem.png">
+    <title>Kingdom Ekklesias Koinonia (KEK) — Spiritual Governance &amp; Goshen Ecosystem</title>
+    <meta name="description" content="Kingdom Ekklesias Koinonia (KEK): Apostolic governance, Courts of Heaven sessions, 24/7 Jerusalem watches, and the 8 Pillars of the Goshen Ecosystem.">
     <link rel="manifest" href="manifest.json">
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-
-    <script>
-      window.__kekInstallPrompt = null;
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        window.__kekInstallPrompt = e;
-        document.querySelectorAll('.pwa-install-trigger').forEach(btn => {
-          btn.classList.add('pwa-ready');
-        });
-      });
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ReligiousOrganization",
-      "name": "Kingdom Ekklesias Koinonia",
-      "alternateName": "KEK",
-      "slogan": "Manifesting the Sons of God | Seated in Heavenly Places, Building on Earth",
-      "url": "https://kingdomekklesiaskoinonia.org",
-      "logo": "https://kingdomekklesiaskoinonia.org/kek-emblem.png",
-      "description": "An Apostolic-Prophetic Governance Assembly equipping mature sons and territorial Ekklesias to legislate in the Courtrooms and Councils of Heaven and establish the Goshen Cities Ecosystem.",
-      "founder": {
-        "@type": "Person",
-        "name": "Elizaphan Kamau Mwangi",
-        "jobTitle": "Apostle"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Nairobi",
-        "addressRegion": "Kajiado County",
-        "addressCountry": "KE"
-      },
-      "email": [
-        "kingdom.ekklesias.inv@gmail.com",
-        "ekmwangi@kingdomekklesiaskoinonia.org"
-      ],
-      "telephone": "+254727953458",
-      "sameAs": [
-        "https://youtube.com/@kingdomekklesiaskoinonia",
-        "https://t.me/+_ehoRz2YkgA3M2Nk",
-        "https://www.facebook.com/share/1EV4z8Tq9G/",
-        "https://www.tiktok.com/@ekmwangi"
-      ]
-    }
-    </script>
-
+    <meta name="theme-color" content="#0a1628">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #0c1b33;
-            --navy-deep: #071020;
+            --navy: #0a1628;
+            --navy-mid: #13233d;
+            --navy-deep: #060e1c;
             --gold: #c59b27;
-            --gold-bright: #e3bc4b;
+            --gold-bright: #e6be49;
+            --gold-soft: #fdf8ea;
             --slate: #475569;
-            --light-bg: #f8fafc;
+            --bg-light: #f8fafc;
             --white: #ffffff;
-            --rail-width: 284px;
+            --border: #e2e8f0;
+            --rail-width: 268px;
         }
 
-        *, *::before, *::after {
+        * {
             box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
             color: #1e293b;
-            background-color: var(--light-bg);
-            margin: 0;
+            line-height: 1.65;
             overflow-x: hidden;
         }
 
-        /* TOP SANCTUARY BAR */
-        .topbar {
-            background: rgba(7, 16, 32, 0.98);
-            backdrop-filter: blur(10px);
-            border-bottom: 2px solid rgba(197, 155, 39, 0.45);
+        /* TOP HEADER & GLOBAL NAVIGATION */
+        .kek-top-header {
             position: sticky;
             top: 0;
-            z-index: 1200;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-        }
-
-        .topbar-inner {
-            max-width: 1540px;
-            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 155, 39, 0.35);
             padding: 10px 20px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
         }
 
-        .topbar-left {
+        .kek-brand-group {
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 0.96rem;
-            color: var(--white);
-            letter-spacing: 0.5px;
-        }
-
-        .logo img {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            border: 1.5px solid var(--gold);
-            object-fit: cover;
-        }
-
-        .logo span {
-            color: var(--gold);
+            gap: 12px;
         }
 
         .rail-toggle-btn {
-            background: rgba(197, 155, 39, 0.16);
+            background: rgba(197, 155, 39, 0.14);
             color: var(--gold-bright);
-            border: 1px solid var(--gold);
-            padding: 7px 12px;
-            border-radius: 7px;
-            font-size: 0.78rem;
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-family: 'Montserrat', sans-serif;
             transition: all 0.2s ease;
         }
 
@@ -176,638 +81,402 @@
             color: var(--navy);
         }
 
-        .topbar-actions {
+        .kek-brand-title {
+            font-family: 'Cinzel', serif;
+            color: var(--white);
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.03em;
+        }
+
+        .kek-brand-title span {
+            color: var(--gold-bright);
+        }
+
+        .kek-top-links {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .top-link {
+        .top-nav-link {
             color: #e2e8f0;
             text-decoration: none;
-            font-size: 0.79rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            padding: 6px 10px;
-            border-radius: 6px;
+            padding: 6px 11px;
+            border-radius: 7px;
             transition: all 0.2s ease;
         }
 
-        .top-link:hover {
+        .top-nav-link:hover,
+        .top-nav-link.active {
+            background: rgba(197, 155, 39, 0.18);
             color: var(--gold-bright);
-            background: rgba(255, 255, 255, 0.06);
         }
 
-        .top-link.highlight {
-            color: var(--gold-bright);
-            border: 1px solid rgba(197, 155, 39, 0.35);
-        }
-
-        .btn-install-nav {
-            background: rgba(197, 155, 39, 0.16);
-            color: var(--gold-bright);
-            border: 1px solid var(--gold);
-            padding: 7px 12px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .btn-install-nav:hover {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
+        /* BUTTONS */
         .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+            color: var(--navy) !important;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #d4ab38 0%, #b5891b 100%);
-            color: var(--navy) !important;
-            padding: 11px 18px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(197, 155, 39, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
+            gap: 6px;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
         }
 
         .btn-gold:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(197, 155, 39, 0.38);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(197, 155, 39, 0.35);
         }
 
         .btn-gold:disabled {
-            opacity: 0.65;
+            opacity: 0.55;
             cursor: not-allowed;
         }
 
         .btn-outline-gold {
+            background: transparent;
+            color: var(--gold-bright);
+            border: 1px solid rgba(197, 155, 39, 0.65);
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border: 1.5px solid var(--gold);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 7px;
-            font-weight: 600;
-            font-size: 0.84rem;
+            gap: 6px;
             transition: all 0.2s ease;
-            background: rgba(255, 255, 255, 0.04);
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
         }
 
         .btn-outline-gold:hover {
-            background-color: var(--gold);
-            color: var(--navy);
+            background: rgba(197, 155, 39, 0.16);
         }
 
         .btn-navy-solid {
+            background: var(--navy);
+            color: var(--white) !important;
+            border: 1px solid var(--navy);
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            background: var(--navy);
-            color: var(--gold-bright) !important;
-            padding: 10px 18px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.84rem;
-            text-decoration: none;
-            border: 1px solid var(--navy);
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
+            gap: 6px;
             transition: all 0.2s ease;
         }
 
         .btn-navy-solid:hover {
-            background: var(--gold);
-            color: var(--navy) !important;
-            border-color: var(--gold);
+            background: var(--navy-mid);
         }
 
-        /* FLOATING UNHIDE RAIL BUTTON */
-        .floating-unhide-btn {
-            display: none;
-            position: fixed;
-            left: 16px;
-            bottom: 20px;
-            z-index: 1250;
-            background: linear-gradient(135deg, #0c1b33 0%, #162f59 100%);
-            color: var(--gold-bright);
-            border: 2px solid var(--gold);
-            padding: 11px 16px;
-            border-radius: 999px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.8rem;
+        .btn-whatsapp {
+            background: #16a34a;
+            color: #ffffff !important;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 0.86rem;
             font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 26px rgba(6, 14, 28, 0.42);
-            align-items: center;
-            gap: 8px;
-        }
-
-        .floating-unhide-btn:hover {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        body.rail-hidden .floating-unhide-btn {
+            text-decoration: none;
             display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        /* LEFT-COLUMN SHELL */
-        .app-shell {
-            max-width: 1540px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: var(--rail-width) minmax(0, 1fr);
-            min-height: calc(100vh - 62px);
-            align-items: start;
-            transition: grid-template-columns 0.22s ease;
-        }
-
-        body.rail-hidden .app-shell {
-            grid-template-columns: 0px minmax(0, 1fr);
-        }
-
-        /* LEFT NAVIGATION COLUMN */
-        .left-rail {
-            position: sticky;
-            top: 62px;
-            height: calc(100vh - 62px);
-            overflow-y: auto;
-            overflow-x: hidden;
-            background: linear-gradient(180deg, #0b1930 0%, #071020 100%);
-            border-right: 2px solid rgba(197, 155, 39, 0.38);
-            padding: 16px 13px 24px;
+        /* HERO & LIVE WATCH RIBBON */
+        .hero-banner {
+            background: radial-gradient(circle at top right, #183157 0%, var(--navy) 55%, var(--navy-deep) 100%);
             color: var(--white);
-            z-index: 1050;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(197, 155, 39, 0.45) transparent;
-            transition: opacity 0.18s ease, padding 0.22s ease, border 0.22s ease;
+            padding: 46px 24px 36px;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.4);
+            text-align: center;
         }
 
-        body.rail-hidden .left-rail {
-            opacity: 0;
-            pointer-events: none;
-            padding: 0;
-            border-right-width: 0;
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
         }
 
-        .rail-top-bar {
+        .hero-kicker {
+            display: inline-block;
+            background: rgba(197, 155, 39, 0.16);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            color: var(--gold-bright);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            line-height: 1.2;
+            margin-bottom: 14px;
+            color: var(--white);
+        }
+
+        .hero-banner p {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            max-width: 760px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .live-watch-ribbon {
+            background: rgba(6, 14, 28, 0.85);
+            border: 1px solid rgba(197, 155, 39, 0.35);
+            border-radius: 10px;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+        }
+
+        .live-watch-ribbon strong {
+            color: var(--gold-bright);
+        }
+
+        /* MAIN WORKSPACE SHELL (LEFT RAIL + CHAMBER STAGE) */
+        .workspace-shell {
+            display: flex;
+            align-items: flex-start;
+            max-width: 1440px;
+            margin: 0 auto;
+            min-height: 75vh;
+        }
+
+        .left-chamber-rail {
+            width: var(--rail-width);
+            flex-shrink: 0;
+            background: var(--navy);
+            color: var(--white);
+            border-right: 1px solid rgba(197, 155, 39, 0.25);
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+            padding: 18px 12px 28px;
+            transition: margin-left 0.25s ease, transform 0.25s ease;
+            z-index: 900;
+        }
+
+        body.rail-hidden .left-chamber-rail {
+            margin-left: calc(var(--rail-width) * -1);
+        }
+
+        .rail-header-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
+            padding: 0 8px 12px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .rail-brand-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(197, 155, 39, 0.3);
-            border-radius: 10px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .rail-brand-card img {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            border: 1.5px solid var(--gold);
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-
-        .rail-brand-title {
+        .rail-header-row span {
             font-family: 'Cinzel', serif;
             font-size: 0.78rem;
-            font-weight: 700;
+            letter-spacing: 0.08em;
             color: var(--gold-bright);
-            line-height: 1.25;
-        }
-
-        .rail-brand-sub {
-            font-size: 0.67rem;
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-
-        .rail-hide-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(197, 155, 39, 0.4);
-            color: var(--gold-bright);
-            padding: 7px 9px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-        }
-
-        .rail-hide-btn:hover {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        .rail-group-label {
-            font-size: 0.65rem;
-            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.15px;
-            color: #94a3b8;
-            padding: 10px 10px 5px;
+            font-weight: 700;
+        }
+
+        .rail-hide-inner {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #cbd5e1;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            cursor: pointer;
         }
 
         .rail-nav-list {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
         }
 
-        .rail-nav-btn {
+        .rail-chamber-btn {
             width: 100%;
+            text-align: left;
             background: transparent;
             border: 1px solid transparent;
             color: #cbd5e1;
-            padding: 9px 11px;
+            padding: 10px 12px;
             border-radius: 8px;
-            text-align: left;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.79rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            gap: 9px;
             transition: all 0.18s ease;
         }
 
-        .rail-nav-btn:hover {
-            background: rgba(197, 155, 39, 0.11);
+        .rail-chamber-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
             color: var(--white);
-            border-color: rgba(197, 155, 39, 0.25);
         }
 
-        .rail-nav-btn.active {
-            background: linear-gradient(135deg, rgba(197, 155, 39, 0.24), rgba(197, 155, 39, 0.1));
+        .rail-chamber-btn.active {
+            background: rgba(197, 155, 39, 0.18);
+            border-color: rgba(197, 155, 39, 0.55);
             color: var(--gold-bright);
-            border-color: var(--gold);
-            box-shadow: inset 3px 0 0 var(--gold-bright);
+            font-weight: 700;
         }
 
-        .rail-badge {
-            font-size: 0.64rem;
-            font-weight: 700;
-            background: rgba(255, 255, 255, 0.08);
-            color: #e2e8f0;
-            padding: 2px 7px;
+        .rail-num {
+            font-family: monospace;
+            font-size: 0.74rem;
+            opacity: 0.75;
+        }
+
+        .floating-unhide-rail {
+            display: none;
+            position: fixed;
+            left: 12px;
+            bottom: 76px;
+            z-index: 950;
+            background: var(--navy);
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
             border-radius: 999px;
-            flex-shrink: 0;
-        }
-
-        .rail-nav-btn.active .rail-badge {
-            background: var(--gold);
-            color: var(--navy);
-        }
-
-        .rail-mode-box {
-            margin-top: 14px;
-            padding: 11px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-        }
-
-        .rail-mode-title {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--gold-bright);
-            margin-bottom: 7px;
-        }
-
-        .mode-switch-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
-
-        .mode-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #cbd5e1;
-            padding: 7px 6px;
-            border-radius: 6px;
-            font-size: 0.7rem;
+            padding: 8px 14px;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
         }
 
-        .mode-btn.active {
-            background: var(--gold);
-            color: var(--navy);
-            border-color: var(--gold);
-        }
-
-        .rail-quick-links {
-            margin-top: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .rail-ext-link {
-            text-decoration: none;
-            font-size: 0.77rem;
-            font-weight: 600;
-            color: #e2e8f0;
-            padding: 8px 10px;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.2s ease;
-        }
-
-        .rail-ext-link:hover {
-            border-color: var(--gold);
-            color: var(--gold-bright);
-        }
-
-        /* MAIN STAGE AREA */
-        .main-stage {
-            padding: 22px 26px 52px;
-            min-width: 0;
-        }
-
-        /* COMPACT COMMAND HERO AT TOP OF STAGE */
-        .command-hero {
-            background: radial-gradient(circle at top right, #183463 0%, #0c1b33 58%, #060e1c 100%);
-            color: var(--white);
-            border-radius: 16px;
-            padding: 24px 28px;
-            border: 1.5px solid rgba(197, 155, 39, 0.55);
-            box-shadow: 0 14px 36px rgba(12, 27, 51, 0.16);
-            margin-bottom: 18px;
-        }
-
-        .command-hero-top {
-            display: grid;
-            grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.85fr);
-            gap: 22px;
-            align-items: center;
-        }
-
-        .hero-status-pill {
+        body.rail-hidden .floating-unhide-rail {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(197, 155, 39, 0.15);
-            border: 1px solid rgba(197, 155, 39, 0.5);
-            color: var(--gold-bright);
-            padding: 5px 13px;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
+            gap: 6px;
         }
 
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 8px #22c55e;
-            flex-shrink: 0;
+        /* STAGE CONTAINER & READING LAYOUT MODE CONTROLS */
+        .chamber-stage {
+            flex: 1;
+            min-width: 0;
+            padding: 24px 28px 54px;
         }
 
-        .command-hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin: 0 0 10px;
-            color: var(--white);
-        }
-
-        .command-hero p {
-            font-size: 0.94rem;
-            line-height: 1.65;
-            color: #cbd5e1;
-            margin: 0;
-        }
-
-        .hero-spotlight-card {
-            background: rgba(6, 14, 28, 0.72);
-            border: 1px solid rgba(197, 155, 39, 0.4);
-            border-radius: 12px;
-            padding: 16px;
-            text-align: center;
-        }
-
-        .hero-spotlight-card img {
-            width: 72px;
-            height: 72px;
-            border-radius: 14px;
-            border: 2px solid var(--gold);
-            object-fit: cover;
-            margin-bottom: 8px;
-            box-shadow: 0 0 22px rgba(197, 155, 39, 0.3);
-        }
-
-        .spotlight-quote {
-            font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
-            color: var(--gold-bright);
-            margin-bottom: 5px;
-        }
-
-        .spotlight-meta {
-            font-size: 0.74rem;
-            color: #94a3b8;
-            line-height: 1.45;
-        }
-
-        /* LIVE WATCH & HEBREW DATE BAR */
-        .watch-live-strip {
-            margin-top: 16px;
-            padding: 12px 16px;
-            border-radius: 11px;
-            background: rgba(6, 14, 28, 0.68);
-            border: 1px solid rgba(197, 155, 39, 0.38);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .watch-live-meta {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 0.79rem;
-            color: #e2e8f0;
-        }
-
-        .watch-live-badge {
-            background: rgba(34, 197, 94, 0.16);
-            border: 1px solid rgba(34, 197, 94, 0.45);
-            color: #86efac;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 0.69rem;
-            font-weight: 700;
-        }
-
-        .watch-live-clocks strong {
-            color: var(--gold-bright);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .hero-metrics {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .metric-tile {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 11px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
-            color: inherit;
-        }
-
-        .metric-tile:hover {
-            border-color: var(--gold);
-            background: rgba(197, 155, 39, 0.12);
-            transform: translateY(-2px);
-        }
-
-        .metric-tile strong {
-            display: block;
-            font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            color: var(--gold-bright);
-        }
-
-        .metric-tile span {
-            font-size: 0.7rem;
-            color: #cbd5e1;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-        }
-
-        /* STAGE TOOLBAR */
         .stage-stepper {
             background: var(--white);
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 11px 16px;
-            margin-bottom: 18px;
+            padding: 12px 18px;
+            margin-bottom: 24px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 4px 14px rgba(12, 27, 51, 0.04);
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
 
-        .stepper-current {
+        .stepper-info {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            flex-direction: column;
         }
 
         .stepper-tag {
-            background: rgba(197, 155, 39, 0.18);
-            color: var(--navy);
-            border: 1px solid rgba(197, 155, 39, 0.45);
-            font-size: 0.69rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.08em;
+            color: var(--gold);
         }
 
         .stepper-title {
             font-family: 'Cinzel', serif;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--navy);
         }
 
-        .stepper-nav-btns {
+        .stepper-controls {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .step-btn {
+        .layout-mode-group {
+            display: inline-flex;
             background: #f1f5f9;
-            color: var(--navy);
-            border: 1px solid #cbd5e1;
-            padding: 7px 13px;
-            border-radius: 7px;
-            font-size: 0.77rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            transition: all 0.2s ease;
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
 
-        .step-btn:hover:not(:disabled) {
+        .mode-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
             background: var(--navy);
             color: var(--gold-bright);
-            border-color: var(--navy);
         }
 
-        .step-btn:disabled {
+        .step-nav-btn {
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .step-nav-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .step-nav-btn:disabled {
             opacity: 0.4;
             cursor: not-allowed;
         }
@@ -816,142 +485,378 @@
         .chamber-panel {
             display: none;
             background: var(--white);
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 8px 26px rgba(12, 27, 51, 0.06);
-            animation: panelFade 0.22s ease;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
         }
 
-        .chamber-panel.active-chamber {
-            display: block;
-        }
-
+        .chamber-panel.active-chamber,
         body.scroll-all-mode .chamber-panel {
             display: block;
-            margin-bottom: 22px;
-        }
-
-        @keyframes panelFade {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .section-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             color: var(--navy);
-            text-align: center;
-            margin: 0 0 10px;
-        }
-
-        .section-title::after {
-            content: "";
-            display: block;
-            width: 68px;
-            height: 3px;
-            background: var(--gold);
-            margin: 12px auto 0;
-            border-radius: 2px;
+            margin-bottom: 8px;
         }
 
         .section-subtitle {
-            text-align: center;
             color: var(--slate);
-            max-width: 760px;
-            margin: 14px auto 24px;
-            font-size: 0.95rem;
-            line-height: 1.65;
+            font-size: 0.96rem;
+            margin-bottom: 24px;
         }
 
-        /* INTERACTIVE SUB-TABS */
+        /* ABOUT & MANDATES CARDS */
+        .identity-grid,
+        .mandates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .info-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--navy);
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: var(--slate);
+            font-size: 0.91rem;
+        }
+
+        .scripture-callout {
+            background: var(--navy);
+            color: var(--white);
+            border-left: 4px solid var(--gold-bright);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-top: 22px;
+            font-size: 0.94rem;
+        }
+
+        .scripture-callout strong {
+            color: var(--gold-bright);
+        }
+
+        /* SUB-TABS (GOSHEN 8 PILLARS & COURTS OF HEAVEN) */
         .subtab-bar {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
             gap: 8px;
-            margin: 0 auto 24px;
-            padding: 12px;
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
         }
 
         .subtab-btn {
-            background: var(--white);
-            border: 1px solid #cbd5e1;
-            color: var(--navy);
-            padding: 8px 13px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: #334155;
             border-radius: 8px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.78rem;
+            padding: 8px 13px;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.18s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .subtab-btn:hover {
             border-color: var(--gold);
-            transform: translateY(-1px);
+            color: var(--navy);
         }
 
         .subtab-btn.active {
             background: var(--navy);
-            color: var(--gold-bright);
             border-color: var(--navy);
-            box-shadow: 0 4px 12px rgba(12, 27, 51, 0.16);
+            color: var(--gold-bright);
         }
 
         .subtab-pane {
             display: none;
-            animation: panelFade 0.2s ease;
         }
 
         .subtab-pane.active {
             display: block;
         }
 
-        /* IN-PAGE BOOKING, FEEDBACK & ADMIN DESK FORMS */
-        .kek-booking-shell {
-            background: linear-gradient(135deg, #0c1b33 0%, #142a4f 100%);
+        /* GOSHEN 8 PILLARS */
+        .goshen-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .goshen-pillar-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .goshen-pillar-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(10, 22, 40, 0.08);
+        }
+
+        .goshen-pillar-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--navy);
+            font-size: 1.02rem;
+            margin-bottom: 8px;
+        }
+
+        .goshen-pillar-card p {
+            color: var(--slate);
+            font-size: 0.88rem;
+        }
+
+        .pillar-card-link {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .pillar-spotlight {
+            background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
             color: var(--white);
-            border: 2px solid var(--gold);
+            border: 1px solid rgba(197, 155, 39, 0.5);
             border-radius: 14px;
             padding: 26px;
-            margin-top: 18px;
-            box-shadow: 0 14px 34px rgba(12, 27, 51, 0.16);
+        }
+
+        .pillar-spotlight-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pillar-number-pill {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 4px 11px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .pillar-scripture-pill {
+            color: var(--gold-bright);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .pillar-spotlight h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+        }
+
+        .pillar-spotlight-desc {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .pillar-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .pillar-spec-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(197, 155, 39, 0.3);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 0.88rem;
+        }
+
+        .pillar-spec-box strong {
+            display: block;
+            color: var(--gold-bright);
+            margin-bottom: 4px;
+        }
+
+        .pillar-spotlight-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* SIX FUNCTIONAL DOCKETS & SESSIONS */
+        .services-grid,
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card,
+        .session-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .service-number {
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            color: var(--gold);
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+
+        .service-card h3,
+        .session-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--navy);
+            font-size: 1.06rem;
+            margin-bottom: 8px;
+        }
+
+        .service-card p,
+        .session-card p {
+            color: var(--slate);
+            font-size: 0.89rem;
+        }
+
+        .card-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 0.84rem;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            color: var(--gold);
+        }
+
+        /* COURTS OF HEAVEN & BOOKING ENGINE */
+        .courtroom-tagline {
+            text-align: center;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 6px;
+        }
+
+        .courtroom-subheading {
+            text-align: center;
+            color: var(--slate);
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+        }
+
+        .matrices-box {
+            background: var(--gold-soft);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0 24px;
+        }
+
+        .matrices-title {
+            font-family: 'Cinzel', serif;
+            color: var(--navy);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .matrices-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.91rem;
+        }
+
+        .seed-card {
+            background: var(--gold-soft);
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .kek-booking-shell {
+            background: linear-gradient(155deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color: var(--white);
+            border: 1px solid rgba(197, 155, 39, 0.5);
+            border-radius: 14px;
+            padding: 26px;
         }
 
         .kek-booking-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 14px;
             margin-bottom: 14px;
         }
 
+        .kek-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
         .kek-field label {
-            display: block;
-            font-size: 0.76rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--gold-bright);
-            margin-bottom: 6px;
+            color: #e2e8f0;
         }
 
         .kek-field input,
         .kek-field select,
         .kek-field textarea {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(197, 155, 39, 0.45);
             background: rgba(6, 14, 28, 0.85);
+            border: 1px solid rgba(197, 155, 39, 0.45);
             color: var(--white);
-            font-family: 'Montserrat', sans-serif;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
             font-size: 0.88rem;
         }
 
@@ -960,666 +865,323 @@
         .kek-field textarea:focus {
             outline: none;
             border-color: var(--gold-bright);
-            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
         }
 
         .weekday-notice-banner {
             display: none;
-            background: rgba(245, 158, 11, 0.18);
+            background: rgba(245, 158, 11, 0.2);
             border: 1px solid #f59e0b;
             color: #fde68a;
-            font-size: 0.82rem;
-            font-weight: 600;
-            padding: 9px 12px;
-            border-radius: 8px;
-            margin-top: 8px;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 0.78rem;
+            margin-top: 4px;
         }
 
         .slot-selector-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 10px;
-            margin: 8px 0 14px;
+            margin: 6px 0 16px;
         }
 
         .slot-option-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(6, 14, 28, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--white);
             border-radius: 10px;
             padding: 12px;
-            cursor: pointer;
             text-align: left;
-            color: var(--white);
-            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
             transition: all 0.18s ease;
         }
 
-        .slot-option-card:hover:not(:disabled):not(.slot-booked) {
-            border-color: var(--gold);
-            background: rgba(197, 155, 39, 0.12);
+        .slot-option-card:hover:not(:disabled) {
+            border-color: var(--gold-bright);
         }
 
-        .slot-option-card.selected:not(.slot-booked) {
-            border-color: var(--gold-bright);
+        .slot-option-card.selected {
             background: rgba(197, 155, 39, 0.22);
-            box-shadow: 0 0 0 2px rgba(227, 188, 75, 0.35);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 1px var(--gold-bright);
         }
 
         .slot-option-card.slot-booked,
         .slot-option-card:disabled {
-            opacity: 0.45;
+            opacity: 0.5;
             cursor: not-allowed;
-            background: rgba(15, 23, 42, 0.75);
             border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .slot-eat-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--gold-bright);
+        }
+
+        .slot-local-preview {
+            font-size: 0.76rem;
+            color: #cbd5e1;
         }
 
         .slot-booked-tag {
             display: inline-block;
-            background: rgba(239, 68, 68, 0.22);
-            border: 1px solid rgba(239, 68, 68, 0.55);
+            margin-top: 4px;
+            background: rgba(239, 68, 68, 0.25);
             color: #fca5a5;
-            font-size: 0.67rem;
+            font-size: 0.7rem;
             font-weight: 800;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 999px;
-            margin-top: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .slot-eat-title {
-            font-weight: 700;
-            font-size: 0.84rem;
-            color: var(--gold-bright);
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .slot-local-preview {
-            font-size: 0.75rem;
-            color: #cbd5e1;
-            display: block;
+            width: fit-content;
         }
 
         .tz-alignment-banner {
-            background: rgba(6, 14, 28, 0.82);
-            border: 1px solid rgba(197, 155, 39, 0.45);
-            border-left: 4px solid #22c55e;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(197, 155, 39, 0.35);
             border-radius: 10px;
-            padding: 14px 16px;
-            margin: 14px 0 18px;
+            padding: 12px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 10px;
+            margin-bottom: 16px;
         }
 
         .tz-align-cell strong {
             display: block;
-            font-size: 0.69rem;
+            font-size: 0.74rem;
+            color: var(--gold-bright);
             text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: #94a3b8;
-            margin-bottom: 3px;
         }
 
         .tz-align-cell span {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--gold-bright);
+            font-size: 0.82rem;
+            color: #f8fafc;
         }
 
         .booking-receipt-box {
-            background: #f8fafc;
-            color: #0f172a;
-            border: 2px solid var(--gold);
+            background: var(--white);
+            color: #1e293b;
+            border: 2px solid #22c55e;
             border-radius: 12px;
-            padding: 22px;
-            margin-top: 16px;
+            padding: 18px;
+            margin-top: 18px;
         }
 
         .booking-error-box {
             background: #fef2f2;
             color: #991b1b;
-            border: 2px solid #ef4444;
-            border-radius: 12px;
-            padding: 18px;
+            border: 1px solid #ef4444;
+            border-radius: 10px;
+            padding: 14px;
             margin-top: 16px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         .blessing-channels-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 12px;
-            margin: 14px 0 18px;
+            margin-top: 10px;
         }
 
         .blessing-channel-card {
-            background: rgba(6, 14, 28, 0.75);
-            border: 1px solid rgba(197, 155, 39, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(197, 155, 39, 0.35);
             border-radius: 10px;
             padding: 14px;
+            font-size: 0.84rem;
         }
 
         .blessing-channel-card h4 {
-            font-family: 'Cinzel', serif;
             color: var(--gold-bright);
-            margin: 0 0 6px;
+            margin-bottom: 6px;
             font-size: 0.92rem;
         }
 
-        .blessing-channel-card p {
-            margin: 0;
-            font-size: 0.81rem;
-            color: #e2e8f0;
-            line-height: 1.5;
-        }
-
-        /* GOSHEN SINGLE-PILLAR SPOTLIGHT CARD */
-        .pillar-spotlight {
-            background: linear-gradient(135deg, #0c1b33 0%, #152c52 100%);
-            color: var(--white);
-            border: 2px solid var(--gold);
-            border-radius: 14px;
-            padding: 28px;
-            max-width: 900px;
-            margin: 0 auto;
-            box-shadow: 0 14px 32px rgba(12, 27, 51, 0.16);
-        }
-
-        .pillar-spotlight-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .pillar-number-pill {
-            background: rgba(197, 155, 39, 0.2);
-            border: 1px solid var(--gold);
-            color: var(--gold-bright);
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-        }
-
-        .pillar-scripture-pill {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #fde047;
-        }
-
-        .pillar-spotlight h3 {
-            font-family: 'Cinzel', serif;
-            font-size: 1.48rem;
-            color: var(--white);
-            margin: 0 0 12px;
-        }
-
-        .pillar-spotlight-desc {
-            color: #e2e8f0;
-            font-size: 0.96rem;
-            line-height: 1.72;
-            margin: 0 0 18px;
-        }
-
-        .pillar-specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .pillar-spec-box {
-            background: rgba(6, 14, 28, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 10px;
-            padding: 14px;
-        }
-
-        .pillar-spec-box strong {
-            display: block;
-            font-size: 0.73rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--gold-bright);
-            margin-bottom: 5px;
-        }
-
-        .pillar-spec-box span {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-
-        .pillar-spotlight-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .about-text {
-            max-width: 880px;
-            margin: 0 auto;
-            font-size: 1rem;
-            line-height: 1.8;
-            color: #334155;
-            text-align: center;
-        }
-
-        .koinonia-callout {
-            max-width: 880px;
-            margin: 26px auto 0;
-            padding: 24px 28px;
-            background: linear-gradient(135deg, #0c1b33 0%, #14294d 100%);
-            color: var(--white);
-            border-left: 5px solid var(--gold);
-            border-radius: 10px;
-            text-align: left;
-            box-shadow: 0 12px 28px rgba(12, 27, 51, 0.14);
-        }
-
-        .koinonia-callout h3 {
-            font-family: 'Cinzel', serif;
-            color: var(--gold-bright);
-            font-size: 1.2rem;
-            margin: 0 0 10px;
-        }
-
-        .koinonia-callout p {
-            color: #e2e8f0;
-            font-size: 0.94rem;
-            line-height: 1.72;
-            margin: 0;
-        }
-
-        /* CARDS & GRIDS */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-            gap: 18px;
-        }
-
-        .service-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--gold);
-            background: var(--white);
-            box-shadow: 0 12px 24px rgba(12, 27, 51, 0.09);
-        }
-
-        .service-number {
-            display: inline-block;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 0.78rem;
-            color: var(--navy);
-            background: rgba(197, 155, 39, 0.2);
-            border: 1px solid rgba(197, 155, 39, 0.5);
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-        }
-
-        .service-card h3 {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            font-size: 1.1rem;
-            margin: 0 0 10px;
-        }
-
-        .service-card p {
-            color: var(--slate);
-            font-size: 0.89rem;
-            line-height: 1.62;
-            margin: 0 0 16px;
-        }
-
-        .card-btn {
-            color: var(--navy);
-            font-weight: 700;
-            font-size: 0.84rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            padding-top: 12px;
-            border-top: 1px solid #e2e8f0;
-            background: transparent;
-            border-left: none;
-            border-right: none;
-            border-bottom: none;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            transition: color 0.2s ease;
-            width: 100%;
-            text-align: left;
-        }
-
-        .card-btn:hover {
-            color: #9e7816;
-        }
-
-        /* GOSHEN 8 PILLARS GRID */
-        .goshen-pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-            gap: 16px;
-        }
-
-        .goshen-pillar-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--gold);
-            border-radius: 10px;
-            padding: 18px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-        }
-
-        .goshen-pillar-card:hover {
-            transform: translateY(-3px);
-            background: var(--white);
-            box-shadow: 0 10px 22px rgba(12, 27, 51, 0.08);
-        }
-
-        .goshen-pillar-card h4 {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            font-size: 1rem;
-            margin: 0 0 8px;
-        }
-
-        .goshen-pillar-card p {
-            color: var(--slate);
-            font-size: 0.87rem;
-            line-height: 1.58;
-            margin: 0 0 12px;
-        }
-
-        .pillar-card-link {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #9e7816;
-        }
-
-        /* DOCUMENT FILTER & GRID */
+        /* DOCUMENTS & RESOURCES */
         .doc-controls {
             display: flex;
             flex-wrap: wrap;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
             margin-bottom: 20px;
-            background: #f8fafc;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
         }
 
         .doc-search {
-            flex: 1 1 240px;
+            flex: 1;
+            min-width: 240px;
             padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.88rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
         }
 
         .doc-filters {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .filter-pill {
-            padding: 7px 13px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: #334155;
+            padding: 7px 12px;
             border-radius: 999px;
-            border: 1px solid #cbd5e1;
-            background: var(--white);
-            color: var(--navy);
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: 'Montserrat', sans-serif;
         }
 
-        .filter-pill.active, .filter-pill:hover {
+        .filter-pill.active {
             background: var(--navy);
             color: var(--gold-bright);
             border-color: var(--navy);
         }
 
         .resources-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-            gap: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .resource-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid var(--navy);
-            border-radius: 8px;
-            padding: 18px 20px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
-        .resource-card:hover {
-            border-left-color: var(--gold);
-            background: var(--white);
-            transform: translateY(-2px);
+        .resource-info {
+            flex: 1;
+            min-width: 240px;
         }
 
         .resource-info h4 {
-            font-family: 'Cinzel', serif;
             color: var(--navy);
-            font-size: 0.95rem;
-            margin: 0 0 6px;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
         }
 
         .resource-info p {
             color: var(--slate);
-            font-size: 0.83rem;
-            line-height: 1.52;
-            margin: 0;
+            font-size: 0.85rem;
         }
 
         .btn-download {
-            flex-shrink: 0;
             background: var(--navy);
-            color: var(--gold-bright);
+            color: var(--gold-bright) !important;
             text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            border: 1px solid var(--navy);
-            transition: all 0.2s ease;
-        }
-
-        .btn-download:hover {
-            background: var(--gold);
-            color: var(--navy);
-            border-color: var(--gold);
-        }
-
-        /* COURTROOM & FORMS & COMMUNITY STYLING */
-        .courtroom-wrapper {
-            max-width: 980px;
-            margin: 0 auto;
-        }
-
-        .courtroom-header {
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .courtroom-tagline {
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            color: #9e7816;
-            margin-bottom: 6px;
-        }
-
-        .courtroom-subheading {
-            color: var(--slate);
-            font-size: 0.98rem;
-            font-weight: 600;
-            margin: 8px 0 0;
-        }
-
-        .courtroom-body {
-            font-size: 0.94rem;
-            line-height: 1.72;
-            color: #334155;
-            margin-bottom: 20px;
-        }
-
-        .matrices-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid var(--gold);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 18px;
-        }
-
-        .matrices-title {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            margin: 0 0 8px;
-            font-size: 1.16rem;
-        }
-
-        .matrices-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .matrices-list li {
-            font-size: 0.89rem;
-            line-height: 1.56;
-            color: #334155;
-        }
-
-        .sessions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .session-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-top: 3px solid var(--navy);
-            border-radius: 10px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .session-card h4 {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            margin: 0 0 8px;
-            font-size: 0.98rem;
-        }
-
-        .session-card p {
-            color: var(--slate);
-            font-size: 0.85rem;
-            line-height: 1.55;
-            margin: 0 0 14px;
-        }
-
-        .seed-card {
-            background: #fffdf5;
-            border: 1px solid rgba(197, 155, 39, 0.45);
-            border-radius: 10px;
-            padding: 18px;
-            margin-bottom: 20px;
-        }
-
-        .btn-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #16a34a;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.88rem;
-            padding: 11px 18px;
+            padding: 9px 15px;
             border-radius: 7px;
+            white-space: nowrap;
         }
 
-        .forms-container {
+        /* TIMELINE, VIDEOS, FORMS & GALLERY */
+        .log-timeline {
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .log-date {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .log-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1.05rem;
+            margin: 3px 0;
+        }
+
+        .log-desc {
+            color: var(--slate);
+            font-size: 0.9rem;
+        }
+
+        .video-grid,
+        .forms-container,
+        .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 18px;
         }
 
+        .video-card,
         .form-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
             padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 14px;
         }
 
-        .form-card h3 {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            margin: 0 0 8px;
-            font-size: 1.05rem;
+        .form-card-booking {
+            border-top: 4px solid var(--gold);
+            background: var(--gold-soft);
         }
 
-        .community-section {
-            background: linear-gradient(135deg, #0c1b33 0%, #071020 100%);
-            color: var(--white);
-            padding: 40px 24px;
+        .btn-watch {
+            background: #dc2626;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 7px;
             text-align: center;
-            border-top: 3px solid var(--gold);
+        }
+
+        .gallery-item {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        /* COMMUNITY & FOOTER */
+        .community-section {
+            background: var(--navy);
+            color: var(--white);
+            padding: 46px 24px;
+            text-align: center;
+            border-top: 2px solid rgba(197, 155, 39, 0.35);
         }
 
         .social-links {
@@ -1627,53 +1189,51 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
 
         .social-btn {
+            color: #ffffff !important;
             text-decoration: none;
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 9px 15px;
-            border-radius: 7px;
-            font-size: 0.83rem;
-            font-weight: 600;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 8px;
         }
 
-        .social-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold-bright);
-        }
+        .btn-yt { background: #dc2626; }
+        .btn-wa { background: #16a34a; }
+        .btn-tg { background: #0284c7; }
+        .btn-fb { background: #2563eb; }
+        .btn-tt { background: #111827; border: 1px solid #374151; }
 
         .contact-card-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(197, 155, 39, 0.35);
-            border-radius: 10px;
-            padding: 18px;
-            max-width: 720px;
+            max-width: 660px;
             margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(197, 155, 39, 0.35);
+            border-radius: 12px;
+            padding: 22px;
         }
 
         footer {
-            background: #050b14;
+            background: var(--navy-deep);
             color: #94a3b8;
             text-align: center;
-            padding: 16px 20px;
-            font-size: 0.8rem;
+            padding: 20px 16px 84px;
+            font-size: 0.82rem;
         }
 
-        /* INSTALL PWA MODAL */
+        /* INSTALL MODAL */
         .pwa-modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(6, 14, 28, 0.78);
-            backdrop-filter: blur(4px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
         }
 
         .pwa-modal-backdrop.open {
@@ -1682,367 +1242,221 @@
 
         .pwa-modal {
             background: var(--white);
-            border-top: 5px solid var(--gold);
-            border-radius: 12px;
-            max-width: 500px;
+            border-radius: 14px;
+            max-width: 480px;
             width: 100%;
-            padding: 28px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            padding: 24px;
             position: relative;
-        }
-
-        .pwa-modal h3 {
-            font-family: 'Cinzel', serif;
-            color: var(--navy);
-            margin: 0 0 10px;
-            font-size: 1.3rem;
-        }
-
-        .pwa-step-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            font-size: 0.88rem;
-            line-height: 1.6;
         }
 
         .pwa-close {
             position: absolute;
-            top: 14px;
-            right: 16px;
-            background: transparent;
+            top: 12px;
+            right: 14px;
+            background: none;
             border: none;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             cursor: pointer;
             color: var(--slate);
         }
 
-        /* RESPONSIVE ADAPTATION */
+        .pwa-step-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
         @media (max-width: 980px) {
-            body.rail-hidden .app-shell,
-            .app-shell {
-                grid-template-columns: 1fr;
-            }
-
-            .left-rail,
-            body.rail-hidden .left-rail {
-                display: none;
+            .left-chamber-rail {
                 position: fixed;
-                top: 62px;
                 left: 0;
-                width: min(300px, 86vw);
-                height: calc(100vh - 62px);
-                padding: 16px 13px 24px;
-                border-right: 2px solid rgba(197, 155, 39, 0.45);
-                box-shadow: 12px 0 32px rgba(0, 0, 0, 0.5);
-                opacity: 1;
-                pointer-events: auto;
-                z-index: 1300;
+                top: 56px;
+                margin-left: 0 !important;
+                transform: translateX(-105%);
+                box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
             }
 
-            .left-rail.mobile-open {
-                display: block;
+            .left-chamber-rail.mobile-open {
+                transform: translateX(0);
             }
 
-            .command-hero-top {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-metrics {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .main-stage {
-                padding: 16px 14px 44px;
+            .chamber-stage {
+                padding: 18px 14px 48px;
             }
 
             .chamber-panel {
                 padding: 20px 16px;
             }
         }
-
-        @media (max-width: 600px) {
-            .command-hero h1 {
-                font-size: 1.55rem;
-            }
-            .resources-grid {
-                grid-template-columns: 1fr;
-            }
-            .resource-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <!-- TOP SANCTUARY BAR -->
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="topbar-left">
-                <button type="button" class="rail-toggle-btn" id="header-rail-toggle" aria-label="Hide or Unhide Left Chamber Rail">
-                    <span id="header-rail-icon">◀</span>
-                    <span id="header-rail-label">Hide Rail</span>
-                </button>
-
-                <a href="#about" class="logo" data-goto-chamber="about">
-                    <img src="kek-emblem.png" alt="KEK Emblem">
-                    KINGDOM EKKLESIAS <span>KOINONIA</span>
-                </a>
-            </div>
-
-            <div class="topbar-actions">
-                <a href="portal.html" class="top-link highlight">Member &amp; Classes Portal &rarr;</a>
-                <a href="watch-hub.html" class="top-link">24/7 Watch &amp; Live &rarr;</a>
-                <button type="button" onclick="triggerKEKInstall()" class="btn-install-nav pwa-install-trigger">
-                    📲 Install App
-                </button>
-                <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="padding: 7px 14px; font-size: 0.78rem;">Book Session</button>
-            </div>
+    <!-- STICKY TOP HEADER -->
+    <header class="kek-top-header">
+        <div class="kek-brand-group">
+            <button type="button" id="header-rail-toggle" class="rail-toggle-btn" aria-label="Toggle Chambers Rail">
+                <span id="header-rail-icon">◀</span>
+                <span id="header-rail-label">Hide Rail</span>
+            </button>
+            <a href="index.html" class="kek-brand-title">KINGDOM <span>EKKLESIAS</span> KOINONIA</a>
         </div>
+
+        <nav class="kek-top-links" aria-label="Primary Site Navigation">
+            <a href="index.html" class="top-nav-link active">Home</a>
+            <a href="watch-hub.html" class="top-nav-link">24/7 Watch Hub</a>
+            <a href="portal.html" class="top-nav-link">Member Portal</a>
+            <a href="intake.html" class="top-nav-link">Aaron &amp; Hur</a>
+            <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold" style="padding: 7px 13px; font-size: 0.78rem;">
+                ⚖️ Book Session
+            </button>
+            <button type="button" onclick="triggerKEKInstall()" class="btn-outline-gold" style="padding: 6px 11px; font-size: 0.76rem;">
+                📲 Install App
+            </button>
+        </nav>
     </header>
 
-    <!-- FLOATING UNHIDE RAIL BUTTON -->
-    <button type="button" class="floating-unhide-btn" id="floating-unhide-rail" aria-label="Unhide Navigation Rail">
-        <span>▶</span>
-        <span>Unhide Rail</span>
+    <!-- HERO BANNER & LIVE JERUSALEM/NAIROBI WATCH CLOCK -->
+    <section class="hero-banner">
+        <div class="hero-inner">
+            <div class="hero-kicker">Apostolic Governance &bull; Courts of Heaven &bull; Goshen Cities</div>
+            <h1>Legislating Heaven’s Order &amp; Building Covenant Sanctuaries</h1>
+            <p>
+                Equipping the Ekklesia to shift from defensive spiritual warfare into judicial legislation in the Courts of Heaven while establishing resilient, multi-generational Goshen ecosystems.
+            </p>
+            <div class="hero-cta-row">
+                <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-gold">
+                    ⚖️ Schedule Courts of Heaven Session
+                </button>
+                <a href="watch-hub.html" class="btn-outline-gold">
+                    🕯️ Enter 24/7 Watch &amp; Hebrew Hub &rarr;
+                </a>
+                <a href="portal.html" class="btn-outline-gold">
+                    🎓 Member &amp; Classes Portal &rarr;
+                </a>
+            </div>
+            <div class="live-watch-ribbon" aria-live="polite">
+                <div id="live-watch-readout">Synchronizing Jerusalem &amp; Nairobi Altar Clocks...</div>
+                <div id="live-hebrew-readout"><strong>Hebrew Cycle:</strong> Year 5787</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING BUTTON TO RESTORE RAIL WHEN HIDDEN ON DESKTOP -->
+    <button type="button" id="floating-unhide-rail" class="floating-unhide-rail">
+        ▶ Show Chambers Rail
     </button>
 
-    <!-- MAIN LEFT-COLUMN WORKSPACE SHELL -->
-    <div class="app-shell">
-
-        <!-- LEFT COLUMN CHAMBER NAVIGATOR -->
-        <aside class="left-rail" id="left-chamber-rail" aria-label="Chamber Navigation Column">
-            <div class="rail-top-bar">
-                <div class="rail-brand-card">
-                    <img src="kek-emblem.png" alt="KEK Crest">
-                    <div>
-                        <div class="rail-brand-title">KEK Governance Rail</div>
-                        <div class="rail-brand-sub">Click chamber to open</div>
-                    </div>
-                </div>
-                <button type="button" class="rail-hide-btn" id="rail-inner-hide-btn" title="Hide Navigation Rail">
-                    ✕ Hide
-                </button>
+    <!-- MAIN WORKSPACE: LEFT RAIL + 10 CHAMBERS STAGE -->
+    <div class="workspace-shell">
+        <aside id="left-chamber-rail" class="left-chamber-rail" aria-label="KEK Chambers Navigation">
+            <div class="rail-header-row">
+                <span>10 Ministry Chambers</span>
+                <button type="button" id="rail-inner-hide-btn" class="rail-hide-inner">Hide &times;</button>
             </div>
-
-            <div class="rail-group-label">Core Foundations</div>
-            <div class="rail-nav-list">
-                <button type="button" class="rail-nav-btn active" data-chamber="about">
-                    <span>🏛️ Who We Are &amp; Koinonia</span>
-                    <span class="rail-badge">01</span>
+            <nav class="rail-nav-list">
+                <button type="button" class="rail-chamber-btn active" data-chamber="about">
+                    <span class="rail-num">01</span> <span>🏛️ Identity &amp; Apostolic Mandate</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="mandates">
-                    <span>⚖️ Governance Mandates</span>
-                    <span class="rail-badge">3</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="mandates">
+                    <span class="rail-num">02</span> <span>📜 Four Core Mandates</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="goshen-pillars">
-                    <span>🌾 Goshen 8 Pillars</span>
-                    <span class="rail-badge">8</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="goshen-pillars">
+                    <span class="rail-num">03</span> <span>🌾 8 Pillars of Goshen</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="services">
-                    <span>🛡️ Functional Dockets</span>
-                    <span class="rail-badge">6</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="services">
+                    <span class="rail-num">04</span> <span>⚙️ Six Functional Pillars</span>
                 </button>
-            </div>
-
-            <div class="rail-group-label">Courts, Library &amp; Action Pages</div>
-            <div class="rail-nav-list">
-                <button type="button" class="rail-nav-btn" data-chamber="courtroom-101">
-                    <span>📜 Courts of Heaven 101</span>
-                    <span class="rail-badge">Book</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="courtroom-101">
+                    <span class="rail-num">05</span> <span>⚖️ Courts of Heaven &amp; Booking</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="resources">
-                    <span>📚 Documents &amp; Decrees</span>
-                    <span class="rail-badge">10</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="resources">
+                    <span class="rail-num">06</span> <span>📄 Documents &amp; Newsletters</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="logs">
-                    <span>🗂️ Work Log &amp; Milestones</span>
-                    <span class="rail-badge">Log</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="logs">
+                    <span class="rail-num">07</span> <span>🧭 Ministry Work Log</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="videos">
-                    <span>🎥 Teachings &amp; Video</span>
-                    <span class="rail-badge">Live</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="videos">
+                    <span class="rail-num">08</span> <span>▶️ Teachings &amp; Broadcasts</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="forms">
-                    <span>📝 Engage &amp; Intake Forms</span>
-                    <span class="rail-badge">Join</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="forms">
+                    <span class="rail-num">09</span> <span>📋 Engage &amp; Intake Forms</span>
                 </button>
-                <button type="button" class="rail-nav-btn" data-chamber="gallery">
-                    <span>🖼️ Photo &amp; Media Gallery</span>
-                    <span class="rail-badge">Pics</span>
+                <button type="button" class="rail-chamber-btn" data-chamber="gallery">
+                    <span class="rail-num">10</span> <span>🖼️ Photo &amp; Media Gallery</span>
                 </button>
-            </div>
-
-            <div class="rail-mode-box">
-                <div class="rail-mode-title">Reading Layout Mode</div>
-                <div class="mode-switch-row">
-                    <button type="button" class="mode-btn active" id="mode-focused-btn">Focused View</button>
-                    <button type="button" class="mode-btn" id="mode-fullscroll-btn">Full Scroll</button>
-                </div>
-            </div>
-
-            <div class="rail-quick-links">
-                <a href="watch-hub.html" class="rail-ext-link">
-                    <span>⏱️ 24/7 Watch &amp; Hebrew Cal</span>
-                    <span>&rarr;</span>
-                </a>
-                <a href="portal.html" class="rail-ext-link">
-                    <span>🎓 Member &amp; Classes Portal</span>
-                    <span>&rarr;</span>
-                </a>
-                <a href="intake.html" class="rail-ext-link">
-                    <span>📋 Aaron &amp; Hur Coverage Page</span>
-                    <span>&rarr;</span>
-                </a>
-                <a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer" class="rail-ext-link">
-                    <span>💬 KEK WhatsApp Community</span>
-                    <span>&nearr;</span>
-                </a>
-            </div>
+            </nav>
         </aside>
 
-        <!-- RIGHT WORKSPACE STAGE -->
-        <main class="main-stage" id="main-stage">
-
-            <!-- COMMAND HERO BANNER -->
-            <section class="command-hero">
-                <div class="command-hero-top">
-                    <div>
-                        <span class="hero-status-pill">
-                            <span class="pulse-dot"></span>
-                            Manifesting the Sons of God &bull; Seated in Heavenly Places, Building on Earth
-                        </span>
-                        <h1>Kingdom Ekklesias Koinonia (KEK)</h1>
-                        <p>
-                            An Apostolic-Prophetic Governance Assembly equipping mature sons and territorial Ekklesias to operate in the Kingdom of our Father. Through the Courtrooms, Councils, and Heavenly Realms, we legislate under the Headship of Christ Jesus to bring about the complete transformation of individuals, territories, and nations into His true image and likeness.
-                        </p>
-                        <div class="hero-actions">
-                            <a href="portal.html" class="btn-gold">Member &amp; Academy Portal &rarr;</a>
-                            <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="btn-outline-gold">Book Judicial Session</button>
-                            <button type="button" data-goto-chamber="forms" class="btn-outline-gold">Intake &amp; Enrollment Forms</button>
-                            <a href="watch-hub.html" class="btn-outline-gold">24/7 Watch &amp; Live &rarr;</a>
-                        </div>
-                    </div>
-
-                    <div class="hero-spotlight-card">
-                        <img src="kek-emblem.png" alt="Kingdom Ekklesias Koinonia Crest">
-                        <div class="spotlight-quote">Apostolic Governance &amp; Koinonia</div>
-                        <div class="spotlight-meta">
-                            Led by Apostle Elizaphan Kamau Mwangi &bull; Nairobi &amp; Global Ekklesia Circuit
-                        </div>
-                    </div>
-                </div>
-
-                <!-- LIVE WATCH & HEBREW DATE STATUS BAR -->
-                <div class="watch-live-strip" aria-live="polite">
-                    <div class="watch-live-meta">
-                        <span class="watch-live-badge">● 24/7 WATCH ACTIVE</span>
-                        <span class="watch-live-clocks" id="live-watch-readout">
-                            <strong>Jerusalem:</strong> --:--:-- &bull; <strong>Nairobi (EAT):</strong> --:--:-- &bull; <strong>Your Local:</strong> --:--:-- &bull; <strong>Watch:</strong> Loading...
-                        </span>
-                        <span class="watch-live-clocks" id="live-hebrew-readout">
-                            <strong>Hebrew Year:</strong> 5787
-                        </span>
-                    </div>
-                    <a href="watch-hub.html" class="btn-outline-gold" style="padding: 6px 12px; font-size: 0.76rem;">
-                        Open Full Watch &amp; Hebrew Hub &rarr;
-                    </a>
-                </div>
-
-                <div class="hero-metrics">
-                    <button type="button" class="metric-tile" data-goto-chamber="mandates">
-                        <strong>3 Mandates</strong>
-                        <span>Courtrooms &amp; Councils</span>
-                    </button>
-                    <button type="button" class="metric-tile" data-goto-chamber="goshen-pillars">
-                        <strong>8 Pillars</strong>
-                        <span>Goshen Cities Ecosystem</span>
-                    </button>
-                    <button type="button" class="metric-tile" data-goto-chamber="services">
-                        <strong>6 Dockets</strong>
-                        <span>Apostolic Operations</span>
-                    </button>
-                    <button type="button" class="metric-tile" onclick="window.location.href='watch-hub.html'">
-                        <strong>24/7 Watches &rarr;</strong>
-                        <span>Territorial Legislation</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- CHAMBER STEPPER BAR -->
+        <main class="chamber-stage">
+            <!-- STAGE STEPPER & READING LAYOUT MODE TOGGLE -->
             <div class="stage-stepper">
-                <div class="stepper-current">
-                    <span class="stepper-tag" id="stepper-tag">Chamber 1 of 10</span>
-                    <span class="stepper-title" id="stepper-title">Who We Are &amp; Koinonia</span>
+                <div class="stepper-info">
+                    <span id="stepper-tag" class="stepper-tag">Chamber 1 of 10</span>
+                    <span id="stepper-title" class="stepper-title">Identity &amp; Apostolic Mandate</span>
                 </div>
-                <div class="stepper-nav-btns">
-                    <button type="button" class="step-btn" id="prev-chamber-btn">&larr; Previous</button>
-                    <button type="button" class="step-btn" id="next-chamber-btn">Next &rarr;</button>
+
+                <div class="stepper-controls">
+                    <div class="layout-mode-group" role="group" aria-label="Reading Layout Mode">
+                        <button type="button" id="mode-focused-btn" class="mode-btn active">Focused Chamber</button>
+                        <button type="button" id="mode-fullscroll-btn" class="mode-btn">Full Scroll View</button>
+                    </div>
+                    <button type="button" id="prev-chamber-btn" class="step-nav-btn" disabled>&larr; Prev</button>
+                    <button type="button" id="next-chamber-btn" class="step-nav-btn">Next &rarr;</button>
                 </div>
             </div>
 
-            <!-- CHAMBER 1: WHO WE ARE -->
-            <section id="about" class="chamber-panel active-chamber" data-chamber-label="Who We Are &amp; Koinonia">
-                <h2 class="section-title">Who We Are</h2>
-                <p class="about-text" style="margin-bottom: 16px;">
-                    At Kingdom Ekklesias Koinonia (KEK), we believe effective spiritual warfare and territorial transformation are not matters of emotional striving—they are <strong>operations of legal alignment and judicial decree in the Heavenly Realms</strong>.
-                </p>
-                <p class="about-text">
-                    We function as a modern legislative assembly (<em>Ekklesia</em>), moving beyond traditional religious structures into executive Kingdom governance. We bridge judicial intercession in the Courtrooms of Heaven with real-world, physical infrastructure through our <strong>Goshen Cities Ecosystem Initiatives</strong>.
+            <!-- CHAMBER 1: IDENTITY & APOSTOLIC MANDATE -->
+            <section id="about" class="chamber-panel active-chamber" data-chamber-label="Identity & Apostolic Mandate">
+                <h2 class="section-title">Identity &amp; Apostolic Mandate</h2>
+                <p class="section-subtitle">
+                    Kingdom Ekklesias Koinonia (KEK) is a global apostolic and prophetic governance ministry headquartered in Nairobi, Kenya, dedicated to maturing sons of God into legislative authority.
                 </p>
 
-                <div class="koinonia-callout">
-                    <h3>The Transition from Fellowship to Koinonia</h3>
-                    <p>
-                        KEK represents an elevation from voluntary social gathering to <strong>covenantal identification</strong>. <em>Koinonia</em> signifies deep, mutual participation in the Father’s work—where every member is a fully invested stakeholder with a shared spiritual destiny, material accountability, and a mandate to rule and reign.
-                    </p>
+                <div class="identity-grid">
+                    <div class="info-card">
+                        <h3>🏛️ Ekklesia Governance</h3>
+                        <p>Restoring the New Testament Ekklesia as Christ’s legislative council on Earth—enforcing heavenly verdicts over families, enterprises, and territorial gates.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>⚖️ Judicial Alignment</h3>
+                        <p>Moving believers out of exhausting cyclical battles into the Courts of Heaven where bloodline iniquities, unrighteous covenants, and delays are legally annulled.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🌾 Goshen Preservation</h3>
+                        <p>Building covenantal economic, agricultural, and household ecosystems designed to thrive in divine immunity during global shaking (Genesis 47:27).</p>
+                    </div>
+                </div>
+
+                <div class="scripture-callout">
+                    <strong>Foundational Scroll:</strong> "And on this rock I will build My Ekklesia, and the gates of Hades shall not prevail against it. And I will give you the keys of the kingdom of heaven, and whatever you bind on earth will be bound in heaven..." — <strong>Matthew 16:18–19</strong>
                 </div>
             </section>
 
-            <!-- CHAMBER 2: CORE GOVERNANCE MANDATES -->
-            <section id="mandates" class="chamber-panel" data-chamber-label="Our Core Governance Mandates">
-                <h2 class="section-title">Our Core Governance Mandates</h2>
-                <p class="section-subtitle">Executive legislative operations uniting Heavenly Courtroom authority with territorial manifestation.</p>
+            <!-- CHAMBER 2: FOUR CORE MANDATES -->
+            <section id="mandates" class="chamber-panel" data-chamber-label="Four Core Mandates">
+                <h2 class="section-title">Four Core Mandates</h2>
+                <p class="section-subtitle">The four apostolic pillars governing every teaching, watch, and territorial assignment at KEK.</p>
 
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div>
-                            <div class="service-number">MANDATE 01</div>
-                            <h3>Judicial Intercession in the Courtrooms of Heaven</h3>
-                            <p>We stand before the Ancient of Days, alongside Yeshua our Advocate and the Holy Spirit our Divine Counsel, to audit spiritual landscapes, revoke illegal demonic liens, expunge bloodline ledgers, and enforce Heaven’s verdicts over personal and territorial destinies.</p>
-                        </div>
-                        <button type="button" data-open-booking="Personal Battles & Destiny Constraints" class="card-btn">
-                            <span>Enter Courtroom Protocols &amp; Booking</span>
-                            <span>&rarr;</span>
-                        </button>
+                <div class="mandates-grid">
+                    <div class="info-card">
+                        <h3>01. Apostolic &amp; Prophetic Equipping</h3>
+                        <p>Training believers in spiritual mechanics, bloodline redemption, and Kingdom citizenship so every household becomes an embassy of Zion.</p>
                     </div>
-
-                    <div class="service-card">
-                        <div>
-                            <div class="service-number">MANDATE 02</div>
-                            <h3>Legislative Councils &amp; Melchizedek Order</h3>
-                            <p>Operating under the High Priesthood of Melchizedek, we step into the Councils of Heaven to receive divine blueprints, steward Kingdom wealth, and exercise the Keys of the Kingdom—binding systemic corruption and loosing righteousness across the Seven Mountains of Influence.</p>
-                        </div>
-                        <button type="button" data-goto-chamber="resources" class="card-btn">
-                            <span>Access Governance Blueprints (10 PDFs)</span>
-                            <span>&rarr;</span>
-                        </button>
+                    <div class="info-card">
+                        <h3>02. Courts of Heaven Legislation</h3>
+                        <p>Conducting structured judicial dockets to silence accusations of the adversary and unseal pre-written destiny scrolls.</p>
                     </div>
-
-                    <div class="service-card">
-                        <div>
-                            <div class="service-number">MANDATE 03</div>
-                            <h3>The Goshen Cities Ecosystem Blueprint</h3>
-                            <p>To manifest Heaven's decrees on Earth, we establish autonomous, sustainable "Cities of Hope and Immunity"—territories of distinction shielded from the economic and systemic collapses of the world system.</p>
-                        </div>
-                        <button type="button" data-goto-chamber="goshen-pillars" class="card-btn">
-                            <span>Explore the 8 Pillars</span>
-                            <span>&rarr;</span>
-                        </button>
+                    <div class="info-card">
+                        <h3>03. 24/7 Tabernacle Watchmen</h3>
+                        <p>Maintaining unbroken 3-hour biblical watches aligned with Jerusalem Standard Time to steward territorial gates and national alignments.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>04. Goshen Ecosystem Architecture</h3>
+                        <p>Designing debt-free family trusts, regenerative food systems, and sovereign communities insulated from systemic volatility.</p>
                     </div>
                 </div>
             </section>
@@ -2850,7 +2264,6 @@
     <!-- SINGLE UNIFIED CONTROLLER FOR CHAMBERS, RAIL, SUB-TABS, 48-HR MON-FRI BOOKING ENGINE, ADMIN DESK & WATCH CLOCK -->
     <script>
     (function () {
-        // Deployed Google Apps Script Web App URL (Note: use your /exec production deployment URL for public visitors)
         const KEK_BOOKING_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxktandxGxdW357N6cs83AmQ8kI0W7GVY-7Cba_VVW9ZivNZP8DUS1QGLrS_XYdP_M2jg/exec";
         const ADMIN_EMAIL = "kingdom.ekklesias.inv@gmail.com";
         const MIN_ADVANCE_HOURS = 48;
@@ -3141,7 +2554,7 @@
                 return new Date().toISOString().slice(0, 10);
             }
             const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-            const day = d.getUTCDay(); // 0 = Sun, 6 = Sat
+            const day = d.getUTCDay();
             if (day === 6) d.setUTCDate(d.getUTCDate() + 2);
             else if (day === 0) d.setUTCDate(d.getUTCDate() + 1);
             return d.toISOString().slice(0, 10);
@@ -3204,7 +2617,6 @@
             return true;
         }
 
-        // LIVE SLOT AVAILABILITY LOCKING (LOCKS BOOKED SLOTS & <48-HR SLOTS)
         function applyBookedSlotStates(bookedIdsArray) {
             bookedSlotsForSelectedDate = new Set(bookedIdsArray || []);
             const dateVal = document.getElementById("bk-date")?.value || getEarliestAllowedWeekdayIso();
@@ -3533,7 +2945,6 @@
             } catch (_) {}
             syncRailVisibilityUI();
 
-            // Initialize booking date to earliest valid Mon–Fri weekday >= 48 hours ahead
             const bkDate = document.getElementById("bk-date");
             if (bkDate) {
                 const earliestValidWeekday = getEarliestAllowedWeekdayIso();
@@ -3548,7 +2959,7 @@
                 fetchBookedSlotsForDate(bkDate.value);
             }
 
-            // Handle Session Booking Form Submit (Mon–Fri + 48-Hr Notice + Anti-Double-Booking)
+            // Handle Session Booking Form Submit
             const bookingForm = document.getElementById("kek-session-booking-form");
             bookingForm?.addEventListener("submit", async (e) => {
                 e.preventDefault();
@@ -3628,7 +3039,6 @@
                     } catch (_) {}
                 }
 
-                // Fallback automatic email dispatch if Apps Script URL is unreachable
                 if (!backendSynced) {
                     try {
                         await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
@@ -3651,7 +3061,6 @@
                     } catch (_) {}
                 }
 
-                // Save to local mirror for Admin Desk visibility & lock slot immediately
                 const mirror = getLocalBookingsMirror();
                 mirror.unshift({
                     bookingId: docketRef,
@@ -3805,7 +3214,7 @@
                 fbBtn.textContent = "📨 Submit Session Feedback to Admin";
             });
 
-            // ADMIN DESK: LOAD, EDIT/RESCHEDULE, CANCEL & DELETE APPOINTMENTS
+            // ADMIN DESK
             let cachedAdminPasscode = "";
 
             async function loadAdminBookings() {
@@ -3955,7 +3364,6 @@
                     } catch (_) {}
                 }
 
-                // Update local mirror & slot locks immediately
                 let mirror = getLocalBookingsMirror();
                 if (saveBtn) {
                     removeLocalBookedSlot(origDate, origSlot);
@@ -4101,43 +3509,33 @@
             }
         }, { passive: true });
 
-        // Biblical Watch numbering anchored to Jerusalem Standard Time (18:00–06:00 Night Watches, 06:00–18:00 Day Watches)
-        function getJerusalemWatchLabel(jerHour24) {
-            if (jerHour24 >= 18 && jerHour24 < 21) return "1st Night Watch (18:00 – 21:00 IST • Evening Gate)";
-            if (jerHour24 >= 21 && jerHour24 < 24) return "2nd Night Watch (21:00 – 00:00 IST • Midnight Gate)";
-            if (jerHour24 >= 0 && jerHour24 < 3) return "3rd Night Watch (00:00 – 03:00 IST • Cockcrow Gate)";
-            if (jerHour24 >= 3 && jerHour24 < 6) return "4th Night Watch (03:00 – 06:00 IST • Morning Gate)";
-            if (jerHour24 >= 6 && jerHour24 < 9) return "1st Day Watch (06:00 – 09:00 IST • 3rd Hour Gate)";
-            if (jerHour24 >= 9 && jerHour24 < 12) return "2nd Day Watch (09:00 – 12:00 IST • 6th Hour Gate)";
-            if (jerHour24 >= 12 && jerHour24 < 15) return "3rd Day Watch (12:00 – 15:00 IST • 9th Hour Gate)";
-            return "4th Day Watch (15:00 – 18:00 IST • 12th Hour Gate)";
-        }
-
         function updateLiveWatchAndHebrewDate() {
             const now = new Date();
-            const jerStr = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Asia/Jerusalem",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }).format(now);
-            const eatStr = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Africa/Nairobi",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            }).format(now);
-            const localStr = now.toTimeString().slice(0, 8);
-            const localZone = getUserLocalZone();
-
-            const jerHour = parseInt(jerStr.split(":")[0], 10) || 0;
-            const watchLabel = getJerusalemWatchLabel(jerHour);
-
             const watchReadout = document.getElementById("live-watch-readout");
             if (watchReadout) {
-                watchReadout.innerHTML = `<strong>Jerusalem:</strong> ${jerStr} &bull; <strong>Nairobi (EAT):</strong> ${eatStr} &bull; <strong>Your Local (${localZone}):</strong> ${localStr} &bull; <strong>Active Watch:</strong> ${watchLabel}`;
+                if (window.KEKTimezones && typeof window.KEKTimezones.getActiveWatchInfo === "function") {
+                    const info = window.KEKTimezones.getActiveWatchInfo(now);
+                    const tz = info.timezones;
+                    watchReadout.innerHTML = `<strong>Jerusalem:</strong> ${tz.jerusalem.time} &bull; <strong>Nairobi (EAT):</strong> ${tz.nairobi.time} &bull; <strong>Your Local (${tz.local.shortTz}):</strong> ${tz.local.time} &bull; <strong>Active Watch:</strong> ${info.watchName}`;
+                } else {
+                    const jerStr = new Intl.DateTimeFormat("en-GB", {
+                        timeZone: "Asia/Jerusalem",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: false
+                    }).format(now);
+                    const eatStr = new Intl.DateTimeFormat("en-GB", {
+                        timeZone: "Africa/Nairobi",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: false
+                    }).format(now);
+                    const localStr = now.toTimeString().slice(0, 8);
+                    const localZone = getUserLocalZone();
+                    watchReadout.innerHTML = `<strong>Jerusalem:</strong> ${jerStr} &bull; <strong>Nairobi (EAT):</strong> ${eatStr} &bull; <strong>Your Local (${localZone}):</strong> ${localStr}`;
+                }
             }
 
             const hebrewReadout = document.getElementById("live-hebrew-readout");
@@ -4158,6 +3556,7 @@
 
         updateLiveWatchAndHebrewDate();
         setInterval(updateLiveWatchAndHebrewDate, 1000);
+        window.addEventListener("kek:watch-tick", updateLiveWatchAndHebrewDate);
     })();
     </script>
 
@@ -4289,5 +3688,7 @@
       });
     </script>
 
+    <!-- Synchronized 24/7 Altar Radio Footer & Timezone Engine -->
+    <script src="kek-nav.js"></script>
 </body>
 </html>
