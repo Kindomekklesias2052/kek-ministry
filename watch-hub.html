@@ -1332,7 +1332,7 @@
                         <div class="radio-box" id="radio-box">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <strong style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 0.94rem;">KEK 24/7 Hybrid Altar</strong>
-                                <span class="altar-mode-pill" id="altar-mode-pill">24/7 Automated Playlist</span>
+                                <span class="altar-mode-pill" id="altar-mode-pill">24/7 Synchronized Altar</span>
                             </div>
 
                             <div class="now-playing-bar">
@@ -1343,7 +1343,7 @@
                                 <button type="button" id="listener-toggle-btn" class="btn-gold" style="padding: 9px 16px;">
                                     ▶ Listen to Altar
                                 </button>
-                                <button type="button" id="next-track-btn" class="btn-navy" style="padding: 8px 12px; border-color: rgba(255,255,255,0.25);">
+                                <button type="button" id="next-track-btn" class="btn-navy" style="display: none; padding: 8px 12px; border-color: rgba(255,255,255,0.25);">
                                     ⏭ Next Track
                                 </button>
                                 <button type="button" id="copy-radio-link-btn" class="btn-navy" style="padding: 8px 12px; border-color: rgba(255,255,255,0.25);">
@@ -1358,7 +1358,7 @@
                             </div>
 
                             <div class="playlist-drawer" id="playlist-drawer">
-                                <div style="color: #94a3b8; font-size: 0.74rem;">24/7 Altar Queue: Loading tracks...</div>
+                                <div style="color: #cbd5e1; font-size: 0.76rem;">📡 <strong>Unified Global Altar Broadcast:</strong> All logged-in watchmen hear the same synchronized 24/7 stream.</div>
                             </div>
 
                             <audio id="altar-playlist-audio" preload="none"></audio>
@@ -2404,7 +2404,7 @@
         });
     </script>
 
-<!-- =========================================================================
+    <!-- =========================================================================
          PART 2: SYNCHRONIZED GLOBAL 24/7 RADIO ENGINE & ADMIN-ONLY PLAYLIST
     ========================================================================== -->
     <script type="module">
@@ -2425,7 +2425,6 @@
         const ALTAR_ROOM_ID = "KEKAltarWatch2026";
         const HEARTBEAT_TTL_MS = 90000;
         const ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
-        // Shared global anchor so every listener worldwide hears the exact same track & second
         const GLOBAL_RADIO_EPOCH_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
 
         const DEFAULT_FALLBACK_TRACKS = [
@@ -2463,7 +2462,6 @@
             return ADMIN_EMAILS.includes(email) || role === "admin" || role === "executive" || profile?.is_admin === true;
         }
 
-        // Calculates the exact synchronized track & seek position so all logged-in members hear the exact same stream
         function getSynchronizedStreamPosition() {
             const list = ALTAR_PLAYLIST.length > 0 ? ALTAR_PLAYLIST : DEFAULT_FALLBACK_TRACKS;
             const durations = list.map(t => Math.max(60, Number(t.durationSec) || 2700));
@@ -2567,7 +2565,6 @@
         });
 
         function renderPlaylistDrawer() {
-            // Restrict playlist visibility & skip controls to Admin users only
             if (!isAdmin) {
                 nextTrackBtn.style.display = "none";
                 playlistDrawer.innerHTML = `
@@ -2726,7 +2723,7 @@
                 stopAmbientSoakingPad();
                 listenerLiveBox.style.display = "none";
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
-                nowPlayingText.textContent = "You are broadcasting LIVE to the Altar";
+                nowPlayingText.textContent = "You are broadcasting LIVE to the Altar — speak clearly into your microphone below";
                 return;
             }
 
@@ -2734,7 +2731,7 @@
                 playlistAudio.pause();
                 stopAmbientSoakingPad();
                 const roomName = remoteLiveState.room_id || ALTAR_ROOM_ID;
-                const receiverUrl = `https://vdo.ninja/?scene=1&room=${encodeURIComponent(roomName)}&cleanoutput&noheader&autostart`;
+                const receiverUrl = `https://vdo.ninja/?room=${encodeURIComponent(roomName)}&view&cleanoutput&noheader&autostart`;
                 if (listenerLiveIframe.src !== receiverUrl) {
                     listenerLiveIframe.src = receiverUrl;
                 }
@@ -2777,7 +2774,7 @@
             endLiveBtn.style.display = "inline-flex";
 
             const label = `${currentProfile.full_name} (${currentProfile.kek_id})`;
-            micIframe.src = `https://vdo.ninja/?room=${encodeURIComponent(ALTAR_ROOM_ID)}&miconly&autostart&easyexit&label=${encodeURIComponent(label)}`;
+            micIframe.src = `https://vdo.ninja/?room=${encodeURIComponent(ALTAR_ROOM_ID)}&novideo&audiobitrate=64&autostart&easyexit&label=${encodeURIComponent(label)}`;
             micFrameBox.style.display = "block";
 
             if (!joiningExisting) {
@@ -2849,6 +2846,7 @@
             } catch (_) {}
 
             ALTAR_PLAYLIST = loaded.length > 0 ? loaded : [...DEFAULT_FALLBACK_TRACKS];
+            window.KEK_SHARED_PLAYLIST = ALTAR_PLAYLIST;
             activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
             renderPlaylistDrawer();
         }
@@ -2963,6 +2961,7 @@
             });
             onSnapshot(doc(db, "altar_live", "playlist_sync"), (snap) => {
                 remotePlaylistSync = snap.exists() ? snap.data() : null;
+                window.KEK_REMOTE_PLAYLIST_SYNC = remotePlaylistSync;
                 if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
                     playSynchronizedAltarStream();
                 } else {
