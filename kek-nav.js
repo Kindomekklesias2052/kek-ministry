@@ -543,64 +543,59 @@
   }
 
   // =========================================================================
-  // PART B: 24/7 WATCH RADIO FOOTER & 3-TIMEZONE ENGINE (JERUSALEM PRIMARY)
+  // PART B: SYNCHRONIZED 24/7 ARCHIVE RADIO FOOTER & ACTIVE WATCH BADGE
   // =========================================================================
   if (window.__KEK_RADIO_INITIALIZED__) return;
   window.__KEK_RADIO_INITIALIZED__ = true;
 
-  // Standardized 8 Biblical Watches anchored to Jerusalem Time (Asia/Jerusalem),
-  // beginning at Sunset (18:00) per Genesis 1:5.
-  const GOOGLE_CLOUD_WATCH_STREAMS = {
-    1: {
-      title: "1st Watch: Evening Gate & Sacrifice (18:00–21:00 Jerusalem)",
-      shortLabel: "1st Watch • Evening Gate (18:00–21:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-07-evening-sacrifice.mp3"
-    },
-    2: {
-      title: "2nd Watch: Night Shield & Perimeter (21:00–00:00 Jerusalem)",
-      shortLabel: "2nd Watch • Night Shield (21:00–00:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-08-night-threshold.mp3"
-    },
-    3: {
-      title: "3rd Watch: Midnight Courtroom (00:00–03:00 Jerusalem)",
-      shortLabel: "3rd Watch • Midnight Courtroom (00:00–03:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-01-midnight-courts.mp3"
-    },
-    4: {
-      title: "4th Watch: Breaking of Day (03:00–06:00 Jerusalem)",
-      shortLabel: "4th Watch • Breaking of Day (03:00–06:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-02-dawn-legislation.mp3"
-    },
-    5: {
-      title: "5th Watch: Dawn Commissioning (06:00–09:00 Jerusalem)",
-      shortLabel: "5th Watch • Dawn Commissioning (06:00–09:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-03-morning-scroll.mp3"
-    },
-    6: {
-      title: "6th Watch: Melchizedek Council (09:00–12:00 Jerusalem)",
-      shortLabel: "6th Watch • Melchizedek Council (09:00–12:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-04-goshen-mandate.mp3"
-    },
-    7: {
-      title: "7th Watch: Noonday Gate (12:00–15:00 Jerusalem)",
-      shortLabel: "7th Watch • Noonday Gate (12:00–15:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-05-melchizedek-order.mp3"
-    },
-    8: {
-      title: "8th Watch: 9th Hour Prayer Gate (15:00–18:00 Jerusalem)",
-      shortLabel: "8th Watch • 9th Hour Gate (15:00–18:00 Jerusalem)",
-      url: "https://storage.googleapis.com/kek-ministry-altar-audio/watch-06-hour-of-prayer.mp3"
-    }
-  };
+  const GLOBAL_RADIO_EPOCH_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
+
+  const DEFAULT_ALTAR_PLAYLIST = [
+    { title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
+    { title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
+    { title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
+    { title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
+    { title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
+    { title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
+    { title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
+    { title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
+    { title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
+  ];
 
   const RADIO_STORAGE = {
     muted: "kek_radio_muted",
-    volume: "kek_radio_volume",
-    selectedWatch: "kek_radio_selected_watch"
+    volume: "kek_radio_volume"
   };
 
   function enforceHttps(url) {
     return url ? url.trim().replace(/^http:\/\//i, "https://") : "";
+  }
+
+  function getSynchronizedPlaylistTrack() {
+    const list = (window.KEK_SHARED_PLAYLIST && window.KEK_SHARED_PLAYLIST.length > 0)
+      ? window.KEK_SHARED_PLAYLIST
+      : DEFAULT_ALTAR_PLAYLIST;
+    const durations = list.map((t) => Math.max(60, Number(t.durationSec) || 2700));
+    const totalCycleSec = durations.reduce((sum, d) => sum + d, 0);
+
+    const syncState = window.KEK_REMOTE_PLAYLIST_SYNC;
+    if (syncState && typeof syncState.forced_track_index === "number" && syncState.started_at_ms) {
+      let rem = Math.max(0, Math.floor((Date.now() - syncState.started_at_ms) / 1000)) % totalCycleSec;
+      let idx = syncState.forced_track_index % list.length;
+      while (rem >= durations[idx]) {
+        rem -= durations[idx];
+        idx = (idx + 1) % list.length;
+      }
+      return { trackIndex: idx, track: list[idx], offsetSec: rem };
+    }
+
+    let rem = Math.max(0, Math.floor((Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000)) % totalCycleSec;
+    let idx = 0;
+    while (rem >= durations[idx]) {
+      rem -= durations[idx];
+      idx = (idx + 1) % list.length;
+    }
+    return { trackIndex: idx, track: list[idx], offsetSec: rem };
   }
 
   function formatUtcOffset(offsetMinutesEast) {
@@ -704,15 +699,17 @@
     const isPeakCorporateWatch = watchIndex === 3 || watchIndex === 8;
 
     const watchNames = {
-      1: "1st Watch (18:00–21:00 Jerusalem)",
-      2: "2nd Watch (21:00–00:00 Jerusalem)",
-      3: "3rd Watch (00:00–03:00 Jerusalem)",
-      4: "4th Watch (03:00–06:00 Jerusalem)",
-      5: "5th Watch (06:00–09:00 Jerusalem)",
-      6: "6th Watch (09:00–12:00 Jerusalem)",
-      7: "7th Watch (12:00–15:00 Jerusalem)",
-      8: "8th Watch (15:00–18:00 Jerusalem)"
+      1: "1st Watch • Evening Gate (18:00–21:00 Jerusalem)",
+      2: "2nd Watch • Night Shield (21:00–00:00 Jerusalem)",
+      3: "3rd Watch • Midnight Courtroom (00:00–03:00 Jerusalem)",
+      4: "4th Watch • Breaking of Day (03:00–06:00 Jerusalem)",
+      5: "5th Watch • Dawn Commissioning (06:00–09:00 Jerusalem)",
+      6: "6th Watch • Melchizedek Council (09:00–12:00 Jerusalem)",
+      7: "7th Watch • Noonday Gate (12:00–15:00 Jerusalem)",
+      8: "8th Watch • 9th Hour Gate (15:00–18:00 Jerusalem)"
     };
+
+    const synced = getSynchronizedPlaylistTrack();
 
     return {
       watchIndex,
@@ -725,7 +722,7 @@
       localZone: tz.local.badge,
       timezones: tz,
       isPeakCorporateWatch,
-      stream: GOOGLE_CLOUD_WATCH_STREAMS[watchIndex]
+      stream: synced.track
     };
   }
 
@@ -824,15 +821,16 @@
       .kek-radio-meta strong { color: #e3bc4b; }
       .kek-radio-right { display: flex; align-items: center; gap: 10px; }
       .kek-radio-vol { width: 78px; accent-color: #c59b27; cursor: pointer; }
-      .kek-radio-source-select {
-        background: #0c1b33;
-        color: #e2e8f0;
-        border: 1px solid rgba(197, 155, 39, 0.4);
-        border-radius: 6px;
-        padding: 5px 8px;
+      .kek-active-watch-badge {
+        background: rgba(197, 155, 39, 0.14);
+        color: #e3bc4b;
+        border: 1px solid rgba(197, 155, 39, 0.45);
+        border-radius: 999px;
+        padding: 5px 11px;
         font-family: 'Montserrat', sans-serif;
         font-size: 0.71rem;
-        font-weight: 600;
+        font-weight: 700;
+        white-space: nowrap;
       }
       .kek-tz-strip {
         display: grid;
@@ -891,17 +889,7 @@
         </div>
       </div>
       <div class="kek-radio-right">
-        <select class="kek-radio-source-select" id="kek-radio-watch-select" aria-label="Select Watch Audio">
-          <option value="auto">Auto-Sync Jerusalem Watch</option>
-          <option value="1">1st Watch (18:00–21:00 Jerusalem)</option>
-          <option value="2">2nd Watch (21:00–00:00 Jerusalem)</option>
-          <option value="3">3rd Watch (00:00–03:00 Jerusalem)</option>
-          <option value="4">4th Watch (03:00–06:00 Jerusalem)</option>
-          <option value="5">5th Watch (06:00–09:00 Jerusalem)</option>
-          <option value="6">6th Watch (09:00–12:00 Jerusalem)</option>
-          <option value="7">7th Watch (12:00–15:00 Jerusalem)</option>
-          <option value="8">8th Watch (15:00–18:00 Jerusalem)</option>
-        </select>
+        <span class="kek-active-watch-badge" id="kek-active-watch-badge" title="Current Active Biblical Watch (Jerusalem Time)">⏱️ Syncing Watch...</span>
         <a href="index.html?chamber=courtroom-101&amp;book=1" class="kek-radio-btn-secondary" title="Book Judicial Session">📅 Book</a>
         <a href="watch-hub.html" class="kek-radio-btn-secondary" title="Open Live Watch Hub">📺 Watch Hub</a>
         <input type="range" class="kek-radio-vol" id="kek-radio-vol" min="0" max="1" step="0.05" value="0.85" aria-label="Radio Volume">
@@ -912,14 +900,13 @@
 
   const audio = new Audio();
   audio.preload = "none";
-  audio.crossOrigin = "anonymous";
 
   const playBtn = document.getElementById("kek-radio-play-btn");
   const reconnectBtn = document.getElementById("kek-radio-reconnect-btn");
   const muteBtn = document.getElementById("kek-radio-mute-btn");
   const statusPill = document.getElementById("kek-radio-status-pill");
   const trackInfo = document.getElementById("kek-radio-track-info");
-  const watchSelect = document.getElementById("kek-radio-watch-select");
+  const activeWatchBadge = document.getElementById("kek-active-watch-badge");
   const volSlider = document.getElementById("kek-radio-vol");
 
   const savedVol = parseFloat(localStorage.getItem(RADIO_STORAGE.volume));
@@ -928,15 +915,6 @@
 
   audio.muted = localStorage.getItem(RADIO_STORAGE.muted) === "1";
   muteBtn.textContent = audio.muted ? "🔇" : "🔊";
-  watchSelect.value = localStorage.getItem(RADIO_STORAGE.selectedWatch) || "auto";
-
-  function getSelectedStream(info) {
-    const choice = watchSelect.value;
-    if (choice !== "auto" && GOOGLE_CLOUD_WATCH_STREAMS[choice]) {
-      return { watchNumber: parseInt(choice, 10), ...GOOGLE_CLOUD_WATCH_STREAMS[choice] };
-    }
-    return { watchNumber: info.watchIndex, ...info.stream };
-  }
 
   function setStatus(isOffline, label) {
     statusPill.classList.toggle("is-offline", isOffline);
@@ -945,20 +923,25 @@
 
   function updateClockAndWatchDisplay() {
     const info = getActiveWatchInfo();
-    const activeStream = getSelectedStream(info);
+    const synced = getSynchronizedPlaylistTrack();
     const peakTag = info.isPeakCorporateWatch ? " [CORPORATE ALTAR HOUR]" : "";
-
     const tz = info.timezones;
+
+    // Show ONLY the active watch in the nav bar
+    if (activeWatchBadge) {
+      activeWatchBadge.textContent = `⏱️ ${info.watchName}`;
+    }
+
     trackInfo.innerHTML = `
-      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>Local:</strong> ${tz.local.time} (${tz.local.label}, ${tz.local.offset}) &bull; ${activeStream.title}${peakTag}
+      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>24/7 Altar:</strong> ${synced.track.title}${peakTag}
     `;
 
     window.dispatchEvent(
       new CustomEvent("kek:watch-tick", {
         detail: {
           ...info,
-          selectedWatchNumber: activeStream.watchNumber,
-          selectedStreamTitle: activeStream.title,
+          selectedWatchNumber: info.watchIndex,
+          selectedStreamTitle: synced.track.title,
           isPlaying: !audio.paused
         }
       })
@@ -967,23 +950,38 @@
 
   function loadAndPlay() {
     const info = getActiveWatchInfo();
-    const activeStream = getSelectedStream(info);
-    setStatus(false, "● CONNECTING...");
-    audio.src = enforceHttps(activeStream.url);
-    audio.load();
+    const synced = getSynchronizedPlaylistTrack();
+    const safeUrl = enforceHttps(synced.track.url);
 
-    audio
-      .play()
-      .then(() => {
-        playBtn.textContent = "⏸ Pause Radio";
-        setStatus(false, `● ON AIR • WATCH ${activeStream.watchNumber}`);
-        updateClockAndWatchDisplay();
-      })
-      .catch((err) => {
-        if (err && err.name === "AbortError") return;
-        playBtn.textContent = "▶ Listen 24/7";
-        setStatus(true, "● STREAM STANDBY — RECONNECT");
-      });
+    setStatus(false, "● CONNECTING...");
+    if (audio.src !== safeUrl) {
+      audio.src = safeUrl;
+    }
+
+    const seekAndBegin = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 10) {
+        audio.currentTime = synced.offsetSec % Math.floor(audio.duration);
+      }
+      audio
+        .play()
+        .then(() => {
+          playBtn.textContent = "⏸ Pause Radio";
+          setStatus(false, `● ON AIR • WATCH ${info.watchIndex}`);
+          updateClockAndWatchDisplay();
+        })
+        .catch((err) => {
+          if (err && err.name === "AbortError") return;
+          playBtn.textContent = "▶ Listen 24/7";
+          setStatus(true, "● STREAM STANDBY — RECONNECT");
+        });
+    };
+
+    if (audio.readyState >= 1) {
+      seekAndBegin();
+    } else {
+      audio.onloadedmetadata = seekAndBegin;
+      audio.play().catch(() => {});
+    }
   }
 
   function pauseRadio() {
@@ -995,7 +993,7 @@
 
   audio.addEventListener("error", () => {
     playBtn.textContent = "▶ Listen 24/7";
-    setStatus(true, "● AUDIO FILE PENDING — RECONNECT");
+    setStatus(true, "● STREAM BUFFERING — RECONNECT");
   });
 
   audio.addEventListener("ended", loadAndPlay);
@@ -1017,12 +1015,6 @@
       audio.muted = false;
       muteBtn.textContent = "🔊";
     }
-  });
-
-  watchSelect.addEventListener("change", () => {
-    localStorage.setItem(RADIO_STORAGE.selectedWatch, watchSelect.value);
-    if (!audio.paused) loadAndPlay();
-    else updateClockAndWatchDisplay();
   });
 
   function renderThreeTimezoneStrip(containerEl, now = new Date()) {
@@ -1052,7 +1044,6 @@
   }
 
   window.KEKTimezones = {
-    WATCH_STREAMS: GOOGLE_CLOUD_WATCH_STREAMS,
     getJerusalemWatchIndex,
     getThreeTimezones,
     getActiveWatchInfo,
@@ -1060,13 +1051,7 @@
   };
 
   window.KEKRadio = {
-    play: (watchNum) => {
-      if (watchNum) {
-        watchSelect.value = String(watchNum);
-        localStorage.setItem(RADIO_STORAGE.selectedWatch, String(watchNum));
-      }
-      loadAndPlay();
-    },
+    play: () => loadAndPlay(),
     pause: pauseRadio,
     reconnect: loadAndPlay,
     getActiveWatchInfo
