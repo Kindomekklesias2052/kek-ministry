@@ -2405,7 +2405,7 @@
     </script>
 
     <!-- =========================================================================
-         PART 2: SYNCHRONIZED GLOBAL 24/7 RADIO ENGINE & ADMIN-ONLY PLAYLIST
+         PART 2: MILLISECOND-SYNCHRONIZED CONTINUOUS 24/7 RADIO ENGINE
     ========================================================================== -->
     <script type="module">
         import { auth, db, onAuthStateChanged, writeAuditLog } from "./firebase-config.js";
@@ -2445,6 +2445,7 @@
         let listenerTunedIn = false;
         let isHostingLive = false;
         let heartbeatTimer = null;
+        let errorRetryTimer = null;
         let remoteLiveState = { is_live: false };
         let remotePlaylistSync = null;
         let ALTAR_PLAYLIST = [...DEFAULT_FALLBACK_TRACKS];
@@ -2455,6 +2456,11 @@
         let padNodes = null;
         let chordInterval = null;
 
+        // Share constants globally so kek-nav.js uses the exact same epoch and fallback tracks
+        window.KEK_RADIO_EPOCH_MS = GLOBAL_RADIO_EPOCH_MS;
+        window.KEK_FALLBACK_TRACKS = DEFAULT_FALLBACK_TRACKS;
+        window.KEK_SHARED_PLAYLIST = ALTAR_PLAYLIST;
+
         function checkIsAdmin(user, profile) {
             if (!user) return false;
             const email = (user.email || "").toLowerCase();
@@ -2462,15 +2468,16 @@
             return ADMIN_EMAILS.includes(email) || role === "admin" || role === "executive" || profile?.is_admin === true;
         }
 
+        // Floating-point millisecond-accurate position calculator shared with kek-nav.js
         function getSynchronizedStreamPosition() {
             const list = ALTAR_PLAYLIST.length > 0 ? ALTAR_PLAYLIST : DEFAULT_FALLBACK_TRACKS;
             const durations = list.map(t => Math.max(60, Number(t.durationSec) || 2700));
             const totalCycleSec = durations.reduce((sum, d) => sum + d, 0);
 
             if (remotePlaylistSync && typeof remotePlaylistSync.forced_track_index === "number" && remotePlaylistSync.started_at_ms) {
-                const elapsedSinceForceSec = Math.max(0, Math.floor((Date.now() - remotePlaylistSync.started_at_ms) / 1000));
+                const elapsedSinceForceSec = Math.max(0, (Date.now() - remotePlaylistSync.started_at_ms) / 1000);
                 let rem = elapsedSinceForceSec % totalCycleSec;
-                let idx = remotePlaylistSync.forced_track_index % list.length;
+                let idx = ((remotePlaylistSync.forced_track_index % list.length) + list.length) % list.length;
                 while (rem >= durations[idx]) {
                     rem -= durations[idx];
                     idx = (idx + 1) % list.length;
@@ -2478,7 +2485,7 @@
                 return { trackIndex: idx, track: list[idx], offsetSec: rem };
             }
 
-            const elapsedGlobalSec = Math.max(0, Math.floor((Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000));
+            const elapsedGlobalSec = Math.max(0, (Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000);
             let rem = elapsedGlobalSec % totalCycleSec;
             let idx = 0;
             while (rem >= durations[idx]) {
@@ -2487,6 +2494,8 @@
             }
             return { trackIndex: idx, track: list[idx], offsetSec: rem };
         }
+
+        window.KEK_GET_SYNC_POSITION = getSynchronizedStreamPosition;
 
         async function startAmbientSoakingPad() {
             if (padNodes) return;
@@ -2541,7 +2550,9 @@
         }
 
         const playlistAudio = document.getElementById("altar-playlist-audio");
+        playlistAudio.loop = false;
         playlistAudio.volume = masterVolume;
+        window.KEK_ALTAR_AUDIO = playlistAudio;
 
         const heroListenBtn = document.getElementById("hero-listen-btn");
         const listenerBtn = document.getElementById("listener-toggle-btn");
@@ -2555,6 +2566,22 @@
         const listenerLiveBox = document.getElementById("listener-live-frame-box");
         const listenerLiveIframe = document.getElementById("listener-live-iframe");
 
+        function broadcastHubStateToNav(trackTitle = "") {
+            const liveActive = isAltarActivelyLive(remoteLiveState);
+            const currentTrack = trackTitle || (ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar");
+            window.dispatchEvent(new CustomEvent("kek:hub-radio-state", {
+                detail: {
+                    isPlaying: listenerTunedIn,
+                    isLive: liveActive,
+                    liveHost: remoteLiveState?.host_name || "",
+                    watchName: remoteLiveState?.watch_name || "",
+                    trackTitle: currentTrack,
+                    trackIndex: activeSyncedTrackIndex,
+                    volume: masterVolume
+                }
+            }));
+        }
+
         volumeSlider.addEventListener("input", () => {
             masterVolume = Number(volumeSlider.value) / 100;
             volumeLabel.textContent = `${volumeSlider.value}%`;
@@ -2562,6 +2589,7 @@
             if (padNodes && audioCtx) {
                 padNodes.masterGain.gain.setTargetAtTime(Math.max(0.001, masterVolume * 0.35), audioCtx.currentTime, 0.1);
             }
+            broadcastHubStateToNav();
         });
 
         function renderPlaylistDrawer() {
@@ -2615,27 +2643,52 @@
             return true;
         }
 
-        async function playSynchronizedAltarStream() {
-            const syncPos = getSynchronizedStreamPosition();
-            activeSyncedTrackIndex = syncPos.trackIndex;
-            renderPlaylistDrawer();
+        // Indefinite continuous playback: advances cleanly on natural track end or network error
+        async function playSynchronizedAltarStream(advanceToNextFromStart = false) {
+            if (errorRetryTimer) {
+                clearTimeout(errorRetryTimer);
+                errorRetryTimer = null;
+            }
 
+            const list = ALTAR_PLAYLIST.length > 0 ? ALTAR_PLAYLIST : DEFAULT_FALLBACK_TRACKS;
+            let targetTrack;
+            let startOffset = 0;
+
+            if (advanceToNextFromStart) {
+                activeSyncedTrackIndex = (activeSyncedTrackIndex + 1) % list.length;
+                targetTrack = list[activeSyncedTrackIndex];
+                startOffset = 0;
+            } else {
+                const syncPos = getSynchronizedStreamPosition();
+                activeSyncedTrackIndex = syncPos.trackIndex;
+                targetTrack = syncPos.track;
+                startOffset = syncPos.offsetSec;
+            }
+
+            renderPlaylistDrawer();
             stopAmbientSoakingPad();
-            const targetUrl = syncPos.track.url.replace(/^http:\/\//i, "https://");
+
+            const targetUrl = targetTrack.url.replace(/^http:\/\//i, "https://");
             if (playlistAudio.src !== targetUrl) {
                 playlistAudio.src = targetUrl;
             }
             playlistAudio.volume = masterVolume;
 
             const seekAndPlay = () => {
-                if (Number.isFinite(playlistAudio.duration) && playlistAudio.duration > 10) {
-                    playlistAudio.currentTime = syncPos.offsetSec % Math.floor(playlistAudio.duration);
+                if (!advanceToNextFromStart && Number.isFinite(playlistAudio.duration) && playlistAudio.duration > 10) {
+                    const safeMax = Math.max(0, playlistAudio.duration - 2.5);
+                    playlistAudio.currentTime = Math.min(startOffset % playlistAudio.duration, safeMax);
+                } else {
+                    playlistAudio.currentTime = 0;
                 }
+
                 playlistAudio.play().then(() => {
-                    nowPlayingText.textContent = `🔊 LIVE 24/7 ALTAR (Synced): ${syncPos.track.title}`;
+                    nowPlayingText.textContent = `🔊 LIVE 24/7 ALTAR (Synced): ${targetTrack.title}`;
+                    broadcastHubStateToNav(targetTrack.title);
                 }).catch(async () => {
                     await startAmbientSoakingPad();
-                    nowPlayingText.textContent = `🔊 Buffering (${syncPos.track.title}) — Playing Sanctuary Harmonic Fallback`;
+                    nowPlayingText.textContent = `🔊 Buffering (${targetTrack.title}) — Playing Sanctuary Harmonic Fallback`;
+                    broadcastHubStateToNav(targetTrack.title);
                 });
             };
 
@@ -2647,9 +2700,18 @@
             }
         }
 
+        // Continuous indefinite rotation when any track finishes
         playlistAudio.addEventListener("ended", () => {
             if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
-                playSynchronizedAltarStream();
+                playSynchronizedAltarStream(true);
+            }
+        });
+
+        // Self-healing auto-skip if a track URL fails so 24/7 broadcast never stops
+        playlistAudio.addEventListener("error", () => {
+            if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
+                nowPlayingText.textContent = "🔄 Reconnecting stream — advancing to next altar broadcast...";
+                errorRetryTimer = setTimeout(() => playSynchronizedAltarStream(true), 1500);
             }
         });
 
@@ -2708,11 +2770,8 @@
                 nowPlayingText.textContent = liveActive
                     ? `LIVE NOW: ${remoteLiveState.host_name} (${remoteLiveState.watch_name}) — Press Listen to join`
                     : "Standby — Press Listen to tune into the 24/7 Altar";
+                broadcastHubStateToNav();
                 return;
-            }
-
-            if (window.KEKRadio && typeof window.KEKRadio.pause === "function") {
-                window.KEKRadio.pause();
             }
 
             listenerBtn.textContent = "⏸ Pause Listening";
@@ -2724,6 +2783,7 @@
                 listenerLiveBox.style.display = "none";
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
                 nowPlayingText.textContent = "You are broadcasting LIVE to the Altar — speak clearly into your microphone below";
+                broadcastHubStateToNav("LIVE Watchman Broadcast");
                 return;
             }
 
@@ -2737,12 +2797,53 @@
                 }
                 listenerLiveBox.style.display = "block";
                 nowPlayingText.textContent = `🔴 LIVE PRAYER: ${remoteLiveState.host_name} (${remoteLiveState.host_kek_id}) — ${remoteLiveState.watch_name}`;
+                broadcastHubStateToNav(`LIVE: ${remoteLiveState.host_name}`);
             } else {
                 listenerLiveBox.style.display = "none";
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
-                playSynchronizedAltarStream();
+                playSynchronizedAltarStream(false);
             }
         }
+
+        // Global control bridge so kek-nav.js drives this exact player on watch-hub.html
+        window.KEK_HUB_RADIO_CONTROL = {
+            play: () => {
+                if (!listenerTunedIn) {
+                    listenerTunedIn = true;
+                    syncAudioPlaybackState();
+                }
+            },
+            pause: () => {
+                if (listenerTunedIn) {
+                    listenerTunedIn = false;
+                    syncAudioPlaybackState();
+                }
+            },
+            toggle: () => {
+                listenerTunedIn = !listenerTunedIn;
+                syncAudioPlaybackState();
+            },
+            setVolume: (vol) => {
+                const clamped = Math.max(0, Math.min(1, Number(vol)));
+                masterVolume = clamped;
+                volumeSlider.value = Math.round(clamped * 100);
+                volumeLabel.textContent = `${volumeSlider.value}%`;
+                playlistAudio.volume = masterVolume;
+                if (padNodes && audioCtx) {
+                    padNodes.masterGain.gain.setTargetAtTime(Math.max(0.001, masterVolume * 0.35), audioCtx.currentTime, 0.1);
+                }
+                broadcastHubStateToNav();
+            },
+            getState: () => ({
+                isPlaying: listenerTunedIn,
+                isLive: isAltarActivelyLive(remoteLiveState),
+                liveHost: remoteLiveState?.host_name || "",
+                watchName: remoteLiveState?.watch_name || "",
+                trackTitle: ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar",
+                trackIndex: activeSyncedTrackIndex,
+                volume: masterVolume
+            })
+        };
 
         function toggleListenerStream() {
             listenerTunedIn = !listenerTunedIn;
@@ -2751,13 +2852,6 @@
 
         listenerBtn.addEventListener("click", toggleListenerStream);
         if (heroListenBtn) heroListenBtn.addEventListener("click", toggleListenerStream);
-
-        window.addEventListener("kek:watch-tick", (e) => {
-            if (e.detail && e.detail.isPlaying && listenerTunedIn) {
-                listenerTunedIn = false;
-                syncAudioPlaybackState();
-            }
-        });
 
         const goLiveBtn = document.getElementById("go-live-btn");
         const endLiveBtn = document.getElementById("end-live-btn");
@@ -2837,18 +2931,22 @@
             }
         });
 
+        function applyPlaylistSnapshot(loadedTracks) {
+            const sorted = [...loadedTracks].sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+            ALTAR_PLAYLIST = sorted.length > 0 ? sorted : [...DEFAULT_FALLBACK_TRACKS];
+            window.KEK_SHARED_PLAYLIST = ALTAR_PLAYLIST;
+            activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
+            renderPlaylistDrawer();
+            window.dispatchEvent(new CustomEvent("kek:playlist-updated", { detail: { playlist: ALTAR_PLAYLIST } }));
+        }
+
         async function loadMasterPlaylistFromFirestore() {
             const loaded = [];
             try {
                 const snap = await getDocs(collection(db, "altar_playlist"));
                 snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
-                loaded.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
             } catch (_) {}
-
-            ALTAR_PLAYLIST = loaded.length > 0 ? loaded : [...DEFAULT_FALLBACK_TRACKS];
-            window.KEK_SHARED_PLAYLIST = ALTAR_PLAYLIST;
-            activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
-            renderPlaylistDrawer();
+            applyPlaylistSnapshot(loaded);
         }
 
         async function refreshTriadRosters() {
@@ -2955,6 +3053,11 @@
         });
 
         try {
+            onSnapshot(collection(db, "altar_playlist"), (snap) => {
+                const liveTracks = [];
+                snap.forEach(d => liveTracks.push({ id: d.id, ...d.data() }));
+                applyPlaylistSnapshot(liveTracks);
+            });
             onSnapshot(doc(db, "altar_live", "status"), (snap) => {
                 remoteLiveState = snap.exists() ? snap.data() : { is_live: false };
                 syncAudioPlaybackState();
@@ -2963,10 +3066,11 @@
                 remotePlaylistSync = snap.exists() ? snap.data() : null;
                 window.KEK_REMOTE_PLAYLIST_SYNC = remotePlaylistSync;
                 if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
-                    playSynchronizedAltarStream();
+                    playSynchronizedAltarStream(false);
                 } else {
                     activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
                     renderPlaylistDrawer();
+                    broadcastHubStateToNav();
                 }
             });
         } catch (_) {}
