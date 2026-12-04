@@ -2404,8 +2404,8 @@
         });
     </script>
 
-    <!-- =========================================================================
-         PART 2: ISOLATED FIREBASE & AUDIBLE 24/7 SANCTUARY RADIO ENGINE (ARCHIVE.ORG)
+<!-- =========================================================================
+         PART 2: SYNCHRONIZED GLOBAL 24/7 RADIO ENGINE & ADMIN-ONLY PLAYLIST
     ========================================================================== -->
     <script type="module">
         import { auth, db, onAuthStateChanged, writeAuditLog } from "./firebase-config.js";
@@ -2424,86 +2424,78 @@
 
         const ALTAR_ROOM_ID = "KEKAltarWatch2026";
         const HEARTBEAT_TTL_MS = 90000;
+        const ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+        // Shared global anchor so every listener worldwide hears the exact same track & second
+        const GLOBAL_RADIO_EPOCH_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
 
-        // Direct Archive.org 24/7 Broadcast Feed (No 25MB Google Drive streaming limit)
-        const DRIVE_PLAYLIST_FEED_URL = "";
         const DEFAULT_FALLBACK_TRACKS = [
-            {
-                id: "kek-1",
-                title: "2023-03-14 21.14.55 Governing Lord",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord"
-            },
-            {
-                id: "kek-2",
-                title: "2023-03-19 07.54.07 AFRICA",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA"
-            },
-            {
-                id: "kek-3",
-                title: "2023-03-19 21.46.56 AFRICA",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA"
-            },
-            {
-                id: "kek-4",
-                title: "2023-04-22 22.06.35 Kingdom Equipping Center",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center"
-            },
-            {
-                id: "kek-5",
-                title: "2023-04-29 22.20.34 Kingdom Equipping Center",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center"
-            },
-            {
-                id: "kek-6",
-                title: "2023-05-04 20.21.23 KEF",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF"
-            },
-            {
-                id: "kek-7",
-                title: "2023-05-06 21.52.19 Kingdom Equipping Center",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center"
-            },
-            {
-                id: "kek-8",
-                title: "2023-05-13 22.15.46 Kingdom Equipping Center",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center"
-            },
-            {
-                id: "kek-9",
-                title: "2023-05-27 21.37.53 Kingdom Equipping Center",
-                url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center"
-            }
+            { id: "kek-01", title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
+            { id: "kek-02", title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
+            { id: "kek-03", title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
+            { id: "kek-04", title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
+            { id: "kek-05", title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
+            { id: "kek-06", title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
+            { id: "kek-07", title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
+            { id: "kek-08", title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
+            { id: "kek-09", title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
         ];
-
-        function getInitialJerusalemWatchTrackIndex() {
-            const activeWatch = window.getActiveWatch ? window.getActiveWatch() : null;
-            if (!activeWatch || !Array.isArray(window.KEK_WATCHES)) return 0;
-            const idx = window.KEK_WATCHES.findIndex(w => w.id === activeWatch.id);
-            return idx >= 0 ? idx : 0;
-        }
 
         let currentUser = null;
         let currentProfile = null;
+        let isAdmin = false;
         let listenerTunedIn = false;
         let isHostingLive = false;
         let heartbeatTimer = null;
         let remoteLiveState = { is_live: false };
+        let remotePlaylistSync = null;
         let ALTAR_PLAYLIST = [...DEFAULT_FALLBACK_TRACKS];
-        let currentTrackIndex = getInitialJerusalemWatchTrackIndex();
+        let activeSyncedTrackIndex = 0;
         let masterVolume = 0.85;
 
         let audioCtx = null;
         let padNodes = null;
         let chordInterval = null;
 
+        function checkIsAdmin(user, profile) {
+            if (!user) return false;
+            const email = (user.email || "").toLowerCase();
+            const role = (profile?.role || "").toLowerCase();
+            return ADMIN_EMAILS.includes(email) || role === "admin" || role === "executive" || profile?.is_admin === true;
+        }
+
+        // Calculates the exact synchronized track & seek position so all logged-in members hear the exact same stream
+        function getSynchronizedStreamPosition() {
+            const list = ALTAR_PLAYLIST.length > 0 ? ALTAR_PLAYLIST : DEFAULT_FALLBACK_TRACKS;
+            const durations = list.map(t => Math.max(60, Number(t.durationSec) || 2700));
+            const totalCycleSec = durations.reduce((sum, d) => sum + d, 0);
+
+            if (remotePlaylistSync && typeof remotePlaylistSync.forced_track_index === "number" && remotePlaylistSync.started_at_ms) {
+                const elapsedSinceForceSec = Math.max(0, Math.floor((Date.now() - remotePlaylistSync.started_at_ms) / 1000));
+                let rem = elapsedSinceForceSec % totalCycleSec;
+                let idx = remotePlaylistSync.forced_track_index % list.length;
+                while (rem >= durations[idx]) {
+                    rem -= durations[idx];
+                    idx = (idx + 1) % list.length;
+                }
+                return { trackIndex: idx, track: list[idx], offsetSec: rem };
+            }
+
+            const elapsedGlobalSec = Math.max(0, Math.floor((Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000));
+            let rem = elapsedGlobalSec % totalCycleSec;
+            let idx = 0;
+            while (rem >= durations[idx]) {
+                rem -= durations[idx];
+                idx = (idx + 1) % list.length;
+            }
+            return { trackIndex: idx, track: list[idx], offsetSec: rem };
+        }
+
         async function startAmbientSoakingPad() {
             if (padNodes) return;
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
             if (!AudioContextClass) return;
             if (!audioCtx) audioCtx = new AudioContextClass();
-            if (audioCtx.state === "suspended") {
-                await audioCtx.resume();
-            }
+            if (audioCtx.state === "suspended") await audioCtx.resume();
 
             const masterGain = audioCtx.createGain();
             const targetGain = Math.max(0.001, masterVolume * 0.35);
@@ -2518,7 +2510,6 @@
                 [220.00, 329.63, 440.00, 554.37]
             ];
             let chordStep = 0;
-
             const oscs = chords[0].map((f, i) => {
                 const osc = audioCtx.createOscillator();
                 osc.type = i % 2 === 0 ? "triangle" : "sine";
@@ -2532,9 +2523,7 @@
                 if (!padNodes || !audioCtx) return;
                 chordStep = (chordStep + 1) % chords.length;
                 const nextChord = chords[chordStep];
-                oscs.forEach((osc, idx) => {
-                    osc.frequency.setTargetAtTime(nextChord[idx], audioCtx.currentTime, 0.4);
-                });
+                oscs.forEach((osc, idx) => osc.frequency.setTargetAtTime(nextChord[idx], audioCtx.currentTime, 0.4));
             }, 5000);
 
             padNodes = { oscs, masterGain };
@@ -2578,21 +2567,43 @@
         });
 
         function renderPlaylistDrawer() {
-            if (ALTAR_PLAYLIST.length === 0) {
-                playlistDrawer.innerHTML = '<div style="color: #94a3b8; font-size: 0.74rem;">24/7 Altar Queue: Awaiting audio tracks...</div>';
+            // Restrict playlist visibility & skip controls to Admin users only
+            if (!isAdmin) {
+                nextTrackBtn.style.display = "none";
+                playlistDrawer.innerHTML = `
+                    <div style="color: #cbd5e1; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>📡 <strong>Unified Global Altar Broadcast:</strong> All logged-in watchmen hear the same synchronized 24/7 stream.</span>
+                    </div>
+                `;
                 return;
             }
 
-            playlistDrawer.innerHTML = ALTAR_PLAYLIST.map((t, idx) => `
-                <div class="playlist-row ${idx === (currentTrackIndex % ALTAR_PLAYLIST.length) ? 'active-track' : ''}" data-idx="${idx}">
-                    <span>${idx + 1}. ${t.title}</span>
-                    <span style="font-size: 0.7rem; opacity: 0.8;">▶ Play</span>
+            nextTrackBtn.style.display = "inline-flex";
+            const previewSlice = ALTAR_PLAYLIST.slice(0, 15);
+            playlistDrawer.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid rgba(197,155,39,0.3);">
+                    <span style="color: var(--gold-bright); font-weight: 700; font-size: 0.73rem;">ADMIN PLAYLIST (${ALTAR_PLAYLIST.length} TRACKS)</span>
+                    <a href="playlist.html" style="color: #86efac; font-weight: 700; font-size: 0.73rem; text-decoration: none;">📂 Open Full 500+ Manager &rarr;</a>
                 </div>
-            `).join("");
+                ${previewSlice.map((t, idx) => `
+                    <div class="playlist-row ${idx === activeSyncedTrackIndex ? 'active-track' : ''}" data-idx="${idx}">
+                        <span>${idx + 1}. ${t.title}</span>
+                        <span style="font-size: 0.7rem; opacity: 0.85;">📡 Sync All</span>
+                    </div>
+                `).join("")}
+            `;
 
             playlistDrawer.querySelectorAll(".playlist-row").forEach(row => {
-                row.addEventListener("click", () => {
-                    currentTrackIndex = Number(row.getAttribute("data-idx"));
+                row.addEventListener("click", async () => {
+                    if (!isAdmin) return;
+                    const idx = Number(row.getAttribute("data-idx"));
+                    const chosen = ALTAR_PLAYLIST[idx];
+                    await setDoc(doc(db, "altar_live", "playlist_sync"), {
+                        forced_track_index: idx,
+                        forced_track_title: chosen.title,
+                        started_at_ms: Date.now(),
+                        updated_by: currentProfile?.full_name || "Admin"
+                    }).catch(() => {});
                     listenerTunedIn = true;
                     syncAudioPlaybackState();
                 });
@@ -2607,37 +2618,54 @@
             return true;
         }
 
-        async function playCurrentPlaylistTrack() {
+        async function playSynchronizedAltarStream() {
+            const syncPos = getSynchronizedStreamPosition();
+            activeSyncedTrackIndex = syncPos.trackIndex;
             renderPlaylistDrawer();
-            if (ALTAR_PLAYLIST.length === 0) {
-                await startAmbientSoakingPad();
-                nowPlayingText.textContent = "🔊 Playing Built-In Sanctuary Harmonic Stream";
-                return;
-            }
+
             stopAmbientSoakingPad();
-            const track = ALTAR_PLAYLIST[currentTrackIndex % ALTAR_PLAYLIST.length];
-            playlistAudio.src = track.url.replace(/^http:\/\//i, "https://");
+            const targetUrl = syncPos.track.url.replace(/^http:\/\//i, "https://");
+            if (playlistAudio.src !== targetUrl) {
+                playlistAudio.src = targetUrl;
+            }
             playlistAudio.volume = masterVolume;
-            nowPlayingText.textContent = `⏳ Buffering KEK 24/7 Altar: ${track.title}...`;
-            playlistAudio.play().then(() => {
-                nowPlayingText.textContent = `🔊 KEK 24/7 Altar: ${track.title}`;
-            }).catch(async () => {
-                await startAmbientSoakingPad();
-                nowPlayingText.textContent = `🔊 Stream buffering (${track.title}) — Playing Sanctuary Harmonic Fallback`;
-            });
+
+            const seekAndPlay = () => {
+                if (Number.isFinite(playlistAudio.duration) && playlistAudio.duration > 10) {
+                    playlistAudio.currentTime = syncPos.offsetSec % Math.floor(playlistAudio.duration);
+                }
+                playlistAudio.play().then(() => {
+                    nowPlayingText.textContent = `🔊 LIVE 24/7 ALTAR (Synced): ${syncPos.track.title}`;
+                }).catch(async () => {
+                    await startAmbientSoakingPad();
+                    nowPlayingText.textContent = `🔊 Buffering (${syncPos.track.title}) — Playing Sanctuary Harmonic Fallback`;
+                });
+            };
+
+            if (playlistAudio.readyState >= 1) {
+                seekAndPlay();
+            } else {
+                playlistAudio.onloadedmetadata = seekAndPlay;
+                playlistAudio.play().catch(() => {});
+            }
         }
 
         playlistAudio.addEventListener("ended", () => {
-            currentTrackIndex = (currentTrackIndex + 1) % Math.max(1, ALTAR_PLAYLIST.length);
             if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
-                playCurrentPlaylistTrack();
+                playSynchronizedAltarStream();
             }
         });
 
-        nextTrackBtn.addEventListener("click", () => {
-            if (ALTAR_PLAYLIST.length > 0) {
-                currentTrackIndex = (currentTrackIndex + 1) % ALTAR_PLAYLIST.length;
-            }
+        nextTrackBtn.addEventListener("click", async () => {
+            if (!isAdmin) return;
+            const nextIdx = (activeSyncedTrackIndex + 1) % Math.max(1, ALTAR_PLAYLIST.length);
+            const chosen = ALTAR_PLAYLIST[nextIdx];
+            await setDoc(doc(db, "altar_live", "playlist_sync"), {
+                forced_track_index: nextIdx,
+                forced_track_title: chosen.title,
+                started_at_ms: Date.now(),
+                updated_by: currentProfile?.full_name || "Admin"
+            }).catch(() => {});
             listenerTunedIn = true;
             syncAudioPlaybackState();
         });
@@ -2656,7 +2684,7 @@
             } else {
                 radioBox.classList.remove("is-live-onair");
                 altarModePill.classList.remove("on-air");
-                altarModePill.textContent = "24/7 Automated Playlist";
+                altarModePill.textContent = "24/7 Synchronized Altar";
                 heroDot.classList.remove("on-air");
                 heroText.textContent = "Altar Online (24/7)";
             }
@@ -2715,7 +2743,7 @@
             } else {
                 listenerLiveBox.style.display = "none";
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
-                playCurrentPlaylistTrack();
+                playSynchronizedAltarStream();
             }
         }
 
@@ -2753,20 +2781,16 @@
             micFrameBox.style.display = "block";
 
             if (!joiningExisting) {
-                try {
-                    await setDoc(doc(db, "altar_live", "status"), {
-                        is_live: true,
-                        host_uid: currentUser.uid,
-                        host_kek_id: currentProfile.kek_id,
-                        host_name: currentProfile.full_name,
-                        watch_name: activeWatch.name,
-                        room_id: ALTAR_ROOM_ID,
-                        started_at_iso: new Date().toISOString(),
-                        last_heartbeat_ms: Date.now()
-                    });
-                } catch (err) {
-                    alert("Firestore permission error on altar_live/status: " + err.message);
-                }
+                await setDoc(doc(db, "altar_live", "status"), {
+                    is_live: true,
+                    host_uid: currentUser.uid,
+                    host_kek_id: currentProfile.kek_id,
+                    host_name: currentProfile.full_name,
+                    watch_name: activeWatch.name,
+                    room_id: ALTAR_ROOM_ID,
+                    started_at_iso: new Date().toISOString(),
+                    last_heartbeat_ms: Date.now()
+                }).catch(() => {});
 
                 heartbeatTimer = setInterval(() => {
                     if (isHostingLive) {
@@ -2816,29 +2840,16 @@
             }
         });
 
-        async function loadDriveAndFirestorePlaylist() {
-            let loaded = [];
-            if (DRIVE_PLAYLIST_FEED_URL && DRIVE_PLAYLIST_FEED_URL.startsWith("https://")) {
-                try {
-                    const res = await fetch(DRIVE_PLAYLIST_FEED_URL);
-                    const json = await res.json();
-                    if (Array.isArray(json.tracks) && json.tracks.length > 0) {
-                        loaded = json.tracks;
-                    }
-                } catch (_) {}
-            }
-            if (loaded.length === 0) {
-                try {
-                    const snap = await getDocs(collection(db, "altar_playlist"));
-                    snap.forEach(d => loaded.push(d.data()));
-                    loaded.sort((a, b) => (a.created_at_iso || "").localeCompare(b.created_at_iso || ""));
-                } catch (_) {}
-            }
-            if (loaded.length > 0) {
-                ALTAR_PLAYLIST = loaded;
-            } else {
-                ALTAR_PLAYLIST = [...DEFAULT_FALLBACK_TRACKS];
-            }
+        async function loadMasterPlaylistFromFirestore() {
+            const loaded = [];
+            try {
+                const snap = await getDocs(collection(db, "altar_playlist"));
+                snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+                loaded.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+            } catch (_) {}
+
+            ALTAR_PLAYLIST = loaded.length > 0 ? loaded : [...DEFAULT_FALLBACK_TRACKS];
+            activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
             renderPlaylistDrawer();
         }
 
@@ -2950,10 +2961,19 @@
                 remoteLiveState = snap.exists() ? snap.data() : { is_live: false };
                 syncAudioPlaybackState();
             });
+            onSnapshot(doc(db, "altar_live", "playlist_sync"), (snap) => {
+                remotePlaylistSync = snap.exists() ? snap.data() : null;
+                if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
+                    playSynchronizedAltarStream();
+                } else {
+                    activeSyncedTrackIndex = getSynchronizedStreamPosition().trackIndex;
+                    renderPlaylistDrawer();
+                }
+            });
         } catch (_) {}
 
         renderPlaylistDrawer();
-        loadDriveAndFirestorePlaylist();
+        loadMasterPlaylistFromFirestore();
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
@@ -2965,6 +2985,8 @@
                     currentProfile = { kek_id: "KEK-MEMBER", full_name: user.displayName || "Watchman" };
                 }
 
+                isAdmin = checkIsAdmin(user, currentProfile);
+
                 document.getElementById("broadcaster-guest-note").style.display = "none";
                 document.getElementById("broadcaster-member-controls").style.display = "block";
                 document.getElementById("decree-auth-prompt").style.display = "none";
@@ -2975,18 +2997,19 @@
                 if (isHostingLive) await stopWatchBroadcast();
                 currentUser = null;
                 currentProfile = null;
+                isAdmin = false;
                 document.getElementById("broadcaster-guest-note").style.display = "block";
                 document.getElementById("broadcaster-member-controls").style.display = "none";
                 document.getElementById("decree-auth-prompt").style.display = "block";
                 document.getElementById("decree-form").style.display = "none";
             }
+            renderPlaylistDrawer();
             syncAudioPlaybackState();
-            await loadDriveAndFirestorePlaylist();
+            await loadMasterPlaylistFromFirestore();
             await refreshTriadRosters();
             await renderDecreesFeed();
         });
     </script>
-
     <script src="kek-nav.js" defer></script>
 </body>
 </html>
