@@ -543,23 +543,24 @@
   }
 
   // =========================================================================
-  // PART B: SYNCHRONIZED 24/7 ARCHIVE RADIO FOOTER & ACTIVE WATCH BADGE
+  // PART B: MILLISECOND-SYNCHRONIZED CONTINUOUS 24/7 ALTAR RADIO FOOTER
   // =========================================================================
   if (window.__KEK_RADIO_INITIALIZED__) return;
   window.__KEK_RADIO_INITIALIZED__ = true;
 
-  const GLOBAL_RADIO_EPOCH_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
+  const GLOBAL_RADIO_EPOCH_MS = window.KEK_RADIO_EPOCH_MS || Date.UTC(2026, 0, 1, 0, 0, 0);
+  const HEARTBEAT_TTL_MS = 90000;
 
-  const DEFAULT_ALTAR_PLAYLIST = [
-    { title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
-    { title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
-    { title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
-    { title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
-    { title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
-    { title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
-    { title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
-    { title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
-    { title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
+  const DEFAULT_ALTAR_PLAYLIST = window.KEK_FALLBACK_TRACKS || [
+    { id: "kek-01", title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
+    { id: "kek-02", title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
+    { id: "kek-03", title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
+    { id: "kek-04", title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
+    { id: "kek-05", title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
+    { id: "kek-06", title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
+    { id: "kek-07", title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
+    { id: "kek-08", title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
+    { id: "kek-09", title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
   ];
 
   const RADIO_STORAGE = {
@@ -567,21 +568,43 @@
     volume: "kek_radio_volume"
   };
 
+  let navPlaylist = (window.KEK_SHARED_PLAYLIST && window.KEK_SHARED_PLAYLIST.length > 0)
+    ? [...window.KEK_SHARED_PLAYLIST]
+    : [...DEFAULT_ALTAR_PLAYLIST];
+  let navRemotePlaylistSync = window.KEK_REMOTE_PLAYLIST_SYNC || null;
+  let navRemoteLiveState = { is_live: false };
+  let activeTrackIndex = 0;
+  let errorRetryTimer = null;
+
   function enforceHttps(url) {
     return url ? url.trim().replace(/^http:\/\//i, "https://") : "";
   }
 
+  function isAltarActivelyLive(state) {
+    if (!state || !state.is_live) return false;
+    if (state.last_heartbeat_ms && (Date.now() - state.last_heartbeat_ms > HEARTBEAT_TTL_MS)) {
+      return false;
+    }
+    return true;
+  }
+
+  // Exact same floating-point millisecond sync calculation as watch-hub.html
   function getSynchronizedPlaylistTrack() {
+    if (typeof window.KEK_GET_SYNC_POSITION === "function") {
+      return window.KEK_GET_SYNC_POSITION();
+    }
+
     const list = (window.KEK_SHARED_PLAYLIST && window.KEK_SHARED_PLAYLIST.length > 0)
       ? window.KEK_SHARED_PLAYLIST
-      : DEFAULT_ALTAR_PLAYLIST;
+      : (navPlaylist.length > 0 ? navPlaylist : DEFAULT_ALTAR_PLAYLIST);
     const durations = list.map((t) => Math.max(60, Number(t.durationSec) || 2700));
     const totalCycleSec = durations.reduce((sum, d) => sum + d, 0);
 
-    const syncState = window.KEK_REMOTE_PLAYLIST_SYNC;
+    const syncState = window.KEK_REMOTE_PLAYLIST_SYNC || navRemotePlaylistSync;
     if (syncState && typeof syncState.forced_track_index === "number" && syncState.started_at_ms) {
-      let rem = Math.max(0, Math.floor((Date.now() - syncState.started_at_ms) / 1000)) % totalCycleSec;
-      let idx = syncState.forced_track_index % list.length;
+      const elapsedSinceForceSec = Math.max(0, (Date.now() - syncState.started_at_ms) / 1000);
+      let rem = elapsedSinceForceSec % totalCycleSec;
+      let idx = ((syncState.forced_track_index % list.length) + list.length) % list.length;
       while (rem >= durations[idx]) {
         rem -= durations[idx];
         idx = (idx + 1) % list.length;
@@ -589,7 +612,8 @@
       return { trackIndex: idx, track: list[idx], offsetSec: rem };
     }
 
-    let rem = Math.max(0, Math.floor((Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000)) % totalCycleSec;
+    const elapsedGlobalSec = Math.max(0, (Date.now() - GLOBAL_RADIO_EPOCH_MS) / 1000);
+    let rem = elapsedGlobalSec % totalCycleSec;
     let idx = 0;
     while (rem >= durations[idx]) {
       rem -= durations[idx];
@@ -806,6 +830,11 @@
         border: 1px solid rgba(34, 197, 94, 0.45);
         color: #86efac;
       }
+      .kek-radio-pill.is-live-takeover {
+        background: rgba(239, 68, 68, 0.24);
+        border-color: rgba(239, 68, 68, 0.75);
+        color: #fecaca;
+      }
       .kek-radio-pill.is-offline {
         background: rgba(239, 68, 68, 0.16);
         border-color: rgba(239, 68, 68, 0.45);
@@ -879,7 +908,7 @@
     <div class="kek-radio-inner">
       <div class="kek-radio-controls">
         <button type="button" class="kek-radio-btn" id="kek-radio-play-btn">▶ Listen 24/7</button>
-        <button type="button" class="kek-radio-btn-secondary" id="kek-radio-reconnect-btn" title="Reconnect Audio Stream">↻ Reconnect</button>
+        <button type="button" class="kek-radio-btn-secondary" id="kek-radio-reconnect-btn" title="Re-sync to Master Altar Clock">↻ Sync</button>
         <button type="button" class="kek-radio-btn-secondary" id="kek-radio-mute-btn" title="Mute / Unmute">🔊</button>
       </div>
       <div class="kek-radio-status-wrap">
@@ -900,6 +929,7 @@
 
   const audio = new Audio();
   audio.preload = "none";
+  audio.loop = false;
 
   const playBtn = document.getElementById("kek-radio-play-btn");
   const reconnectBtn = document.getElementById("kek-radio-reconnect-btn");
@@ -916,24 +946,78 @@
   audio.muted = localStorage.getItem(RADIO_STORAGE.muted) === "1";
   muteBtn.textContent = audio.muted ? "🔇" : "🔊";
 
-  function setStatus(isOffline, label) {
+  function setStatus(isOffline, label, isLiveTakeover = false) {
     statusPill.classList.toggle("is-offline", isOffline);
+    statusPill.classList.toggle("is-live-takeover", isLiveTakeover && !isOffline);
     statusPill.textContent = label;
   }
 
-  function updateClockAndWatchDisplay() {
-    const info = getActiveWatchInfo();
-    const synced = getSynchronizedPlaylistTrack();
-    const peakTag = info.isPeakCorporateWatch ? " [CORPORATE ALTAR HOUR]" : "";
-    const tz = info.timezones;
+  function hasHubMasterControl() {
+    return Boolean(window.KEK_HUB_RADIO_CONTROL && typeof window.KEK_HUB_RADIO_CONTROL.toggle === "function");
+  }
 
-    // Show ONLY the active watch in the nav bar
+  function syncNavFromHubMaster(detail) {
+    if (!detail) return;
+    const info = getActiveWatchInfo();
+    const tz = info.timezones;
     if (activeWatchBadge) {
       activeWatchBadge.textContent = `⏱️ ${info.watchName}`;
     }
 
+    if (detail.isPlaying) {
+      playBtn.textContent = "⏸ Pause Radio";
+      if (detail.isLive) {
+        setStatus(false, `🔴 LIVE: ${detail.liveHost || "WATCHMAN"}`, true);
+      } else {
+        setStatus(false, `● ON AIR • WATCH ${info.watchIndex}`, false);
+      }
+    } else {
+      playBtn.textContent = "▶ Listen 24/7";
+      if (detail.isLive) {
+        setStatus(false, `🔴 LIVE: ${detail.liveHost || "WATCHMAN"}`, true);
+      } else {
+        setStatus(false, "● ALTAR 24/7", false);
+      }
+    }
+
+    const displayTrack = detail.isLive
+      ? `🔴 LIVE PRAYER: ${detail.liveHost || "Watchman"} (${detail.watchName || info.watchName})`
+      : `${detail.trackTitle || info.stream.title}${info.isPeakCorporateWatch ? " [CORPORATE ALTAR HOUR]" : ""}`;
+
     trackInfo.innerHTML = `
-      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>24/7 Altar:</strong> ${synced.track.title}${peakTag}
+      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>24/7 Altar:</strong> ${displayTrack}
+    `;
+  }
+
+  function updateClockAndWatchDisplay() {
+    if (hasHubMasterControl()) {
+      syncNavFromHubMaster(window.KEK_HUB_RADIO_CONTROL.getState());
+      return;
+    }
+
+    const info = getActiveWatchInfo();
+    const synced = getSynchronizedPlaylistTrack();
+    activeTrackIndex = synced.trackIndex;
+    const peakTag = info.isPeakCorporateWatch ? " [CORPORATE ALTAR HOUR]" : "";
+    const tz = info.timezones;
+    const liveActive = isAltarActivelyLive(navRemoteLiveState);
+
+    if (activeWatchBadge) {
+      activeWatchBadge.textContent = `⏱️ ${info.watchName}`;
+    }
+
+    if (liveActive) {
+      setStatus(false, `🔴 LIVE: ${navRemoteLiveState.host_name || "WATCHMAN"}`, true);
+    } else if (!audio.paused) {
+      setStatus(false, `● ON AIR • WATCH ${info.watchIndex}`, false);
+    }
+
+    const streamDisplay = liveActive
+      ? `🔴 LIVE PRAYER: ${navRemoteLiveState.host_name || "Watchman"} — <a href="watch-hub.html#radio" style="color:#fde047;font-weight:700;">Join Live Audio in Watch Hub</a>`
+      : `${synced.track.title}${peakTag}`;
+
+    trackInfo.innerHTML = `
+      <strong>Jerusalem:</strong> ${tz.jerusalem.time} (${tz.jerusalem.zoneLabel}) &bull; <strong>Nairobi:</strong> ${tz.nairobi.time} (EAT) &bull; <strong>24/7 Altar:</strong> ${streamDisplay}
     `;
 
     window.dispatchEvent(
@@ -948,20 +1032,53 @@
     );
   }
 
-  function loadAndPlay() {
-    const info = getActiveWatchInfo();
-    const synced = getSynchronizedPlaylistTrack();
-    const safeUrl = enforceHttps(synced.track.url);
+  // Indefinite continuous playback across all non-hub pages
+  function loadAndPlay(advanceToNextFromStart = false) {
+    if (hasHubMasterControl()) {
+      audio.pause();
+      window.KEK_HUB_RADIO_CONTROL.play();
+      return;
+    }
 
-    setStatus(false, "● CONNECTING...");
+    if (errorRetryTimer) {
+      clearTimeout(errorRetryTimer);
+      errorRetryTimer = null;
+    }
+
+    const info = getActiveWatchInfo();
+    const list = (window.KEK_SHARED_PLAYLIST && window.KEK_SHARED_PLAYLIST.length > 0)
+      ? window.KEK_SHARED_PLAYLIST
+      : (navPlaylist.length > 0 ? navPlaylist : DEFAULT_ALTAR_PLAYLIST);
+
+    let targetTrack;
+    let startOffset = 0;
+
+    if (advanceToNextFromStart) {
+      activeTrackIndex = (activeTrackIndex + 1) % list.length;
+      targetTrack = list[activeTrackIndex];
+      startOffset = 0;
+    } else {
+      const synced = getSynchronizedPlaylistTrack();
+      activeTrackIndex = synced.trackIndex;
+      targetTrack = synced.track;
+      startOffset = synced.offsetSec;
+    }
+
+    const safeUrl = enforceHttps(targetTrack.url);
+    setStatus(false, "● SYNCING...");
+
     if (audio.src !== safeUrl) {
       audio.src = safeUrl;
     }
 
     const seekAndBegin = () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 10) {
-        audio.currentTime = synced.offsetSec % Math.floor(audio.duration);
+      if (!advanceToNextFromStart && Number.isFinite(audio.duration) && audio.duration > 10) {
+        const safeMax = Math.max(0, audio.duration - 2.5);
+        audio.currentTime = Math.min(startOffset % audio.duration, safeMax);
+      } else {
+        audio.currentTime = 0;
       }
+
       audio
         .play()
         .then(() => {
@@ -972,7 +1089,7 @@
         .catch((err) => {
           if (err && err.name === "AbortError") return;
           playBtn.textContent = "▶ Listen 24/7";
-          setStatus(true, "● STREAM STANDBY — RECONNECT");
+          setStatus(true, "● STREAM STANDBY — SYNC");
         });
     };
 
@@ -985,26 +1102,61 @@
   }
 
   function pauseRadio() {
+    if (hasHubMasterControl()) {
+      audio.pause();
+      window.KEK_HUB_RADIO_CONTROL.pause();
+      return;
+    }
+
+    if (errorRetryTimer) {
+      clearTimeout(errorRetryTimer);
+      errorRetryTimer = null;
+    }
     audio.pause();
     playBtn.textContent = "▶ Listen 24/7";
     setStatus(false, "● PAUSED");
     updateClockAndWatchDisplay();
   }
 
-  audio.addEventListener("error", () => {
-    playBtn.textContent = "▶ Listen 24/7";
-    setStatus(true, "● STREAM BUFFERING — RECONNECT");
+  // Continuous indefinite rotation on natural track end
+  audio.addEventListener("ended", () => {
+    if (!hasHubMasterControl()) {
+      loadAndPlay(true);
+    }
   });
 
-  audio.addEventListener("ended", loadAndPlay);
+  // Self-healing auto-skip on network/track error so 24/7 radio never stops
+  audio.addEventListener("error", () => {
+    if (hasHubMasterControl()) return;
+    setStatus(true, "● RECONNECTING NEXT TRACK...");
+    errorRetryTimer = setTimeout(() => loadAndPlay(true), 1500);
+  });
 
-  playBtn.addEventListener("click", () => (audio.paused ? loadAndPlay() : pauseRadio()));
-  reconnectBtn.addEventListener("click", loadAndPlay);
+  playBtn.addEventListener("click", () => {
+    if (hasHubMasterControl()) {
+      audio.pause();
+      window.KEK_HUB_RADIO_CONTROL.toggle();
+      return;
+    }
+    audio.paused ? loadAndPlay(false) : pauseRadio();
+  });
+
+  reconnectBtn.addEventListener("click", () => {
+    if (hasHubMasterControl()) {
+      audio.pause();
+      window.KEK_HUB_RADIO_CONTROL.play();
+      return;
+    }
+    loadAndPlay(false);
+  });
 
   muteBtn.addEventListener("click", () => {
     audio.muted = !audio.muted;
     localStorage.setItem(RADIO_STORAGE.muted, audio.muted ? "1" : "0");
     muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+    if (hasHubMasterControl()) {
+      window.KEK_HUB_RADIO_CONTROL.setVolume(audio.muted ? 0 : audio.volume);
+    }
   });
 
   volSlider.addEventListener("input", () => {
@@ -1015,7 +1167,60 @@
       audio.muted = false;
       muteBtn.textContent = "🔊";
     }
+    if (hasHubMasterControl()) {
+      window.KEK_HUB_RADIO_CONTROL.setVolume(audio.muted ? 0 : val);
+    }
   });
+
+  // Mirror watch-hub.html state events in real time
+  window.addEventListener("kek:hub-radio-state", (e) => {
+    audio.pause();
+    syncNavFromHubMaster(e.detail);
+  });
+
+  window.addEventListener("kek:playlist-updated", (e) => {
+    if (e.detail && Array.isArray(e.detail.playlist) && e.detail.playlist.length > 0) {
+      navPlaylist = [...e.detail.playlist];
+    }
+  });
+
+  // Subscribe to Firestore playlist & sync state on all non-hub pages so every page matches millisecond-for-millisecond
+  if (!hasHubMasterControl()) {
+    Promise.all([
+      import("./firebase-config.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ])
+      .then(([{ db }, { doc, collection, onSnapshot }]) => {
+        if (!db) return;
+
+        onSnapshot(collection(db, "altar_playlist"), (snap) => {
+          const loaded = [];
+          snap.forEach((d) => loaded.push({ id: d.id, ...d.data() }));
+          loaded.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+          if (loaded.length > 0) {
+            navPlaylist = loaded;
+            window.KEK_SHARED_PLAYLIST = loaded;
+            updateClockAndWatchDisplay();
+          }
+        });
+
+        onSnapshot(doc(db, "altar_live", "playlist_sync"), (snap) => {
+          navRemotePlaylistSync = snap.exists() ? snap.data() : null;
+          window.KEK_REMOTE_PLAYLIST_SYNC = navRemotePlaylistSync;
+          if (!audio.paused) {
+            loadAndPlay(false);
+          } else {
+            updateClockAndWatchDisplay();
+          }
+        });
+
+        onSnapshot(doc(db, "altar_live", "status"), (snap) => {
+          navRemoteLiveState = snap.exists() ? snap.data() : { is_live: false };
+          updateClockAndWatchDisplay();
+        });
+      })
+      .catch(() => {});
+  }
 
   function renderThreeTimezoneStrip(containerEl, now = new Date()) {
     if (!containerEl) return null;
@@ -1051,9 +1256,9 @@
   };
 
   window.KEKRadio = {
-    play: () => loadAndPlay(),
+    play: () => loadAndPlay(false),
     pause: pauseRadio,
-    reconnect: loadAndPlay,
+    reconnect: () => loadAndPlay(false),
     getActiveWatchInfo
   };
 
