@@ -1,9 +1,11 @@
-const CACHE_NAME = 'kek-portal-v4';
+const CACHE_NAME = 'kek-portal-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './portal.html',
   './watch-hub.html',
+  './playlist.html',
+  './kek-nav.js',
   './styles.css',
   './manifest.json',
   './kek-emblem.png',

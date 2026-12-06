@@ -26,6 +26,10 @@
             margin: 0;
             background: var(--light-bg);
             color: #1e293b;
+            padding-bottom: 72px;
+        }
+        @media (max-width: 760px) {
+            body { padding-bottom: 104px; }
         }
         header {
             background: var(--navy);
@@ -599,5 +603,6 @@
             await loadMasterTracks();
         });
     </script>
+    <script src="kek-nav.js" defer></script>
 </body>
 </html>

@@ -71,14 +71,13 @@
 
         @media (min-width: 981px) {
           body.kek-left-nav-enabled {
-            padding-left: var(--kek-left-w);
+            padding-left: var(--kek-left-w) !important;
             padding-right: 0;
             overflow-x: hidden;
-            transition: padding-left 0.22s ease;
           }
 
           body.kek-left-nav-enabled.kek-left-nav-hidden {
-            padding-left: 0;
+            padding-left: 0 !important;
           }
 
           body.kek-left-nav-enabled.kek-is-subpage header nav,
@@ -156,10 +155,10 @@
 
         @media (min-width: 981px) {
           .kek-desktop-nav-btn {
-            display: inline-flex;
+            display: none;
             position: fixed;
             top: 14px;
-            left: calc(var(--kek-left-w) + 14px);
+            left: 16px;
             z-index: 2000;
             background: #0c1b33;
             color: var(--kek-gold-bright);
@@ -177,6 +176,7 @@
           }
 
           body.kek-left-nav-enabled.kek-left-nav-hidden .kek-desktop-nav-btn {
+            display: inline-flex;
             left: 16px;
           }
 
@@ -391,6 +391,14 @@
       mobileToggleBtn.setAttribute("aria-expanded", String(!isHidden));
     }
 
+    function applyDesktopBodyPadding() {
+      if (window.innerWidth > 980) {
+        document.body.style.paddingLeft = isHidden ? "0px" : SIDEBAR_WIDTH;
+      } else {
+        document.body.style.paddingLeft = "";
+      }
+    }
+
     function syncNavHiddenState(hidden) {
       isHidden = Boolean(hidden);
       localStorage.setItem(HIDDEN_KEY, isHidden ? "1" : "0");
@@ -402,6 +410,7 @@
         document.body.classList.remove("kek-left-nav-hidden");
         sidebar.classList.toggle("is-open", !isHidden);
       }
+      applyDesktopBodyPadding();
       updateToggleLabels();
     }
 
@@ -412,6 +421,7 @@
       document.querySelectorAll(".kek-left-layout-btn").forEach((btn) => {
         btn.classList.toggle("is-selected", btn.getAttribute("data-mode") === readingMode);
       });
+      window.dispatchEvent(new CustomEvent("kek:reading-mode-change", { detail: { mode: readingMode } }));
     }
 
     function isPageItemActive(item) {
@@ -513,6 +523,7 @@
         document.body.classList.remove("kek-left-nav-hidden");
         sidebar.classList.toggle("is-open", !isHidden);
       }
+      applyDesktopBodyPadding();
       updateToggleLabels();
     });
 
@@ -538,6 +549,7 @@
       document.body.classList.add("kek-left-nav-hidden");
     }
 
+    applyDesktopBodyPadding();
     updateToggleLabels();
     applyReadingMode(readingMode);
   }
@@ -1216,6 +1228,10 @@
 
         onSnapshot(doc(db, "altar_live", "status"), (snap) => {
           navRemoteLiveState = snap.exists() ? snap.data() : { is_live: false };
+          if (isAltarActivelyLive(navRemoteLiveState) && !audio.paused) {
+            audio.pause();
+            playBtn.textContent = "▶ Listen 24/7";
+          }
           updateClockAndWatchDisplay();
         });
       })

@@ -33,6 +33,13 @@
             margin: 0;
             background-color: var(--light-bg);
             color: #1e293b;
+            padding-bottom: 72px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding-bottom: 104px;
+            }
         }
 
         /* HEADER */
@@ -503,6 +510,36 @@
         .dash-panel { display: none; }
         .dash-panel.active { display: block; }
 
+        .scroll-section-heading {
+            display: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin: 0 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.45);
+        }
+
+        body.portal-scroll-mode .dash-panel {
+            display: block !important;
+            margin-bottom: 28px;
+        }
+
+        body.portal-scroll-mode .scroll-section-heading {
+            display: block;
+        }
+
+        body.portal-scroll-mode #email-google-panel,
+        body.portal-scroll-mode #qr-pass-panel {
+            display: block !important;
+        }
+
+        body.portal-scroll-mode #qr-pass-panel {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
         .courses-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -665,6 +702,9 @@
                 <button type="button" id="dash-download-qr-btn" class="btn-navy" style="border-color: var(--gold);">
                     📱 Save QR Pass
                 </button>
+                <button type="button" id="dash-logout-btn" class="btn-outline-gold">
+                    Sign Out
+                </button>
             </div>
         </div>
 
@@ -679,6 +719,7 @@
 
         <!-- TAB 1: EKKLESIAS ACADEMY -->
         <div id="panel-academy" class="dash-panel active">
+            <h3 class="scroll-section-heading">📚 Ekklesias Academy Classes</h3>
             <div id="courses-grid" class="courses-grid">
                 <p>Loading Ekklesias Academy curriculum...</p>
             </div>
@@ -686,6 +727,7 @@
 
         <!-- TAB 2: MEMBER DOSSIER -->
         <div id="panel-dossier" class="dash-panel">
+            <h3 class="scroll-section-heading">🪪 My KEK Dossier &amp; Profile</h3>
             <div class="panel-card" style="max-width: 640px;">
                 <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">Update Member Dossier</h3>
                 <form id="dossier-form">
@@ -719,6 +761,7 @@
 
         <!-- TAB 3: IMMUTABLE AUDIT LOG -->
         <div id="panel-audit" class="dash-panel">
+            <h3 class="scroll-section-heading">📜 Immutable Activity Log</h3>
             <div class="panel-card">
                 <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">Your Immutable KEK Ledger</h3>
                 <table class="audit-table">
@@ -1029,6 +1072,9 @@
         document.getElementById("logout-btn").addEventListener("click", async () => {
             await signOut(auth);
         });
+        document.getElementById("dash-logout-btn")?.addEventListener("click", async () => {
+            await signOut(auth);
+        });
 
         // 6. ENSURE MEMBER PROFILE & CITIZEN ID EXISTS IN FIRESTORE
         async function ensureMemberProfile(user) {
@@ -1219,13 +1265,49 @@
             }
         }
 
+        // READING LAYOUT MODE SYNC (kek_reading_mode: focused vs scroll)
+        function applyPortalReadingMode(mode) {
+            const normalized = mode === "scroll" ? "scroll" : "focused";
+            const isScroll = normalized === "scroll";
+            document.body.classList.toggle("portal-scroll-mode", isScroll);
+            if (!isScroll) {
+                setAuthTab(authMode);
+            }
+        }
+
+        applyPortalReadingMode(localStorage.getItem("kek_reading_mode") || "focused");
+
+        document.addEventListener("click", (e) => {
+            const layoutBtn = e.target.closest(".kek-left-layout-btn");
+            if (!layoutBtn) return;
+            const mode = layoutBtn.getAttribute("data-mode") || localStorage.getItem("kek_reading_mode") || "focused";
+            applyPortalReadingMode(mode);
+        });
+
+        window.addEventListener("kek:reading-mode-change", (e) => {
+            applyPortalReadingMode(e.detail?.mode || localStorage.getItem("kek_reading_mode") || "focused");
+        });
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === "kek_reading_mode") {
+                applyPortalReadingMode(e.newValue || "focused");
+            }
+        });
+
         // DASHBOARD TAB SWITCHER
         document.querySelectorAll(".dash-tab-btn").forEach(btn => {
             btn.addEventListener("click", () => {
+                const tabName = btn.getAttribute("data-tab");
                 document.querySelectorAll(".dash-tab-btn").forEach(b => b.classList.remove("active"));
                 document.querySelectorAll(".dash-panel").forEach(p => p.classList.remove("active"));
                 btn.classList.add("active");
-                document.getElementById(`panel-${btn.getAttribute("data-tab")}`).classList.add("active");
+                const targetPanel = document.getElementById(`panel-${tabName}`);
+                if (targetPanel) {
+                    targetPanel.classList.add("active");
+                    if (document.body.classList.contains("portal-scroll-mode")) {
+                        targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                }
             });
         });
 
