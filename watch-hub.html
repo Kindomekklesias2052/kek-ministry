@@ -701,6 +701,10 @@
             display: block;
         }
 
+        #broadcaster-mic-frame-box iframe {
+            height: 250px;
+        }
+
         .war-room-links {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1357,9 +1361,7 @@
                                 <span id="radio-volume-label">85%</span>
                             </div>
 
-                            <div class="playlist-drawer" id="playlist-drawer">
-                                <div style="color: #cbd5e1; font-size: 0.76rem;">📡 <strong>Unified Global Altar Broadcast:</strong> All logged-in watchmen hear the same synchronized 24/7 stream.</div>
-                            </div>
+                            <div class="playlist-drawer" id="playlist-drawer" style="display: none;"></div>
 
                             <audio id="altar-playlist-audio" preload="none"></audio>
 
@@ -2568,7 +2570,9 @@
 
         function broadcastHubStateToNav(trackTitle = "") {
             const liveActive = isAltarActivelyLive(remoteLiveState);
-            const currentTrack = trackTitle || (ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar");
+            const syncPos = listenerTunedIn ? null : getSynchronizedStreamPosition();
+            if (syncPos) activeSyncedTrackIndex = syncPos.trackIndex;
+            const currentTrack = trackTitle || (syncPos?.track?.title || ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar");
             window.dispatchEvent(new CustomEvent("kek:hub-radio-state", {
                 detail: {
                     isPlaying: listenerTunedIn,
@@ -2595,14 +2599,12 @@
         function renderPlaylistDrawer() {
             if (!isAdmin) {
                 nextTrackBtn.style.display = "none";
-                playlistDrawer.innerHTML = `
-                    <div style="color: #cbd5e1; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span>📡 <strong>Unified Global Altar Broadcast:</strong> All logged-in watchmen hear the same synchronized 24/7 stream.</span>
-                    </div>
-                `;
+                playlistDrawer.style.display = "none";
+                playlistDrawer.innerHTML = "";
                 return;
             }
 
+            playlistDrawer.style.display = "block";
             nextTrackBtn.style.display = "inline-flex";
             const previewSlice = ALTAR_PLAYLIST.slice(0, 15);
             playlistDrawer.innerHTML = `
@@ -2834,15 +2836,19 @@
                 }
                 broadcastHubStateToNav();
             },
-            getState: () => ({
-                isPlaying: listenerTunedIn,
-                isLive: isAltarActivelyLive(remoteLiveState),
-                liveHost: remoteLiveState?.host_name || "",
-                watchName: remoteLiveState?.watch_name || "",
-                trackTitle: ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar",
-                trackIndex: activeSyncedTrackIndex,
-                volume: masterVolume
-            })
+            getState: () => {
+                const syncPos = listenerTunedIn ? null : getSynchronizedStreamPosition();
+                if (syncPos) activeSyncedTrackIndex = syncPos.trackIndex;
+                return {
+                    isPlaying: listenerTunedIn,
+                    isLive: isAltarActivelyLive(remoteLiveState),
+                    liveHost: remoteLiveState?.host_name || "",
+                    watchName: remoteLiveState?.watch_name || "",
+                    trackTitle: syncPos?.track?.title || ALTAR_PLAYLIST[activeSyncedTrackIndex]?.title || "KEK 24/7 Synchronized Altar",
+                    trackIndex: activeSyncedTrackIndex,
+                    volume: masterVolume
+                };
+            }
         };
 
         function toggleListenerStream() {

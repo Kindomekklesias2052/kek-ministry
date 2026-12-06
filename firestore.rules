@@ -1,0 +1,670 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Kingdom Ekklesias Koinonia (KEK)
+// Project: kek-ministry
+// ===============================================================
+//
+// 1. Collection: altar_playlist
+//    Document ID: {trackId}
+//    Access: Public read; Admin-only create/update/delete.
+//    Fields (optional typed metadata, max 20 keys):
+//      - title: string (1..200)
+//      - url / audio_url: string (1..2048)
+//      - artist: string (0..150)
+//      - category: string (0..100)
+//      - watch_name: string (0..150)
+//      - created_at_iso: string (0..64)
+//      - created_at: timestamp
+//
+// 2. Document: altar_live/playlist_sync
+//    Access: Public read; Admin-only create/update/delete.
+//    Fields (optional typed sync state, max 20 keys):
+//      - track_id: string (0..128)
+//      - track_title: string (0..200)
+//      - track_url: string (0..2048)
+//      - updated_by: string (0..128)
+//      - updated_at_iso: string (0..64)
+//      - current_index: number
+//      - started_at_ms: number
+//      - position_sec: number
+//      - is_playing: bool
+//      - updated_at: timestamp
+//
+// 3. Document: altar_live/status
+//    Access: Public read; Authenticated watchmen (host) or Admin create/update; Admin delete.
+//    Fields:
+//      - is_live: bool (required)
+//      - host_uid: string (1..128, required on watchman create, must match request.auth.uid)
+//      - host_kek_id: string (optional, 0..64)
+//      - host_name: string (optional, 0..120)
+//      - watch_name: string (optional, 0..150)
+//      - room_id: string (optional, 0..120)
+//      - started_at_iso: string (optional, 0..64)
+//      - ended_at_iso: string (optional, 0..64)
+//      - last_heartbeat_ms: number (optional, >= 0)
+//      - updated_at: timestamp (optional)
+//      - updated_at_iso: string (optional, 0..64)
+//
+// 4. Collection: members (CONTAINS PII — owner or Admin read only)
+//    Document ID: {userId} (must match uid)
+//    Fields:
+//      - uid: string (required, 1..128, immutable for non-admin, must match userId)
+//      - kek_id: string (required, 1..40, immutable for non-admin)
+//      - full_name: string (required, 1..120)
+//      - role: string (required, 'member' | 'admin'; non-admin create must be 'member', immutable for non-admin)
+//      - email: string (optional, 0..160)
+//      - whatsapp: string (optional, 0..40)
+//      - country: string (optional, 0..100)
+//      - location: string (optional, 0..120)
+//      - office_role: string (optional, 0..120)
+//      - joined_at: timestamp (optional, immutable for non-admin)
+//      - created_at: timestamp (optional, immutable for non-admin)
+//      - updated_at: timestamp (optional)
+//
+// 5. Collection: watch_signups (Non-PII public triad roster)
+//    Document ID: {signupId}
+//    Fields:
+//      - uid: string (required, 1..128, must match auth uid on create, immutable for non-admin)
+//      - kek_id: string (required, 1..40)
+//      - full_name: string (required, 1..120)
+//      - watch_id: string (required, 1..60)
+//      - watch_name: string (required, 1..150)
+//      - triad_role: string (required, 'Primary' | 'Aaron' | 'Hur')
+//      - date_key: string (required, YYYY-MM-DD)
+//      - checked_in_at: timestamp (optional, immutable for non-admin)
+//
+// 6. Collection: watch_decrees (Non-PII public Altar Ledger)
+//    Document ID: {decreeId}
+//    Fields:
+//      - uid: string (required, 1..128, must match auth uid on create)
+//      - kek_id: string (required, 1..40)
+//      - full_name: string (required, 1..120)
+//      - watch_id: string (required, 1..60)
+//      - watch_name: string (required, 1..150)
+//      - decree_text: string (required, 1..2000)
+//      - created_at: timestamp (optional)
+//      - created_at_iso: string (optional, 0..64)
+//
+// 7. Collection: classes_catalog (Public catalog; Admin write)
+//    Document ID: {classId}
+//    Fields:
+//      - class_id: string (required, 1..60)
+//      - title: string (required, 1..200)
+//      - track: string (optional, 0..120)
+//      - instructor: string (optional, 0..150)
+//      - schedule: string (optional, 0..160)
+//      - meet_link: string (optional, 0..1024)
+//      - drive_url: string (optional, 0..1024)
+//      - description: string (optional, 0..2000)
+//      - created_at: timestamp (optional)
+//      - updated_at: timestamp (optional)
+//
+// 8. Collection: class_enrollments (CONTAINS PII — owner or Admin read only)
+//    Document ID: {enrollmentId}
+//    Fields:
+//      - uid: string (required, 1..128, must match auth uid on create)
+//      - kek_id: string (required, 1..40)
+//      - full_name: string (required, 1..120)
+//      - email: string (optional, 0..160)
+//      - class_id: string (required, 1..60)
+//      - class_title: string (required, 1..200)
+//      - status: string (required, 'Enrolled' | 'Completed' | 'Withdrawn' | 'Pending'; non-admin create must be 'Enrolled')
+//      - enrolled_at: timestamp (optional)
+//      - updated_at: timestamp (optional)
+//
+// 9. Collection: kek_audit_logs (Immutable audit trail)
+//    Document ID: {logId}
+//    Fields:
+//      - actor_uid: string (required, 1..128, must match auth uid on create)
+//      - action_type: string (required, 1..80)
+//      - kek_id: string (optional, 0..40)
+//      - target_id: string (optional, 0..120)
+//      - details: string (optional, 0..1000)
+//      - timestamp: timestamp (optional)
+//      - client_time_iso: string (optional, 0..64)
+//
+// 10. Collection: courtroom_slots (Non-PII real-time slot lock table)
+//     Document ID: {slotKey} (must match slot_key)
+//     Fields:
+//       - slot_key: string (required, 3..64, must equal slotKey)
+//       - date_str: string (required, 4..40)
+//       - time_eat: string (required, 3..40)
+//       - status: string (required, 'booked' | 'blocked' | 'available' | 'cancelled' | 'completed'; public create must be 'booked')
+//       - booking_ref: string (required, 3..64)
+//       - locked_at_iso: string (optional, 0..64)
+//       - locked_at / created_at / updated_at: timestamp (optional)
+//       - updated_at_iso: string (optional, 0..64)
+//
+// 11. Collection: courtroom_bookings (CONTAINS PII — public create; Admin-only read/update/delete)
+//     Document ID: {bookingId}
+//     Fields:
+//       - booking_ref: string (required, 3..64)
+//       - docket: string (required, 1..150)
+//       - full_name: string (required, 2..120)
+//       - email: string (required, valid email, 3..160)
+//       - whatsapp: string (required, 5..40)
+//       - date_str: string (required, 4..40)
+//       - time_eat: string (required, 3..40)
+//       - slot_key: string (required, 3..64)
+//       - status: string (required, 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'rescheduled' | 'no-show'; public create must be 'confirmed')
+//       - Optional visitor/admin metadata: location, country, timezone, petition_summary,
+//         petition_notes, notes, brief, prayer_focus, session_mode, meet_link, meeting_link,
+//         admin_notes (admin-only), uid, kek_id, source, created_at, created_at_iso,
+//         updated_at, updated_at_iso, submitted_at_iso
+//
+// 12. Collection: courtroom_feedback (Post-session feedback — public create; Admin-only read/update/delete)
+//     Document ID: {feedbackId}
+//     Fields:
+//       - docket: string (required, 1..150)
+//       - rating: int (required, 1..5)
+//       - feedback_text: string (required, 1..2500)
+//       - Optional metadata: booking_ref, full_name, email, would_recommend (bool),
+//         uid, kek_id, created_at, created_at_iso, updated_at,
+//         reviewed (bool, admin-only), admin_notes (admin-only)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        ('email' in request.auth.token &&
+         request.auth.token.email == 'k.mwangi012@gmail.com' &&
+         'email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true) ||
+        (exists(/databases/$(database)/documents/members/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/members/$(request.auth.uid)).data.get('role', '') == 'admin')
+      );
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalBoundedString(data, field, minLen, maxLen) {
+      return !(field in data) || isBoundedString(data[field], minLen, maxLen);
+    }
+
+    function isOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isOptionalNumber(data, field) {
+      return !(field in data) || data[field] is int || data[field] is float;
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidPlaylistTrack(data) {
+      return data.keys().size() <= 20 &&
+        isOptionalBoundedString(data, 'title', 1, 200) &&
+        isOptionalBoundedString(data, 'url', 1, 2048) &&
+        isOptionalBoundedString(data, 'audio_url', 1, 2048) &&
+        isOptionalBoundedString(data, 'artist', 0, 150) &&
+        isOptionalBoundedString(data, 'category', 0, 100) &&
+        isOptionalBoundedString(data, 'watch_name', 0, 150) &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'created_at');
+    }
+
+    function isValidPlaylistSync(data) {
+      return data.keys().size() <= 20 &&
+        isOptionalBoundedString(data, 'track_id', 0, 128) &&
+        isOptionalBoundedString(data, 'track_title', 0, 200) &&
+        isOptionalBoundedString(data, 'track_url', 0, 2048) &&
+        isOptionalBoundedString(data, 'updated_by', 0, 128) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalNumber(data, 'current_index') &&
+        isOptionalNumber(data, 'started_at_ms') &&
+        isOptionalNumber(data, 'position_sec') &&
+        isOptionalBool(data, 'is_playing') &&
+        isOptionalTimestamp(data, 'updated_at');
+    }
+
+    function isValidAltarLiveStatus(data) {
+      return hasRequiredFields(data, ['is_live']) &&
+        hasOnlyAllowedFields(data, [
+          'is_live', 'host_uid', 'host_kek_id', 'host_name',
+          'watch_name', 'room_id', 'started_at_iso', 'ended_at_iso',
+          'last_heartbeat_ms', 'updated_at', 'updated_at_iso'
+        ]) &&
+        data.is_live is bool &&
+        isOptionalBoundedString(data, 'host_uid', 1, 128) &&
+        isOptionalBoundedString(data, 'host_kek_id', 0, 64) &&
+        isOptionalBoundedString(data, 'host_name', 0, 120) &&
+        isOptionalBoundedString(data, 'watch_name', 0, 150) &&
+        isOptionalBoundedString(data, 'room_id', 0, 120) &&
+        isOptionalBoundedString(data, 'started_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'ended_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        (!('last_heartbeat_ms' in data) ||
+         ((data.last_heartbeat_ms is int || data.last_heartbeat_ms is float) &&
+          data.last_heartbeat_ms >= 0));
+    }
+
+    function isValidMember(data) {
+      return hasRequiredFields(data, ['uid', 'kek_id', 'full_name', 'role']) &&
+        hasOnlyAllowedFields(data, [
+          'uid', 'kek_id', 'full_name', 'email', 'whatsapp',
+          'country', 'location', 'office_role', 'role',
+          'joined_at', 'created_at', 'updated_at'
+        ]) &&
+        isBoundedString(data.uid, 1, 128) &&
+        isBoundedString(data.kek_id, 1, 40) &&
+        isBoundedString(data.full_name, 1, 120) &&
+        data.role in ['member', 'admin'] &&
+        isOptionalBoundedString(data, 'email', 0, 160) &&
+        isOptionalBoundedString(data, 'whatsapp', 0, 40) &&
+        isOptionalBoundedString(data, 'country', 0, 100) &&
+        isOptionalBoundedString(data, 'location', 0, 120) &&
+        isOptionalBoundedString(data, 'office_role', 0, 120) &&
+        isOptionalTimestamp(data, 'joined_at') &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalTimestamp(data, 'updated_at');
+    }
+
+    function isValidWatchSignup(data) {
+      return hasRequiredFields(data, [
+          'uid', 'kek_id', 'full_name', 'watch_id',
+          'watch_name', 'triad_role', 'date_key'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'uid', 'kek_id', 'full_name', 'watch_id', 'watch_name',
+          'triad_role', 'date_key', 'checked_in_at'
+        ]) &&
+        isBoundedString(data.uid, 1, 128) &&
+        isBoundedString(data.kek_id, 1, 40) &&
+        isBoundedString(data.full_name, 1, 120) &&
+        isBoundedString(data.watch_id, 1, 60) &&
+        isBoundedString(data.watch_name, 1, 150) &&
+        data.triad_role in ['Primary', 'Aaron', 'Hur'] &&
+        data.date_key is string &&
+        data.date_key.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        isOptionalTimestamp(data, 'checked_in_at');
+    }
+
+    function isValidWatchDecree(data) {
+      return hasRequiredFields(data, [
+          'uid', 'kek_id', 'full_name', 'watch_id', 'watch_name', 'decree_text'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'uid', 'kek_id', 'full_name', 'watch_id', 'watch_name',
+          'decree_text', 'created_at', 'created_at_iso'
+        ]) &&
+        isBoundedString(data.uid, 1, 128) &&
+        isBoundedString(data.kek_id, 1, 40) &&
+        isBoundedString(data.full_name, 1, 120) &&
+        isBoundedString(data.watch_id, 1, 60) &&
+        isBoundedString(data.watch_name, 1, 150) &&
+        isBoundedString(data.decree_text, 1, 2000) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64);
+    }
+
+    function isValidCourse(data) {
+      return hasRequiredFields(data, ['class_id', 'title']) &&
+        hasOnlyAllowedFields(data, [
+          'class_id', 'track', 'title', 'instructor', 'schedule',
+          'meet_link', 'drive_url', 'description', 'created_at', 'updated_at'
+        ]) &&
+        isBoundedString(data.class_id, 1, 60) &&
+        isBoundedString(data.title, 1, 200) &&
+        isOptionalBoundedString(data, 'track', 0, 120) &&
+        isOptionalBoundedString(data, 'instructor', 0, 150) &&
+        isOptionalBoundedString(data, 'schedule', 0, 160) &&
+        isOptionalBoundedString(data, 'meet_link', 0, 1024) &&
+        isOptionalBoundedString(data, 'drive_url', 0, 1024) &&
+        isOptionalBoundedString(data, 'description', 0, 2000) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalTimestamp(data, 'updated_at');
+    }
+
+    function isValidEnrollment(data) {
+      return hasRequiredFields(data, [
+          'uid', 'kek_id', 'full_name', 'class_id', 'class_title', 'status'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'uid', 'kek_id', 'full_name', 'email', 'class_id',
+          'class_title', 'status', 'enrolled_at', 'updated_at'
+        ]) &&
+        isBoundedString(data.uid, 1, 128) &&
+        isBoundedString(data.kek_id, 1, 40) &&
+        isBoundedString(data.full_name, 1, 120) &&
+        isOptionalBoundedString(data, 'email', 0, 160) &&
+        isBoundedString(data.class_id, 1, 60) &&
+        isBoundedString(data.class_title, 1, 200) &&
+        data.status in ['Enrolled', 'Completed', 'Withdrawn', 'Pending'] &&
+        isOptionalTimestamp(data, 'enrolled_at') &&
+        isOptionalTimestamp(data, 'updated_at');
+    }
+
+    function isValidAuditLog(data) {
+      return hasRequiredFields(data, ['actor_uid', 'action_type']) &&
+        hasOnlyAllowedFields(data, [
+          'actor_uid', 'kek_id', 'action_type', 'target_id',
+          'details', 'timestamp', 'client_time_iso'
+        ]) &&
+        isBoundedString(data.actor_uid, 1, 128) &&
+        isOptionalBoundedString(data, 'kek_id', 0, 40) &&
+        isBoundedString(data.action_type, 1, 80) &&
+        isOptionalBoundedString(data, 'target_id', 0, 120) &&
+        isOptionalBoundedString(data, 'details', 0, 1000) &&
+        isOptionalTimestamp(data, 'timestamp') &&
+        isOptionalBoundedString(data, 'client_time_iso', 0, 64);
+    }
+
+    function isValidCourtroomSlot(data, slotKey) {
+      return hasRequiredFields(data, [
+          'slot_key', 'date_str', 'time_eat', 'status', 'booking_ref'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'slot_key', 'date_str', 'time_eat', 'status', 'booking_ref',
+          'locked_at_iso', 'locked_at', 'created_at', 'updated_at', 'updated_at_iso'
+        ]) &&
+        isBoundedString(data.slot_key, 3, 64) &&
+        data.slot_key == slotKey &&
+        isBoundedString(data.date_str, 4, 40) &&
+        isBoundedString(data.time_eat, 3, 40) &&
+        data.status in ['booked', 'blocked', 'available', 'cancelled', 'completed'] &&
+        isBoundedString(data.booking_ref, 3, 64) &&
+        isOptionalBoundedString(data, 'locked_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'locked_at') &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64);
+    }
+
+    function isValidCourtroomBooking(data) {
+      return hasRequiredFields(data, [
+          'booking_ref', 'docket', 'full_name', 'email',
+          'whatsapp', 'date_str', 'time_eat', 'slot_key', 'status'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'booking_ref', 'docket', 'full_name', 'email', 'whatsapp',
+          'date_str', 'time_eat', 'slot_key', 'status',
+          'date_label', 'time_label', 'day_label',
+          'location', 'country', 'timezone', 'petition_summary',
+          'petition_notes', 'prayer_request', 'notes', 'brief', 'prayer_focus',
+          'session_mode', 'meet_link', 'meeting_link', 'admin_notes',
+          'uid', 'kek_id', 'source', 'created_at', 'created_at_iso',
+          'updated_at', 'updated_at_iso', 'submitted_at_iso',
+          'rescheduled_at_iso', 'cancelled_at_iso', 'completed_at_iso'
+        ]) &&
+        isBoundedString(data.booking_ref, 3, 64) &&
+        isBoundedString(data.docket, 1, 150) &&
+        isBoundedString(data.full_name, 2, 120) &&
+        isValidEmail(data.email) &&
+        isBoundedString(data.whatsapp, 5, 40) &&
+        isBoundedString(data.date_str, 4, 40) &&
+        isBoundedString(data.time_eat, 3, 40) &&
+        isBoundedString(data.slot_key, 3, 64) &&
+        data.status in ['confirmed', 'pending', 'completed', 'cancelled', 'rescheduled', 'no-show'] &&
+        isOptionalBoundedString(data, 'date_label', 0, 80) &&
+        isOptionalBoundedString(data, 'time_label', 0, 80) &&
+        isOptionalBoundedString(data, 'day_label', 0, 80) &&
+        isOptionalBoundedString(data, 'location', 0, 120) &&
+        isOptionalBoundedString(data, 'country', 0, 100) &&
+        isOptionalBoundedString(data, 'timezone', 0, 80) &&
+        isOptionalBoundedString(data, 'petition_summary', 0, 3000) &&
+        isOptionalBoundedString(data, 'petition_notes', 0, 3000) &&
+        isOptionalBoundedString(data, 'prayer_request', 0, 3000) &&
+        isOptionalBoundedString(data, 'notes', 0, 3000) &&
+        isOptionalBoundedString(data, 'brief', 0, 3000) &&
+        isOptionalBoundedString(data, 'prayer_focus', 0, 3000) &&
+        isOptionalBoundedString(data, 'session_mode', 0, 80) &&
+        isOptionalBoundedString(data, 'meet_link', 0, 1024) &&
+        isOptionalBoundedString(data, 'meeting_link', 0, 1024) &&
+        isOptionalBoundedString(data, 'admin_notes', 0, 2000) &&
+        isOptionalBoundedString(data, 'uid', 0, 128) &&
+        isOptionalBoundedString(data, 'kek_id', 0, 40) &&
+        isOptionalBoundedString(data, 'source', 0, 80) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'submitted_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'rescheduled_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'cancelled_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'completed_at_iso', 0, 64);
+    }
+
+    function isValidCourtroomFeedback(data) {
+      return hasRequiredFields(data, ['docket', 'rating', 'feedback_text']) &&
+        hasOnlyAllowedFields(data, [
+          'booking_ref', 'docket', 'rating', 'feedback_text',
+          'full_name', 'email', 'would_recommend', 'uid', 'kek_id',
+          'created_at', 'created_at_iso', 'updated_at',
+          'reviewed', 'admin_notes'
+        ]) &&
+        isBoundedString(data.docket, 1, 150) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isBoundedString(data.feedback_text, 1, 2500) &&
+        isOptionalBoundedString(data, 'booking_ref', 0, 64) &&
+        isOptionalBoundedString(data, 'full_name', 0, 120) &&
+        isOptionalBoundedString(data, 'email', 0, 160) &&
+        isOptionalBool(data, 'would_recommend') &&
+        isOptionalBoundedString(data, 'uid', 0, 128) &&
+        isOptionalBoundedString(data, 'kek_id', 0, 40) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBool(data, 'reviewed') &&
+        isOptionalBoundedString(data, 'admin_notes', 0, 1000);
+    }
+
+    // ===============================================================
+    // 1. Radio & 24/7 Altar Broadcast Rules
+    // ===============================================================
+
+    match /altar_playlist/{trackId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidPlaylistTrack(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /altar_live/playlist_sync {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidPlaylistSync(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /altar_live/status {
+      allow read: if true;
+      // Split create and update so `resource` is never evaluated on create
+      allow create: if isValidAltarLiveStatus(request.resource.data) && (
+        isAdmin() ||
+        (isSignedIn() &&
+         'host_uid' in request.resource.data &&
+         request.resource.data.host_uid == request.auth.uid)
+      );
+      allow update: if isValidAltarLiveStatus(request.resource.data) && (
+        isAdmin() ||
+        (isSignedIn() &&
+         (request.resource.data.get('host_uid', '') == request.auth.uid ||
+          resource.data.get('host_uid', '') == request.auth.uid))
+      );
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // 2. KEK Citizen Profiles, Watch Hub, Academy & Audit Logs
+    // ===============================================================
+
+    match /members/{userId} {
+      // Strictly protect PII (email, whatsapp) — owner or admin only
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isValidMember(request.resource.data) &&
+        request.resource.data.uid == userId && (
+          isAdmin() ||
+          (isOwner(userId) &&
+           request.resource.data.uid == request.auth.uid &&
+           request.resource.data.role == 'member')
+        );
+      allow update: if isValidMember(request.resource.data) && (
+        isAdmin() ||
+        (isOwner(userId) &&
+         areImmutableFieldsUnchanged(['role', 'uid', 'kek_id', 'created_at', 'joined_at']) &&
+         request.resource.data.role == resource.data.role &&
+         request.resource.data.uid == resource.data.uid &&
+         request.resource.data.kek_id == resource.data.kek_id)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /watch_signups/{signupId} {
+      // Non-PII public prayer watch triad roster
+      allow read: if true;
+      allow create: if isSignedIn() &&
+        isValidWatchSignup(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        uidUnchanged();
+      allow update: if isValidWatchSignup(request.resource.data) && (
+        isAdmin() ||
+        (isDocOwner() &&
+         areImmutableFieldsUnchanged(['uid', 'checked_in_at']) &&
+         uidNotModified())
+      );
+      allow delete: if isAdmin() || isDocOwner();
+    }
+
+    match /watch_decrees/{decreeId} {
+      // Non-PII public Altar Ledger
+      allow read: if true;
+      allow create: if isSignedIn() &&
+        isValidWatchDecree(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        uidUnchanged();
+      allow update: if isAdmin() && isValidWatchDecree(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /classes_catalog/{classId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidCourse(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /class_enrollments/{enrollmentId} {
+      // Contains member email — strictly owner or admin read only
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isSignedIn() &&
+        isValidEnrollment(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        uidUnchanged() &&
+        request.resource.data.status == 'Enrolled';
+      allow update: if isAdmin() && isValidEnrollment(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /kek_audit_logs/{logId} {
+      // Strictly immutable audit trail
+      allow read: if isAdmin() || (isSignedIn() && resource.data.actor_uid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidAuditLog(request.resource.data) &&
+        request.resource.data.actor_uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ===============================================================
+    // 3. Courts of Heaven In-Page Booking Engine
+    // ===============================================================
+
+    match /courtroom_slots/{slotKey} {
+      // Non-PII slot lock table — public read so visitors see booked slots in real time
+      allow read: if true;
+      // Firestore `create` prevents overwriting an existing locked slot
+      allow create: if isValidCourtroomSlot(request.resource.data, slotKey) && (
+        isAdmin() ||
+        request.resource.data.status == 'booked'
+      );
+      allow update: if isAdmin() && isValidCourtroomSlot(request.resource.data, slotKey);
+      allow delete: if isAdmin();
+    }
+
+    match /courtroom_bookings/{bookingId} {
+      // Contains visitor PII — public create only; Admin Control Desk manages reads/updates/deletes
+      allow create: if isValidCourtroomBooking(request.resource.data) && (
+        isAdmin() ||
+        (request.resource.data.status == 'confirmed' &&
+         !('admin_notes' in request.resource.data))
+      );
+      allow read: if isAdmin();
+      allow update: if isAdmin() && isValidCourtroomBooking(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /courtroom_feedback/{feedbackId} {
+      // Post-session feedback — public create; Admin-only read/moderation
+      allow create: if isValidCourtroomFeedback(request.resource.data) && (
+        isAdmin() ||
+        (!('reviewed' in request.resource.data) &&
+         !('admin_notes' in request.resource.data))
+      );
+      allow read: if isAdmin();
+      allow update: if isAdmin() && isValidCourtroomFeedback(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny Fallback
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
