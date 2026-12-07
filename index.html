@@ -973,6 +973,153 @@
             width: fit-content;
         }
 
+        .slot-blocked-tag {
+            background: rgba(245, 158, 11, 0.24);
+            color: #fde68a;
+        }
+
+        .slot-extra-pill {
+            display: inline-block;
+            margin-left: 6px;
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            font-size: 0.64rem;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .slot-mgr-shell {
+            margin-top: 22px;
+            background: rgba(6, 14, 28, 0.78);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .slot-mgr-auth-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+        }
+
+        .slot-mgr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .slot-mgr-card {
+            background: rgba(10, 22, 40, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .slot-mgr-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-bright);
+            font-size: 1rem;
+            margin: 0 0 6px;
+        }
+
+        .slot-mgr-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .slot-mgr-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            color: #f8fafc;
+        }
+
+        .slot-mgr-row.is-blocked {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .slot-toggle-btn {
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .slot-toggle-btn.is-open {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .slot-toggle-btn.is-blocked {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.55);
+        }
+
+        .slot-remove-btn {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .slot-mgr-inline-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .slot-mgr-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: #f8fafc;
+            cursor: pointer;
+            margin: 8px 0;
+        }
+
+        .slot-mgr-checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--gold);
+        }
+
         .tz-alignment-banner {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(197, 155, 39, 0.35);
@@ -2039,6 +2186,144 @@
 
                             <div id="admin-status-banner" style="margin-top: 12px; font-size: 0.86rem;"></div>
                             <div id="admin-bookings-list" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;"></div>
+
+                            <!-- ADMIN AVAILABILITY & SLOT MANAGER (BLOCK SLOTS / DAYS & ADD CUSTOM TIMES) -->
+                            <div class="slot-mgr-shell" id="admin-slot-manager">
+                                <h3 style="font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.2rem; margin: 0 0 6px;">
+                                    🗓️ Admin Availability &amp; Slot Manager (Block or Add Session Times)
+                                </h3>
+                                <p style="color: #cbd5e1; font-size: 0.84rem; margin: 0 0 14px;">
+                                    Sign in with your authorized KEK Admin Google account (<strong>k.mwangi012@gmail.com</strong>) to block specific time slots or whole days, open special weekend dates, or add/remove daily EAT session slots live on the website.
+                                </p>
+
+                                <div class="slot-mgr-auth-bar" id="slot-mgr-auth-bar">
+                                    <span id="slot-mgr-auth-status">Checking Admin Firebase session...</span>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                        <button type="button" id="slot-mgr-signin-btn" class="btn-gold" style="padding: 8px 14px; font-size: 0.78rem;">
+                                            🔐 Sign In with Admin Google Account
+                                        </button>
+                                        <button type="button" id="slot-mgr-signout-btn" class="btn-outline-gold" style="display: none; padding: 7px 12px; font-size: 0.76rem;">
+                                            Sign Out
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="slot-mgr-controls" style="display: none;">
+                                    <div id="slot-mgr-feedback" style="margin-bottom: 12px; font-size: 0.84rem;"></div>
+
+                                    <div class="slot-mgr-grid">
+                                        <!-- PANEL 1: DATE-SPECIFIC BLOCKING & EXTRA ONE-OFF SLOTS -->
+                                        <div class="slot-mgr-card">
+                                            <h4>1. Block Slots or Add Extra Times for a Specific Date</h4>
+                                            <p style="color: #94a3b8; font-size: 0.78rem; margin: 0 0 10px;">
+                                                Pick any date to toggle individual slots Blocked/Open, close the entire day, or add extra available windows for that day only.
+                                            </p>
+
+                                            <div class="kek-field" style="margin-bottom: 10px;">
+                                                <label for="adm-avail-date">Select Date to Manage</label>
+                                                <input type="date" id="adm-avail-date" onclick="if(this.showPicker) this.showPicker();" style="color-scheme: dark; cursor: pointer;">
+                                            </div>
+
+                                            <label class="slot-mgr-checkbox">
+                                                <input type="checkbox" id="adm-block-whole-day">
+                                                <span><strong>🚫 Block Entire Day</strong> (no sessions bookable on this date)</span>
+                                            </label>
+
+                                            <label class="slot-mgr-checkbox">
+                                                <input type="checkbox" id="adm-allow-weekend">
+                                                <span><strong>📅 Allow Weekend Bookings</strong> (if opening a special Saturday/Sunday)</span>
+                                            </label>
+
+                                            <div class="kek-field" style="margin: 8px 0 12px;">
+                                                <label for="adm-block-reason">Optional Notice / Reason (shown if blocked)</label>
+                                                <input type="text" id="adm-block-reason" maxlength="140" placeholder="e.g. Apostolic Travel / Ministry Conference">
+                                            </div>
+
+                                            <div style="font-size: 0.76rem; font-weight: 700; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.05em;">
+                                                Slots on Selected Date (Click to Block / Open)
+                                            </div>
+                                            <div class="slot-mgr-list" id="adm-date-slots-list"></div>
+
+                                            <div class="slot-mgr-inline-form">
+                                                <div class="kek-field">
+                                                    <label for="adm-extra-start">Extra Start (EAT)</label>
+                                                    <input type="time" id="adm-extra-start" value="16:00" style="color-scheme: dark;">
+                                                </div>
+                                                <div class="kek-field">
+                                                    <label for="adm-extra-end">Extra End (EAT)</label>
+                                                    <input type="time" id="adm-extra-end" value="17:00" style="color-scheme: dark;">
+                                                </div>
+                                                <div class="kek-field" style="grid-column: 1 / -1;">
+                                                    <label for="adm-extra-label">Optional Label (auto-formatted if blank)</label>
+                                                    <input type="text" id="adm-extra-label" maxlength="75" placeholder="e.g. 16:00 – 17:00 EAT (Special Evening Window)">
+                                                </div>
+                                                <div style="grid-column: 1 / -1;">
+                                                    <button type="button" id="adm-add-extra-slot-btn" class="btn-outline-gold" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;">
+                                                        ➕ Add Extra Time Slot to Selected Date
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;">
+                                                <button type="button" id="adm-save-date-avail-btn" class="btn-gold" style="flex: 1; padding: 10px 14px; font-size: 0.8rem;">
+                                                    💾 Save Date Availability Live
+                                                </button>
+                                                <button type="button" id="adm-clear-date-avail-btn" class="btn-outline-gold" style="padding: 9px 12px; font-size: 0.76rem; border-color: #ef4444; color: #fca5a5;">
+                                                    ↺ Reset Date
+                                                </button>
+                                            </div>
+
+                                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);">
+                                                <div style="font-size: 0.74rem; font-weight: 700; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 6px;">
+                                                    Active Date Blocks &amp; Special Overrides
+                                                </div>
+                                                <div id="adm-overrides-summary" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; color: #cbd5e1;">
+                                                    <span>No date overrides configured yet.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- PANEL 2: RECURRING DAILY SCHEDULE (MON–FRI MASTER SLOTS) -->
+                                        <div class="slot-mgr-card">
+                                            <h4>2. Recurring Daily Schedule (Mon–Fri Master Slots)</h4>
+                                            <p style="color: #94a3b8; font-size: 0.78rem; margin: 0 0 10px;">
+                                                Add or remove the standard EAT session windows offered every Monday–Friday. Visitors automatically see these in their own local timezone.
+                                            </p>
+
+                                            <div class="slot-mgr-list" id="adm-recurring-slots-list"></div>
+
+                                            <div class="slot-mgr-inline-form">
+                                                <div class="kek-field">
+                                                    <label for="adm-rec-start">Daily Start (EAT)</label>
+                                                    <input type="time" id="adm-rec-start" value="09:00" style="color-scheme: dark;">
+                                                </div>
+                                                <div class="kek-field">
+                                                    <label for="adm-rec-end">Daily End (EAT)</label>
+                                                    <input type="time" id="adm-rec-end" value="10:00" style="color-scheme: dark;">
+                                                </div>
+                                                <div class="kek-field" style="grid-column: 1 / -1;">
+                                                    <label for="adm-rec-label">Optional Label (auto-formatted if blank)</label>
+                                                    <input type="text" id="adm-rec-label" maxlength="75" placeholder="e.g. 09:00 AM – 10:00 AM EAT">
+                                                </div>
+                                                <div style="grid-column: 1 / -1;">
+                                                    <button type="button" id="adm-add-rec-slot-btn" class="btn-outline-gold" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;">
+                                                        ➕ Add to Recurring Daily Schedule
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;">
+                                                <button type="button" id="adm-save-recurring-btn" class="btn-gold" style="flex: 1; padding: 10px 14px; font-size: 0.8rem;">
+                                                    💾 Save Daily Schedule Live
+                                                </button>
+                                                <button type="button" id="adm-restore-default-slots-btn" class="btn-outline-gold" style="padding: 9px 12px; font-size: 0.76rem;">
+                                                    ↺ Default 4 Slots
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2312,12 +2597,61 @@
         const ADMIN_EMAIL = "kingdom.ekklesias.inv@gmail.com";
         const MIN_ADVANCE_HOURS = 48;
 
-        const EAT_SLOTS = {
-            "slot-1000": { startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
-            "slot-1100": { startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
-            "slot-1400": { startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
-            "slot-2230": { startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
-        };
+        const DEFAULT_RECURRING_SLOTS = [
+            { id: "slot-1000", startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
+            { id: "slot-1100", startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
+            { id: "slot-1400", startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
+            { id: "slot-2230", startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
+        ];
+
+        let recurringSlots = DEFAULT_RECURRING_SLOTS.map((s) => ({ ...s }));
+        let dateOverridesMap = {};
+
+        function buildSlotMap(slotsArray) {
+            const map = {};
+            (slotsArray || []).forEach((s) => {
+                if (s && s.id) map[s.id] = s;
+            });
+            return map;
+        }
+
+        function sortSlotsChronologically(slotsArray) {
+            return [...slotsArray].sort((a, b) => (a.startH * 60 + a.startM) - (b.startH * 60 + b.startM));
+        }
+
+        function getEffectiveSlotsForDate(dateStr) {
+            const override = dateStr ? (dateOverridesMap[dateStr] || null) : null;
+            const mergedById = {};
+            recurringSlots.forEach((s) => {
+                if (s && s.id) mergedById[s.id] = { ...s, isExtra: false };
+            });
+            if (override && Array.isArray(override.extra_slots)) {
+                override.extra_slots.forEach((s) => {
+                    if (s && s.id) mergedById[s.id] = { ...s, isExtra: true };
+                });
+            }
+            const slots = sortSlotsChronologically(Object.values(mergedById));
+            const blockedSet = new Set(Array.isArray(override?.blocked_slot_ids) ? override.blocked_slot_ids : []);
+            const isWholeDayBlocked = Boolean(override?.block_whole_day);
+            const allowWeekend = Boolean(override?.allow_weekend);
+            const reason = String(override?.reason || "").trim();
+            return {
+                slots,
+                slotsById: buildSlotMap(slots),
+                override,
+                blockedSet,
+                isWholeDayBlocked,
+                allowWeekend,
+                reason
+            };
+        }
+
+        function getSlotByIdForDate(dateStr, slotId) {
+            const eff = getEffectiveSlotsForDate(dateStr);
+            if (eff.slotsById[slotId]) return eff.slotsById[slotId];
+            const fallback = DEFAULT_RECURRING_SLOTS.find((s) => s.id === slotId);
+            return fallback || null;
+        }
 
         let bookedSlotsForSelectedDate = new Set();
 
@@ -2604,26 +2938,37 @@
             return d.toISOString().slice(0, 10);
         }
 
+        function isWeekendIso(dateStr) {
+            const parts = String(dateStr || "").split("-").map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return false;
+            const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
+            const day = d.getUTCDay();
+            return day === 0 || day === 6;
+        }
+
         function getEarliestAllowedWeekdayIso() {
             const thresholdMs = Date.now() + MIN_ADVANCE_HOURS * 3600 * 1000;
             const eatProbe = new Date(thresholdMs + 3 * 3600 * 1000);
             let dateStr = eatProbe.toISOString().slice(0, 10);
 
-            for (let attempt = 0; attempt < 10; attempt++) {
-                dateStr = getNextValidWeekdayIso(dateStr);
-                const hasValidSlot = Object.values(EAT_SLOTS).some((s) => {
-                    return buildEatDate(dateStr, s.startH, s.startM).getTime() >= thresholdMs;
-                });
-                if (hasValidSlot) return dateStr;
+            for (let attempt = 0; attempt < 21; attempt++) {
+                const eff = getEffectiveSlotsForDate(dateStr);
+                const weekendAllowed = !isWeekendIso(dateStr) || eff.allowWeekend;
+                if (weekendAllowed && !eff.isWholeDayBlocked) {
+                    const hasValidSlot = eff.slots.some((s) => {
+                        return !eff.blockedSet.has(s.id) && buildEatDate(dateStr, s.startH, s.startM).getTime() >= thresholdMs;
+                    });
+                    if (hasValidSlot) return dateStr;
+                }
                 const nextDay = new Date(`${dateStr}T12:00:00Z`);
                 nextDay.setUTCDate(nextDay.getUTCDate() + 1);
                 dateStr = nextDay.toISOString().slice(0, 10);
             }
-            return dateStr;
+            return getNextValidWeekdayIso(dateStr);
         }
 
         function isSlotWithin48Hours(dateStr, slotKey) {
-            const slot = EAT_SLOTS[slotKey];
+            const slot = getSlotByIdForDate(dateStr, slotKey);
             if (!dateStr || !slot) return true;
             const startMs = buildEatDate(dateStr, slot.startH, slot.startM).getTime();
             return startMs < Date.now() + MIN_ADVANCE_HOURS * 3600 * 1000;
@@ -2643,10 +2988,13 @@
                 adjustedReason = `Sessions must be booked at least 48 hours in advance. Date adjusted to ${chosen}.`;
             }
 
-            const snappedWeekday = getNextValidWeekdayIso(chosen);
-            if (snappedWeekday !== chosen) {
-                chosen = snappedWeekday;
-                adjustedReason = `Courtroom sessions run Monday – Friday only. Weekend date adjusted to Monday (${chosen}).`;
+            const chosenEff = getEffectiveSlotsForDate(chosen);
+            if (isWeekendIso(chosen) && !chosenEff.allowWeekend) {
+                const snappedWeekday = getNextValidWeekdayIso(chosen);
+                if (snappedWeekday !== chosen) {
+                    chosen = snappedWeekday;
+                    adjustedReason = `Courtroom sessions run Monday – Friday only (unless opened by Admin). Weekend date adjusted to Monday (${chosen}).`;
+                }
             }
 
             if (chosen !== dateInputEl.value) {
@@ -2657,24 +3005,57 @@
                 }
                 return false;
             }
+
+            const finalEff = getEffectiveSlotsForDate(chosen);
+            if (finalEff.isWholeDayBlocked) {
+                if (noticeEl) {
+                    noticeEl.textContent = `This date is blocked by KEK Admin${finalEff.reason ? ` (${finalEff.reason})` : ""}. Please select another open date.`;
+                    noticeEl.style.display = "block";
+                }
+                return true;
+            }
+
             if (noticeEl) noticeEl.style.display = "none";
             return true;
+        }
+
+        function renderSlotCardsForDate(dateVal) {
+            const container = document.getElementById("bk-slot-cards");
+            if (!container) return;
+            const eff = getEffectiveSlotsForDate(dateVal);
+
+            if (eff.slots.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1 / -1; padding: 14px; border-radius: 10px; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; font-size: 0.84rem;">No session time slots are currently configured for this date. Please choose another date.</div>`;
+                return;
+            }
+
+            container.innerHTML = eff.slots.map((s) => `
+                <button type="button" class="slot-option-card" data-slot-key="${s.id}">
+                    <span class="slot-eat-title">${s.label}${s.isExtra ? '<span class="slot-extra-pill">Extra Slot</span>' : ""}</span>
+                    <span class="slot-local-preview" data-slot-preview="${s.id}">Calculating your local time...</span>
+                </button>
+            `).join("");
         }
 
         function applyBookedSlotStates(bookedIdsArray) {
             bookedSlotsForSelectedDate = new Set(bookedIdsArray || []);
             const dateVal = document.getElementById("bk-date")?.value || getEarliestAllowedWeekdayIso();
+            const eff = getEffectiveSlotsForDate(dateVal);
+            renderSlotCardsForDate(dateVal);
+
             const slotInput = document.getElementById("bk-slot");
             const submitBtn = document.getElementById("bk-submit-btn");
             let firstAvailableKey = null;
             let unavailableCount = 0;
 
-            Object.keys(EAT_SLOTS).forEach((key) => {
+            eff.slots.forEach((slot) => {
+                const key = slot.id;
                 const card = document.querySelector(`[data-slot-key="${key}"]`);
                 if (!card) return;
+                const isAdminBlocked = eff.isWholeDayBlocked || eff.blockedSet.has(key);
                 const isBooked = bookedSlotsForSelectedDate.has(key);
                 const isTooSoon = isSlotWithin48Hours(dateVal, key);
-                const isDisabled = isBooked || isTooSoon;
+                const isDisabled = isAdminBlocked || isBooked || isTooSoon;
 
                 if (isDisabled) unavailableCount++;
                 card.disabled = isDisabled;
@@ -2688,7 +3069,16 @@
                         tag.className = "slot-booked-tag";
                         card.appendChild(tag);
                     }
-                    tag.textContent = isBooked ? "Already Booked" : "48-Hr Notice Required";
+                    if (isAdminBlocked) {
+                        tag.classList.add("slot-blocked-tag");
+                        tag.textContent = eff.reason ? `Blocked — ${eff.reason}` : "Blocked by Admin";
+                    } else if (isBooked) {
+                        tag.classList.remove("slot-blocked-tag");
+                        tag.textContent = "Already Booked";
+                    } else {
+                        tag.classList.remove("slot-blocked-tag");
+                        tag.textContent = "48-Hr Notice Required";
+                    }
                 } else {
                     if (tag) tag.remove();
                     if (!firstAvailableKey) firstAvailableKey = key;
@@ -2698,6 +3088,9 @@
             if (slotInput) {
                 const currentInvalid =
                     !slotInput.value ||
+                    !eff.slotsById[slotInput.value] ||
+                    eff.isWholeDayBlocked ||
+                    eff.blockedSet.has(slotInput.value) ||
                     bookedSlotsForSelectedDate.has(slotInput.value) ||
                     isSlotWithin48Hours(dateVal, slotInput.value);
 
@@ -2710,10 +3103,12 @@
             }
 
             if (submitBtn) {
-                const allFull = unavailableCount >= Object.keys(EAT_SLOTS).length;
+                const allFull = eff.slots.length === 0 || unavailableCount >= eff.slots.length;
                 submitBtn.disabled = allFull;
-                submitBtn.textContent = allFull
-                    ? "No Open 48-Hr Slots on This Date — Pick Another Weekday"
+                submitBtn.textContent = eff.isWholeDayBlocked
+                    ? "Date Blocked by Admin — Pick Another Open Date"
+                    : allFull
+                    ? "No Open 48-Hr Slots on This Date — Pick Another Date"
                     : "⚖️ Confirm Booking & Send Calendar Invites";
             }
         }
@@ -2727,6 +3122,16 @@
             } catch (_) {}
 
             applyBookedSlotStates(localBooked);
+            refreshBookingSlotPreviews();
+
+            let remoteAppsScriptSlots = null;
+            let firestoreBookedSlots = [];
+
+            if (window.KEKFirestoreBridge && typeof window.KEKFirestoreBridge.getBookedSlotsForDate === "function") {
+                try {
+                    firestoreBookedSlots = await window.KEKFirestoreBridge.getBookedSlotsForDate(dateVal);
+                } catch (_) {}
+            }
 
             if (KEK_BOOKING_SCRIPT_URL && KEK_BOOKING_SCRIPT_URL.startsWith("https://")) {
                 try {
@@ -2735,18 +3140,24 @@
                     if (res.ok) {
                         const data = await res.json();
                         if (data && Array.isArray(data.bookedSlotIds)) {
-                            const remoteSlots = Array.from(new Set(data.bookedSlotIds));
-                            try {
-                                const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
-                                store[dateVal] = remoteSlots;
-                                localStorage.setItem("kek_booked_slots_v1", JSON.stringify(store));
-                            } catch (_) {}
-                            applyBookedSlotStates(remoteSlots);
-                            refreshBookingSlotPreviews();
+                            remoteAppsScriptSlots = data.bookedSlotIds;
                         }
                     }
                 } catch (_) {}
             }
+
+            const authoritative = remoteAppsScriptSlots !== null
+                ? Array.from(new Set([...remoteAppsScriptSlots, ...firestoreBookedSlots]))
+                : Array.from(new Set([...localBooked, ...firestoreBookedSlots]));
+
+            try {
+                const store = JSON.parse(localStorage.getItem("kek_booked_slots_v1") || "{}");
+                store[dateVal] = authoritative;
+                localStorage.setItem("kek_booked_slots_v1", JSON.stringify(store));
+            } catch (_) {}
+
+            applyBookedSlotStates(authoritative);
+            refreshBookingSlotPreviews();
         }
 
         function recordLocalBookedSlot(dateVal, slotId) {
@@ -2830,33 +3241,71 @@
 
             const dateVal = dateInput.value || getEarliestAllowedWeekdayIso();
             const localZone = getUserLocalZone();
+            const eff = getEffectiveSlotsForDate(dateVal);
 
-            Object.keys(EAT_SLOTS).forEach((key) => {
-                const slot = EAT_SLOTS[key];
+            eff.slots.forEach((slot) => {
                 const sDate = buildEatDate(dateVal, slot.startH, slot.startM);
                 const eDate = buildEatDate(dateVal, slot.endH, slot.endM);
                 const localText = formatRangeInZone(sDate, eDate, localZone);
-                const previewEl = document.querySelector(`[data-slot-preview="${key}"]`);
+                const previewEl = document.querySelector(`[data-slot-preview="${slot.id}"]`);
                 if (previewEl) {
                     previewEl.textContent = `Your Time (${localZone}): ${localText}`;
                 }
             });
 
-            const activeKey = slotInput.value || "slot-1000";
-            const activeSlot = EAT_SLOTS[activeKey];
-            if (activeSlot) {
+            const activeKey = slotInput.value || (eff.slots[0]?.id || "");
+            const activeSlot = getSlotByIdForDate(dateVal, activeKey);
+            const localEl = document.getElementById("bk-align-local");
+            const eatEl = document.getElementById("bk-align-eat");
+            const jerEl = document.getElementById("bk-align-jer");
+
+            if (activeSlot && !eff.isWholeDayBlocked) {
                 const sDate = buildEatDate(dateVal, activeSlot.startH, activeSlot.startM);
                 const eDate = buildEatDate(dateVal, activeSlot.endH, activeSlot.endM);
-
-                const localEl = document.getElementById("bk-align-local");
-                const eatEl = document.getElementById("bk-align-eat");
-                const jerEl = document.getElementById("bk-align-jer");
 
                 if (localEl) localEl.textContent = `${formatRangeInZone(sDate, eDate, localZone)} (${localZone})`;
                 if (eatEl) eatEl.textContent = `${formatRangeInZone(sDate, eDate, "Africa/Nairobi")} (EAT)`;
                 if (jerEl) jerEl.textContent = `${formatRangeInZone(sDate, eDate, "Asia/Jerusalem")} (IST)`;
+            } else {
+                if (localEl) localEl.textContent = "No open slot selected";
+                if (eatEl) eatEl.textContent = "—";
+                if (jerEl) jerEl.textContent = "—";
             }
         }
+
+        window.KEKBookingEngine = {
+            DEFAULT_RECURRING_SLOTS,
+            setRecurringSlots(slots) {
+                if (Array.isArray(slots) && slots.length > 0) {
+                    recurringSlots = sortSlotsChronologically(slots.map((s) => ({ ...s })));
+                } else {
+                    recurringSlots = DEFAULT_RECURRING_SLOTS.map((s) => ({ ...s }));
+                }
+                this.refreshActiveBookingUI();
+            },
+            setDateOverrides(map) {
+                dateOverridesMap = map && typeof map === "object" ? { ...map } : {};
+                this.refreshActiveBookingUI();
+            },
+            getRecurringSlots() {
+                return recurringSlots.map((s) => ({ ...s }));
+            },
+            getDateOverrides() {
+                return { ...dateOverridesMap };
+            },
+            getEffectiveSlotsForDate,
+            getEarliestAllowedWeekdayIso,
+            refreshActiveBookingUI() {
+                const bkDate = document.getElementById("bk-date");
+                if (!bkDate) return;
+                const earliest = getEarliestAllowedWeekdayIso();
+                bkDate.min = earliest;
+                if (!bkDate.value) bkDate.value = earliest;
+                enforceWeekdayDateInput(bkDate);
+                applyBookedSlotStates(Array.from(bookedSlotsForSelectedDate));
+                refreshBookingSlotPreviews();
+            }
+        };
 
         function buildGoogleCalendarAddUrl(title, startDate, endDate, details) {
             const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -3033,14 +3482,26 @@
                 const slotId = document.getElementById("bk-slot").value;
                 const notes = document.getElementById("bk-notes").value.trim();
 
-                if (!slotId || bookedSlotsForSelectedDate.has(slotId) || isSlotWithin48Hours(dateStr, slotId)) {
+                const effForDate = getEffectiveSlotsForDate(dateStr);
+                if (
+                    !slotId ||
+                    effForDate.isWholeDayBlocked ||
+                    effForDate.blockedSet.has(slotId) ||
+                    bookedSlotsForSelectedDate.has(slotId) ||
+                    isSlotWithin48Hours(dateStr, slotId)
+                ) {
                     outBox.style.display = "block";
-                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Unavailable:</strong> Sessions must be booked at least 48 hours in advance on an open Monday–Friday slot. Please select an available slot above.</div>`;
+                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Unavailable:</strong> This slot is either blocked by Admin, already booked, or less than 48 hours ahead. Please select an open available slot above.</div>`;
                     applyBookedSlotStates(Array.from(bookedSlotsForSelectedDate));
                     return;
                 }
 
-                const slot = EAT_SLOTS[slotId];
+                const slot = getSlotByIdForDate(dateStr, slotId);
+                if (!slot) {
+                    outBox.style.display = "block";
+                    outBox.innerHTML = `<div class="booking-error-box"><strong>⚠️ Slot Not Found:</strong> Please refresh and select an available slot.</div>`;
+                    return;
+                }
                 const startDate = buildEatDate(dateStr, slot.startH, slot.startM);
                 const endDate = buildEatDate(dateStr, slot.endH, slot.endM);
                 const localZone = getUserLocalZone();
@@ -3129,6 +3590,23 @@
                     notes: notes
                 });
                 saveLocalBookingsMirror(mirror);
+
+                if (window.KEKFirestoreBridge && typeof window.KEKFirestoreBridge.recordBooking === "function") {
+                    try {
+                        await window.KEKFirestoreBridge.recordBooking({
+                            bookingRef: docketRef,
+                            dateStr,
+                            slotId,
+                            slotLabel: slot.label,
+                            fullName,
+                            email,
+                            whatsapp,
+                            docket,
+                            localZone,
+                            notes
+                        });
+                    } catch (_) {}
+                }
 
                 recordLocalBookedSlot(dateStr, slotId);
                 await fetchBookedSlotsForDate(dateStr);
@@ -3322,7 +3800,16 @@
                     return;
                 }
 
-                listContainer.innerHTML = bookings.map((b) => `
+                listContainer.innerHTML = bookings.map((b) => {
+                    const effForRow = getEffectiveSlotsForDate(b.date);
+                    const slotOpts = [...effForRow.slots];
+                    if (b.slotId && !slotOpts.some((s) => s.id === b.slotId)) {
+                        slotOpts.unshift({ id: b.slotId, label: b.slotLabel || b.slotId });
+                    }
+                    const optionsHtml = slotOpts
+                        .map((s) => `<option value="${s.id}" ${b.slotId === s.id ? "selected" : ""}>${s.label}</option>`)
+                        .join("");
+                    return `
                     <div style="background:rgba(6,14,28,0.85); border:1px solid rgba(197,155,39,0.45); border-radius:10px; padding:16px;" data-admin-card="${b.bookingId}" data-orig-date="${b.date}" data-orig-slot="${b.slotId}">
                         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                             <strong style="color:var(--gold-bright); font-family:monospace;">${b.bookingId}</strong>
@@ -3337,16 +3824,13 @@
                         </div>
                         <div class="kek-booking-grid" style="margin-bottom:10px;">
                             <div class="kek-field">
-                                <label>Edit Date (Mon–Fri)</label>
+                                <label>Edit Date (Mon–Fri / Open Date)</label>
                                 <input type="date" class="adm-edit-date" value="${b.date}" onclick="if(this.showPicker) this.showPicker();" style="color-scheme: dark; cursor: pointer;">
                             </div>
                             <div class="kek-field">
                                 <label>Edit Altar Slot (EAT)</label>
                                 <select class="adm-edit-slot">
-                                    <option value="slot-1000" ${b.slotId === "slot-1000" ? "selected" : ""}>10:00 AM – 11:00 AM EAT</option>
-                                    <option value="slot-1100" ${b.slotId === "slot-1100" ? "selected" : ""}>11:00 AM – 12:00 Noon EAT</option>
-                                    <option value="slot-1400" ${b.slotId === "slot-1400" ? "selected" : ""}>14:00 – 15:00 EAT</option>
-                                    <option value="slot-2230" ${b.slotId === "slot-2230" ? "selected" : ""}>22:30 – 23:30 EAT</option>
+                                    ${optionsHtml}
                                 </select>
                             </div>
                         </div>
@@ -3362,7 +3846,8 @@
                             </button>
                         </div>
                     </div>
-                `).join("");
+                `;
+                }).join("");
             }
 
             document.getElementById("admin-load-bookings-btn")?.addEventListener("click", loadAdminBookings);
@@ -3418,8 +3903,12 @@
 
                 let mirror = getLocalBookingsMirror();
                 if (saveBtn) {
+                    const updatedSlotObj = getSlotByIdForDate(payload.date, payload.slotId);
                     removeLocalBookedSlot(origDate, origSlot);
                     recordLocalBookedSlot(payload.date, payload.slotId);
+                    if (window.KEKFirestoreBridge && typeof window.KEKFirestoreBridge.releaseSlot === "function") {
+                        await window.KEKFirestoreBridge.releaseSlot(origDate, origSlot).catch(() => {});
+                    }
                     mirror = mirror.map((item) =>
                         item.bookingId === bookingId
                             ? {
@@ -3427,15 +3916,18 @@
                                   status: "CONFIRMED",
                                   date: payload.date,
                                   slotId: payload.slotId,
-                                  slotLabel: EAT_SLOTS[payload.slotId]?.label || payload.slotId
+                                  slotLabel: updatedSlotObj?.label || payload.slotId
                               }
                             : item
                     );
                     if (!remoteHandled) {
-                        statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment updated to ${payload.date} (${EAT_SLOTS[payload.slotId]?.label}).</span>`;
+                        statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment updated to ${payload.date} (${updatedSlotObj?.label || payload.slotId}).</span>`;
                     }
                 } else if (cancelBtn) {
                     removeLocalBookedSlot(origDate, origSlot);
+                    if (window.KEKFirestoreBridge && typeof window.KEKFirestoreBridge.releaseSlot === "function") {
+                        await window.KEKFirestoreBridge.releaseSlot(origDate, origSlot).catch(() => {});
+                    }
                     mirror = mirror.map((item) =>
                         item.bookingId === bookingId ? { ...item, status: "CANCELLED" } : item
                     );
@@ -3444,6 +3936,9 @@
                     }
                 } else if (deleteBtn) {
                     removeLocalBookedSlot(origDate, origSlot);
+                    if (window.KEKFirestoreBridge && typeof window.KEKFirestoreBridge.releaseSlot === "function") {
+                        await window.KEKFirestoreBridge.releaseSlot(origDate, origSlot).catch(() => {});
+                    }
                     mirror = mirror.filter((item) => item.bookingId !== bookingId);
                     if (!remoteHandled) {
                         statusBanner.innerHTML = `<span style="color:#86efac;">✓ Appointment permanently deleted and slot freed.</span>`;
@@ -3754,6 +4249,571 @@
       document.getElementById('pwa-install-modal').addEventListener('click', (e) => {
         if (e.target.id === 'pwa-install-modal') closeKEKInstallModal();
       });
+    </script>
+
+    <!-- Firestore Real-Time Availability, Slot Locking & Admin Slot Manager -->
+    <script type="module">
+        import {
+            auth,
+            db,
+            googleProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            collection,
+            query,
+            where,
+            getDocs,
+            serverTimestamp,
+            writeAuditLog
+        } from "./firebase-config.js";
+        import {
+            onSnapshot,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+        import {
+            signInWithRedirect
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+        const ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+        let currentAdminUser = null;
+        let currentAdminProfile = null;
+        let isAdminAuthorized = false;
+
+        // Draft state for Admin Slot Manager UI
+        let draftRecurringSlots = [];
+        let draftDateIso = "";
+        let draftBlockedSet = new Set();
+        let draftExtraSlots = [];
+
+        function checkIsAdmin(user, profile) {
+            if (!user) return false;
+            const email = (user.email || "").toLowerCase();
+            const role = (profile?.role || "").toLowerCase();
+            return ADMIN_EMAILS.includes(email) || role === "admin" || role === "executive" || profile?.is_admin === true;
+        }
+
+        function formatTime12(h, m) {
+            const period = h >= 12 ? "PM" : "AM";
+            const h12 = h % 12 === 0 ? 12 : h % 12;
+            const mm = String(m).padStart(2, "0");
+            return `${h12}:${mm} ${period}`;
+        }
+
+        function formatSlotLabel(startH, startM, endH, endM, customLabel) {
+            const trimmed = String(customLabel || "").trim();
+            if (trimmed) return trimmed.slice(0, 75);
+            const s24 = `${String(startH).padStart(2, "0")}:${String(startM).padStart(2, "0")}`;
+            const e24 = `${String(endH).padStart(2, "0")}:${String(endM).padStart(2, "0")}`;
+            return `${s24} – ${e24} EAT (${formatTime12(startH, startM)} – ${formatTime12(endH, endM)})`.slice(0, 75);
+        }
+
+        function parseTimeInput(val) {
+            const parts = String(val || "").split(":").map(Number);
+            if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return null;
+            const h = parts[0];
+            const m = parts[1];
+            if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+            return { h, m };
+        }
+
+        function makeSlotId(prefix, startH, startM, endH, endM) {
+            return `${prefix}-${String(startH).padStart(2, "0")}${String(startM).padStart(2, "0")}-${String(endH).padStart(2, "0")}${String(endM).padStart(2, "0")}`;
+        }
+
+        function showSlotMgrMessage(msg, isError = false) {
+            const el = document.getElementById("slot-mgr-feedback");
+            if (!el) return;
+            el.innerHTML = `<span style="color:${isError ? "#fca5a5" : "#86efac"}; font-weight:600;">${msg}</span>`;
+        }
+
+        function getEngine() {
+            return window.KEKBookingEngine || null;
+        }
+
+        // Public Firestore bridge used by the booking form & admin desk
+        window.KEKFirestoreBridge = {
+            async getBookedSlotsForDate(dateVal) {
+                if (!db || !dateVal) return [];
+                const q = query(collection(db, "courtroom_slots"), where("date_str", "==", dateVal));
+                const snap = await getDocs(q);
+                const ids = [];
+                snap.forEach((d) => {
+                    const data = d.data();
+                    if (data && (data.status === "booked" || data.status === "blocked")) {
+                        if (data.slot_id) {
+                            ids.push(data.slot_id);
+                        } else if (data.slot_key && data.slot_key.startsWith(`${dateVal}_`)) {
+                            ids.push(data.slot_key.slice(dateVal.length + 1));
+                        }
+                    }
+                });
+                return ids;
+            },
+            async recordBooking(info) {
+                if (!db || !info) return;
+                const slotKey = `${info.dateStr}_${info.slotId}`.slice(0, 64);
+                const nowIso = new Date().toISOString();
+                await setDoc(doc(db, "courtroom_slots", slotKey), {
+                    slot_key: slotKey,
+                    slot_id: String(info.slotId).slice(0, 64),
+                    date_str: String(info.dateStr).slice(0, 40),
+                    time_eat: String(info.slotLabel || info.slotId).slice(0, 80),
+                    status: "booked",
+                    booking_ref: String(info.bookingRef).slice(0, 64),
+                    locked_at_iso: nowIso,
+                    locked_at: serverTimestamp()
+                });
+                await addDoc(collection(db, "courtroom_bookings"), {
+                    booking_ref: String(info.bookingRef).slice(0, 64),
+                    docket: String(info.docket).slice(0, 150),
+                    full_name: String(info.fullName).slice(0, 120),
+                    email: String(info.email).slice(0, 160),
+                    whatsapp: String(info.whatsapp).slice(0, 40),
+                    date_str: String(info.dateStr).slice(0, 40),
+                    time_eat: String(info.slotLabel || info.slotId).slice(0, 80),
+                    slot_key: slotKey,
+                    slot_id: String(info.slotId).slice(0, 64),
+                    status: "confirmed",
+                    timezone: String(info.localZone || "").slice(0, 100),
+                    notes: String(info.notes || "").slice(0, 2000),
+                    source: "web_booking",
+                    created_at_iso: nowIso,
+                    created_at: serverTimestamp()
+                });
+            },
+            async releaseSlot(dateStr, slotId) {
+                if (!db || !isAdminAuthorized || !dateStr || !slotId) return;
+                const cleanDate = String(dateStr).slice(0, 10);
+                const slotKey = `${cleanDate}_${slotId}`.slice(0, 64);
+                await deleteDoc(doc(db, "courtroom_slots", slotKey));
+            }
+        };
+
+        // Real-time listeners for global availability config & per-date overrides
+        onSnapshot(doc(db, "courtroom_availability", "config"), (snap) => {
+            const engine = getEngine();
+            if (!engine) return;
+            if (snap.exists() && Array.isArray(snap.data().default_slots) && snap.data().default_slots.length > 0) {
+                engine.setRecurringSlots(snap.data().default_slots);
+            } else {
+                engine.setRecurringSlots(engine.DEFAULT_RECURRING_SLOTS);
+            }
+            draftRecurringSlots = engine.getRecurringSlots();
+            renderRecurringAdminList();
+            if (draftDateIso) renderDateSlotsAdminList();
+        }, () => {});
+
+        onSnapshot(collection(db, "courtroom_availability_dates"), (snap) => {
+            const engine = getEngine();
+            if (!engine) return;
+            const overrides = {};
+            snap.forEach((d) => {
+                overrides[d.id] = d.data();
+            });
+            engine.setDateOverrides(overrides);
+            renderOverridesSummary();
+            if (draftDateIso) loadDateIntoAdminEditor(draftDateIso, false);
+        }, () => {});
+
+        function renderRecurringAdminList() {
+            const listEl = document.getElementById("adm-recurring-slots-list");
+            if (!listEl) return;
+            if (draftRecurringSlots.length === 0) {
+                listEl.innerHTML = `<div class="slot-mgr-row"><span>No recurring slots configured. Add a slot below.</span></div>`;
+                return;
+            }
+            listEl.innerHTML = draftRecurringSlots.map((s) => `
+                <div class="slot-mgr-row">
+                    <div>
+                        <strong style="color: var(--gold-bright);">${s.label}</strong>
+                        <div style="font-size: 0.72rem; color: #94a3b8;">ID: ${s.id}</div>
+                    </div>
+                    <button type="button" class="slot-remove-btn" data-remove-rec="${s.id}">✕ Remove</button>
+                </div>
+            `).join("");
+        }
+
+        function loadDateIntoAdminEditor(dateIso, clearBanner = true) {
+            if (!dateIso) return;
+            draftDateIso = dateIso;
+            const dateInput = document.getElementById("adm-avail-date");
+            if (dateInput && dateInput.value !== dateIso) dateInput.value = dateIso;
+
+            const engine = getEngine();
+            const overrides = engine ? engine.getDateOverrides() : {};
+            const ov = overrides[dateIso] || null;
+
+            const wholeDayCb = document.getElementById("adm-block-whole-day");
+            const allowWeekendCb = document.getElementById("adm-allow-weekend");
+            const reasonInput = document.getElementById("adm-block-reason");
+
+            if (wholeDayCb) wholeDayCb.checked = Boolean(ov?.block_whole_day);
+            if (allowWeekendCb) allowWeekendCb.checked = Boolean(ov?.allow_weekend);
+            if (reasonInput) reasonInput.value = ov?.reason || "";
+
+            draftBlockedSet = new Set(Array.isArray(ov?.blocked_slot_ids) ? ov.blocked_slot_ids : []);
+            draftExtraSlots = Array.isArray(ov?.extra_slots) ? ov.extra_slots.map((s) => ({ ...s })) : [];
+
+            renderDateSlotsAdminList();
+            if (clearBanner) showSlotMgrMessage(`Loaded schedule for ${dateIso}. Toggle slots or add extra times, then click Save.`);
+        }
+
+        function renderDateSlotsAdminList() {
+            const listEl = document.getElementById("adm-date-slots-list");
+            if (!listEl) return;
+            const engine = getEngine();
+            const baseSlots = engine ? engine.getRecurringSlots() : [];
+            const combinedMap = {};
+            baseSlots.forEach((s) => { combinedMap[s.id] = { ...s, isExtra: false }; });
+            draftExtraSlots.forEach((s) => { combinedMap[s.id] = { ...s, isExtra: true }; });
+            const combined = Object.values(combinedMap).sort((a, b) => (a.startH * 60 + a.startM) - (b.startH * 60 + b.startM));
+
+            const wholeBlocked = Boolean(document.getElementById("adm-block-whole-day")?.checked);
+
+            if (combined.length === 0) {
+                listEl.innerHTML = `<div class="slot-mgr-row"><span>No slots on this date yet. Add an extra slot below.</span></div>`;
+                return;
+            }
+
+            listEl.innerHTML = combined.map((s) => {
+                const blocked = wholeBlocked || draftBlockedSet.has(s.id);
+                return `
+                    <div class="slot-mgr-row ${blocked ? "is-blocked" : ""}">
+                        <div>
+                            <strong>${s.label}</strong>
+                            ${s.isExtra ? '<span class="slot-extra-pill">Date Extra</span>' : ""}
+                        </div>
+                        <div style="display: flex; gap: 6px; align-items: center;">
+                            <button type="button" class="slot-toggle-btn ${blocked ? "is-blocked" : "is-open"}" data-toggle-date-slot="${s.id}" ${wholeBlocked ? "disabled" : ""}>
+                                ${blocked ? "🚫 Blocked" : "✓ Open"}
+                            </button>
+                            ${s.isExtra ? `<button type="button" class="slot-remove-btn" data-remove-extra="${s.id}">✕</button>` : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderOverridesSummary() {
+            const wrap = document.getElementById("adm-overrides-summary");
+            if (!wrap) return;
+            const engine = getEngine();
+            const overrides = engine ? engine.getDateOverrides() : {};
+            const keys = Object.keys(overrides).sort();
+
+            if (keys.length === 0) {
+                wrap.innerHTML = `<span>No date overrides configured yet.</span>`;
+                return;
+            }
+
+            wrap.innerHTML = keys.map((dKey) => {
+                const ov = overrides[dKey];
+                const parts = [];
+                if (ov.block_whole_day) parts.push("🚫 Whole Day Blocked");
+                if (Array.isArray(ov.blocked_slot_ids) && ov.blocked_slot_ids.length > 0) {
+                    parts.push(`${ov.blocked_slot_ids.length} slot(s) blocked`);
+                }
+                if (Array.isArray(ov.extra_slots) && ov.extra_slots.length > 0) {
+                    parts.push(`+${ov.extra_slots.length} extra slot(s)`);
+                }
+                if (ov.allow_weekend) parts.push("Weekend Opened");
+                if (ov.reason) parts.push(`"${ov.reason}"`);
+                return `
+                    <div class="slot-mgr-row" style="padding: 7px 10px;">
+                        <span><strong style="color: var(--gold-bright);">${dKey}</strong> — ${parts.join(" • ") || "Custom"}</span>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="slot-toggle-btn is-open" data-edit-override="${dKey}">Edit</button>
+                            <button type="button" class="slot-remove-btn" data-delete-override="${dKey}">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Auth state & Google sign-in button inside Tab 5
+        onAuthStateChanged(auth, async (user) => {
+            const statusEl = document.getElementById("slot-mgr-auth-status");
+            const signinBtn = document.getElementById("slot-mgr-signin-btn");
+            const signoutBtn = document.getElementById("slot-mgr-signout-btn");
+            const controlsEl = document.getElementById("slot-mgr-controls");
+
+            if (!user) {
+                currentAdminUser = null;
+                currentAdminProfile = null;
+                isAdminAuthorized = false;
+                if (statusEl) statusEl.innerHTML = `🔒 <strong>Not signed in:</strong> Sign in as KEK Admin to block or add session slots.`;
+                if (signinBtn) signinBtn.style.display = "inline-flex";
+                if (signoutBtn) signoutBtn.style.display = "none";
+                if (controlsEl) controlsEl.style.display = "none";
+                return;
+            }
+
+            currentAdminUser = user;
+            try {
+                const snap = await getDoc(doc(db, "members", user.uid));
+                currentAdminProfile = snap.exists() ? snap.data() : {};
+            } catch (_) {
+                currentAdminProfile = {};
+            }
+
+            isAdminAuthorized = checkIsAdmin(user, currentAdminProfile);
+            if (!isAdminAuthorized) {
+                if (statusEl) statusEl.innerHTML = `⚠️ Signed in as <strong>${user.email}</strong> (standard member). Admin privileges are required to modify session slots.`;
+                if (signinBtn) signinBtn.style.display = "none";
+                if (signoutBtn) signoutBtn.style.display = "inline-flex";
+                if (controlsEl) controlsEl.style.display = "none";
+                return;
+            }
+
+            if (statusEl) statusEl.innerHTML = `✅ <strong style="color:#86efac;">Admin Verified (${user.email})</strong> — Live Firestore Slot Manager Unlocked`;
+            if (signinBtn) signinBtn.style.display = "none";
+            if (signoutBtn) signoutBtn.style.display = "inline-flex";
+            if (controlsEl) controlsEl.style.display = "block";
+
+            const engine = getEngine();
+            if (engine) {
+                draftRecurringSlots = engine.getRecurringSlots();
+                renderRecurringAdminList();
+                renderOverridesSummary();
+                const initialDate = document.getElementById("adm-avail-date")?.value || engine.getEarliestAllowedWeekdayIso();
+                loadDateIntoAdminEditor(initialDate, false);
+            }
+        });
+
+        document.getElementById("slot-mgr-signin-btn")?.addEventListener("click", async () => {
+            googleProvider.setCustomParameters({ prompt: "select_account" });
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                if (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user") {
+                    await signInWithRedirect(auth, googleProvider);
+                } else {
+                    showSlotMgrMessage("Google Sign-In error: " + err.message, true);
+                }
+            }
+        });
+
+        document.getElementById("slot-mgr-signout-btn")?.addEventListener("click", async () => {
+            await signOut(auth);
+        });
+
+        document.getElementById("adm-avail-date")?.addEventListener("change", (e) => {
+            const val = e.target.value;
+            if (!val) return;
+            loadDateIntoAdminEditor(val, true);
+            const parts = val.split("-").map(Number);
+            if (parts.length === 3) {
+                const day = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0)).getUTCDay();
+                const allowWk = document.getElementById("adm-allow-weekend");
+                if (allowWk && (day === 0 || day === 6) && !getEngine()?.getDateOverrides()?.[val]) {
+                    allowWk.checked = true;
+                }
+            }
+        });
+
+        document.getElementById("adm-block-whole-day")?.addEventListener("change", () => {
+            renderDateSlotsAdminList();
+        });
+
+        document.getElementById("adm-date-slots-list")?.addEventListener("click", (e) => {
+            const toggleBtn = e.target.closest("[data-toggle-date-slot]");
+            if (toggleBtn) {
+                const id = toggleBtn.getAttribute("data-toggle-date-slot");
+                if (draftBlockedSet.has(id)) draftBlockedSet.delete(id);
+                else draftBlockedSet.add(id);
+                renderDateSlotsAdminList();
+                return;
+            }
+            const removeExtraBtn = e.target.closest("[data-remove-extra]");
+            if (removeExtraBtn) {
+                const id = removeExtraBtn.getAttribute("data-remove-extra");
+                draftExtraSlots = draftExtraSlots.filter((s) => s.id !== id);
+                draftBlockedSet.delete(id);
+                renderDateSlotsAdminList();
+            }
+        });
+
+        document.getElementById("adm-add-extra-slot-btn")?.addEventListener("click", () => {
+            const start = parseTimeInput(document.getElementById("adm-extra-start")?.value);
+            const end = parseTimeInput(document.getElementById("adm-extra-end")?.value);
+            const customLabel = document.getElementById("adm-extra-label")?.value || "";
+            if (!start || !end) {
+                showSlotMgrMessage("Please enter valid Start and End times (EAT).", true);
+                return;
+            }
+            if ((end.h * 60 + end.m) <= (start.h * 60 + start.m)) {
+                showSlotMgrMessage("End time must be after Start time.", true);
+                return;
+            }
+            if (draftExtraSlots.length >= 24) {
+                showSlotMgrMessage("Maximum 24 extra slots per date reached.", true);
+                return;
+            }
+            const id = makeSlotId("extra", start.h, start.m, end.h, end.m);
+            const slotObj = {
+                id,
+                startH: start.h,
+                startM: start.m,
+                endH: end.h,
+                endM: end.m,
+                label: formatSlotLabel(start.h, start.m, end.h, end.m, customLabel)
+            };
+            draftExtraSlots = draftExtraSlots.filter((s) => s.id !== id);
+            draftExtraSlots.push(slotObj);
+            const lblInput = document.getElementById("adm-extra-label");
+            if (lblInput) lblInput.value = "";
+            renderDateSlotsAdminList();
+            showSlotMgrMessage(`Added "${slotObj.label}" to draft for ${draftDateIso}. Click "Save Date Availability Live" to publish.`);
+        });
+
+        document.getElementById("adm-save-date-avail-btn")?.addEventListener("click", async () => {
+            if (!isAdminAuthorized || !draftDateIso) return;
+            const blockWholeDay = Boolean(document.getElementById("adm-block-whole-day")?.checked);
+            const allowWeekend = Boolean(document.getElementById("adm-allow-weekend")?.checked);
+            const reason = String(document.getElementById("adm-block-reason")?.value || "").trim().slice(0, 160);
+            const blockedIds = Array.from(draftBlockedSet).slice(0, 30);
+            const cleanExtras = draftExtraSlots.slice(0, 24).map((s) => ({
+                id: String(s.id).slice(0, 64),
+                startH: Number(s.startH),
+                startM: Number(s.startM),
+                endH: Number(s.endH),
+                endM: Number(s.endM),
+                label: String(s.label).slice(0, 120)
+            }));
+
+            try {
+                await setDoc(doc(db, "courtroom_availability_dates", draftDateIso), {
+                    date: draftDateIso,
+                    block_whole_day: blockWholeDay,
+                    allow_weekend: allowWeekend,
+                    reason,
+                    blocked_slot_ids: blockedIds,
+                    extra_slots: cleanExtras,
+                    updated_at_iso: new Date().toISOString(),
+                    updated_at: serverTimestamp(),
+                    updated_by: currentAdminProfile?.full_name || "KEK Admin",
+                    updated_by_uid: currentAdminUser.uid
+                });
+                await writeAuditLog(currentAdminUser.uid, currentAdminProfile?.kek_id || "ADMIN", "AVAILABILITY_DATE_UPDATED", draftDateIso, `WholeDayBlocked=${blockWholeDay}, BlockedSlots=${blockedIds.length}, ExtraSlots=${cleanExtras.length}`).catch(() => {});
+                showSlotMgrMessage(`✓ Saved live availability for ${draftDateIso}! Visitors now see your updated slots immediately.`);
+            } catch (err) {
+                showSlotMgrMessage("Error saving date availability: " + err.message, true);
+            }
+        });
+
+        document.getElementById("adm-clear-date-avail-btn")?.addEventListener("click", async () => {
+            if (!isAdminAuthorized || !draftDateIso) return;
+            try {
+                await deleteDoc(doc(db, "courtroom_availability_dates", draftDateIso));
+                loadDateIntoAdminEditor(draftDateIso, false);
+                showSlotMgrMessage(`✓ Cleared all blocks and custom overrides for ${draftDateIso}.`);
+            } catch (err) {
+                showSlotMgrMessage("Error resetting date: " + err.message, true);
+            }
+        });
+
+        document.getElementById("adm-overrides-summary")?.addEventListener("click", async (e) => {
+            const editBtn = e.target.closest("[data-edit-override]");
+            if (editBtn) {
+                loadDateIntoAdminEditor(editBtn.getAttribute("data-edit-override"), true);
+                return;
+            }
+            const delBtn = e.target.closest("[data-delete-override]");
+            if (delBtn && isAdminAuthorized) {
+                const dKey = delBtn.getAttribute("data-delete-override");
+                try {
+                    await deleteDoc(doc(db, "courtroom_availability_dates", dKey));
+                    showSlotMgrMessage(`✓ Removed override for ${dKey}.`);
+                } catch (err) {
+                    showSlotMgrMessage("Error removing override: " + err.message, true);
+                }
+            }
+        });
+
+        document.getElementById("adm-recurring-slots-list")?.addEventListener("click", (e) => {
+            const removeBtn = e.target.closest("[data-remove-rec]");
+            if (!removeBtn) return;
+            const id = removeBtn.getAttribute("data-remove-rec");
+            draftRecurringSlots = draftRecurringSlots.filter((s) => s.id !== id);
+            renderRecurringAdminList();
+            showSlotMgrMessage("Removed slot from daily draft. Click \"Save Daily Schedule Live\" to publish.");
+        });
+
+        document.getElementById("adm-add-rec-slot-btn")?.addEventListener("click", () => {
+            const start = parseTimeInput(document.getElementById("adm-rec-start")?.value);
+            const end = parseTimeInput(document.getElementById("adm-rec-end")?.value);
+            const customLabel = document.getElementById("adm-rec-label")?.value || "";
+            if (!start || !end) {
+                showSlotMgrMessage("Please enter valid Start and End times (EAT).", true);
+                return;
+            }
+            if ((end.h * 60 + end.m) <= (start.h * 60 + start.m)) {
+                showSlotMgrMessage("End time must be after Start time.", true);
+                return;
+            }
+            if (draftRecurringSlots.length >= 24) {
+                showSlotMgrMessage("Maximum 24 recurring slots reached.", true);
+                return;
+            }
+            const id = makeSlotId("slot", start.h, start.m, end.h, end.m);
+            const slotObj = {
+                id,
+                startH: start.h,
+                startM: start.m,
+                endH: end.h,
+                endM: end.m,
+                label: formatSlotLabel(start.h, start.m, end.h, end.m, customLabel)
+            };
+            draftRecurringSlots = draftRecurringSlots.filter((s) => s.id !== id);
+            draftRecurringSlots.push(slotObj);
+            draftRecurringSlots.sort((a, b) => (a.startH * 60 + a.startM) - (b.startH * 60 + b.startM));
+            const lblInput = document.getElementById("adm-rec-label");
+            if (lblInput) lblInput.value = "";
+            renderRecurringAdminList();
+            showSlotMgrMessage(`Added "${slotObj.label}" to daily schedule draft. Click "Save Daily Schedule Live" to publish.`);
+        });
+
+        document.getElementById("adm-save-recurring-btn")?.addEventListener("click", async () => {
+            if (!isAdminAuthorized) return;
+            if (draftRecurringSlots.length === 0) {
+                showSlotMgrMessage("Keep at least 1 recurring slot (or use Date Blocking to close specific days).", true);
+                return;
+            }
+            const cleanSlots = draftRecurringSlots.slice(0, 24).map((s) => ({
+                id: String(s.id).slice(0, 64),
+                startH: Number(s.startH),
+                startM: Number(s.startM),
+                endH: Number(s.endH),
+                endM: Number(s.endM),
+                label: String(s.label).slice(0, 120)
+            }));
+            try {
+                await setDoc(doc(db, "courtroom_availability", "config"), {
+                    default_slots: cleanSlots,
+                    updated_at_iso: new Date().toISOString(),
+                    updated_at: serverTimestamp(),
+                    updated_by: currentAdminProfile?.full_name || "KEK Admin",
+                    updated_by_uid: currentAdminUser.uid
+                });
+                await writeAuditLog(currentAdminUser.uid, currentAdminProfile?.kek_id || "ADMIN", "RECURRING_SLOTS_UPDATED", "config", `Saved ${cleanSlots.length} daily EAT slots`).catch(() => {});
+                showSlotMgrMessage(`✓ Saved ${cleanSlots.length} recurring daily EAT slots live to the website!`);
+            } catch (err) {
+                showSlotMgrMessage("Error saving daily schedule: " + err.message, true);
+            }
+        });
+
+        document.getElementById("adm-restore-default-slots-btn")?.addEventListener("click", () => {
+            const engine = getEngine();
+            if (!engine) return;
+            draftRecurringSlots = engine.DEFAULT_RECURRING_SLOTS.map((s) => ({ ...s }));
+            renderRecurringAdminList();
+            showSlotMgrMessage("Restored the original 4 EAT slots in draft. Click \"Save Daily Schedule Live\" to publish.");
+        });
     </script>
 
     <!-- Synchronized 24/7 Altar Radio Footer & Timezone Engine -->
