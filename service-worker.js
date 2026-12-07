@@ -1,14 +1,21 @@
-const CACHE_NAME = 'kek-portal-v6';
+const CACHE_NAME = 'kek-portal-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './about/',
+  './book-session/',
+  './partners/',
+  './resources/',
+  './watches/',
+  './testimonies/',
   './portal.html',
-  './watch-hub.html',
-  './playlist.html',
-  './kek-nav.js',
-  './styles.css',
+  './privacy.html',
+  './assets/kek-theme.css',
+  './assets/kek-shell.js',
+  './assets/kek-video-facade.js',
+  './assets/kek-ai-config.js',
+  './assets/img/kek-emblem.webp',
   './manifest.json',
-  './kek-emblem.png',
   './kek-icon-192.png'
 ];
 

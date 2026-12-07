@@ -2,41 +2,49 @@
   {
     "title": "Lamu Ministry Outreach I",
     "location": "Lamu Gate",
-    "image": "Lamu_1.jpg"
+    "image": "assets/img/Lamu_1.webp",
+    "fallback": "Lamu_1.jpg"
   },
   {
     "title": "Lamu Ministry Outreach II",
     "location": "Lamu Gate",
-    "image": "Lamu_4.jpg"
+    "image": "assets/img/Lamu_4.webp",
+    "fallback": "Lamu_4.jpg"
   },
   {
     "title": "Lamu Ministry Outreach III",
     "location": "Lamu Gate",
-    "image": "Lamu_8.jpg"
+    "image": "assets/img/Lamu_8.webp",
+    "fallback": "Lamu_8.jpg"
   },
   {
     "title": "Mwingi Women Prison Outreach",
     "location": "Mwingi Gate",
-    "image": "Mwingi_Women_Prison_3.jpg"
+    "image": "assets/img/Mwingi_Women_Prison_3.webp",
+    "fallback": "Mwingi_Women_Prison_3.jpg"
   },
   {
     "title": "Ngomeni Conference Highlights",
     "location": "Ngomeni Gate",
-    "image": "Ngomeni_Conference_3.jpg"
+    "image": "assets/img/Ngomeni_Conference_3.webp",
+    "fallback": "Ngomeni_Conference_3.jpg"
   },
   {
     "title": "Ikime Assembly Gathering I",
     "location": "Ikime Gate",
-    "image": "ikime_1.jpg"
+    "image": "assets/img/ikime_1.webp",
+    "fallback": "ikime_1.jpg"
   },
   {
     "title": "Ikime Assembly Gathering II",
     "location": "Ikime Gate",
-    "image": "ikime_6.jpg"
+    "image": "assets/img/ikime_6.webp",
+    "fallback": "ikime_6.jpg"
   },
   {
     "title": "Ikime Assembly Gathering III",
     "location": "Ikime Gate",
-    "image": "ikime_11.jpg"
+    "image": "assets/img/ikime_11.webp",
+    "fallback": "ikime_11.jpg"
   }
 ]

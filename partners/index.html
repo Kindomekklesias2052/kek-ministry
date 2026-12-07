@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaron &amp; Hur International Covering &amp; Partners | Kingdom Ekklesias Koinonia</title>
+  <meta name="description" content="Enroll in The Aaron &amp; Hur Altar Initiative for dedicated Monday–Friday intercessory coverage over your life, household, and enterprise—anchored in USD ($) with optional GBP (£) and EUR (€) conversion.">
+  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/partners/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kingdom Ekklesias Koinonia (KEK)">
+  <meta property="og:title" content="Aaron &amp; Hur Altar Initiative | KEK Partners">
+  <meta property="og:description" content="Dedicated Monday–Friday intercessory coverage for households, leaders, and businesses—anchored in USD ($) with optional GBP (£) and EUR (€) currency conversion.">
+  <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/partners/">
+  <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
+
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/png" href="../kek-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/kek-theme.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingdomekklesiaskoinonia.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Aaron & Hur Partners", "item": "https://kingdomekklesiaskoinonia.org/partners/" }
+    ]
+  }
+  </script>
+
+  <style>
+    .currency-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tier-price-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-text-light);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .giving-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 26px 0;
+    }
+    .giving-box {
+      background: linear-gradient(145deg, #0a1628 0%, #13233d 100%);
+      color: #f8fafc;
+      border: 1.5px solid rgba(197, 155, 39, 0.5);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .giving-box h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .giving-box p { color: #cbd5e1; font-size: 0.92rem; margin: 0 0 12px; }
+    .intake-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 26px rgba(10, 22, 40, 0.06);
+    }
+    .form-divider {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--navy);
+      font-size: 1.12rem;
+      margin: 26px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--gold);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-field { margin-bottom: 16px; }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .tier-converted-note {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #eef2f7;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin: -4px 0 10px;
+      width: fit-content;
+    }
+    .tier-converted-note.is-visible { display: inline-block; }
+    .converter-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .converter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .converter-result {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .converter-result strong { color: var(--gold-bright); }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+    .checkbox-row input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--navy);
+    }
+  </style>
+</head>
+<body data-kek-route="partners">
+
+  <div id="kek-header-mount"></div>
+
+  <main>
+    <section class="kek-hero" style="padding: 46px 20px 42px;">
+      <div class="kek-container">
+        <div class="kek-hero-kicker">Exodus 17:12 &bull; Daily Mon–Fri Intercessory Coverage</div>
+        <h1>The Aaron &amp; Hur Altar Initiative</h1>
+        <p>
+          <em>"When Moses' hands grew tired, Aaron and Hur held his hands up—one on one side, one on the other—so that his hands remained steady till sunset, and victory was secured."</em>
+        </p>
+      </div>
+    </section>
+
+    <section class="kek-section">
+      <div class="kek-container">
+        <div class="kek-prose" style="margin-bottom:28px;">
+          <h2 class="kek-section-title">Structured Daily Judicial Watch Over Your Life &amp; Enterprise</h2>
+          <p>
+            Through The Aaron &amp; Hur Altar Initiative, we establish a structured, daily judicial watch over your life, household, business, and spiritual alignment. When you enroll, you are matched with consecrated intercessors who maintain a daily (Monday through Friday) intercessory watch on your behalf.
+          </p>
+        </div>
+
+        <!-- THREE MAJOR CURRENCIES ONLY: ANCHORED IN USD ($) WITH OPTIONAL GBP (£) / EUR (€) CONVERSION -->
+        <div class="currency-bar" role="group" aria-label="Optional Currency Conversion (USD, GBP, EUR)">
+          <strong style="color:var(--navy);font-size:0.92rem;">Altar Tiers (Anchored in USD &bull; Optional Convert):</strong>
+          <button type="button" class="kek-pill-btn active" data-curr="USD">🇺🇸 USD ($) — Primary</button>
+          <button type="button" class="kek-pill-btn" data-curr="GBP">🇬🇧 Convert to GBP (£)</button>
+          <button type="button" class="kek-pill-btn" data-curr="EUR">🇪🇺 Convert to EUR (€)</button>
+        </div>
+
+        <div class="kek-grid-3">
+          <article class="kek-card">
+            <div>
+              <div class="kek-num-tag">Tier 01</div>
+              <h3>1. Covenant Partner</h3>
+              <div class="tier-price-badge">$200 – $299 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="1"></div>
+              <p><strong>Coverage:</strong> 1 Dedicated Primary Intercessor. Daily (Mon–Fri) targeted intercession cycling systematically through spiritual alignment, bloodline shield, health, career/finances, and destiny. Includes bi-weekly written prayer logs and urgent prayer line access.</p>
+            </div>
+            <a href="#enroll-dossier" class="kek-btn-navy" data-pick-tier="Covenant Partner ($200 - $299 / month)">Select Covenant Partner &darr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <div class="kek-num-tag">Tier 02</div>
+              <h3>2. Kingdom Vanguard</h3>
+              <div class="tier-price-badge">$300 – $449 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="2"></div>
+              <p><strong>Coverage:</strong> 2 Dedicated Intercessors (Primary Watch &amp; Lead Watch). Comprehensive daily warfare, legal petitions, and altar coverage. Includes weekly updates, monthly pastoral prayer calls, and targeted Courts of Heaven petition drafting.</p>
+            </div>
+            <a href="#enroll-dossier" class="kek-btn-gold" data-pick-tier="Kingdom Vanguard ($300 - $449 / month)">Select Kingdom Vanguard &darr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <div class="kek-num-tag">Tier 03</div>
+              <h3>3. Shield Partner</h3>
+              <div class="tier-price-badge">$450 – $1,000 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="3"></div>
+              <p><strong>Coverage:</strong> Lead Intercessory Watch Team. Full-spectrum legislative coverage over personal, family, and enterprise dockets. Includes priority pastoral consultations, monthly legal court session alignment, and dedicated territorial warfare shields.</p>
+            </div>
+            <a href="#enroll-dossier" class="kek-btn-navy" data-pick-tier="Shield Partner ($450 - $1,000 / month)">Select Shield Partner &darr;</a>
+          </article>
+        </div>
+
+        <!-- OPTIONAL USD -> GBP / EUR QUICK CONVERTER -->
+        <div class="converter-box" aria-label="USD to GBP and EUR Currency Converter">
+          <div>
+            <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold-text-light);">Optional Currency Converter (USD &rarr; GBP / EUR)</div>
+            <div style="font-size:0.88rem;color:var(--slate);" id="conv-rate-status">Enter any USD amount below to see its equivalent in GBP (£) and EUR (€):</div>
+          </div>
+          <div class="converter-controls">
+            <label for="conv-usd-input" style="font-weight:700;color:var(--navy);font-size:0.9rem;">USD $</label>
+            <input type="number" id="conv-usd-input" class="kek-input" value="200" min="1" step="10" style="width:120px;min-height:44px;" aria-label="Amount in US Dollars">
+            <div class="converter-result" id="conv-output" aria-live="polite">
+              <strong>£158 GBP</strong> &bull; <strong>€184 EUR</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="kek-card" style="margin-top:20px;background:#fefcf3;border-color:var(--gold);">
+          <p class="kek-prose" style="margin:0;color:var(--ink);">
+            <strong>💡 Important Giving Guideline &amp; Purpose:</strong> The monthly contribution serves as an honorable stipend for your assigned intercessors (1 Timothy 5:18) and a love offering to advance core ministry operations and territorial watches. Tier figures are provided for guidance—anyone is welcome to contribute as the Lord enables them. Every seed faithfully sown empowers the watchmen and strengthens the altar.
+          </p>
+        </div>
+
+        <!-- KENYA M-PESA & INTERNATIONAL STEWARDSHIP CHANNELS ($0 PLATFORM FEE) -->
+        <div class="giving-channel-grid">
+          <div class="giving-box">
+            <h3>🇰🇪 Kenya Mobile Money (M-Pesa / Airtel)</h3>
+            <p>Direct Stewardship &amp; Partnership Line: <strong style="color:#e6be49;">+254 727 953 458</strong> (Apostle Elizaphan Kamau Mwangi / KEK Desk). Zero third-party platform fees—100% goes directly to the altar and assigned watchmen.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" id="copy-mpesa-btn" class="kek-btn-gold">📋 Copy +254 727 953 458</button>
+              <a href="https://wa.me/254727953458?text=Shalom%20KEK%20Desk%2C%20I%20would%20like%20to%20confirm%20my%20Aaron%20%26%20Hur%20M-Pesa%20partnership%20seed." target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Confirm via WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="giving-box">
+            <h3>🌍 International Remit (USD / GBP / EUR)</h3>
+            <p>For international partners in the USA, UK, Europe, Australia, and Diaspora: send via <strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or request official SWIFT bank details directly from our executive office.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Aaron%20%26%20Hur%20Giving%20Details" class="kek-btn-outline">✉️ Request SWIFT / Wire Details</a>
+              <a href="../book-session/" class="kek-btn-gold">📅 Book Courtroom Alignment</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFIDENTIAL PARTNER INTAKE DOSSIER (PRESERVED FORMSPREE mppapvnl) -->
+        <div id="enroll-dossier" class="intake-card">
+          <div style="text-align:center;margin-bottom:20px;">
+            <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="KEK Emblem" width="64" height="64" style="border-radius:50%;border:2px solid var(--gold);margin-bottom:8px;">
+            <h2 class="kek-section-title" style="margin-bottom:4px;">Partner Confidential Intake &amp; Prayer Dossier</h2>
+            <p style="color:var(--slate);margin:0;">All submissions are handled with strict pastoral confidentiality.</p>
+          </div>
+
+          <form action="https://formspree.io/f/mppapvnl" method="POST">
+            <input type="hidden" name="_subject" value="New Aaron &amp; Hur Covenant Partner Intake">
+            <input type="hidden" name="_next" value="https://kingdomekklesiaskoinonia.org/book-session/">
+            <input type="hidden" id="currency-hidden" name="Preferred Currency" value="USD ($)">
+            <input type="text" name="_gotcha" style="display:none">
+
+            <div class="form-divider">1. Partner Identification &amp; Standing</div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fullName">Full Legal Name *</label>
+                <input type="text" id="fullName" name="Full Name" class="kek-input" required placeholder="Enter your official full name">
+              </div>
+              <div class="form-field">
+                <label for="email">Primary Email Address *</label>
+                <input type="email" id="email" name="Email Address" class="kek-input" required placeholder="example@domain.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="phone">Direct WhatsApp / Telephone Number *</label>
+                <input type="tel" id="phone" name="WhatsApp Number" class="kek-input" required placeholder="+254 700 000 000 (With country code)">
+              </div>
+              <div class="form-field">
+                <label for="location">Current City &amp; Country of Jurisdiction *</label>
+                <input type="text" id="location" name="City and Country" class="kek-input" required placeholder="e.g., Nairobi, Kenya / London, UK">
+              </div>
+            </div>
+
+            <div class="form-divider">2. Partnership Alignment &amp; Commitment</div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="tierSelect">Selected Covenant Partnership Tier *</label>
+                <select id="tierSelect" name="Partnership Tier Selected" class="kek-select" required>
+                  <option value="" disabled selected>-- Select Your Partnership Tier --</option>
+                  <option value="Covenant Partner ($200 - $299 / month)">1. Covenant Partner ($200 – $299 / month)</option>
+                  <option value="Kingdom Vanguard ($300 - $449 / month)">2. Kingdom Vanguard ($300 – $449 / month)</option>
+                  <option value="Shield Partner ($450 - $1,000 / month)">3. Shield Partner ($450 – $1,000 / month)</option>
+                  <option value="Voluntary Seed / Custom Covenant Offering">Custom Seed / Voluntary Contribution</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="subscriptionTerm">Subscription Commitment Term *</label>
+                <select id="subscriptionTerm" name="Subscription Term Selected" class="kek-select" required>
+                  <option value="" disabled selected>-- Select Subscription Term --</option>
+                  <option value="3 Months">3 Months (3m — Quarterly Season)</option>
+                  <option value="6 Months">6 Months (6m — Semi-Annual Season)</option>
+                  <option value="12 Months">12 Months (12m — 1-Year Covenant)</option>
+                  <option value="18 Months">18 Months (18m — 1.5-Year Covenant)</option>
+                  <option value="24 Months">24 Months (24m — 2-Year Covenant)</option>
+                  <option value="36 Months">36 Months (36m — 3-Year Covenant)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="attendanceMode">Physical Assemblies &amp; Gathering Access Preference *</label>
+              <select id="attendanceMode" name="Gathering Preference" class="kek-select" required>
+                <option value="" disabled selected>-- Select Access Preference --</option>
+                <option value="Physical Attendee (Nairobi / Regional Venues)">Physical Attendee (Send Venue &amp; Meeting Notifications)</option>
+                <option value="Virtual / Remote Partner (Zoom / Google Meet Live Stream)">Virtual / Remote Partner (Send Live Stream Links &amp; Audio Recordings)</option>
+              </select>
+            </div>
+
+            <div class="form-divider">3. Confidential Prayer Dossier &amp; Specific Dockets</div>
+            <div class="form-field">
+              <label for="personalDossier">Personal &amp; Family Bloodline Docket *</label>
+              <textarea id="personalDossier" name="Personal and Family Dossier" class="kek-textarea" rows="4" required placeholder="Detail specific household goals, physical health challenges, bloodline patterns, or marital alignment needing daily judicial prayer coverage..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="businessDossier">Enterprise, Financial, &amp; Career Docket</label>
+              <textarea id="businessDossier" name="Enterprise and Career Dossier" class="kek-textarea" rows="3" placeholder="Detail corporate goals, business doors, stagnant investments, or career breakthroughs requiring spiritual covering..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="urgentPlea">Most Urgent Prayer Breakthrough (Next 90 Days)</label>
+              <textarea id="urgentPlea" name="90 Day Urgent Breakthrough Request" class="kek-textarea" rows="3" placeholder="What specific legal verdict or breakthrough are you trusting God to manifest over the next 3 months?"></textarea>
+            </div>
+
+            <div class="form-divider" id="covenant-accord-heading">4. Covenant Subscription Accord (3m / 6m / 12m / 18m / 24m / 36m)</div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="covenantCommitment" name="Covenant Subscription Agreement" required>
+              <span id="covenant-accord-text"><strong>Altar Covenant Accord:</strong> I commit to standing in agreement with my assigned intercessors for my selected subscription term (3, 6, 12, 18, 24, or 36 months), honoring my monthly partnership seed to strengthen the watchmen and enforce Kingdom verdicts over my household.</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="confidentialityAck" name="Confidentiality Policy Agreement" required>
+              <span>I confirm the information provided is true and understand my assigned ministers will handle my dossier with strict pastoral confidentiality in accordance with the <a href="../privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:700;">KEK Privacy Policy</a>.</span>
+            </label>
+
+            <button type="submit" class="kek-btn-gold" style="width:100%;margin-top:16px;font-family:'Cinzel',Georgia,serif;font-size:1rem;">SEAL COVENANT DOSSIER &amp; ENROLL</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kek-footer-mount"></div>
+
+  <script src="../assets/kek-ai-config.js"></script>
+  <script src="../assets/kek-shell.js"></script>
+  <script>
+    (function () {
+      const TIER_USD = {
+        1: [200, 299],
+        2: [300, 449],
+        3: [450, 1000]
+      };
+      // Three major currencies only: USD (primary), GBP, EUR (fallback rates auto-refreshed live if online)
+      let rates = { USD: 1, GBP: 0.79, EUR: 0.92 };
+      const SYMBOLS = { USD: "$", GBP: "£", EUR: "€" };
+      const LABELS = { USD: "USD ($)", GBP: "GBP (£)", EUR: "EUR (€)" };
+      let activeCurr = "USD";
+
+      const currBtns = document.querySelectorAll("[data-curr]");
+      const hiddenCurr = document.getElementById("currency-hidden");
+      const usdInput = document.getElementById("conv-usd-input");
+      const convOut = document.getElementById("conv-output");
+      const rateStatus = document.getElementById("conv-rate-status");
+
+      function fmtMoney(val, curr) {
+        return `${SYMBOLS[curr]}${Math.round(val).toLocaleString("en-US")}`;
+      }
+
+      function renderConvertedViews() {
+        [1, 2, 3].forEach((n) => {
+          const el = document.querySelector(`[data-tier-conv="${n}"]`);
+          if (!el) return;
+          if (activeCurr === "USD") {
+            el.classList.remove("is-visible");
+            el.textContent = "";
+          } else {
+            const [lo, hi] = TIER_USD[n];
+            const r = rates[activeCurr] || 1;
+            el.textContent = `≈ ${fmtMoney(lo * r, activeCurr)} – ${fmtMoney(hi * r, activeCurr)} / month (${activeCurr})`;
+            el.classList.add("is-visible");
+          }
+        });
+
+        const amt = Math.max(0, Number(usdInput?.value) || 0);
+        if (convOut) {
+          convOut.innerHTML = `<strong>${fmtMoney(amt * rates.GBP, "GBP")} GBP</strong> &bull; <strong>${fmtMoney(amt * rates.EUR, "EUR")} EUR</strong>`;
+        }
+      }
+
+      currBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCurr = btn.getAttribute("data-curr") || "USD";
+          currBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          if (hiddenCurr) hiddenCurr.value = LABELS[activeCurr] || "USD ($)";
+          renderConvertedViews();
+        });
+      });
+
+      usdInput?.addEventListener("input", renderConvertedViews);
+
+      document.getElementById("subscriptionTerm")?.addEventListener("change", (e) => {
+        const term = e.target.value;
+        const txt = document.getElementById("covenant-accord-text");
+        if (txt && term) {
+          txt.innerHTML = `<strong>${term} Altar Covenant Accord:</strong> I commit to standing in agreement with my assigned intercessors for my selected <strong>${term}</strong> covenant season, honoring my monthly partnership seed to strengthen the watchmen and enforce Kingdom verdicts over my household.`;
+        }
+      });
+
+      document.querySelectorAll("[data-pick-tier]").forEach((a) => {
+        a.addEventListener("click", () => {
+          const sel = document.getElementById("tierSelect");
+          if (sel) sel.value = a.getAttribute("data-pick-tier");
+        });
+      });
+
+      const copyBtn = document.getElementById("copy-mpesa-btn");
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("+254727953458");
+          copyBtn.textContent = "✓ Copied +254 727 953 458";
+          setTimeout(() => (copyBtn.textContent = "📋 Copy +254 727 953 458"), 2500);
+        } catch (_) {
+          copyBtn.textContent = "+254 727 953 458";
+        }
+      });
+
+      // Fetch $0 live USD -> GBP / EUR rates with graceful offline fallback
+      fetch("https://open.er-api.com/v6/latest/USD")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.rates && data.rates.GBP && data.rates.EUR) {
+            rates.GBP = Number(data.rates.GBP);
+            rates.EUR = Number(data.rates.EUR);
+            if (rateStatus) {
+              rateStatus.textContent = `Live indicative rates: $1 USD ≈ £${rates.GBP.toFixed(2)} GBP • €${rates.EUR.toFixed(2)} EUR`;
+            }
+            renderConvertedViews();
+          }
+        })
+        .catch(() => {});
+
+      renderConvertedViews();
+    })();
+  </script>
+</body>
+</html>

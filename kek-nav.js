@@ -1280,4 +1280,39 @@
 
   updateClockAndWatchDisplay();
   setInterval(updateClockAndWatchDisplay, 1000);
+
+  // =========================================================================
+  // PART C: ULTRA-LIGHT LAZY LAUNCHER FOR RAG AI SPIRITUAL CONCIERGE (<2 KB)
+  // =========================================================================
+  if (currentFile !== "admin.html" && currentFile !== "playlist.html" && !document.getElementById("kek-concierge-launcher")) {
+    const cBtn = document.createElement("button");
+    cBtn.type = "button";
+    cBtn.id = "kek-concierge-launcher";
+    cBtn.setAttribute("aria-label", "Open KEK AI Spiritual Concierge");
+    cBtn.textContent = "✨ Ask KEK AI";
+    cBtn.style.cssText =
+      "position:fixed;right:16px;bottom:84px;z-index:2400;background:linear-gradient(135deg,#0c1b33 0%,#162f59 100%);" +
+      "color:#e3bc4b;border:1.5px solid #c59b27;border-radius:999px;padding:10px 15px;min-height:44px;" +
+      "font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;" +
+      "box-shadow:0 8px 24px rgba(0,0,0,0.42);display:inline-flex;align-items:center;gap:6px;";
+    if (window.innerWidth <= 760) cBtn.style.bottom = "112px";
+
+    cBtn.addEventListener("click", () => {
+      if (window.KEKConcierge && typeof window.KEKConcierge.open === "function") {
+        window.KEKConcierge.open();
+        return;
+      }
+      cBtn.textContent = "⏳ Loading Concierge...";
+      const s = document.createElement("script");
+      s.src = "assets/kek-concierge.js";
+      s.onload = () => {
+        cBtn.textContent = "✨ Ask KEK AI";
+      };
+      s.onerror = () => {
+        cBtn.textContent = "✨ Ask KEK AI";
+      };
+      document.body.appendChild(s);
+    });
+    document.body.appendChild(cBtn);
+  }
 })();

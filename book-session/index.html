@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courtrooms of Heaven Sessions (1-on-1 Prayer Sessions) | Kingdom Ekklesias Koinonia (KEK)</title>
+  <meta name="description" content="Schedule a private 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (Mon–Fri, 48-hour advance notice) across 5 spiritual dockets with real-time Nairobi (EAT), Jerusalem (IST), and local timezone slot locking.">
+  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/book-session/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kingdom Ekklesias Koinonia (KEK)">
+  <meta property="og:title" content="Courtrooms of Heaven Sessions (1-on-1 Prayer Sessions) | KEK">
+  <meta property="og:description" content="3-step booking wizard for 1-on-1 Courtrooms of Heaven prayer sessions (Mon–Fri, 48-hr advance) with live Nairobi EAT, Jerusalem IST, and local timezone conversion.">
+  <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/book-session/">
+  <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
+
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/png" href="../kek-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/kek-theme.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingdomekklesiaskoinonia.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Courtrooms of Heaven Sessions (1-on-1 Prayer Sessions)", "item": "https://kingdomekklesiaskoinonia.org/book-session/" }
+    ]
+  }
+  </script>
+
+  <style>
+    .page-tab-pane { display: none; }
+    .page-tab-pane.is-active { display: block; }
+    .booking-shell {
+      background: linear-gradient(145deg, #0a1628 0%, #13233d 100%);
+      color: #f8fafc;
+      border: 1.5px solid rgba(197, 155, 39, 0.5);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(10, 22, 40, 0.16);
+    }
+    .wiz-indicator {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .wiz-indicator-step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+    }
+    .wiz-indicator-step.is-current {
+      background: rgba(197, 155, 39, 0.22);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+    .wiz-indicator-step.is-done {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+    .wiz-step-pane { display: none; }
+    .wiz-step-pane.is-active { display: block; }
+    .wiz-docket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .wiz-docket-card {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 16px;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .wiz-docket-card:hover { border-color: var(--gold); }
+    .wiz-docket-card.is-selected {
+      background: rgba(197, 155, 39, 0.2);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(230, 190, 73, 0.35);
+    }
+    .wiz-docket-card h4 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--gold-bright);
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+    .wiz-docket-card p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .bk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .bk-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e6be49;
+      margin-bottom: 6px;
+    }
+    .bk-field input,
+    .bk-field select,
+    .bk-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(197, 155, 39, 0.4);
+      background: rgba(6, 14, 28, 0.85);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+    }
+    .bk-field textarea { min-height: 96px; resize: vertical; }
+    .slot-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .slot-option-card {
+      background: rgba(6, 14, 28, 0.78);
+      border: 1.5px solid rgba(197, 155, 39, 0.35);
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 68px;
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slot-option-card.selected {
+      background: rgba(197, 155, 39, 0.24);
+      border-color: var(--gold-bright);
+    }
+    .slot-option-card.slot-booked {
+      opacity: 0.55;
+      cursor: not-allowed;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .slot-eat-title { font-weight: 800; font-size: 0.94rem; color: #ffffff; }
+    .slot-local-preview { font-size: 0.8rem; color: #cbd5e1; }
+    .slot-extra-pill {
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .slot-booked-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+    .tz-alignment-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      background: rgba(6, 14, 28, 0.75);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .tz-align-cell strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+    .tz-align-cell span { font-size: 0.88rem; color: #f8fafc; font-weight: 600; }
+    .weekday-notice-banner {
+      display: none;
+      margin-top: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .booking-receipt-box {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #16a34a;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .booking-error-box {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .wiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .matrices-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .matrices-list li {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      max-width: 72ch;
+    }
+    @media (max-width: 680px) {
+      .booking-shell { padding: 18px 14px; }
+      .wiz-indicator { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-kek-route="book-session">
+
+  <div id="kek-header-mount"></div>
+
+  <main>
+    <section class="kek-hero" style="padding: 46px 20px 42px;">
+      <div class="kek-container">
+        <div class="kek-hero-kicker">1-on-1 Prayer Sessions &bull; Aligning to the Perfect Will of the Father &bull; Mon–Fri &bull; 48-Hr Notice</div>
+        <h1>Courtrooms of Heaven Sessions (1-on-1 Prayer Sessions)</h1>
+        <p>
+          Scheduling Courtrooms of Heaven sessions for individuals (private 1-on-1 prayer sessions by booking), groups, territories, and nations—with real-time Nairobi (EAT), Jerusalem (IST), and local timezone slot locking.
+        </p>
+      </div>
+    </section>
+
+    <section class="kek-section">
+      <div class="kek-container">
+        <div class="kek-pill-bar" role="tablist" aria-label="Courts of Heaven Sections">
+          <button type="button" class="kek-pill-btn active" data-page-tab="pane-wizard">📅 3-Step Booking Wizard</button>
+          <button type="button" class="kek-pill-btn" data-page-tab="pane-overview">⚖️ Overview &amp; 3 Matrices</button>
+          <button type="button" class="kek-pill-btn" data-page-tab="pane-feedback">📝 Post-Session Feedback &amp; Blessing</button>
+        </div>
+
+        <!-- PANE 1: 3-STEP BOOKING WIZARD -->
+        <div id="pane-wizard" class="page-tab-pane is-active">
+          <div class="kek-card" style="margin-bottom:22px;">
+            <div>
+              <div class="kek-num-tag">Divine Summons &bull; Isaiah 43:26</div>
+              <h3>"Put Me in remembrance; let us contend together; state your case, that you may be acquitted."</h3>
+              <p class="kek-prose">
+                Private individual sessions operate <strong>Monday through Friday</strong> and must be scheduled <strong>at least 48 hours in advance</strong>, with real-time slot locking so no two sessions can ever be double-booked. Confirmation emails are sent to both you and <strong>kingdom.ekklesias.inv@gmail.com</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div id="booking-wizard" class="booking-shell">
+            <div class="wiz-indicator" aria-label="Booking Steps">
+              <div class="wiz-indicator-step is-current" data-step-ind="1">Step 1: Choose Docket</div>
+              <div class="wiz-indicator-step" data-step-ind="2">Step 2: Date &amp; EAT Slot</div>
+              <div class="wiz-indicator-step" data-step-ind="3">Step 3: Details &amp; Confirm</div>
+            </div>
+
+            <form id="kek-session-booking-form">
+              <input type="hidden" id="bk-docket" value="Personal Battles &amp; Destiny Constraints" required>
+
+              <!-- STEP 1: DOCKET -->
+              <div class="wiz-step-pane is-active" data-step-pane="1">
+                <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 6px;font-size:1.35rem;">1. Select Your Legislative Docket</h2>
+                <p style="color:#cbd5e1;margin:0 0 16px;font-size:0.94rem;">Tap the courtroom docket that best matches your petition:</p>
+
+                <div class="wiz-docket-grid">
+                  <button type="button" class="wiz-docket-card is-selected" data-docket-val="Personal Battles &amp; Destiny Constraints">
+                    <h4>🧬 Personal Battles &amp; Destiny Constraints</h4>
+                    <p>Dismantling unexplainable delays, chronic health challenges, and soul trades across your timeline to unseal your personal identity scroll.</p>
+                  </button>
+                  <button type="button" class="wiz-docket-card" data-docket-val="Generational &amp; Family Altars">
+                    <h4>🏛️ Generational &amp; Family Altars</h4>
+                    <p>Annulling recurring patterns of divorce, premature death, and dysfunctional household cycles to secure an unbroken spiritual legacy.</p>
+                  </button>
+                  <button type="button" class="wiz-docket-card" data-docket-val="Financial, Business, &amp; Career Shifting">
+                    <h4>🌾 Financial, Business, &amp; Career Shifting</h4>
+                    <p>Uprooting lack, stagnant enterprise doors, and missing helper connections while aligning your wealth with the Goshen Ecosystem.</p>
+                  </button>
+                  <button type="button" class="wiz-docket-card" data-docket-val="Ministry Alignment &amp; Spiritual Authority">
+                    <h4>🛡️ Ministry Alignment &amp; Spiritual Authority</h4>
+                    <p>Breaking ministerial ceilings, leadership fatigue, and division—shifting operations from defensive warfare to legislative governance.</p>
+                  </button>
+                  <button type="button" class="wiz-docket-card" data-docket-val="Territorial &amp; Jurisdictional Clearance">
+                    <h4>🌐 Territorial &amp; Jurisdictional Clearance</h4>
+                    <p>Dealing with localized witchcraft, regional strongholds, and environmental limitations over your home, city, or land.</p>
+                  </button>
+                </div>
+
+                <div class="wiz-actions" style="justify-content:flex-end;">
+                  <button type="button" id="wiz-step1-next" class="kek-btn-gold">Continue to Step 2: Date &amp; EAT Slot &rarr;</button>
+                </div>
+              </div>
+
+              <!-- STEP 2: DATE & EAT SLOT -->
+              <div class="wiz-step-pane" data-step-pane="2">
+                <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 6px;font-size:1.35rem;">2. Select Weekday &amp; Open Altar Window (EAT)</h2>
+                <p style="color:#cbd5e1;margin:0 0 16px;font-size:0.94rem;">All sessions are anchored in <strong>Nairobi (EAT)</strong> alongside <strong>Jerusalem (IST)</strong> and your local timezone. Booked or admin-blocked slots lock automatically.</p>
+
+                <div class="bk-grid">
+                  <div class="bk-field">
+                    <label for="bk-date">Preferred Date (Mon–Fri, 48+ Hrs Ahead) *</label>
+                    <input type="date" id="bk-date" onclick="if(this.showPicker) this.showPicker();" style="color-scheme:dark;cursor:pointer;" required>
+                    <div id="bk-weekday-notice" class="weekday-notice-banner" role="alert"></div>
+                  </div>
+                </div>
+
+                <div class="bk-field">
+                  <label>Select Open Altar Time Window (Nairobi EAT) *</label>
+                  <input type="hidden" id="bk-slot" value="slot-1000" required>
+                  <div class="slot-selector-grid" id="bk-slot-cards"></div>
+                </div>
+
+                <div class="tz-alignment-banner" aria-live="polite">
+                  <div class="tz-align-cell">
+                    <strong>🇰🇪 Nairobi Hub Time (EAT)</strong>
+                    <span id="bk-align-eat">--</span>
+                  </div>
+                  <div class="tz-align-cell">
+                    <strong>🇮🇱 Jerusalem Primary Altar (IST)</strong>
+                    <span id="bk-align-jer">--</span>
+                  </div>
+                  <div class="tz-align-cell">
+                    <strong>🌍 Your Local Timezone</strong>
+                    <span id="bk-align-local">--</span>
+                  </div>
+                </div>
+
+                <div class="wiz-actions">
+                  <button type="button" id="wiz-step2-prev" class="kek-btn-outline">&larr; Back to Docket</button>
+                  <button type="button" id="wiz-step2-next" class="kek-btn-gold">Continue to Step 3: Your Details &rarr;</button>
+                </div>
+              </div>
+
+              <!-- STEP 3: DETAILS & CONFIRMATION -->
+              <div class="wiz-step-pane" data-step-pane="3">
+                <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 6px;font-size:1.35rem;">3. Petitioner Details &amp; Confirmation</h2>
+                <div id="bk-step3-summary" style="background:rgba(197,155,39,0.14);border:1px solid rgba(197,155,39,0.45);border-radius:10px;padding:14px;margin-bottom:18px;font-size:0.9rem;line-height:1.65;"></div>
+
+                <div class="bk-grid">
+                  <div class="bk-field">
+                    <label for="bk-fullname">Full Name *</label>
+                    <input type="text" id="bk-fullname" required placeholder="e.g. Jane Wanjiku">
+                  </div>
+                  <div class="bk-field">
+                    <label for="bk-email">Email Address (Calendar Invite &amp; Receipt) *</label>
+                    <input type="email" id="bk-email" required placeholder="you@example.com">
+                  </div>
+                  <div class="bk-field">
+                    <label for="bk-whatsapp">WhatsApp Number (With Country Code) *</label>
+                    <input type="tel" id="bk-whatsapp" required placeholder="+254 7XX XXX XXX">
+                  </div>
+                </div>
+
+                <div class="bk-field" style="margin-bottom:16px;">
+                  <label for="bk-notes">Brief Case Summary / Prayer Focus (Optional)</label>
+                  <textarea id="bk-notes" rows="3" placeholder="Share key burdens, family/business petitions, or spiritual patterns you want addressed in the Courtroom..."></textarea>
+                </div>
+
+                <div class="wiz-actions">
+                  <button type="button" id="wiz-step3-prev" class="kek-btn-outline">&larr; Change Date / Slot</button>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="submit" id="bk-submit-btn" class="kek-btn-gold">⚖️ Confirm Booking &amp; Lock Altar Slot</button>
+                    <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Direct WhatsApp Desk</a>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div id="bk-confirmation-output" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- PANE 2: OVERVIEW & 3 MATRICES -->
+        <div id="pane-overview" class="page-tab-pane">
+          <div class="kek-prose" style="margin-bottom:24px;">
+            <h2 class="kek-section-title">True Transformation Is Legal Alignment</h2>
+            <p>True transformation is not a product of human willpower or emotional hype—it is a matter of legal alignment in the realms of the spirit.</p>
+            <p>Many believers face persistent, cyclical battles that seem to resist ordinary prayer. Scripture reveals that our God is not only a loving Father; He is a Righteous Judge (Hebrews 12:23). When invisible ceilings block your destiny despite your devotion, it is often because you are fighting on an emotional battlefield when you ought to be legislating in a Heavenly Courtroom.</p>
+            <p>Under the covenant grace of Yeshua Hamashiach (Jesus Christ)—our Eternal Advocate and High Priest—every legal accusation, ancient covenant, or unrighteous trade can be legally annulled and dismantled.</p>
+          </div>
+
+          <h3 class="kek-section-title" style="font-size:1.35rem;">The Three Matrices of Bondage We Confront</h3>
+          <p class="kek-section-sub">Before a systematic destiny shift can occur, three foundational matrices governing your life must be judicially addressed and rewritten:</p>
+          <ul class="matrices-list">
+            <li><strong>⚖️ Generational Iniquities &amp; Ancient DNA Programming:</strong> The hidden legal codes written into your bloodline that enforce repeated cycles of premature death, marital delays, or financial stagnation.</li>
+            <li><strong>⚖️ Emotional Trauma &amp; Soul Fractures:</strong> Unhealed wounds and emotional fractures that provide the accuser a legal landing pad for fear, self-sabotage, and spiritual blockage.</li>
+            <li><strong>⚖️ The Environmental &amp; Relational Matrix:</strong> Unrighteous territorial altars and misaligned associations that act as atmospheric drags against your spiritual growth.</li>
+          </ul>
+
+          <div style="margin-top:24px;">
+            <button type="button" class="kek-btn-gold" data-quick-docket="Personal Battles &amp; Destiny Constraints">📅 Proceed to 3-Step Booking Wizard &rarr;</button>
+          </div>
+        </div>
+
+        <!-- PANE 3: POST-SESSION FEEDBACK & COVENANT BLESSING -->
+        <div id="pane-feedback" class="page-tab-pane">
+          <div class="booking-shell">
+            <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 8px;font-size:1.35rem;">📝 Post-Session Verification, Feedback &amp; Covenant Blessing</h2>
+            <p style="color:#cbd5e1;margin:0 0 18px;font-size:0.94rem;">
+              Completed a session (or received the 30-minute follow-up link)? Confirm whether your session was carried out, share your feedback, or sow a covenant blessing below.
+            </p>
+
+            <form id="kek-feedback-form">
+              <div class="bk-grid">
+                <div class="bk-field">
+                  <label for="fb-ref">Docket Reference (If Available)</label>
+                  <input type="text" id="fb-ref" placeholder="e.g. KEK-BK-20261202-1234">
+                </div>
+                <div class="bk-field">
+                  <label for="fb-name">Your Full Name *</label>
+                  <input type="text" id="fb-name" required placeholder="Your Full Name">
+                </div>
+                <div class="bk-field">
+                  <label for="fb-email">Your Email Address *</label>
+                  <input type="email" id="fb-email" required placeholder="you@example.com">
+                </div>
+              </div>
+
+              <div class="bk-grid">
+                <div class="bk-field">
+                  <label for="fb-carried-out">Was Your Scheduled Session Carried Out? *</label>
+                  <select id="fb-carried-out" required>
+                    <option value="Yes — Session Completed">Yes — Session Was Carried Out &amp; Completed</option>
+                    <option value="Partially — Follow-Up Session Needed">Partially — Follow-Up Session Needed</option>
+                    <option value="No — Needs Rescheduling">No — Session Was Not Carried Out (Needs Rescheduling)</option>
+                  </select>
+                </div>
+                <div class="bk-field">
+                  <label for="fb-rating">Spiritual Impact &amp; Clarity Rating</label>
+                  <select id="fb-rating">
+                    <option value="5">5 / 5 — Transformational &amp; Clear</option>
+                    <option value="4">4 / 5 — Very Helpful</option>
+                    <option value="3">3 / 5 — Good</option>
+                    <option value="2">2 / 5 — Needs Follow-Up</option>
+                    <option value="1">1 / 5 — Missed / Reschedule Requested</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bk-field" style="margin-bottom:16px;">
+                <label for="fb-notes">Feedback, Testimony, or Reschedule Request *</label>
+                <textarea id="fb-notes" rows="3" required placeholder="Share what the Lord did during your session, or let us know if you need to reschedule..."></textarea>
+              </div>
+
+              <div class="tz-alignment-banner" style="margin-bottom:16px;">
+                <div class="tz-align-cell">
+                  <strong>📱 Mobile Money (Kenya M-Pesa)</strong>
+                  <span>Stewardship Line: +254 727 953 458</span>
+                </div>
+                <div class="tz-align-cell">
+                  <strong>🌍 International Transfer</strong>
+                  <span>SWIFT / Remit via kingdom.ekklesias.inv@gmail.com</span>
+                </div>
+                <div class="tz-align-cell">
+                  <strong>🤝 Aaron &amp; Hur Covering</strong>
+                  <span><a href="../partners/" style="color:#e6be49;">Monthly Intercessory Partnership &rarr;</a></span>
+                </div>
+              </div>
+
+              <div class="bk-field" style="margin-bottom:18px;">
+                <label for="fb-giving-note">Covenant Seed / Minister Blessing Note (Optional)</label>
+                <input type="text" id="fb-giving-note" placeholder="e.g. Sent M-Pesa blessing / Requesting international giving details">
+              </div>
+
+              <button type="submit" id="fb-submit-btn" class="kek-btn-gold">📨 Submit Session Feedback to Admin</button>
+            </form>
+
+            <div id="fb-confirmation-output" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kek-footer-mount"></div>
+
+  <script src="../assets/kek-ai-config.js"></script>
+  <script src="../assets/kek-shell.js"></script>
+  <script type="module" src="../assets/kek-booking.js"></script>
+</body>
+</html>

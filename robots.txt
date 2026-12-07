@@ -1,0 +1,37 @@
+# Kingdom Ekklesias Koinonia (KEK) — Robots & AI Search Crawler Policy
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
+Disallow: /cms/
+Disallow: /playlist.html
+
+# Explicitly welcome Search & AI Answer Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+
+Sitemap: https://kingdomekklesiaskoinonia.org/sitemap.xml

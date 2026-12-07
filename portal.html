@@ -7,7 +7,13 @@
     <meta name="theme-color" content="#0c1b33">
     <title>Member &amp; Ekklesias Academy Portal | Kingdom Ekklesias Koinonia</title>
     <meta name="description" content="Official Member Dossier, Digital Citizen ID, QR Quick-Pass, and Ekklesias Academy Portal for Kingdom Ekklesias Koinonia (KEK).">
-    <link rel="icon" type="image/png" href="kek-emblem.png">
+    <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/portal.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Member &amp; Ekklesias Academy Portal | Kingdom Ekklesias Koinonia">
+    <meta property="og:description" content="Official Member Dossier, Digital Citizen ID, QR Quick-Pass, and Ekklesias Academy Portal for Kingdom Ekklesias Koinonia (KEK).">
+    <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/portal.html">
+    <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
+    <link rel="icon" type="image/png" href="kek-icon-192.png">
     <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lightweight client-side QR Code generator (no external image API calls) -->
@@ -589,15 +595,17 @@
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="kek-emblem.png" alt="KEK Emblem">
+            <a href="./" class="logo">
+                <img src="assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='kek-emblem.png';" alt="KEK Emblem">
                 KINGDOM EKKLESIAS <span>KOINONIA</span>
             </a>
             <div class="nav-links">
-                <a href="index.html">Main Sanctuary</a>
-                <a href="watch-hub.html">24/7 Watch &amp; Live Hub</a>
-                <a href="index.html?chamber=courtroom-101&amp;book=1" style="color: var(--gold-bright);">Book Session</a>
-                <a href="index.html?chamber=courtroom-101&amp;feedback=1">Session Feedback</a>
+                <a href="./">Home</a>
+                <a href="about/">About</a>
+                <a href="watches/">24/7 Watch Hub</a>
+                <a href="resources/">Resources</a>
+                <a href="partners/">Partners</a>
+                <a href="book-session/" style="color: var(--gold-bright);">Book Session</a>
                 <button type="button" id="logout-btn" class="btn-gold" style="display: none; padding: 8px 14px; font-size: 0.8rem;">Sign Out</button>
             </div>
         </div>

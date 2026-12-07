@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About KEK, Mandates &amp; Goshen Pillars | Kingdom Ekklesias Koinonia</title>
+  <meta name="description" content="Discover who Kingdom Ekklesias Koinonia (KEK) is, the transition from fellowship to covenantal Koinonia, our Core Governance Mandates, Goshen Pillars, Functional Pillars, Ministry Work Log, and regional outreach photo gallery.">
+  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/about/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kingdom Ekklesias Koinonia (KEK)">
+  <meta property="og:title" content="About KEK, Mandates &amp; Goshen Pillars | Kingdom Ekklesias Koinonia">
+  <meta property="og:description" content="Explore KEK's apostolic identity, Core Governance Mandates, Goshen Pillars, Functional Pillars, and regional outreach across Kenya.">
+  <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/about/">
+  <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
+
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/png" href="../kek-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/kek-theme.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingdomekklesiaskoinonia.org/" },
+      { "@type": "ListItem", "position": 2, "name": "About & Goshen Pillars", "item": "https://kingdomekklesiaskoinonia.org/about/" }
+    ]
+  }
+  </script>
+
+  <style>
+    .about-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .about-subnav a {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .about-subnav a:hover { background: var(--gold); color: var(--navy); }
+    .pillar-spotlight {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .pillar-spotlight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pillar-number-pill {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pillar-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .pillar-spec-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 155, 39, 0.3);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+    .pillar-spec-box strong {
+      display: block;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .log-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 72ch;
+    }
+    .log-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .log-date {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .log-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(10, 22, 40, 0.06);
+    }
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .gallery-caption em {
+      color: var(--slate);
+      font-weight: 500;
+      display: block;
+      font-size: 0.84rem;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body data-kek-route="about">
+
+  <div id="kek-header-mount"></div>
+
+  <main>
+    <section class="kek-hero" style="padding: 46px 20px 42px;">
+      <div class="kek-container">
+        <div class="kek-hero-kicker">Apostolic-Prophetic Governance Assembly &bull; Nairobi, Kenya</div>
+        <h1>Who We Are &amp; The Goshen Ecosystem</h1>
+        <p>
+          Moving beyond traditional religious structures into executive Kingdom governance—bridging judicial intercession in the Courtrooms of Heaven with real-world, physical infrastructure across individuals, households, territories, and nations.
+        </p>
+        <div class="about-subnav" aria-label="Jump to section">
+          <a href="#about">Who We Are</a>
+          <a href="#mandates">Mandates</a>
+          <a href="#goshen-pillars">Goshen Pillars</a>
+          <a href="#services">Functional Pillars</a>
+          <a href="#logs">Work Log</a>
+          <a href="#forms">Engage</a>
+          <a href="#gallery">Photo Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE & KOINONIA -->
+    <section id="about" class="kek-section">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Apostolic Identity</div>
+        <h2 class="kek-section-title">Who We Are</h2>
+        <div class="kek-prose">
+          <p style="margin: 0 0 16px;">
+            At Kingdom Ekklesias Koinonia (KEK), we believe effective spiritual warfare and territorial transformation are not matters of emotional striving—they are <strong>operations of legal alignment and judicial decree in the Heavenly Realms</strong>.
+          </p>
+          <p style="margin: 0;">
+            We function as a modern legislative assembly (<em>Ekklesia</em>), moving beyond traditional religious structures into executive Kingdom governance. We bridge judicial intercession in the Courtrooms of Heaven with real-world, physical infrastructure through our <strong>Goshen Cities Ecosystem Initiatives</strong>.
+          </p>
+        </div>
+
+        <div class="kek-callout-navy">
+          <h3>The Transition from Fellowship to Koinonia</h3>
+          <p>
+            KEK represents an elevation from voluntary social gathering to <strong>covenantal identification</strong>. <em>Koinonia</em> signifies deep, mutual participation in the Father’s work—where every member is a fully invested stakeholder with a shared spiritual destiny, material accountability, and a mandate to rule and reign.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE GOVERNANCE MANDATES -->
+    <section id="mandates" class="kek-section kek-section-alt">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Core Governance Mandates</div>
+        <h2 class="kek-section-title">Mandates</h2>
+        <p class="kek-section-sub">Executive legislative operations uniting Heavenly Courtroom authority with territorial manifestation.</p>
+
+        <div class="kek-grid-3">
+          <article class="kek-card">
+            <div>
+              <h3>Judicial Intercession in the Courtrooms of Heaven</h3>
+              <p>We stand before the Ancient of Days, alongside Yeshua our Advocate and the Holy Spirit our Divine Counsel, to audit spiritual landscapes, revoke illegal demonic liens, expunge bloodline ledgers, and enforce Heaven’s verdicts over personal and territorial destinies.</p>
+            </div>
+            <a href="../book-session/" class="kek-btn-navy">Enter Courtroom Protocols &amp; Booking &rarr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Legislative Councils &amp; Melchizedek Order</h3>
+              <p>Operating under the High Priesthood of Melchizedek, we step into the Councils of Heaven to receive divine blueprints, steward Kingdom wealth, and exercise the Keys of the Kingdom—binding systemic corruption and loosing righteousness across the Seven Mountains of Influence.</p>
+            </div>
+            <a href="../resources/" class="kek-btn-navy">Access Governance Resources &rarr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>The Goshen Cities Ecosystem Blueprint</h3>
+              <p>To manifest Heaven's decrees on Earth, we establish autonomous, sustainable "Cities of Hope and Immunity"—territories of distinction shielded from the economic and systemic collapses of the world system.</p>
+            </div>
+            <a href="#goshen-pillars" class="kek-btn-gold">Explore Goshen Pillars &darr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOSHEN PILLARS -->
+    <section id="goshen-pillars" class="kek-section">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Cities of Hope &amp; Immunity</div>
+        <h2 class="kek-section-title">Goshen Pillars</h2>
+        <p class="kek-section-sub">Select any individual pillar below to inspect its covenant mandate and practical infrastructure blueprint, or view all pillars together.</p>
+
+        <div class="kek-pill-bar" role="tablist" aria-label="Goshen Pillars Sub-Tabs">
+          <button type="button" class="kek-pill-btn active" data-pillar-tab="all">All Pillars</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="1">👑 Covenant</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="2">🏡 Housing</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="3">🩺 Wellness</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="4">🌾 Agriculture</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="5">📚 Development</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="6">🚚 Mobility</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="7">⚖️ Economy</button>
+          <button type="button" class="kek-pill-btn" data-pillar-tab="8">🛠️ Technology</button>
+        </div>
+
+        <div id="goshen-all-view" class="kek-grid-3">
+          <article class="kek-card" data-open-pillar="1" style="cursor:pointer;">
+            <div>
+              <h3>👑 The Covenant Community</h3>
+              <p>A royal priesthood of matured sons operating in corporate oneness and non-negotiable alignment with the Father's will.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="1">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="2" style="cursor:pointer;">
+            <div>
+              <h3>🏡 Integrated Housing Systems</h3>
+              <p>Sustainable physical architecture integrated with consecrated spiritual altars to provide complete safety and rest.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="2">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="3" style="cursor:pointer;">
+            <div>
+              <h3>🩺 Divine Wellness &amp; Healthcare</h3>
+              <p>Restoring original covenant wellness and caregiving systems shielded from systemic infirmity (Exodus 15:26).</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="3">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="4" style="cursor:pointer;">
+            <div>
+              <h3>🌾 Harmonized Agriculture &amp; Food Security</h3>
+              <p>Replicating Edenic soil frequencies and advanced greenhouse technologies to ensure 100% regional food security.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="4">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="5" style="cursor:pointer;">
+            <div>
+              <h3>📚 Holistic Human Development</h3>
+              <p>Discipleship-driven education moving beyond academic theory to equip citizens for practical Kingdom governance.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="5">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="6" style="cursor:pointer;">
+            <div>
+              <h3>🚚 Strategic Mobility &amp; Logistics</h3>
+              <p>Dedicated transport and distribution networks designed for prophetic speed and territorial resource deployment.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="6">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="7" style="cursor:pointer;">
+            <div>
+              <h3>⚖️ Economic Sovereignty</h3>
+              <p>Debt-free, autonomous financial systems rooted in covenant equity, trade, and Melchizedek wealth stewardship.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="7">Inspect Pillar &rarr;</button>
+          </article>
+          <article class="kek-card" data-open-pillar="8" style="cursor:pointer;">
+            <div>
+              <h3>🛠️ Technological Stewardship</h3>
+              <p>Spirit-inspired engineering and technological innovation (Exodus 31:1–5) dedicated to serving humanity rather than enslaving the soul.</p>
+            </div>
+            <button type="button" class="kek-btn-navy" data-pillar-tab="8">Inspect Pillar &rarr;</button>
+          </article>
+        </div>
+
+        <div id="goshen-single-view" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- FUNCTIONAL PILLARS -->
+    <section id="services" class="kek-section kek-section-alt">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Operational Dockets</div>
+        <h2 class="kek-section-title">Functional Pillars</h2>
+        <p class="kek-section-sub">Operational ministry dockets equipping believers, intercessors, and families worldwide.</p>
+
+        <div class="kek-grid-3">
+          <article class="kek-card">
+            <div>
+              <h3>Global Apostolic Equipping</h3>
+              <p>Weekly digital sessions via Google Meet &amp; Zoom unpacking spiritual mechanics, bloodline deliverance, prophetic blueprints, and kingdom governance for believers globally.</p>
+            </div>
+            <a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">Join WhatsApp Group ↗</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Ekklesia Gatherings &amp; Teaching</h3>
+              <p>Join our online fellowship and virtual prayer sessions to build spiritual foundations and learn heavenly legislation.</p>
+            </div>
+            <a href="../portal.html" class="kek-btn-navy">Open Member &amp; Classes Portal &rarr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Kingdom Intercession &amp; Warfare</h3>
+              <p>Stand in agreement with our dedicated prayer watchmen and intercessors for strategic breakthrough and spiritual alignment.</p>
+            </div>
+            <a href="https://chat.whatsapp.com/L8y90Aslvjn2batMryOePn" target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">Join Warfare Watch Room ↗</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Territorial Watches &amp; Legislation</h3>
+              <p>Consecrated daily watches (including 3:00 PM and Midnight EAT) standing at geographic gates to execute warfare, enforce prophetic scrolls, and dismantle unrighteous altars.</p>
+            </div>
+            <a href="../watches/" class="kek-btn-navy">Open 24/7 Watch &amp; Hebrew Hub &rarr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Aaron &amp; Hur Intercessory Covering</h3>
+              <p>A subscription partnership matching individuals and entrepreneurs with assigned ministers for daily, personalized prayer coverage and spiritual dossier reporting.</p>
+            </div>
+            <a href="../partners/" class="kek-btn-gold">View Proposal &amp; Subscribe &rarr;</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>Kingdom Wealth &amp; Goshen Ecosystem</h3>
+              <p>Aligning households with financial stewardship through private liquidity pools, trust-backed asset protection, agricultural sanctuaries, and insulated family wealth systems.</p>
+            </div>
+            <a href="../resources/" class="kek-btn-navy">Download Master Blueprints &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINISTRY WORK LOG & ENGAGE FORMS -->
+    <section id="logs" class="kek-section">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Territorial Ledger</div>
+        <h2 class="kek-section-title">Ministry Work Log &amp; Project Milestones</h2>
+        <p class="kek-section-sub">An ongoing ledger of completed territorial assignments, curriculum releases, and ecosystem developments.</p>
+
+        <div class="log-timeline">
+          <article class="log-item">
+            <div class="log-date">July 2026</div>
+            <div class="log-title">Master Blueprint Formulation: Goshen Cities Strategy</div>
+            <p style="margin:0;color:var(--slate);">Finalized and published the comprehensive framework for the Goshen Covenantal Economy, incorporating the Irrevocable Dynastic Trust, Private Family Bank, and EPS housing technologies.</p>
+          </article>
+          <article class="log-item">
+            <div class="log-date">June 2026</div>
+            <div class="log-title">Youth Leadership &amp; Governance Community Seminar</div>
+            <p style="margin:0;color:var(--slate);">Conducted a public community seminar focusing on Gen Z and Alpha spiritual legislation, judicial intercession, and civic-spiritual responsibility on Ngong Road, Nairobi.</p>
+          </article>
+          <article class="log-item">
+            <div class="log-date">Ongoing / Daily</div>
+            <div class="log-title">Daily Biblical Watches (Tabernacle of David Protocols)</div>
+            <p style="margin:0;color:var(--slate);">Active execution of continuous 3-hour biblical watches anchored to Jerusalem Standard Time (1st Night Watch starting at 18:00 IST through 4th Day Watch ending at 18:00 IST) activating Tabernacle of David protocols.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGE FORMS -->
+    <section id="forms" class="kek-section kek-section-alt">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Participation &amp; Onboarding</div>
+        <h2 class="kek-section-title">Engage With the Ekklesia</h2>
+        <p class="kek-section-sub">Open the exact form or portal where you submit your response, dossier, or onboarding details.</p>
+
+        <div class="kek-grid-2">
+          <article class="kek-card">
+            <div>
+              <h3>🏛️ Courtrooms of Heaven Sessions (1-on-1 Prayer Sessions)</h3>
+              <p>Book your private 1-on-1 Courtrooms of Heaven prayer session (Monday–Friday, minimum 48 hours in advance) directly inside KEK Web.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="../book-session/" class="kek-btn-gold">Open Booking Wizard &rarr;</a>
+              <a href="../book-session/#feedback" class="kek-btn-navy">Post-Session Feedback</a>
+            </div>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>📋 Aaron &amp; Hur Partnership</h3>
+              <p>Schedule continuous prayer sessions of cover by what we call Aaron &amp; Hur partnership.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="../partners/" class="kek-btn-gold">View Covering &amp; Enroll &rarr;</a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSc5otxpeGsrobn43rVCo0qhg5HNFMxpkNi_0NHQunyqKwPcBg/viewform?usp=sharing&ouid=102920709206727082882" target="_blank" rel="noopener noreferrer" class="kek-btn-navy">Google Prayer Dossier ↗</a>
+            </div>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>🌾 Goshen Cities Ecosystems Initiative</h3>
+              <p>Join us in applying Kingdom wealth and governance so Christians live lives mirroring the City of Heaven, New Jerusalem.</p>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJJXaEFN77UXfbHU3fGmsMEjFMq94wWx6lXotnD5vmEyGWzg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="kek-btn-navy">Open Goshen Builder Form ↗</a>
+          </article>
+
+          <article class="kek-card">
+            <div>
+              <h3>🤝 Co-Laborer &amp; Watchman Onboarding</h3>
+              <p>Submit the onboarding form to serve in continuous prayer watches activating Tabernacle of David protocols or regional teams.</p>
+            </div>
+            <a href="https://forms.gle/nhn6zZ5RQ2VU5tLt7" target="_blank" rel="noopener noreferrer" class="kek-btn-navy">Open Co-Laborer Form ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBP PHOTO GALLERY (KENYA 3G/4G OPTIMIZED) -->
+    <section id="gallery" class="kek-section">
+      <div class="kek-container">
+        <div class="kek-section-kicker">Regional Assemblies &amp; Outreaches</div>
+        <h2 class="kek-section-title">Photo &amp; Media Gallery</h2>
+        <p class="kek-section-sub">Visual highlights from our seminars, youth mentorship, and regional assemblies across Kenya (optimized WebP images for fast mobile loading).</p>
+
+        <div id="photo-gallery-container" class="gallery-grid">
+          <article class="gallery-item">
+            <img src="../assets/img/Lamu_1.webp" onerror="this.onerror=null;this.src='../Lamu_1.jpg';" alt="Lamu Ministry Outreach I" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Lamu Ministry Outreach I <em>Lamu Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/Lamu_4.webp" onerror="this.onerror=null;this.src='../Lamu_4.jpg';" alt="Lamu Ministry Outreach II" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Lamu Ministry Outreach II <em>Lamu Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/Lamu_8.webp" onerror="this.onerror=null;this.src='../Lamu_8.jpg';" alt="Lamu Ministry Outreach III" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Lamu Ministry Outreach III <em>Lamu Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/Mwingi_Women_Prison_3.webp" onerror="this.onerror=null;this.src='../Mwingi_Women_Prison_3.jpg';" alt="Mwingi Women Prison Outreach" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Mwingi Women Prison Outreach <em>Mwingi Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/Ngomeni_Conference_3.webp" onerror="this.onerror=null;this.src='../Ngomeni_Conference_3.jpg';" alt="Ngomeni Conference Highlights" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Ngomeni Conference Highlights <em>Ngomeni Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/ikime_1.webp" onerror="this.onerror=null;this.src='../ikime_1.jpg';" alt="Ikime Assembly Gathering I" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Ikime Assembly Gathering I <em>Ikime Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/ikime_6.webp" onerror="this.onerror=null;this.src='../ikime_6.jpg';" alt="Ikime Assembly Gathering II" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Ikime Assembly Gathering II <em>Ikime Gate</em></div>
+          </article>
+          <article class="gallery-item">
+            <img src="../assets/img/ikime_11.webp" onerror="this.onerror=null;this.src='../ikime_11.jpg';" alt="Ikime Assembly Gathering III" loading="lazy" width="600" height="450">
+            <div class="gallery-caption">Ikime Assembly Gathering III <em>Ikime Gate</em></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kek-footer-mount"></div>
+
+  <script src="../assets/kek-ai-config.js"></script>
+  <script src="../assets/kek-shell.js"></script>
+  <script>
+    (function () {
+      const GOSHEN_PILLARS_DATA = {
+        "1": { num: "Goshen Ecosystem Pillar", icon: "👑", title: "The Covenant Community", scripture: "1 Peter 2:9 • Psalm 133:1–3", desc: "A royal priesthood of matured sons operating in corporate oneness, spiritual accountability, and non-negotiable alignment with the Father's will—transitioning from casual fellowship into covenantal Koinonia.", governanceRole: "Establishes the spiritual altar, apostolic order, and relational covering that anchors every territorial Goshen hub.", infrastructure: "Household altars, elder councils, and 24/7 Tabernacle of David watch rotations." },
+        "2": { num: "Goshen Ecosystem Pillar", icon: "🏡", title: "Integrated Housing Systems", scripture: "Isaiah 32:18 • Isaiah 65:21–22", desc: "Sustainable physical architecture integrated with consecrated spiritual altars to provide complete safety, generational stability, and peaceful habitation.", governanceRole: "Replaces predatory debt-mortgages with covenantal family estates and multi-generational housing sanctuaries.", infrastructure: "Modern, energy-efficient eco-construction (EPS & interlocking block systems) designed around family prayer gates." },
+        "3": { num: "Goshen Ecosystem Pillar", icon: "🩺", title: "Divine Wellness & Healthcare", scripture: "Exodus 15:26 • 3 John 1:2", desc: "Restoring original covenant wellness, preventive nutrition, and compassionate caregiving systems shielded from systemic infirmity and toxic lifestyles.", governanceRole: "Combines Courts of Heaven healing decrees with clean living, restorative nutrition, and holistic family care.", infrastructure: "Community wellness sanctuaries, clean-water systems, and botanical/nutritional restoration centers." },
+        "4": { num: "Goshen Ecosystem Pillar", icon: "🌾", title: "Harmonized Agriculture & Food Security", scripture: "Genesis 2:15 • Amos 9:13", desc: "Replicating Edenic soil frequencies, regenerative farming, and controlled-environment greenhouse technologies to guarantee 100% regional food sovereignty.", governanceRole: "Breaks dependency on fragile supply chains by turning consecrated land into high-yield Goshen storehouses.", infrastructure: "Hydroponic/greenhouse units, organic soil restoration, seed banks, and regional grain/produce reserves." },
+        "5": { num: "Goshen Ecosystem Pillar", icon: "📚", title: "Holistic Human Development", scripture: "Proverbs 22:6 • Daniel 1:17–20", desc: "Discipleship-driven education moving beyond academic theory to equip children, youth, and adults for practical Kingdom governance and excellence.", governanceRole: "Raises a generation fluent in both spiritual legislation and high-level technical, civic, and entrepreneurial stewardship.", infrastructure: "KEK Academy classrooms, mentorship cohorts, and character-plus-skill training labs." },
+        "6": { num: "Goshen Ecosystem Pillar", icon: "🚚", title: "Strategic Mobility & Logistics", scripture: "Isaiah 60:8–9 • Habakkuk 2:2", desc: "Dedicated transport, supply, and distribution corridors engineered for prophetic speed and reliable resource deployment across regional hubs.", governanceRole: "Connects rural agricultural Goshen hubs with urban Ekklesia assemblies without middleman bottlenecks.", infrastructure: "Coordinated fleet logistics, cold-chain storage, and territorial distribution nodes." },
+        "7": { num: "Goshen Ecosystem Pillar", icon: "⚖️", title: "Economic Sovereignty", scripture: "Deuteronomy 8:18 • Genesis 47:27", desc: "Debt-free, autonomous financial architecture rooted in covenant equity, trade, and Melchizedek wealth stewardship shielded from currency turbulence.", governanceRole: "Enforces Courts of Heaven financial decrees through disciplined household cash-flow firewalls and productive asset ownership.", infrastructure: "Family enterprise ledgers, dynastic trust structures, and cooperative capital deployment pools." },
+        "8": { num: "Goshen Ecosystem Pillar", icon: "🛠️", title: "Technological Stewardship", scripture: "Exodus 31:1–5 • Proverbs 8:12", desc: "Spirit-inspired engineering, clean energy, and digital automation dedicated to multiplying human productivity and Kingdom reach rather than enslaving the soul.", governanceRole: "Equips Bezaleel-anointed builders to design sovereign software, renewable power, and communications infrastructure.", infrastructure: "Digital sanctuary platforms, solar microgrids, and automated operational tools." }
+      };
+
+      const allView = document.getElementById("goshen-all-view");
+      const singleView = document.getElementById("goshen-single-view");
+
+      function renderPillar(key) {
+        document.querySelectorAll("[data-pillar-tab]").forEach((btn) => {
+          if (btn.classList.contains("kek-pill-btn")) {
+            btn.classList.toggle("active", btn.getAttribute("data-pillar-tab") === key);
+          }
+        });
+        if (key === "all") {
+          singleView.style.display = "none";
+          allView.style.display = "grid";
+          return;
+        }
+        const p = GOSHEN_PILLARS_DATA[key];
+        if (!p) return;
+        const n = parseInt(key, 10);
+        const prevKey = n > 1 ? String(n - 1) : "8";
+        const nextKey = n < 8 ? String(n + 1) : "1";
+        allView.style.display = "none";
+        singleView.style.display = "block";
+        singleView.innerHTML = `
+          <div class="pillar-spotlight">
+            <div class="pillar-spotlight-top">
+              <span class="pillar-number-pill">${p.num}</span>
+              <span style="color:#e6be49;font-weight:700;font-size:0.9rem;">${p.scripture}</span>
+            </div>
+            <h3 style="font-family:'Cinzel',Georgia,serif;font-size:1.5rem;margin:0 0 10px;color:#fff;">${p.icon} ${p.title}</h3>
+            <p class="kek-prose" style="color:#e2e8f0;margin:0;">${p.desc}</p>
+            <div class="pillar-specs-grid">
+              <div class="pillar-spec-box"><strong>Kingdom Governance Mandate</strong><span>${p.governanceRole}</span></div>
+              <div class="pillar-spec-box"><strong>Physical &amp; Operational Infrastructure</strong><span>${p.infrastructure}</span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJJXaEFN77UXfbHU3fGmsMEjFMq94wWx6lXotnD5vmEyGWzg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="kek-btn-gold">🌾 Become a Goshen Builder ↗</a>
+                <a href="../resources/" class="kek-btn-outline">📄 Download Blueprints</a>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="kek-btn-outline" data-pillar-tab="${prevKey}">&larr; Prev</button>
+                <button type="button" class="kek-btn-outline" data-pillar-tab="${nextKey}">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pillar-tab]");
+        if (btn) {
+          e.preventDefault();
+          renderPillar(btn.getAttribute("data-pillar-tab"));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
