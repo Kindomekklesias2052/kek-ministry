@@ -127,12 +127,18 @@ function verifyFirebaseAdminToken(idToken) {
   const res = UrlFetchApp.fetch(url, {
     method: "post",
     contentType: "application/json",
+    headers: { Referer: KEK_SITE_BASE + "/" },
     payload: JSON.stringify({ idToken: idToken }),
     muteHttpExceptions: true
   });
 
   if (res.getResponseCode() !== 200) {
-    return { ok: false, error: "Invalid or expired Firebase session. Please sign in again." };
+    let detail = "";
+    try {
+      const errObj = JSON.parse(res.getContentText() || "{}");
+      detail = (errObj && errObj.error && errObj.error.message) ? " (" + errObj.error.message + ")" : "";
+    } catch (_) {}
+    return { ok: false, error: "Invalid or expired Firebase session. Please sign in again." + detail };
   }
 
   const data = JSON.parse(res.getContentText() || "{}");

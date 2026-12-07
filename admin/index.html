@@ -1052,7 +1052,7 @@
     async function callPhase4Backend(payload) {
       const url = (document.getElementById("ai-endpoint-url")?.value || activeAiEndpointUrl || "").trim();
       if (!url || !url.startsWith("https://")) throw new Error("Save your Apps Script / Worker URL in Knowledge Well first.");
-      const idToken = adminUser ? await adminUser.getIdToken() : "";
+      const idToken = adminUser ? await adminUser.getIdToken(true) : "";
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...payload, idToken }) });
       if (!res.ok) throw new Error(`HTTP ${res.status} from AI backend.`);
       const data = await res.json();
