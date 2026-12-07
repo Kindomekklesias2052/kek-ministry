@@ -169,7 +169,7 @@
                   `<a href="${item.href}" class="kek-nav-link${activeRoute === item.key ? " is-active" : ""}">${item.label}</a>`
               )
               .join("")}
-            <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
+            <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book 1-on-1 Session</a>
           </nav>
         </div>
       </header>
@@ -206,7 +206,7 @@
             <h4>Sanctuary Routes</h4>
             <ul>
               <li><a href="${ROOT}about/">Who We Are, 3 Mandates &amp; 8 Goshen Pillars</a></li>
-              <li><a href="${ROOT}book-session/">Book a Courts of Heaven Session</a></li>
+              <li><a href="${ROOT}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
               <li><a href="${ROOT}partners/">Aaron &amp; Hur International Covering</a></li>
