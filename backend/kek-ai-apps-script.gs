@@ -15,7 +15,7 @@
  *      (Optional for Path B email via Resend instead of free GmailApp):
  *      RESEND_API_KEY        = <optional re_... key>
  *      RESEND_FROM_EMAIL     = courtroom@kingdomekklesiaskoinonia.org
- * 4. (Optional for PDF OCR in Google Drive): Services (+) -> enable "Drive API" (v3).
+ * 4. Enable "Drive API" (v2 or v3): Services (+) -> Drive API -> Add (enables PDF, PPTX, DOCX reading).
  * 5. Click Deploy -> New deployment -> Web app:
  *      Execute as: Me
  *      Who has access: Anyone
@@ -241,6 +241,24 @@ function extractGoogleSlidesText(presentationId) {
   return parts.join("\n");
 }
 
+function copyConvertDriveFile(fileId, tmpName, targetMime) {
+  if (typeof Drive === "undefined" || !Drive.Files) return null;
+  // Drive API v2 uses { title, mimeType } + { convert: true } (and ocr: true for PDFs)
+  try {
+    const isPdf = targetMime === MimeType.GOOGLE_DOCS;
+    return Drive.Files.copy(
+      { title: tmpName, mimeType: targetMime },
+      fileId,
+      isPdf ? { convert: true, ocr: true } : { convert: true }
+    );
+  } catch (_) {}
+  // Fallback for Drive API v3 ({ name, mimeType })
+  try {
+    return Drive.Files.copy({ name: tmpName, mimeType: targetMime }, fileId);
+  } catch (_) {}
+  return null;
+}
+
 function extractDriveFileText(file) {
   const mime = file.getMimeType();
   const id = file.getId();
@@ -280,7 +298,7 @@ function extractDriveFileText(file) {
     return file.getBlob().getDataAsString() || "";
   }
 
-  // 5. PDFs & Word (.docx/.doc): convert via Advanced Drive API (v3) -> Google Doc -> read -> trash temp copy
+  // 5. PDFs & Word (.docx/.doc): convert via Drive API (v2 or v3) -> Google Doc -> read -> trash temp copy
   if (
     (mime === MimeType.PDF ||
       mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
@@ -290,8 +308,8 @@ function extractDriveFileText(file) {
     Drive.Files
   ) {
     try {
-      const resource = { name: "_kek_tmp_" + name, mimeType: MimeType.GOOGLE_DOCS };
-      const copied = Drive.Files.copy(resource, id);
+      const copied = copyConvertDriveFile(id, "_kek_tmp_" + name, MimeType.GOOGLE_DOCS);
+      if (!copied || !copied.id) return "";
       const txt = DocumentApp.openById(copied.id).getBody().getText() || "";
       DriveApp.getFileById(copied.id).setTrashed(true);
       return txt;
@@ -300,7 +318,7 @@ function extractDriveFileText(file) {
     }
   }
 
-  // 6. PowerPoint Presentations (.pptx/.ppt): convert via Advanced Drive API (v3) -> Google Slides -> read -> trash temp copy
+  // 6. PowerPoint Presentations (.pptx/.ppt): convert via Drive API (v2 or v3) -> Google Slides -> read -> trash temp copy
   if (
     (mime === "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
       mime === "application/vnd.ms-powerpoint" ||
@@ -309,8 +327,8 @@ function extractDriveFileText(file) {
     Drive.Files
   ) {
     try {
-      const resource = { name: "_kek_tmp_" + name, mimeType: MimeType.GOOGLE_SLIDES };
-      const copied = Drive.Files.copy(resource, id);
+      const copied = copyConvertDriveFile(id, "_kek_tmp_" + name, MimeType.GOOGLE_SLIDES);
+      if (!copied || !copied.id) return "";
       const txt = extractGoogleSlidesText(copied.id);
       DriveApp.getFileById(copied.id).setTrashed(true);
       return txt;
