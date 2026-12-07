@@ -195,7 +195,7 @@
           <div>
             <h4>Kingdom Ekklesias Koinonia (KEK)</h4>
             <p style="font-size:0.88rem;line-height:1.65;margin:0 0 10px;">
-              An Apostolic-Prophetic Governance Assembly led by <strong>Apostle Elizaphan Kamau Mwangi</strong> (Juja / Nairobi, Kenya). Manifesting the Sons of God &bull; Seated in Heavenly Places, Building on Earth.
+              An Apostolic-Prophetic Governance Assembly led by <strong>Apostle Elizaphan Kamau Mwangi</strong> (Nairobi, Kenya). Manifesting the Sons of God &bull; Seated in Heavenly Places, Building on Earth.
             </p>
             <p style="font-size:0.84rem;margin:0;">
               WhatsApp Desk: <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:auto;color:#e6be49;">+254 727 953 458</a><br>

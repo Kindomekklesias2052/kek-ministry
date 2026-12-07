@@ -504,7 +504,7 @@ function handleConcierge(body) {
 
   const systemPrompt =
     "You are the Kingdom Ekklesias Koinonia (KEK) Spiritual Concierge serving visitors of kingdomekklesiaskoinonia.org " +
-    "(Apostle Elizaphan Kamau Mwangi, Juja / Nairobi, Kenya).\n" +
+    "(Apostle Elizaphan Kamau Mwangi, Nairobi, Kenya).\n" +
     "STRICT GROUNDING RULES:\n" +
     "1. Answer ONLY using the provided KEK source excerpts and official KEK operational facts (Mon-Fri Courts of Heaven sessions, minimum 48h advance notice, EAT slots 10:00-11:00, 11:00-12:00, 14:00-15:00, 22:30-23:30 EAT; 24/7 Watch Hub anchored to Jerusalem Time; Aaron & Hur Partnership).\n" +
     "2. Always cite the exact source document title (and page if given) when stating doctrinal or protocol details.\n" +
