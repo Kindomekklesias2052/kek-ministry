@@ -1,14 +1,1340 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KEK Resource Manager | Content Management System</title>
-  <!-- Netlify Identity Widget -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="theme-color" content="#0c1b33">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Apostolic Executive Command Desk | Kingdom Ekklesias Koinonia</title>
+  <link rel="icon" type="image/png" href="../kek-icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0c1b33;
+      --navy-deep: #060e1c;
+      --gold: #c59b27;
+      --gold-bright: #e3bc4b;
+      --gold-text: #8a6508;
+      --slate: #475569;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      margin: 0;
+      background-color: var(--light-bg);
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy-deep);
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--white);
+    }
+    .logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+    }
+    .logo span { color: var(--gold-bright); }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.86rem; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4ab38 0%, #b5891b 100%);
+      color: var(--navy);
+      border: none;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-whatsapp {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: var(--danger); color: var(--white); }
+    .admin-hero {
+      background: linear-gradient(135deg, #0c1b33 0%, #162f59 100%);
+      color: var(--white);
+      padding: 32px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .admin-hero h1 { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 6px; }
+    .admin-hero p { color: #cbd5e1; margin: 0; font-size: 0.94rem; }
+    .center-box { max-width: 460px; margin: 48px auto; padding: 0 20px; }
+    .card {
+      background: var(--white);
+      border-top: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(12, 27, 51, 0.1);
+    }
+    .btn-google {
+      width: 100%;
+      background: var(--white);
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      padding: 12px;
+      min-height: 46px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+    }
+    .status-msg { font-size: 0.88rem; padding: 10px 12px; border-radius: 6px; margin-top: 12px; display: none; }
+    .status-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+    .status-msg.success { display: block; background: #dcfce7; color: #166534; }
+    .admin-workspace { max-width: 1280px; margin: 28px auto 64px; padding: 0 20px; display: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .kpi-card strong { display: block; font-family: 'Cinzel', serif; font-size: 1.65rem; color: var(--navy); }
+    .kpi-card span { font-size: 0.76rem; color: var(--slate); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .tab-btn {
+      background: var(--white);
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .panel-box {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+    }
+    .course-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .data-table th { background: #f1f5f9; color: var(--navy); text-align: left; padding: 11px 12px; font-weight: 700; border-bottom: 2px solid #cbd5e1; white-space: nowrap; }
+    .data-table td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .scope-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .scope-badge.public { background: #dcfce7; color: #166534; }
+    .scope-badge.admin_only { background: #fef3c7; color: #92400e; }
+    .scope-badge.pending { background: #fef3c7; color: #92400e; }
+    .scope-badge.approved { background: #dcfce7; color: #166534; }
+    .scope-badge.hidden { background: #e2e8f0; color: #475569; }
+    .slot-mgr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .slot-mgr-card { background: #0c1b33; color: #f8fafc; border: 1px solid rgba(197, 155, 39, 0.45); border-radius: 12px; padding: 20px; }
+    .slot-mgr-card h4 { font-family: 'Cinzel', serif; color: var(--gold-bright); margin: 0 0 8px; }
+    .slot-mgr-card label { color: #e2e8f0; }
+    .slot-mgr-card input { background: #060e1c; color: #fff; border-color: rgba(197, 155, 39, 0.45); }
+    .slot-mgr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .slot-mgr-row.is-blocked { background: rgba(220, 38, 38, 0.16); border-color: rgba(239, 68, 68, 0.45); }
+    .slot-toggle-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; min-height: 36px; font-size: 0.78rem; }
+    .slot-toggle-btn.is-open { background: #dcfce7; color: #166534; }
+    .slot-toggle-btn.is-blocked { background: #fee2e2; color: #991b1b; }
+    .ai-preview-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin-top: 16px; font-size: 0.9rem; line-height: 1.65; }
+  </style>
 </head>
-<body>
-  <!-- Decap CMS Script -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<body data-kek-route="admin">
+
+  <header>
+    <div class="nav-container">
+      <a href="../" class="logo">
+        <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="KEK Emblem">
+        KEK <span>EXECUTIVE ADMIN</span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Public Website</a>
+        <a href="../watches/">24/7 Watch Hub</a>
+        <a href="../playlist.html">🎵 Radio Playlist</a>
+        <a href="../cms/">🖼️ Decap CMS</a>
+        <button type="button" id="admin-logout-btn" class="btn-gold" style="display:none;padding:7px 14px;font-size:0.8rem;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-hero">
+    <h1>Unified KEK Staff Command Desk</h1>
+    <p>Hidden Admin Console &bull; Appointments, Slot Manager, Testimonies, Citizens, Academy, Google Drive Knowledge Well &amp; AI Studio</p>
+  </section>
+
+  <!-- SIGN-IN GATE (STRICTLY FIREBASE AUTH — ZERO HARDCODED PINS) -->
+  <div id="admin-login-view" class="center-box">
+    <div class="card">
+      <h2 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;text-align:center;font-size:1.35rem;">Executive Authentication</h2>
+      <p style="color:var(--slate);font-size:0.88rem;text-align:center;margin-bottom:20px;">
+        Sign in with your authorized KEK Admin account (<strong>k.mwangi012@gmail.com</strong> or Firestore <code>role: "admin"</code>).
+      </p>
+      <button type="button" id="admin-google-btn" class="btn-google">
+        <span>🔐</span> Sign In with Administrator Google Account
+      </button>
+      <form id="admin-email-form">
+        <div class="form-group">
+          <label for="admin-email">Administrator Email</label>
+          <input type="email" id="admin-email" required placeholder="ekmwangi@kingdomekklesiaskoinonia.org">
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;">Verify Clearance &amp; Enter Command Desk</button>
+      </form>
+      <div id="admin-login-status" class="status-msg"></div>
+    </div>
+  </div>
+
+  <!-- ACCESS DENIED -->
+  <div id="admin-denied-view" class="center-box" style="display:none;">
+    <div class="card" style="border-top-color:var(--danger);">
+      <h2 style="font-family:'Cinzel',serif;color:var(--danger);margin-top:0;">Executive Clearance Required</h2>
+      <p id="denied-details" style="font-size:0.9rem;color:#334155;">This account does not hold administrator privileges.</p>
+      <button type="button" id="denied-signout-btn" class="btn-gold" style="width:100%;">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="admin-workspace" class="admin-workspace">
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong id="kpi-bookings">0</strong><span>Courtroom Bookings</span></div>
+      <div class="kpi-card"><strong id="kpi-testimonies">0</strong><span>Testimonies (Pending / Live)</span></div>
+      <div class="kpi-card"><strong id="kpi-members">0</strong><span>KEK Citizens</span></div>
+      <div class="kpi-card"><strong id="kpi-enrollments">0</strong><span>Academy Enrollments</span></div>
+      <div class="kpi-card"><strong id="kpi-decrees">0</strong><span>Altar Decrees</span></div>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="switchAdminTab('appointments', this)">📅 Appointments</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('slots', this)">🗓️ Slot Manager</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('testimonies', this)">🙌 Testimonies &amp; Requests</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('members', this)">👥 Citizens</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('academy', this)">📚 Academy</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('decrees', this)">🛡️ Decrees</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('knowledge', this)">📂 Knowledge Well &amp; Drive</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('sermon-ai', this)">✍️ Sermon-to-SEO AI</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('verdict-mailer', this)">⚖️ Verdict Mailer</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('audit', this)">📜 Audit Ledger</button>
+    </div>
+
+    <!-- TAB 1: APPOINTMENTS CONTROL DESK -->
+    <div id="tab-appointments" class="tab-panel active">
+      <div class="panel-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;">📅 Scheduled Courts of Heaven Sessions (Firestore Live)</h3>
+          <button type="button" id="refresh-bookings-btn" class="btn-navy">🔄 Refresh Bookings</button>
+        </div>
+        <p style="color:var(--slate);font-size:0.86rem;margin:0 0 14px;">
+          View all sessions recorded in Firestore <code>courtroom_bookings</code>, release locked time slots in <code>courtroom_slots</code>, or click <strong>Send Verdict / Request Testimony</strong> to pre-fill the pastoral emailer.
+        </p>
+        <div id="bookings-admin-status" class="status-msg"></div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ref &amp; Date (EAT)</th>
+              <th>Petitioner</th>
+              <th>Docket &amp; Notes</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"><tr><td colspan="5">Loading courtroom bookings...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: AVAILABILITY & SLOT MANAGER (MIGRATED FROM OLD PUBLIC INDEX TAB 5) -->
+    <div id="tab-slots" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">🗓️ Availability &amp; Slot Manager (Block or Add Session Times)</h3>
+        <p style="color:var(--slate);font-size:0.86rem;margin:0 0 16px;">
+          Changes publish instantaneously to <code>/book-session/</code> via Cloud Firestore (<code>courtroom_availability/config</code> &amp; <code>courtroom_availability_dates</code>).
+        </p>
+        <div id="slot-mgr-feedback" class="status-msg"></div>
+
+        <div class="slot-mgr-grid">
+          <div class="slot-mgr-card">
+            <h4>1. Date-Specific Blocking &amp; Extra Slots</h4>
+            <div class="form-group">
+              <label for="adm-avail-date">Select Date to Manage</label>
+              <input type="date" id="adm-avail-date" onclick="if(this.showPicker) this.showPicker();" style="color-scheme:dark;cursor:pointer;">
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:0.86rem;">
+              <input type="checkbox" id="adm-block-whole-day" style="width:18px;height:18px;"> <strong>🚫 Block Entire Day</strong>
+            </label>
+            <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:0.86rem;">
+              <input type="checkbox" id="adm-allow-weekend" style="width:18px;height:18px;"> <strong>📅 Open Special Weekend Date</strong>
+            </label>
+            <div class="form-group">
+              <label for="adm-block-reason">Optional Notice / Reason</label>
+              <input type="text" id="adm-block-reason" maxlength="140" placeholder="e.g. Apostolic Travel / Conference">
+            </div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold-bright);margin-bottom:8px;text-transform:uppercase;">Slots on Selected Date</div>
+            <div id="adm-date-slots-list"></div>
+
+            <div class="course-form-grid" style="margin-top:12px;">
+              <div class="form-group"><label for="adm-extra-start">Extra Start (EAT)</label><input type="time" id="adm-extra-start" value="16:00" style="color-scheme:dark;"></div>
+              <div class="form-group"><label for="adm-extra-end">Extra End (EAT)</label><input type="time" id="adm-extra-end" value="17:00" style="color-scheme:dark;"></div>
+            </div>
+            <div class="form-group"><label for="adm-extra-label">Optional Label</label><input type="text" id="adm-extra-label" maxlength="75" placeholder="e.g. 16:00 – 17:00 EAT (Special Window)"></div>
+            <button type="button" id="adm-add-extra-slot-btn" class="btn-navy" style="width:100%;margin-bottom:10px;">➕ Add Extra Time Slot</button>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="adm-save-date-avail-btn" class="btn-gold" style="flex:1;">💾 Save Date Live</button>
+              <button type="button" id="adm-clear-date-avail-btn" class="btn-danger">↺ Reset Date</button>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);">
+              <div style="font-size:0.76rem;font-weight:700;color:var(--gold-bright);margin-bottom:6px;text-transform:uppercase;">Active Date Overrides</div>
+              <div id="adm-overrides-summary" style="font-size:0.82rem;color:#cbd5e1;">None configured.</div>
+            </div>
+          </div>
+
+          <div class="slot-mgr-card">
+            <h4>2. Recurring Daily Schedule (Mon–Fri Master EAT Slots)</h4>
+            <div id="adm-recurring-slots-list"></div>
+            <div class="course-form-grid" style="margin-top:12px;">
+              <div class="form-group"><label for="adm-rec-start">Daily Start (EAT)</label><input type="time" id="adm-rec-start" value="09:00" style="color-scheme:dark;"></div>
+              <div class="form-group"><label for="adm-rec-end">Daily End (EAT)</label><input type="time" id="adm-rec-end" value="10:00" style="color-scheme:dark;"></div>
+            </div>
+            <div class="form-group"><label for="adm-rec-label">Optional Label</label><input type="text" id="adm-rec-label" maxlength="75" placeholder="e.g. 09:00 AM – 10:00 AM EAT"></div>
+            <button type="button" id="adm-add-rec-slot-btn" class="btn-navy" style="width:100%;margin-bottom:10px;">➕ Add Daily Recurring Slot</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="adm-save-recurring-btn" class="btn-gold" style="flex:1;">💾 Save Daily Schedule Live</button>
+              <button type="button" id="adm-restore-default-slots-btn" class="btn-navy">↺ Default 4 Slots</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TESTIMONIES PORTAL MANAGEMENT (DIRECT POST + MODERATION + REQUESTS) -->
+    <div id="tab-testimonies" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">✍️ Post a Verified Testimony Directly (Live Immediately)</h3>
+        <p style="color:var(--slate);font-size:0.86rem;margin:0 0 14px;">
+          Publish an apostolic or partner breakthrough report directly to <a href="../testimonies/" target="_blank">/testimonies/</a> as <code>approved</code> (no private email stored on approved public documents).
+        </p>
+        <form id="admin-post-testimony-form">
+          <div class="course-form-grid">
+            <div class="form-group"><label for="at-name">Public Display Name *</label><input type="text" id="at-name" required maxlength="80" placeholder="e.g. Sister M.K. / Brother David"></div>
+            <div class="form-group"><label for="at-location">City / Country</label><input type="text" id="at-location" maxlength="80" placeholder="e.g. Nairobi, Kenya"></div>
+            <div class="form-group">
+              <label for="at-category">Category *</label>
+              <select id="at-category" required>
+                <option value="Courts of Heaven Breakthrough">Courts of Heaven Breakthrough</option>
+                <option value="Bloodline & Family Restoration">Bloodline &amp; Family Restoration</option>
+                <option value="Healing & Wellness">Healing &amp; Wellness</option>
+                <option value="Goshen & Financial Provision">Goshen &amp; Financial Provision</option>
+                <option value="Aaron & Hur Covering">Aaron &amp; Hur Covering</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="at-title">Headline *</label><input type="text" id="at-title" required maxlength="140" placeholder="e.g. Generational Legal Lien Broken in 14 Days"></div>
+          </div>
+          <div class="form-group"><label for="at-body">Testimony Body *</label><textarea id="at-body" rows="4" required maxlength="4000" placeholder="Write the verified breakthrough report..."></textarea></div>
+          <button type="submit" class="btn-gold">🚀 Publish Verified Testimony Live</button>
+          <div id="admin-testimony-status" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="panel-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;">🙌 Submitted &amp; Published Testimonies Queue</h3>
+          <button type="button" id="refresh-testimonies-btn" class="btn-navy">🔄 Refresh Queue</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Author &amp; Category</th>
+              <th>Headline &amp; Testimony</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="testimonies-tbody"><tr><td colspan="4">Loading testimonies...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: CITIZENS ROSTER -->
+    <div id="tab-members" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Registered KEK Citizens &amp; Dockets</h3>
+        <table class="data-table">
+          <thead><tr><th>KEK ID</th><th>Full Name</th><th>Email</th><th>WhatsApp</th><th>Docket</th><th>Role</th></tr></thead>
+          <tbody id="members-tbody"><tr><td colspan="6">Loading members...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: ACADEMY & ENROLLMENTS -->
+    <div id="tab-academy" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Publish New Ekklesias Academy Course</h3>
+        <form id="new-course-form">
+          <div class="course-form-grid">
+            <div class="form-group"><label for="c-id">Course Code *</label><input type="text" id="c-id" required placeholder="e.g., KEK-501"></div>
+            <div class="form-group"><label for="c-track">Governance Track *</label><input type="text" id="c-track" required placeholder="e.g., Territorial Legislation"></div>
+            <div class="form-group"><label for="c-title">Course Title *</label><input type="text" id="c-title" required placeholder="e.g., Advanced Bloodline &amp; Altar Audits"></div>
+            <div class="form-group"><label for="c-instructor">Instructor *</label><input type="text" id="c-instructor" required value="Apostle Elizaphan Kamau Mwangi"></div>
+            <div class="form-group"><label for="c-schedule">Schedule (EAT) *</label><input type="text" id="c-schedule" required placeholder="Fridays • 8:00 PM EAT"></div>
+            <div class="form-group"><label for="c-meet">Live Classroom / Booking URL *</label><input type="url" id="c-meet" required value="https://kingdomekklesiaskoinonia.org/book-session/"></div>
+            <div class="form-group"><label for="c-drive">Study Guide / PDF URL *</label><input type="url" id="c-drive" required value="https://kingdomekklesiaskoinonia.org/resources/"></div>
+          </div>
+          <div class="form-group"><label for="c-desc">Course Syllabus Overview *</label><textarea id="c-desc" rows="2" required></textarea></div>
+          <button type="submit" class="btn-gold">Publish Course to Student Portal</button>
+          <div id="course-form-status" class="status-msg"></div>
+        </form>
+      </div>
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Student Course Enrollments</h3>
+        <table class="data-table">
+          <thead><tr><th>KEK ID</th><th>Student Name</th><th>Email</th><th>Course</th><th>Status</th></tr></thead>
+          <tbody id="enrollments-tbody"><tr><td colspan="5">Loading enrollments...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 6: DECREES -->
+    <div id="tab-decrees" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Live Watch Altar Decrees (Moderation)</h3>
+        <table class="data-table">
+          <thead><tr><th>Watch</th><th>Watchman</th><th>Decree Text</th><th>Action</th></tr></thead>
+          <tbody id="decrees-tbody"><tr><td colspan="4">Loading watch decrees...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 7: KNOWLEDGE WELL & GOOGLE DRIVE -->
+    <div id="tab-knowledge" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">🔌 Zero-Cost AI &amp; Pastoral Endpoint Config</h3>
+        <div class="course-form-grid">
+          <div class="form-group">
+            <label for="ai-deployment-path">Active $0 Deployment Path</label>
+            <select id="ai-deployment-path">
+              <option value="apps-script">Path A (Primary): Google Apps Script + GmailApp + Drive ($0)</option>
+              <option value="cloudflare-worker">Path B (Optional Future Switch): Cloudflare Worker + Resend ($0)</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column:span 2;">
+            <label for="ai-endpoint-url">Deployed AI &amp; Pastoral Web App URL (https://...)</label>
+            <input type="url" id="ai-endpoint-url" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="save-ai-endpoint-btn" class="btn-gold">💾 Save Live Endpoint</button>
+          <button type="button" id="test-ai-endpoint-btn" class="btn-navy">🔍 Test Connection</button>
+        </div>
+        <div id="ai-endpoint-status" class="status-msg"></div>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">📂 Google Drive Multi-Folder Knowledge Well</h3>
+        <div class="course-form-grid" style="align-items:end;margin-bottom:14px;">
+          <div class="form-group" style="margin-bottom:0;"><label for="drv-folder-name">Folder Label</label><input type="text" id="drv-folder-name" placeholder="KEK Teachings"></div>
+          <div class="form-group" style="margin-bottom:0;"><label for="drv-folder-id">Drive Folder ID or URL</label><input type="text" id="drv-folder-id" placeholder="1AbCDeFg..."></div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="drv-folder-scope">Access Scope</label>
+            <select id="drv-folder-scope">
+              <option value="public">Public Concierge + Admin AI</option>
+              <option value="admin_only">Admin-Only (Private Pastoral)</option>
+            </select>
+          </div>
+          <button type="button" id="add-drv-folder-btn" class="btn-navy">➕ Add Folder</button>
+        </div>
+        <table class="data-table" style="margin-bottom:14px;">
+          <thead><tr><th>Folder Name</th><th>Drive Folder ID</th><th>Scope</th><th>Action</th></tr></thead>
+          <tbody id="drv-folders-tbody"><tr><td colspan="4">No Google Drive folders linked yet.</td></tr></tbody>
+        </table>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="save-sync-drive-btn" class="btn-gold">🔄 Save &amp; Sync Drive Folders Now</button>
+          <button type="button" id="refresh-drive-sources-btn" class="btn-navy">📋 Refresh Synced Sources</button>
+        </div>
+        <div id="drv-sync-status" class="status-msg"></div>
+        <div style="margin-top:18px;">
+          <div id="indexed-sources-summary" style="font-size:0.84rem;color:var(--slate);margin-bottom:10px;">Loading 10-PDF local index...</div>
+          <table class="data-table">
+            <thead><tr><th>Source</th><th>Origin</th><th>Scope</th><th>Details</th></tr></thead>
+            <tbody id="indexed-sources-tbody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 8: SERMON-TO-SEO AI STUDIO -->
+    <div id="tab-sermon-ai" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">✍️ Sermon-to-SEO-Article Generator (Gemini Free Tier)</h3>
+        <div class="course-form-grid">
+          <div class="form-group"><label for="sermon-drive-select">Pull From Synced Drive Doc</label><select id="sermon-drive-select"><option value="">-- Paste notes below or pick Drive doc --</option></select></div>
+          <div class="form-group"><label for="sermon-title-hint">Suggested Title</label><input type="text" id="sermon-title-hint" placeholder="Optional title"></div>
+          <div class="form-group"><label for="sermon-youtube-url">YouTube Link</label><input type="url" id="sermon-youtube-url" placeholder="https://youtube.com/..."></div>
+        </div>
+        <div class="form-group"><label for="sermon-transcript">Sermon Notes / Transcript</label><textarea id="sermon-transcript" rows="6"></textarea></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="generate-sermon-article-btn" class="btn-gold">✨ Generate SEO Article via Gemini</button>
+          <button type="button" id="copy-article-html-btn" class="btn-navy" style="display:none;">📋 Copy HTML</button>
+          <button type="button" id="download-article-html-btn" class="btn-navy" style="display:none;">⬇ Download .html</button>
+        </div>
+        <div id="sermon-ai-status" class="status-msg"></div>
+        <div id="sermon-ai-output" class="ai-preview-box" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 9: POST-SESSION VERDICT & TESTIMONY MAILER -->
+    <div id="tab-verdict-mailer" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">⚖️ Post-Session Verdict, Decree &amp; Testimony Request Emailer</h3>
+        <div class="form-group">
+          <label for="verdict-booking-select">Pre-Fill From Recent Sessions (Firestore)</label>
+          <select id="verdict-booking-select"><option value="">-- Select a booked session --</option></select>
+        </div>
+        <div class="course-form-grid">
+          <div class="form-group"><label for="vd-name">Petitioner Name *</label><input type="text" id="vd-name"></div>
+          <div class="form-group"><label for="vd-email">Petitioner Email *</label><input type="email" id="vd-email"></div>
+          <div class="form-group"><label for="vd-whatsapp">WhatsApp Number</label><input type="tel" id="vd-whatsapp" placeholder="+2547..."></div>
+          <div class="form-group"><label for="vd-ref">Docket Ref</label><input type="text" id="vd-ref"></div>
+          <div class="form-group"><label for="vd-docket">Docket</label><input type="text" id="vd-docket" value="Courts of Heaven Legislative Session"></div>
+          <div class="form-group"><label for="vd-date">Session Date</label><input type="text" id="vd-date"></div>
+        </div>
+        <div class="form-group"><label for="vd-verdicts">Courtroom Verdicts &amp; Spoken Decrees *</label><textarea id="vd-verdicts" rows="5"></textarea></div>
+        <div class="course-form-grid">
+          <div class="form-group"><label for="vd-scriptures">Scripture Anchors</label><input type="text" id="vd-scriptures" value="Job 22:28 • Hebrews 12:23 • Isaiah 43:26 • Revelation 12:11"></div>
+          <div class="form-group"><label for="vd-next-steps">Enforcement / Follow-Up Note</label><input type="text" id="vd-next-steps"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <button type="button" id="send-verdict-email-btn" class="btn-gold">📨 Send Verdict &amp; Decree Scroll</button>
+          <button type="button" id="send-testimony-email-btn" class="btn-navy">🙌 Send Testimony Request Email</button>
+          <a href="#" id="whatsapp-testimony-btn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">📲 1-Click WhatsApp Testimony Request</a>
+        </div>
+        <div id="verdict-mailer-status" class="status-msg"></div>
+      </div>
+    </div>
+
+    <!-- TAB 10: MASTER AUDIT LEDGER -->
+    <div id="tab-audit" class="tab-panel">
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Master Immutable Audit Ledger</h3>
+        <table class="data-table">
+          <thead><tr><th>Timestamp (UTC)</th><th>KEK ID</th><th>Action Type</th><th>Target</th><th>Details</th></tr></thead>
+          <tbody id="master-audit-tbody"><tr><td colspan="5">Loading audit ledger...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      auth, db, googleProvider, signInWithPopup, signInWithEmailAndPassword, signOut,
+      onAuthStateChanged, doc, getDoc, setDoc, addDoc, collection, getDocs, serverTimestamp, writeAuditLog
+    } from "../firebase-config.js";
+    import { deleteDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_EMAILS_LIST = ["k.mwangi012@gmail.com"];
+    const DEFAULT_AI_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbw3PoZ2AhOeChdRSXO8rfpT-HMZR_YJxR9tsX3NHbJqAHFW7iUZqpwQeJwnXPiLHTF_/exec";
+    const DEFAULT_RECURRING_SLOTS = [
+      { id: "slot-1000", startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00 AM – 11:00 AM EAT" },
+      { id: "slot-1100", startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00 AM – 12:00 Noon EAT" },
+      { id: "slot-1400", startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00 – 15:00 EAT (2:00 PM – 3:00 PM)" },
+      { id: "slot-2230", startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30 – 23:30 EAT (10:30 PM – 11:30 PM)" }
+    ];
+
+    let adminUser = null;
+    let adminProfile = null;
+    let activeAiEndpointUrl = localStorage.getItem("kek_ai_endpoint_url") || DEFAULT_AI_ENDPOINT_URL;
+    let driveFoldersList = [];
+    let syncedDriveSources = [];
+    let repoPdfDocs = [];
+    let courtroomBookingsCache = [];
+    let lastGeneratedArticleFullHtml = "";
+    let lastGeneratedSlug = "kek-teaching-article";
+
+    // Slot Manager Draft State
+    let liveRecurringSlots = DEFAULT_RECURRING_SLOTS.map(s => ({ ...s }));
+    let liveDateOverrides = {};
+    let draftRecurringSlots = DEFAULT_RECURRING_SLOTS.map(s => ({ ...s }));
+    let draftDateIso = new Date(Date.now() + 48 * 3600 * 1000).toISOString().slice(0, 10);
+    let draftBlockedSet = new Set();
+    let draftExtraSlots = [];
+    let slotListenersAttached = false;
+
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    window.switchAdminTab = function (tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById(`tab-${tabName}`)?.classList.add("active");
+    };
+
+    function showMsg(id, text, type) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = `status-msg ${type}`;
+    }
+
+    document.getElementById("admin-google-btn")?.addEventListener("click", async () => {
+      try { await signInWithPopup(auth, googleProvider); }
+      catch (err) { showMsg("admin-login-status", err.message, "error"); }
+    });
+
+    document.getElementById("admin-email-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("admin-email").value.trim(), document.getElementById("admin-password").value);
+      } catch (err) { showMsg("admin-login-status", err.message, "error"); }
+    });
+
+    const handleLogout = async () => { await signOut(auth); };
+    document.getElementById("admin-logout-btn")?.addEventListener("click", handleLogout);
+    document.getElementById("denied-signout-btn")?.addEventListener("click", handleLogout);
+
+    // =========================================================================
+    // 1. APPOINTMENTS DESK (FIRESTORE + SLOT RELEASE + VERDICT BRIDGE)
+    // =========================================================================
+    async function loadBookingsTable() {
+      const tbody = document.getElementById("bookings-tbody");
+      try {
+        const snap = await getDocs(collection(db, "courtroom_bookings"));
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => String(b.created_at_iso || "").localeCompare(String(a.created_at_iso || "")));
+        courtroomBookingsCache = list;
+        document.getElementById("kpi-bookings").textContent = list.length;
+
+        const sel = document.getElementById("verdict-booking-select");
+        if (sel) {
+          sel.innerHTML = '<option value="">-- Select a booked session --</option>' +
+            list.slice(0, 40).map((b, i) => `<option value="${i}">${esc(b.date_str)} • ${esc(b.full_name)} (${esc(b.booking_ref || b.id)}) — ${esc(b.docket)}</option>`).join("");
+        }
+
+        tbody.innerHTML = list.slice(0, 60).map((b, i) => `
+          <tr>
+            <td><strong>${esc(b.booking_ref || b.id)}</strong><br>${esc(b.date_str)}<br><small>${esc(b.time_eat || b.slot_id)}</small></td>
+            <td><strong>${esc(b.full_name)}</strong><br>${esc(b.email)}<br>${esc(b.whatsapp)}</td>
+            <td><strong>${esc(b.docket)}</strong><br><small>${esc((b.notes || "").slice(0, 140))}</small></td>
+            <td><span class="scope-badge ${b.status === "cancelled" ? "hidden" : "approved"}">${esc(b.status || "confirmed")}</span></td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn-navy bk-verdict-btn" data-idx="${i}" style="padding:6px 10px;min-height:36px;font-size:0.76rem;">⚖️ Verdict / Testimony</button>
+                <button type="button" class="btn-danger bk-release-btn" data-id="${esc(b.id)}" data-slot-key="${esc(b.slot_key || `${b.date_str}_${b.slot_id}`)}" style="padding:6px 10px;min-height:36px;">🚫 Cancel &amp; Free Slot</button>
+              </div>
+            </td>
+          </tr>
+        `).join("") || '<tr><td colspan="5">No courtroom bookings recorded yet.</td></tr>';
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5">Error loading bookings: ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    document.getElementById("refresh-bookings-btn")?.addEventListener("click", loadBookingsTable);
+    document.getElementById("bookings-tbody")?.addEventListener("click", async (e) => {
+      const vBtn = e.target.closest(".bk-verdict-btn");
+      if (vBtn) {
+        const b = courtroomBookingsCache[Number(vBtn.getAttribute("data-idx"))];
+        if (b) {
+          document.getElementById("vd-name").value = b.full_name || "";
+          document.getElementById("vd-email").value = b.email || "";
+          document.getElementById("vd-whatsapp").value = b.whatsapp || "";
+          document.getElementById("vd-ref").value = b.booking_ref || b.id || "";
+          document.getElementById("vd-docket").value = b.docket || "Courts of Heaven Legislative Session";
+          document.getElementById("vd-date").value = b.date_str || "";
+          updateWhatsAppTestimonyHref();
+          const tabBtn = Array.from(document.querySelectorAll(".tab-btn")).find(t => t.textContent.includes("Verdict Mailer"));
+          window.switchAdminTab("verdict-mailer", tabBtn);
+        }
+        return;
+      }
+      const rBtn = e.target.closest(".bk-release-btn");
+      if (rBtn) {
+        if (!confirm("Mark this booking cancelled and release its time slot in Firestore?")) return;
+        const docId = rBtn.getAttribute("data-id");
+        const slotKey = rBtn.getAttribute("data-slot-key");
+        try {
+          await updateDoc(doc(db, "courtroom_bookings", docId), { status: "cancelled" });
+          if (slotKey && !slotKey.includes("undefined")) {
+            await deleteDoc(doc(db, "courtroom_slots", slotKey)).catch(() => {});
+          }
+          await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "BOOKING_CANCELLED_SLOT_FREED", docId, `Freed slot ${slotKey}`).catch(() => {});
+          showMsg("bookings-admin-status", `Booking ${docId} marked cancelled and slot ${slotKey} freed!`, "success");
+          await loadBookingsTable();
+        } catch (err) {
+          showMsg("bookings-admin-status", err.message, "error");
+        }
+      }
+    });
+
+    // =========================================================================
+    // 2. AVAILABILITY & SLOT MANAGER (LIVE FIRESTORE SYNC)
+    // =========================================================================
+    function formatTime12(h, m) {
+      return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+    }
+    function formatSlotLabel(sH, sM, eH, eM, custom) {
+      const t = String(custom || "").trim();
+      if (t) return t.slice(0, 75);
+      return `${String(sH).padStart(2, "0")}:${String(sM).padStart(2, "0")} – ${String(eH).padStart(2, "0")}:${String(eM).padStart(2, "0")} EAT (${formatTime12(sH, sM)} – ${formatTime12(eH, eM)})`.slice(0, 75);
+    }
+    function parseTimeInput(val) {
+      const p = String(val || "").split(":").map(Number);
+      if (p.length < 2 || p.some(Number.isNaN) || p[0] < 0 || p[0] > 23 || p[1] < 0 || p[1] > 59) return null;
+      return { h: p[0], m: p[1] };
+    }
+
+    function renderRecurringAdminList() {
+      const el = document.getElementById("adm-recurring-slots-list");
+      if (!el) return;
+      el.innerHTML = draftRecurringSlots.map(s => `
+        <div class="slot-mgr-row">
+          <div><strong style="color:var(--gold-bright);">${esc(s.label)}</strong><div style="font-size:0.74rem;color:#94a3b8;">${esc(s.id)}</div></div>
+          <button type="button" class="btn-danger" data-remove-rec="${esc(s.id)}">✕</button>
+        </div>
+      `).join("") || '<div class="slot-mgr-row"><span>No recurring slots configured.</span></div>';
+    }
+
+    function renderDateSlotsAdminList() {
+      const el = document.getElementById("adm-date-slots-list");
+      if (!el) return;
+      const map = {};
+      liveRecurringSlots.forEach(s => { map[s.id] = { ...s, isExtra: false }; });
+      draftExtraSlots.forEach(s => { map[s.id] = { ...s, isExtra: true }; });
+      const list = Object.values(map).sort((a, b) => a.startH * 60 + a.startM - (b.startH * 60 + b.startM));
+      const wholeBlocked = Boolean(document.getElementById("adm-block-whole-day")?.checked);
+      el.innerHTML = list.map(s => {
+        const blocked = wholeBlocked || draftBlockedSet.has(s.id);
+        return `
+          <div class="slot-mgr-row ${blocked ? "is-blocked" : ""}">
+            <strong>${esc(s.label)}${s.isExtra ? " (Extra)" : ""}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="slot-toggle-btn ${blocked ? "is-blocked" : "is-open"}" data-toggle-date-slot="${esc(s.id)}" ${wholeBlocked ? "disabled" : ""}>${blocked ? "🚫 Blocked" : "✓ Open"}</button>
+              ${s.isExtra ? `<button type="button" class="btn-danger" data-remove-extra="${esc(s.id)}">✕</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") || '<div class="slot-mgr-row"><span>No slots on this date.</span></div>';
+    }
+
+    function loadDateIntoEditor(dateIso) {
+      if (!dateIso) return;
+      draftDateIso = dateIso;
+      const inp = document.getElementById("adm-avail-date");
+      if (inp) inp.value = dateIso;
+      const ov = liveDateOverrides[dateIso] || null;
+      document.getElementById("adm-block-whole-day").checked = Boolean(ov?.block_whole_day);
+      document.getElementById("adm-allow-weekend").checked = Boolean(ov?.allow_weekend);
+      document.getElementById("adm-block-reason").value = ov?.reason || "";
+      draftBlockedSet = new Set(Array.isArray(ov?.blocked_slot_ids) ? ov.blocked_slot_ids : []);
+      draftExtraSlots = Array.isArray(ov?.extra_slots) ? ov.extra_slots.map(s => ({ ...s })) : [];
+      renderDateSlotsAdminList();
+    }
+
+    function renderOverridesSummary() {
+      const wrap = document.getElementById("adm-overrides-summary");
+      if (!wrap) return;
+      const keys = Object.keys(liveDateOverrides).sort();
+      wrap.innerHTML = keys.map(k => {
+        const ov = liveDateOverrides[k];
+        const parts = [];
+        if (ov.block_whole_day) parts.push("Whole Day Blocked");
+        if (ov.blocked_slot_ids?.length) parts.push(`${ov.blocked_slot_ids.length} slot(s) blocked`);
+        if (ov.extra_slots?.length) parts.push(`+${ov.extra_slots.length} extra`);
+        if (ov.allow_weekend) parts.push("Weekend Open");
+        return `<div class="slot-mgr-row"><span><strong>${esc(k)}</strong> — ${esc(parts.join(" • ") || "Custom")}</span><div style="display:flex;gap:6px;"><button type="button" class="slot-toggle-btn is-open" data-edit-override="${esc(k)}">Edit</button><button type="button" class="btn-danger" data-delete-override="${esc(k)}">✕</button></div></div>`;
+      }).join("") || "No date overrides configured.";
+    }
+
+    function attachSlotManagerListeners() {
+      if (slotListenersAttached) return;
+      slotListenersAttached = true;
+      onSnapshot(doc(db, "courtroom_availability", "config"), (snap) => {
+        liveRecurringSlots = (snap.exists() && snap.data().default_slots?.length) ? snap.data().default_slots : DEFAULT_RECURRING_SLOTS.map(s => ({ ...s }));
+        draftRecurringSlots = liveRecurringSlots.map(s => ({ ...s }));
+        renderRecurringAdminList();
+        renderDateSlotsAdminList();
+      }, () => {});
+      onSnapshot(collection(db, "courtroom_availability_dates"), (snap) => {
+        const map = {};
+        snap.forEach(d => { map[d.id] = d.data(); });
+        liveDateOverrides = map;
+        renderOverridesSummary();
+        loadDateIntoEditor(draftDateIso);
+      }, () => {});
+    }
+
+    document.getElementById("adm-avail-date")?.addEventListener("change", (e) => loadDateIntoEditor(e.target.value));
+    document.getElementById("adm-block-whole-day")?.addEventListener("change", renderDateSlotsAdminList);
+    document.getElementById("adm-date-slots-list")?.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-toggle-date-slot]");
+      if (t) {
+        const id = t.getAttribute("data-toggle-date-slot");
+        if (draftBlockedSet.has(id)) draftBlockedSet.delete(id); else draftBlockedSet.add(id);
+        renderDateSlotsAdminList();
+      }
+      const r = e.target.closest("[data-remove-extra]");
+      if (r) {
+        const id = r.getAttribute("data-remove-extra");
+        draftExtraSlots = draftExtraSlots.filter(s => s.id !== id);
+        draftBlockedSet.delete(id);
+        renderDateSlotsAdminList();
+      }
+    });
+    document.getElementById("adm-add-extra-slot-btn")?.addEventListener("click", () => {
+      const s = parseTimeInput(document.getElementById("adm-extra-start").value);
+      const e = parseTimeInput(document.getElementById("adm-extra-end").value);
+      if (!s || !e || e.h * 60 + e.m <= s.h * 60 + s.m) return showMsg("slot-mgr-feedback", "End time must be after Start time.", "error");
+      const id = `extra-${String(s.h).padStart(2, "0")}${String(s.m).padStart(2, "0")}-${String(e.h).padStart(2, "0")}${String(e.m).padStart(2, "0")}`;
+      draftExtraSlots = draftExtraSlots.filter(x => x.id !== id);
+      draftExtraSlots.push({ id, startH: s.h, startM: s.m, endH: e.h, endM: e.m, label: formatSlotLabel(s.h, s.m, e.h, e.m, document.getElementById("adm-extra-label").value) });
+      document.getElementById("adm-extra-label").value = "";
+      renderDateSlotsAdminList();
+    });
+    document.getElementById("adm-save-date-avail-btn")?.addEventListener("click", async () => {
+      try {
+        await setDoc(doc(db, "courtroom_availability_dates", draftDateIso), {
+          date: draftDateIso,
+          block_whole_day: Boolean(document.getElementById("adm-block-whole-day").checked),
+          allow_weekend: Boolean(document.getElementById("adm-allow-weekend").checked),
+          reason: String(document.getElementById("adm-block-reason").value || "").trim().slice(0, 160),
+          blocked_slot_ids: Array.from(draftBlockedSet).slice(0, 30),
+          extra_slots: draftExtraSlots.slice(0, 24),
+          updated_at_iso: new Date().toISOString(),
+          updated_at: serverTimestamp(),
+          updated_by: adminProfile?.full_name || "KEK Admin",
+          updated_by_uid: adminUser.uid
+        });
+        showMsg("slot-mgr-feedback", `Saved live availability for ${draftDateIso}!`, "success");
+      } catch (err) { showMsg("slot-mgr-feedback", err.message, "error"); }
+    });
+    document.getElementById("adm-clear-date-avail-btn")?.addEventListener("click", async () => {
+      await deleteDoc(doc(db, "courtroom_availability_dates", draftDateIso));
+      showMsg("slot-mgr-feedback", `Cleared overrides for ${draftDateIso}.`, "success");
+    });
+    document.getElementById("adm-overrides-summary")?.addEventListener("click", async (e) => {
+      const ed = e.target.closest("[data-edit-override]");
+      if (ed) loadDateIntoEditor(ed.getAttribute("data-edit-override"));
+      const del = e.target.closest("[data-delete-override]");
+      if (del) await deleteDoc(doc(db, "courtroom_availability_dates", del.getAttribute("data-delete-override")));
+    });
+    document.getElementById("adm-recurring-slots-list")?.addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove-rec]");
+      if (rm) { draftRecurringSlots = draftRecurringSlots.filter(s => s.id !== rm.getAttribute("data-remove-rec")); renderRecurringAdminList(); }
+    });
+    document.getElementById("adm-add-rec-slot-btn")?.addEventListener("click", () => {
+      const s = parseTimeInput(document.getElementById("adm-rec-start").value);
+      const e = parseTimeInput(document.getElementById("adm-rec-end").value);
+      if (!s || !e || e.h * 60 + e.m <= s.h * 60 + s.m) return showMsg("slot-mgr-feedback", "End time must be after Start time.", "error");
+      const id = `slot-${String(s.h).padStart(2, "0")}${String(s.m).padStart(2, "0")}-${String(e.h).padStart(2, "0")}${String(e.m).padStart(2, "0")}`;
+      draftRecurringSlots = draftRecurringSlots.filter(x => x.id !== id);
+      draftRecurringSlots.push({ id, startH: s.h, startM: s.m, endH: e.h, endM: e.m, label: formatSlotLabel(s.h, s.m, e.h, e.m, document.getElementById("adm-rec-label").value) });
+      draftRecurringSlots.sort((a, b) => a.startH * 60 + a.startM - (b.startH * 60 + b.startM));
+      document.getElementById("adm-rec-label").value = "";
+      renderRecurringAdminList();
+    });
+    document.getElementById("adm-save-recurring-btn")?.addEventListener("click", async () => {
+      if (!draftRecurringSlots.length) return showMsg("slot-mgr-feedback", "Keep at least 1 recurring slot.", "error");
+      await setDoc(doc(db, "courtroom_availability", "config"), {
+        default_slots: draftRecurringSlots.slice(0, 24),
+        updated_at_iso: new Date().toISOString(),
+        updated_at: serverTimestamp(),
+        updated_by: adminProfile?.full_name || "KEK Admin",
+        updated_by_uid: adminUser.uid
+      });
+      showMsg("slot-mgr-feedback", `Saved ${draftRecurringSlots.length} daily EAT slots live!`, "success");
+    });
+    document.getElementById("adm-restore-default-slots-btn")?.addEventListener("click", () => {
+      draftRecurringSlots = DEFAULT_RECURRING_SLOTS.map(s => ({ ...s }));
+      renderRecurringAdminList();
+    });
+
+    // =========================================================================
+    // 3. TESTIMONIES PORTAL (DIRECT POST + APPROVE STRIPPING EMAIL + HIDE/DELETE)
+    // =========================================================================
+    async function loadTestimoniesTable() {
+      const tbody = document.getElementById("testimonies-tbody");
+      try {
+        const snap = await getDocs(collection(db, "testimonies"));
+        const rows = [];
+        snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+        rows.sort((a, b) => String(b.created_at_iso || "").localeCompare(String(a.created_at_iso || "")));
+        const pendingCnt = rows.filter(r => r.status === "pending").length;
+        const approvedCnt = rows.filter(r => r.status === "approved").length;
+        document.getElementById("kpi-testimonies").textContent = `${pendingCnt} / ${approvedCnt}`;
+
+        tbody.innerHTML = rows.map(t => `
+          <tr>
+            <td><span class="scope-badge ${esc(t.status || "pending")}">${esc(t.status || "pending")}</span></td>
+            <td><strong>${esc(t.display_name)}</strong><br><small>${esc(t.category || "")}</small>${t.location ? `<br><small>${esc(t.location)}</small>` : ""}${t.email ? `<br><small>Private: ${esc(t.email)}</small>` : ""}</td>
+            <td><strong>${esc(t.title)}</strong><br><div style="max-width:46ch;white-space:pre-line;font-size:0.84rem;color:#334155;">${esc(t.body)}</div></td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${t.status !== "approved" ? `<button type="button" class="btn-gold t-approve-btn" data-id="${esc(t.id)}" style="padding:6px 10px;min-height:36px;font-size:0.76rem;">✓ Approve Live</button>` : ""}
+                ${t.status === "approved" ? `<button type="button" class="btn-navy t-hide-btn" data-id="${esc(t.id)}" style="padding:6px 10px;min-height:36px;font-size:0.76rem;">Hide</button>` : ""}
+                <button type="button" class="btn-danger t-del-btn" data-id="${esc(t.id)}" style="padding:6px 10px;min-height:36px;">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `).join("") || '<tr><td colspan="4">No testimonies yet. Post one above or request one from a petitioner!</td></tr>';
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4">Error: ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    document.getElementById("refresh-testimonies-btn")?.addEventListener("click", loadTestimoniesTable);
+    document.getElementById("admin-post-testimony-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const nowIso = new Date().toISOString();
+        // NOTE: Do NOT set non-empty email on approved docs (enforced by firestore.rules PII guard!)
+        await addDoc(collection(db, "testimonies"), {
+          display_name: document.getElementById("at-name").value.trim().slice(0, 80),
+          privacy_mode: "full_name",
+          location: document.getElementById("at-location").value.trim().slice(0, 80),
+          category: document.getElementById("at-category").value.slice(0, 80),
+          title: document.getElementById("at-title").value.trim().slice(0, 140),
+          body: document.getElementById("at-body").value.trim().slice(0, 4000),
+          email: "",
+          status: "approved",
+          source: "admin_post",
+          approved_at_iso: nowIso,
+          approved_by: adminProfile?.full_name || "KEK Admin",
+          created_at_iso: nowIso,
+          created_at: serverTimestamp()
+        });
+        showMsg("admin-testimony-status", "Published verified testimony live to /testimonies/!", "success");
+        e.target.reset();
+        await loadTestimoniesTable();
+      } catch (err) { showMsg("admin-testimony-status", err.message, "error"); }
+    });
+
+    document.getElementById("testimonies-tbody")?.addEventListener("click", async (e) => {
+      const appBtn = e.target.closest(".t-approve-btn");
+      if (appBtn) {
+        const id = appBtn.getAttribute("data-id");
+        // Strictly clear email: "" before approving per firestore.rules isValidTestimony PII guard!
+        await updateDoc(doc(db, "testimonies", id), {
+          status: "approved",
+          email: "",
+          approved_at_iso: new Date().toISOString(),
+          approved_by: adminProfile?.full_name || "KEK Admin"
+        });
+        await loadTestimoniesTable();
+        return;
+      }
+      const hideBtn = e.target.closest(".t-hide-btn");
+      if (hideBtn) {
+        await updateDoc(doc(db, "testimonies", hideBtn.getAttribute("data-id")), { status: "hidden" });
+        await loadTestimoniesTable();
+        return;
+      }
+      const delBtn = e.target.closest(".t-del-btn");
+      if (delBtn) {
+        if (!confirm("Permanently delete this testimony?")) return;
+        await deleteDoc(doc(db, "testimonies", delBtn.getAttribute("data-id")));
+        await loadTestimoniesTable();
+      }
+    });
+
+    // =========================================================================
+    // 4. CITIZENS, ACADEMY, DECREES, AUDIT & PHASE 4 AI TOOLS
+    // =========================================================================
+    async function callPhase4Backend(payload) {
+      const url = (document.getElementById("ai-endpoint-url")?.value || activeAiEndpointUrl || "").trim();
+      if (!url || !url.startsWith("https://")) throw new Error("Save your Apps Script / Worker URL in Knowledge Well first.");
+      const idToken = adminUser ? await adminUser.getIdToken() : "";
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...payload, idToken }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status} from AI backend.`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Backend returned error.");
+      return data;
+    }
+
+    function updateWhatsAppTestimonyHref() {
+      const link = document.getElementById("whatsapp-testimony-btn");
+      if (!link) return;
+      const name = (document.getElementById("vd-name")?.value || "Beloved Partner").trim();
+      const rawPhone = (document.getElementById("vd-whatsapp")?.value || "").replace(/[^\d]/g, "");
+      const ref = (document.getElementById("vd-ref")?.value || "").trim();
+      const docket = (document.getElementById("vd-docket")?.value || "Courts of Heaven Session").trim();
+      const testUrl = `https://kingdomekklesiaskoinonia.org/testimonies/?request=1${ref ? "&ref=" + encodeURIComponent(ref) : ""}&name=${encodeURIComponent(name)}&docket=${encodeURIComponent(docket)}`;
+      const msg = `Shalom ${name}, checking in from Kingdom Ekklesias Koinonia (KEK) following your ${docket}. We would be honored to hear what the Lord has shifted! Share your testimony (Full Name, Initials, or Anonymous): ${testUrl}`;
+      link.href = rawPhone ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderDriveFoldersTable() {
+      const tbody = document.getElementById("drv-folders-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = driveFoldersList.map((f, idx) => `
+        <tr>
+          <td><strong>${esc(f.name)}</strong></td>
+          <td><code>${esc(f.folderId)}</code></td>
+          <td><span class="scope-badge ${f.scope === "admin_only" ? "admin_only" : "public"}">${f.scope === "admin_only" ? "Admin-Only" : "Public Concierge"}</span></td>
+          <td><button type="button" class="btn-danger remove-drv-btn" data-idx="${idx}">Remove</button></td>
+        </tr>
+      `).join("") || '<tr><td colspan="4">No Google Drive folders linked yet.</td></tr>';
+      tbody.querySelectorAll(".remove-drv-btn").forEach(btn => btn.addEventListener("click", () => {
+        driveFoldersList.splice(Number(btn.getAttribute("data-idx")), 1);
+        renderDriveFoldersTable();
+      }));
+    }
+
+    function renderIndexedSourcesTable() {
+      const summary = document.getElementById("indexed-sources-summary");
+      const tbody = document.getElementById("indexed-sources-tbody");
+      const driveSelect = document.getElementById("sermon-drive-select");
+      if (summary) summary.textContent = `Active Well: ${repoPdfDocs.length} Repository PDFs + ${syncedDriveSources.length} Synced Google Drive Docs.`;
+      const rows = [
+        ...repoPdfDocs.map(d => ({ title: `📄 ${d.title}`, origin: "Repo PDF (assets/kek-knowledge.json)", scope: "public", details: `${d.pageCount}p • ${d.sizeKb} KB` })),
+        ...syncedDriveSources.map(s => ({ title: `📂 ${s.docTitle}`, origin: `Drive: ${s.folderName || s.folderId}`, scope: s.scope === "admin_only" ? "admin_only" : "public", details: `${s.chunkCount || 0} chunks` }))
+      ];
+      if (tbody) tbody.innerHTML = rows.map(r => `<tr><td><strong>${esc(r.title)}</strong></td><td>${esc(r.origin)}</td><td><span class="scope-badge ${r.scope}">${r.scope === "admin_only" ? "Admin-Only" : "Public"}</span></td><td>${esc(r.details)}</td></tr>`).join("");
+      if (driveSelect) driveSelect.innerHTML = '<option value="">-- Paste notes below or select Drive doc --</option>' + syncedDriveSources.map(s => `<option value="${esc(s.fileId)}">[${s.scope === "admin_only" ? "Admin" : "Public"}] ${esc(s.docTitle)}</option>`).join("");
+    }
+
+    async function loadAllAdminData() {
+      attachSlotManagerListeners();
+      await Promise.all([loadBookingsTable(), loadTestimoniesTable()]);
+
+      // Citizens
+      const memSnap = await getDocs(collection(db, "members"));
+      const members = [];
+      memSnap.forEach(d => members.push(d.data()));
+      document.getElementById("kpi-members").textContent = members.length;
+      document.getElementById("members-tbody").innerHTML = members.map(m => `<tr><td><strong>${esc(m.kek_id || "—")}</strong></td><td>${esc(m.full_name || "—")}</td><td>${esc(m.email || "—")}</td><td>${esc(m.whatsapp || "—")}</td><td>${esc(m.office_role || "—")}</td><td><strong>${esc(m.role || "member")}</strong></td></tr>`).join("") || '<tr><td colspan="6">No members found.</td></tr>';
+
+      // Enrollments
+      const enrSnap = await getDocs(collection(db, "class_enrollments"));
+      const enrolls = [];
+      enrSnap.forEach(d => enrolls.push(d.data()));
+      document.getElementById("kpi-enrollments").textContent = enrolls.length;
+      document.getElementById("enrollments-tbody").innerHTML = enrolls.map(e => `<tr><td><strong>${esc(e.kek_id || "—")}</strong></td><td>${esc(e.full_name)}</td><td>${esc(e.email)}</td><td>${esc(e.class_id)} — ${esc(e.class_title)}</td><td>${esc(e.status || "Enrolled")}</td></tr>`).join("") || '<tr><td colspan="5">No enrollments yet.</td></tr>';
+
+      // Decrees
+      const decSnap = await getDocs(collection(db, "watch_decrees"));
+      const decrees = [];
+      decSnap.forEach(d => decrees.push({ id: d.id, ...d.data() }));
+      decrees.sort((a, b) => String(b.created_at_iso || "").localeCompare(String(a.created_at_iso || "")));
+      document.getElementById("kpi-decrees").textContent = decrees.length;
+      document.getElementById("decrees-tbody").innerHTML = decrees.map(dec => `<tr><td>${esc(dec.watch_name)}</td><td>${esc(dec.full_name)} (${esc(dec.kek_id)})</td><td>${esc(dec.decree_text)}</td><td><button type="button" class="btn-danger del-decree-btn" data-id="${esc(dec.id)}">Remove</button></td></tr>`).join("") || '<tr><td colspan="4">No watch decrees published yet.</td></tr>';
+
+      // Audit logs
+      const logSnap = await getDocs(collection(db, "kek_audit_logs"));
+      const logs = [];
+      logSnap.forEach(d => logs.push(d.data()));
+      logs.sort((a, b) => String(b.client_time_iso || "").localeCompare(String(a.client_time_iso || "")));
+      document.getElementById("master-audit-tbody").innerHTML = logs.slice(0, 50).map(l => `<tr><td>${esc((l.client_time_iso || "").replace("T", " ").slice(0, 19))}</td><td><strong>${esc(l.kek_id)}</strong></td><td>${esc(l.action_type)}</td><td>${esc(l.target_id)}</td><td>${esc(l.details)}</td></tr>`).join("") || '<tr><td colspan="5">No audit entries.</td></tr>';
+
+      // Phase 4 knowledge config
+      try {
+        const res = await fetch("../assets/kek-knowledge.json");
+        if (res.ok) repoPdfDocs = (await res.json()).documents || [];
+      } catch (_) {}
+      try {
+        const pubSnap = await getDoc(doc(db, "knowledge_sources", "public_config"));
+        if (pubSnap.exists() && pubSnap.data().ai_endpoint_url) {
+          activeAiEndpointUrl = pubSnap.data().ai_endpoint_url;
+          if (pubSnap.data().deployment_path) document.getElementById("ai-deployment-path").value = pubSnap.data().deployment_path;
+        }
+      } catch (_) {}
+      document.getElementById("ai-endpoint-url").value = activeAiEndpointUrl || DEFAULT_AI_ENDPOINT_URL;
+      try {
+        const drvSnap = await getDoc(doc(db, "knowledge_sources", "drive_folders"));
+        if (drvSnap.exists() && Array.isArray(drvSnap.data().folders)) driveFoldersList = drvSnap.data().folders;
+      } catch (_) {}
+      renderDriveFoldersTable();
+      renderIndexedSourcesTable();
+      updateWhatsAppTestimonyHref();
+    }
+
+    document.getElementById("decrees-tbody")?.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".del-decree-btn");
+      if (!btn || !confirm("Remove this decree from the public Altar Ledger?")) return;
+      const docId = btn.getAttribute("data-id");
+      await deleteDoc(doc(db, "watch_decrees", docId));
+      await loadAllAdminData();
+    });
+
+    document.getElementById("new-course-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const classId = document.getElementById("c-id").value.trim().toUpperCase();
+      await setDoc(doc(db, "classes_catalog", classId), {
+        class_id: classId,
+        track: document.getElementById("c-track").value.trim(),
+        title: document.getElementById("c-title").value.trim(),
+        instructor: document.getElementById("c-instructor").value.trim(),
+        schedule: document.getElementById("c-schedule").value.trim(),
+        meet_link: document.getElementById("c-meet").value.trim(),
+        drive_url: document.getElementById("c-drive").value.trim(),
+        description: document.getElementById("c-desc").value.trim()
+      });
+      showMsg("course-form-status", `Course ${classId} published to portal.html.`, "success");
+      e.target.reset();
+    });
+
+    // Phase 4 button bindings
+    document.getElementById("save-ai-endpoint-btn")?.addEventListener("click", async () => {
+      const url = document.getElementById("ai-endpoint-url").value.trim();
+      const deploymentPath = document.getElementById("ai-deployment-path").value;
+      await setDoc(doc(db, "knowledge_sources", "public_config"), {
+        ai_endpoint_url: url, deployment_path: deploymentPath, updated_at_iso: new Date().toISOString(),
+        updated_by: adminProfile?.full_name || "KEK Admin", updated_by_uid: adminUser.uid
+      }, { merge: true });
+      activeAiEndpointUrl = url;
+      localStorage.setItem("kek_ai_endpoint_url", url);
+      showMsg("ai-endpoint-status", `Saved live AI endpoint (${deploymentPath})!`, "success");
+    });
+    document.getElementById("test-ai-endpoint-btn")?.addEventListener("click", async () => {
+      try {
+        const data = await (await fetch(document.getElementById("ai-endpoint-url").value.trim())).json();
+        showMsg("ai-endpoint-status", `Connected: ${data.service || "KEK AI"} (${data.costTier || "$0"})`, "success");
+      } catch (err) { showMsg("ai-endpoint-status", err.message, "error"); }
+    });
+    document.getElementById("add-drv-folder-btn")?.addEventListener("click", () => {
+      const raw = document.getElementById("drv-folder-id").value.trim();
+      const m = raw.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      const folderId = m ? m[1] : raw;
+      if (!folderId) return showMsg("drv-sync-status", "Enter a Google Drive Folder ID or URL.", "error");
+      const name = document.getElementById("drv-folder-name").value.trim() || folderId;
+      const scope = document.getElementById("drv-folder-scope").value;
+      driveFoldersList = driveFoldersList.filter(f => f.folderId !== folderId);
+      driveFoldersList.push({ name, folderId, scope });
+      document.getElementById("drv-folder-name").value = "";
+      document.getElementById("drv-folder-id").value = "";
+      renderDriveFoldersTable();
+    });
+    document.getElementById("save-sync-drive-btn")?.addEventListener("click", async () => {
+      try {
+        await setDoc(doc(db, "knowledge_sources", "drive_folders"), {
+          folders: driveFoldersList.slice(0, 25), updated_at_iso: new Date().toISOString(), updated_by_uid: adminUser.uid
+        }, { merge: true });
+        const syncRes = await callPhase4Backend({ action: "syncDriveFolders", folders: driveFoldersList });
+        syncedDriveSources = syncRes.sources || [];
+        renderIndexedSourcesTable();
+        showMsg("drv-sync-status", `Synced ${syncedDriveSources.length} Drive documents!`, "success");
+      } catch (err) { showMsg("drv-sync-status", err.message, "error"); }
+    });
+    document.getElementById("refresh-drive-sources-btn")?.addEventListener("click", async () => {
+      try {
+        const res = await callPhase4Backend({ action: "listDriveSources" });
+        syncedDriveSources = res.sources || [];
+        renderIndexedSourcesTable();
+        showMsg("drv-sync-status", `Loaded ${syncedDriveSources.length} synced Drive docs.`, "success");
+      } catch (err) { showMsg("drv-sync-status", err.message, "error"); }
+    });
+
+    document.getElementById("generate-sermon-article-btn")?.addEventListener("click", async () => {
+      const btn = document.getElementById("generate-sermon-article-btn");
+      btn.disabled = true;
+      try {
+        const res = await callPhase4Backend({
+          action: "sermonToArticle",
+          transcript: document.getElementById("sermon-transcript").value.trim(),
+          driveFileId: document.getElementById("sermon-drive-select").value,
+          titleHint: document.getElementById("sermon-title-hint").value.trim(),
+          youtubeUrl: document.getElementById("sermon-youtube-url").value.trim()
+        });
+        const a = res.article;
+        lastGeneratedSlug = (a.slug || "kek-teaching").replace(/[^a-z0-9-]+/gi, "-").toLowerCase();
+        const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: a.seoTitle, description: a.metaDescription, author: { "@type": "Person", name: "Apostle Elizaphan Kamau Mwangi" } }, null, 2);
+        lastGeneratedArticleFullHtml = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>${a.seoTitle} | KEK</title>\n  <meta name="description" content="${a.metaDescription.replace(/"/g, "&quot;")}">\n  <script type="application/ld+json">\n${jsonLd}\n  <\/script>\n</head>\n<body><main style="max-width:70ch;margin:40px auto;padding:0 20px;"><h1>${a.seoTitle}</h1><p><em>${a.summary}</em></p>${a.articleHtml}</main></body>\n</html>`;
+        const out = document.getElementById("sermon-ai-output");
+        out.style.display = "block";
+        out.innerHTML = `<strong>SEO Title:</strong> ${esc(a.seoTitle)}<br><strong>Meta:</strong> ${esc(a.metaDescription)}<hr>${a.articleHtml}`;
+        document.getElementById("copy-article-html-btn").style.display = "inline-flex";
+        document.getElementById("download-article-html-btn").style.display = "inline-flex";
+        showMsg("sermon-ai-status", `Generated via ${res.model || "Gemini"}!`, "success");
+      } catch (err) { showMsg("sermon-ai-status", err.message, "error"); }
+      finally { btn.disabled = false; }
+    });
+    document.getElementById("copy-article-html-btn")?.addEventListener("click", async () => { await navigator.clipboard.writeText(lastGeneratedArticleFullHtml); showMsg("sermon-ai-status", "Copied HTML!", "success"); });
+    document.getElementById("download-article-html-btn")?.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lastGeneratedArticleFullHtml], { type: "text/html;charset=utf-8" }));
+      a.download = `${lastGeneratedSlug}.html`;
+      a.click();
+    });
+
+    document.getElementById("verdict-booking-select")?.addEventListener("change", (e) => {
+      const b = courtroomBookingsCache[Number(e.target.value)];
+      if (!b) return;
+      document.getElementById("vd-name").value = b.full_name || "";
+      document.getElementById("vd-email").value = b.email || "";
+      document.getElementById("vd-whatsapp").value = b.whatsapp || "";
+      document.getElementById("vd-ref").value = b.booking_ref || b.id || "";
+      document.getElementById("vd-docket").value = b.docket || "Courts of Heaven Legislative Session";
+      document.getElementById("vd-date").value = b.date_str || "";
+      updateWhatsAppTestimonyHref();
+    });
+    ["vd-name", "vd-whatsapp", "vd-ref", "vd-docket"].forEach(id => document.getElementById(id)?.addEventListener("input", updateWhatsAppTestimonyHref));
+    document.getElementById("send-verdict-email-btn")?.addEventListener("click", async () => {
+      try {
+        const res = await callPhase4Backend({
+          action: "sendVerdictEmail",
+          fullName: document.getElementById("vd-name").value.trim(),
+          toEmail: document.getElementById("vd-email").value.trim(),
+          bookingRef: document.getElementById("vd-ref").value.trim(),
+          docket: document.getElementById("vd-docket").value.trim(),
+          sessionDate: document.getElementById("vd-date").value.trim(),
+          verdicts: document.getElementById("vd-verdicts").value.trim(),
+          scriptures: document.getElementById("vd-scriptures").value.trim(),
+          nextSteps: document.getElementById("vd-next-steps").value.trim()
+        });
+        showMsg("verdict-mailer-status", `Verdict scroll dispatched via ${res.provider}!`, "success");
+      } catch (err) { showMsg("verdict-mailer-status", err.message, "error"); }
+    });
+    document.getElementById("send-testimony-email-btn")?.addEventListener("click", async () => {
+      try {
+        const res = await callPhase4Backend({
+          action: "sendTestimonyRequest",
+          fullName: document.getElementById("vd-name").value.trim() || "Beloved Partner",
+          toEmail: document.getElementById("vd-email").value.trim(),
+          bookingRef: document.getElementById("vd-ref").value.trim(),
+          docket: document.getElementById("vd-docket").value.trim(),
+          personalNote: document.getElementById("vd-next-steps").value.trim()
+        });
+        showMsg("verdict-mailer-status", `Testimony invite sent via ${res.provider}!`, "success");
+      } catch (err) { showMsg("verdict-mailer-status", err.message, "error"); }
+    });
+
+    // Firebase Auth Admin Gate
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        adminUser = null;
+        adminProfile = null;
+        document.getElementById("admin-login-view").style.display = "block";
+        document.getElementById("admin-denied-view").style.display = "none";
+        document.getElementById("admin-workspace").style.display = "none";
+        document.getElementById("admin-logout-btn").style.display = "none";
+        return;
+      }
+      const snap = await getDoc(doc(db, "members", user.uid));
+      const profile = snap.exists() ? snap.data() : null;
+      document.getElementById("admin-login-view").style.display = "none";
+      document.getElementById("admin-logout-btn").style.display = "inline-flex";
+      const isAuthAdmin = ADMIN_EMAILS_LIST.includes((user.email || "").toLowerCase()) || (profile && (profile.role === "admin" || profile.role === "executive" || profile.is_admin === true));
+      if (isAuthAdmin) {
+        adminUser = user;
+        adminProfile = profile || { kek_id: "ADMIN", full_name: user.displayName || "KEK Admin", role: "admin" };
+        document.getElementById("admin-denied-view").style.display = "none";
+        document.getElementById("admin-workspace").style.display = "block";
+        await loadAllAdminData();
+      } else {
+        document.getElementById("admin-workspace").style.display = "none";
+        document.getElementById("admin-denied-view").style.display = "block";
+        document.getElementById("denied-details").textContent = `Signed in as ${user.email}, which does not have admin privileges.`;
+      }
+    });
+  </script>
 </body>
 </html>

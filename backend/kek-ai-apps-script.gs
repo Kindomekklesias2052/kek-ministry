@@ -674,11 +674,11 @@ function handleSendVerdictEmail(body, adminEmail) {
     return { ok: false, error: "Please enter the Courtroom Verdicts & Decrees summary." };
   }
 
-  const partnersUrl = KEK_SITE_BASE + "/intake.html";
-  const feedbackUrl = KEK_SITE_BASE + "/index.html?chamber=courtroom-101&feedback=1" +
-    (bookingRef ? "&ref=" + encodeURIComponent(bookingRef) : "") +
-    "&name=" + encodeURIComponent(fullName) +
-    "&email=" + encodeURIComponent(toEmail);
+  const partnersUrl = KEK_SITE_BASE + "/partners/";
+  const feedbackUrl = KEK_SITE_BASE + "/book-session/?" +
+    (bookingRef ? "ref=" + encodeURIComponent(bookingRef) + "&" : "") +
+    "name=" + encodeURIComponent(fullName) +
+    "&email=" + encodeURIComponent(toEmail) + "#feedback";
   const testimonyUrl = buildTestimonyRequestUrl(bookingRef, fullName, docket);
 
   const subject = "Official KEK Courtroom Verdict & Decree Scroll" + (bookingRef ? " [" + bookingRef + "]" : "");

@@ -192,7 +192,7 @@ export default {
         const bookingRef = String(body.bookingRef || "").trim();
         const docket = String(body.docket || "Courts of Heaven Session").trim();
         const testimonyUrl = `${KEK_SITE_BASE}/testimonies/?request=1&ref=${encodeURIComponent(bookingRef)}&name=${encodeURIComponent(fullName)}&docket=${encodeURIComponent(docket)}`;
-        const partnersUrl = `${KEK_SITE_BASE}/intake.html`;
+        const partnersUrl = `${KEK_SITE_BASE}/partners/`;
         const isVerdict = action === "sendVerdictEmail";
         const subject = isVerdict
           ? `Official KEK Courtroom Verdict & Decree Scroll${bookingRef ? " [" + bookingRef + "]" : ""}`

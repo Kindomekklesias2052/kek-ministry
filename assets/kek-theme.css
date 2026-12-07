@@ -1,0 +1,684 @@
+/* ==========================================================================
+   Kingdom Ekklesias Koinonia (KEK) — Unified v2 Design System
+   Mobile-First (Kenya 3G/4G), WCAG AA 4.5:1+, 70ch Prose, 44x44px Touch Targets
+   ========================================================================== */
+:root {
+  --navy: #0a1628;
+  --navy-mid: #13233d;
+  --navy-deep: #060e1c;
+  --gold: #c59b27;
+  --gold-bright: #e6be49;
+  --gold-text-light: #8a6508; /* 5.45:1 contrast on #ffffff (WCAG AA Pass) */
+  --gold-soft: #fdf8ea;
+  --slate: #475569; /* 7.58:1 on #ffffff */
+  --ink: #1e293b;
+  --bg-light: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--bg-light);
+  overflow-x: hidden;
+  padding-bottom: 84px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.kek-prose {
+  max-width: 70ch;
+}
+
+.kek-prose-center {
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kek-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.kek-section {
+  padding: 48px 0;
+}
+
+.kek-section-alt {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   SINGLE UNIFIED STICKY TOP NAVBAR + COMPACT LIVE EAT/IST WATCH PILL
+   ========================================================================== */
+.kek-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  background: rgba(10, 22, 40, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(197, 155, 39, 0.45);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+}
+
+.kek-navbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kek-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  min-height: 44px;
+}
+
+.kek-nav-brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.kek-nav-brand span {
+  color: var(--gold-bright);
+}
+
+.kek-watch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(197, 155, 39, 0.14);
+  border: 1px solid rgba(197, 155, 39, 0.48);
+  color: #f8fafc;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kek-watch-pill strong {
+  color: var(--gold-bright);
+}
+
+.kek-watch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  flex-shrink: 0;
+}
+
+.kek-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kek-nav-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 11px;
+  min-height: 44px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.kek-nav-link:hover,
+.kek-nav-link.is-active {
+  background: rgba(197, 155, 39, 0.16);
+  color: var(--gold-bright);
+}
+
+.kek-nav-cta {
+  background: linear-gradient(135deg, #e0b742 0%, #c59b27 100%);
+  color: var(--navy) !important;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 10px 15px;
+  min-height: 44px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.kek-nav-cta:hover {
+  filter: brightness(1.06);
+}
+
+.kek-menu-toggle {
+  display: none;
+  background: rgba(197, 155, 39, 0.14);
+  color: var(--gold-bright);
+  border: 1.5px solid rgba(197, 155, 39, 0.55);
+  border-radius: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY, HERO, CARDS & BUTTONS
+   ========================================================================== */
+.kek-hero {
+  background: radial-gradient(circle at top, #162f59 0%, #0a1628 62%, #060e1c 100%);
+  color: var(--white);
+  padding: 56px 20px 52px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+
+.kek-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(197, 155, 39, 0.16);
+  border: 1px solid rgba(197, 155, 39, 0.5);
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.kek-hero h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.8rem, 3.8vw, 2.85rem);
+  line-height: 1.2;
+  margin: 0 auto 16px;
+  max-width: 24ch;
+  color: var(--white);
+}
+
+.kek-hero p {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #e2e8f0;
+  margin: 0 auto 26px;
+  max-width: 68ch;
+}
+
+.kek-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.kek-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e0b742 0%, #c59b27 100%);
+  color: var(--navy) !important;
+  border: 1.5px solid var(--gold-bright);
+  border-radius: 9px;
+  padding: 12px 22px;
+  min-height: 46px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kek-btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(197, 155, 39, 0.35);
+}
+
+.kek-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gold-bright) !important;
+  border: 1.5px solid var(--gold);
+  border-radius: 9px;
+  padding: 12px 20px;
+  min-height: 46px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.kek-btn-outline:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+}
+
+.kek-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--navy);
+  color: var(--gold-bright) !important;
+  border: 1.5px solid var(--navy);
+  border-radius: 9px;
+  padding: 11px 18px;
+  min-height: 44px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kek-btn-navy:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+  border-color: var(--gold);
+}
+
+.kek-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #15803d;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  min-height: 44px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kek-section-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text-light);
+  margin-bottom: 6px;
+}
+
+.kek-section-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  color: var(--navy);
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.kek-section-sub {
+  color: var(--slate);
+  font-size: 1rem;
+  margin: 0 0 28px;
+  max-width: 70ch;
+}
+
+.kek-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.kek-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.kek-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(10, 22, 40, 0.05);
+}
+
+.kek-card h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--navy);
+  font-size: 1.14rem;
+  margin: 0 0 8px;
+}
+
+.kek-card p {
+  color: var(--slate);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 65ch;
+}
+
+.kek-num-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold-text-light);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.kek-callout-navy {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--white);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-left: 5px solid var(--gold-bright);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.kek-callout-navy h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--gold-bright);
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+}
+
+.kek-callout-navy p {
+  color: #e2e8f0;
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* ==========================================================================
+   LIGHTWEIGHT YOUTUBE FACADE
+   ========================================================================== */
+.kek-video-facade {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #060e1c;
+  border: 2px solid rgba(197, 155, 39, 0.55);
+  box-shadow: 0 16px 38px rgba(10, 22, 40, 0.22);
+  cursor: pointer;
+}
+
+.kek-video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+.kek-video-facade:hover img {
+  opacity: 0.96;
+  transform: scale(1.02);
+}
+
+.kek-video-play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(10, 22, 40, 0.88);
+  border: 3px solid var(--gold-bright);
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.kek-video-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 18px;
+  background: linear-gradient(transparent, rgba(6, 14, 28, 0.95));
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ==========================================================================
+   PILLS, TABS & FORM CONTROLS (44px MIN TOUCH TARGETS)
+   ========================================================================== */
+.kek-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.kek-pill-btn {
+  background: var(--white);
+  color: var(--navy);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 44px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kek-pill-btn:hover {
+  border-color: var(--gold);
+}
+
+.kek-pill-btn.active {
+  background: var(--navy);
+  color: var(--gold-bright);
+  border-color: var(--navy);
+}
+
+.kek-input,
+.kek-select,
+.kek-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 46px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.kek-input:focus,
+.kek-select:focus,
+.kek-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18);
+}
+
+/* ==========================================================================
+   CLEAN SITE FOOTER (NO PUBLIC /admin LINK)
+   ========================================================================== */
+.kek-footer {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  border-top: 3px solid var(--gold);
+  padding: 44px 20px 104px;
+}
+
+.kek-footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+
+.kek-footer h4 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--gold-bright);
+  font-size: 0.96rem;
+  margin: 0 0 12px;
+}
+
+.kek-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kek-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.kek-footer a:hover {
+  color: var(--gold-bright);
+}
+
+.kek-footer-bottom {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE DRAWER (KENYA 3G/4G MOBILE FIRST)
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .kek-watch-pill {
+    display: none;
+  }
+  .kek-menu-toggle {
+    display: inline-flex;
+  }
+  .kek-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #081326;
+    border-bottom: 2px solid var(--gold);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px 18px;
+    gap: 6px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+  .kek-nav-links.is-open {
+    display: flex;
+  }
+  .kek-nav-link,
+  .kek-nav-cta {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+    padding-bottom: 116px;
+  }
+  .kek-section {
+    padding: 36px 0;
+  }
+  .kek-hero {
+    padding: 40px 16px 38px;
+  }
+  .kek-card {
+    padding: 20px;
+  }
+  .kek-btn-gold,
+  .kek-btn-outline,
+  .kek-btn-navy,
+  .kek-btn-whatsapp {
+    width: 100%;
+  }
+}

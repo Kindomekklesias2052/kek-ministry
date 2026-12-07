@@ -468,10 +468,10 @@
                   }
                   const docketName = TRIAGE_DOCKETS[recommendedKey] || TRIAGE_DOCKETS.personal;
                   const prefix = resolveRootPrefix();
-                  const bookHref = `${prefix}index.html?chamber=courtroom-101&book=1&docket=${encodeURIComponent(docketName)}`;
+                  const bookHref = `${prefix}book-session/?docket=${encodeURIComponent(docketName)}`;
                   appendMessage(
                     "bot",
-                    `<strong>Recommended Courts of Heaven Docket:</strong><br><span style="color:#e6be49;font-weight:800;">${escapeHtml(docketName)}</span><br><br>Sessions run <strong>Monday–Friday</strong> with a <strong>48-hour advance notice</strong>.<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${bookHref}">📅 Book This Docket &rarr;</a><a class="kek-c-cite-link" href="${prefix}intake.html">🛡️ Need Daily Cover? Aaron &amp; Hur</a></div>`
+                    `<strong>Recommended Courts of Heaven Docket:</strong><br><span style="color:#e6be49;font-weight:800;">${escapeHtml(docketName)}</span><br><br>Sessions run <strong>Monday–Friday</strong> with a <strong>48-hour advance notice</strong>.<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${bookHref}">📅 Book This Docket &rarr;</a><a class="kek-c-cite-link" href="${prefix}partners/">🛡️ Need Daily Cover? Aaron &amp; Hur</a></div>`
                   );
                   triageState = null;
                 });
@@ -527,7 +527,7 @@
               const citeLinks = (data.citations || [])
                 .filter((c) => c && c.title)
                 .map((c) => {
-                  const href = c.url && c.url.startsWith("http") ? c.url : `${prefix}${c.url || "index.html?chamber=resources"}`;
+                  const href = c.url && c.url.startsWith("http") ? c.url : `${prefix}${c.url || "resources/"}`;
                   const label = c.sourceType === "google_drive"
                     ? `📂 ${c.title}`
                     : `📄 ${c.title}${c.page ? ` (p.${c.page})` : ""}`;
