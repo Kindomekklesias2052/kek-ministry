@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aaron &amp; Hur International Covering &amp; Partners | Kingdom Ekklesias Koinonia</title>
-  <meta name="description" content="Enroll in The Aaron &amp; Hur Altar Initiative for dedicated Monday–Friday intercessory coverage over your life, household, and enterprise—with KES M-Pesa, USD, GBP, and EUR stewardship options.">
+  <meta name="description" content="Enroll in The Aaron &amp; Hur Altar Initiative for dedicated Monday–Friday intercessory coverage over your life, household, and enterprise—anchored in USD ($) with optional GBP (£) and EUR (€) conversion.">
   <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/partners/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kingdom Ekklesias Koinonia (KEK)">
   <meta property="og:title" content="Aaron &amp; Hur Altar Initiative | KEK Partners">
-  <meta property="og:description" content="Dedicated Monday–Friday intercessory coverage for households, leaders, and businesses—supporting Kenya M-Pesa and International USD/GBP/EUR stewardship.">
+  <meta property="og:description" content="Dedicated Monday–Friday intercessory coverage for households, leaders, and businesses—anchored in USD ($) with optional GBP (£) and EUR (€) currency conversion.">
   <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/partners/">
   <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
 
@@ -102,6 +102,46 @@
       margin-bottom: 6px;
       font-size: 0.92rem;
     }
+    .tier-converted-note {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #eef2f7;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin: -4px 0 10px;
+      width: fit-content;
+    }
+    .tier-converted-note.is-visible { display: inline-block; }
+    .converter-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .converter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .converter-result {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .converter-result strong { color: var(--gold-bright); }
     .checkbox-row {
       display: flex;
       align-items: flex-start;
@@ -143,13 +183,12 @@
           </p>
         </div>
 
-        <!-- CURRENCY SWITCHER (KENYA M-PESA + INTERNATIONAL USD/GBP/EUR) -->
-        <div class="currency-bar" role="group" aria-label="Select Stewardship Currency">
-          <strong style="color:var(--navy);font-size:0.92rem;">Display Tiers In:</strong>
-          <button type="button" class="kek-pill-btn active" data-curr="KES">🇰🇪 KES (Kenya M-Pesa)</button>
-          <button type="button" class="kek-pill-btn" data-curr="USD">🇺🇸 USD ($)</button>
-          <button type="button" class="kek-pill-btn" data-curr="GBP">🇬🇧 GBP (£)</button>
-          <button type="button" class="kek-pill-btn" data-curr="EUR">🇪🇺 EUR (€)</button>
+        <!-- THREE MAJOR CURRENCIES ONLY: ANCHORED IN USD ($) WITH OPTIONAL GBP (£) / EUR (€) CONVERSION -->
+        <div class="currency-bar" role="group" aria-label="Optional Currency Conversion (USD, GBP, EUR)">
+          <strong style="color:var(--navy);font-size:0.92rem;">Altar Tiers (Anchored in USD &bull; Optional Convert):</strong>
+          <button type="button" class="kek-pill-btn active" data-curr="USD">🇺🇸 USD ($) — Primary</button>
+          <button type="button" class="kek-pill-btn" data-curr="GBP">🇬🇧 Convert to GBP (£)</button>
+          <button type="button" class="kek-pill-btn" data-curr="EUR">🇪🇺 Convert to EUR (€)</button>
         </div>
 
         <div class="kek-grid-3">
@@ -157,7 +196,8 @@
             <div>
               <div class="kek-num-tag">Tier 01</div>
               <h3>1. Covenant Partner</h3>
-              <div class="tier-price-badge" data-tier-price="1">KES 26,000 – 39,000 / mo ($200–$299)</div>
+              <div class="tier-price-badge">$200 – $299 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="1"></div>
               <p><strong>Coverage:</strong> 1 Dedicated Primary Intercessor. Daily (Mon–Fri) targeted intercession cycling systematically through spiritual alignment, bloodline shield, health, career/finances, and destiny. Includes bi-weekly written prayer logs and urgent prayer line access.</p>
             </div>
             <a href="#enroll-dossier" class="kek-btn-navy" data-pick-tier="Covenant Partner ($200 - $299 / month)">Select Covenant Partner &darr;</a>
@@ -167,7 +207,8 @@
             <div>
               <div class="kek-num-tag">Tier 02</div>
               <h3>2. Kingdom Vanguard</h3>
-              <div class="tier-price-badge" data-tier-price="2">KES 39,000 – 58,500 / mo ($300–$449)</div>
+              <div class="tier-price-badge">$300 – $449 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="2"></div>
               <p><strong>Coverage:</strong> 2 Dedicated Intercessors (Primary Watch &amp; Lead Watch). Comprehensive daily warfare, legal petitions, and altar coverage. Includes weekly updates, monthly pastoral prayer calls, and targeted Courts of Heaven petition drafting.</p>
             </div>
             <a href="#enroll-dossier" class="kek-btn-gold" data-pick-tier="Kingdom Vanguard ($300 - $449 / month)">Select Kingdom Vanguard &darr;</a>
@@ -177,11 +218,27 @@
             <div>
               <div class="kek-num-tag">Tier 03</div>
               <h3>3. Shield Partner</h3>
-              <div class="tier-price-badge" data-tier-price="3">KES 58,500 – 130,000 / mo ($450–$1,000)</div>
+              <div class="tier-price-badge">$450 – $1,000 / month (USD)</div>
+              <div class="tier-converted-note" data-tier-conv="3"></div>
               <p><strong>Coverage:</strong> Lead Intercessory Watch Team. Full-spectrum legislative coverage over personal, family, and enterprise dockets. Includes priority pastoral consultations, monthly legal court session alignment, and dedicated territorial warfare shields.</p>
             </div>
             <a href="#enroll-dossier" class="kek-btn-navy" data-pick-tier="Shield Partner ($450 - $1,000 / month)">Select Shield Partner &darr;</a>
           </article>
+        </div>
+
+        <!-- OPTIONAL USD -> GBP / EUR QUICK CONVERTER -->
+        <div class="converter-box" aria-label="USD to GBP and EUR Currency Converter">
+          <div>
+            <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold-text-light);">Optional Currency Converter (USD &rarr; GBP / EUR)</div>
+            <div style="font-size:0.88rem;color:var(--slate);" id="conv-rate-status">Enter any USD amount below to see its equivalent in GBP (£) and EUR (€):</div>
+          </div>
+          <div class="converter-controls">
+            <label for="conv-usd-input" style="font-weight:700;color:var(--navy);font-size:0.9rem;">USD $</label>
+            <input type="number" id="conv-usd-input" class="kek-input" value="200" min="1" step="10" style="width:120px;min-height:44px;" aria-label="Amount in US Dollars">
+            <div class="converter-result" id="conv-output" aria-live="polite">
+              <strong>£158 GBP</strong> &bull; <strong>€184 EUR</strong>
+            </div>
+          </div>
         </div>
 
         <div class="kek-card" style="margin-top:20px;background:#fefcf3;border-color:var(--gold);">
@@ -222,7 +279,7 @@
           <form action="https://formspree.io/f/mppapvnl" method="POST">
             <input type="hidden" name="_subject" value="New Aaron &amp; Hur Covenant Partner Intake">
             <input type="hidden" name="_next" value="https://kingdomekklesiaskoinonia.org/book-session/">
-            <input type="hidden" id="currency-hidden" name="Preferred Currency" value="KES (Kenya M-Pesa)">
+            <input type="hidden" id="currency-hidden" name="Preferred Currency" value="USD ($)">
             <input type="text" name="_gotcha" style="display:none">
 
             <div class="form-divider">1. Partner Identification &amp; Standing</div>
@@ -309,27 +366,58 @@
   <script src="../assets/kek-shell.js"></script>
   <script>
     (function () {
-      const TIERS = {
-        KES: { label: "KES (Kenya M-Pesa)", 1: "KES 26,000 – 39,000 / mo ($200–$299)", 2: "KES 39,000 – 58,500 / mo ($300–$449)", 3: "KES 58,500 – 130,000 / mo ($450–$1,000)" },
-        USD: { label: "USD ($)", 1: "$200 – $299 / month", 2: "$300 – $449 / month", 3: "$450 – $1,000 / month" },
-        GBP: { label: "GBP (£)", 1: "£160 – £240 / month", 2: "£240 – £355 / month", 3: "£355 – £790 / month" },
-        EUR: { label: "EUR (€)", 1: "€185 – €275 / month", 2: "€275 – €415 / month", 3: "€415 – €925 / month" }
+      const TIER_USD = {
+        1: [200, 299],
+        2: [300, 449],
+        3: [450, 1000]
       };
+      // Three major currencies only: USD (primary), GBP, EUR (fallback rates auto-refreshed live if online)
+      let rates = { USD: 1, GBP: 0.79, EUR: 0.92 };
+      const SYMBOLS = { USD: "$", GBP: "£", EUR: "€" };
+      const LABELS = { USD: "USD ($)", GBP: "GBP (£)", EUR: "EUR (€)" };
+      let activeCurr = "USD";
+
       const currBtns = document.querySelectorAll("[data-curr]");
       const hiddenCurr = document.getElementById("currency-hidden");
+      const usdInput = document.getElementById("conv-usd-input");
+      const convOut = document.getElementById("conv-output");
+      const rateStatus = document.getElementById("conv-rate-status");
+
+      function fmtMoney(val, curr) {
+        return `${SYMBOLS[curr]}${Math.round(val).toLocaleString("en-US")}`;
+      }
+
+      function renderConvertedViews() {
+        [1, 2, 3].forEach((n) => {
+          const el = document.querySelector(`[data-tier-conv="${n}"]`);
+          if (!el) return;
+          if (activeCurr === "USD") {
+            el.classList.remove("is-visible");
+            el.textContent = "";
+          } else {
+            const [lo, hi] = TIER_USD[n];
+            const r = rates[activeCurr] || 1;
+            el.textContent = `≈ ${fmtMoney(lo * r, activeCurr)} – ${fmtMoney(hi * r, activeCurr)} / month (${activeCurr})`;
+            el.classList.add("is-visible");
+          }
+        });
+
+        const amt = Math.max(0, Number(usdInput?.value) || 0);
+        if (convOut) {
+          convOut.innerHTML = `<strong>${fmtMoney(amt * rates.GBP, "GBP")} GBP</strong> &bull; <strong>${fmtMoney(amt * rates.EUR, "EUR")} EUR</strong>`;
+        }
+      }
 
       currBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const code = btn.getAttribute("data-curr");
-          const cfg = TIERS[code] || TIERS.KES;
+          activeCurr = btn.getAttribute("data-curr") || "USD";
           currBtns.forEach((b) => b.classList.toggle("active", b === btn));
-          if (hiddenCurr) hiddenCurr.value = cfg.label;
-          [1, 2, 3].forEach((n) => {
-            const el = document.querySelector(`[data-tier-price="${n}"]`);
-            if (el) el.textContent = cfg[n];
-          });
+          if (hiddenCurr) hiddenCurr.value = LABELS[activeCurr] || "USD ($)";
+          renderConvertedViews();
         });
       });
+
+      usdInput?.addEventListener("input", renderConvertedViews);
 
       document.querySelectorAll("[data-pick-tier]").forEach((a) => {
         a.addEventListener("click", () => {
@@ -348,6 +436,23 @@
           copyBtn.textContent = "+254 727 953 458";
         }
       });
+
+      // Fetch $0 live USD -> GBP / EUR rates with graceful offline fallback
+      fetch("https://open.er-api.com/v6/latest/USD")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.rates && data.rates.GBP && data.rates.EUR) {
+            rates.GBP = Number(data.rates.GBP);
+            rates.EUR = Number(data.rates.EUR);
+            if (rateStatus) {
+              rateStatus.textContent = `Live indicative rates: $1 USD ≈ £${rates.GBP.toFixed(2)} GBP • €${rates.EUR.toFixed(2)} EUR`;
+            }
+            renderConvertedViews();
+          }
+        })
+        .catch(() => {});
+
+      renderConvertedViews();
     })();
   </script>
 </body>
