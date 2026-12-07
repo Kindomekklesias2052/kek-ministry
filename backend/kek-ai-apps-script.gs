@@ -5,7 +5,7 @@
  * ============================================================================
  *
  * ONE-TIME SETUP (5 MINUTES, $0):
- * 1. Go to https://script.google.com and create a new project named "KEK AI & Pastoral Hub"
+ * 1. Go to https://script.google.com and open your project named "KEK AI Backend"
  *    (or paste into a new script file inside your existing KEK Apps Script project).
  * 2. Get a FREE Gemini API key at https://aistudio.google.com/apikey (no credit card required).
  * 3. In Apps Script -> Project Settings -> Script Properties, add:
@@ -20,7 +20,7 @@
  *      Execute as: Me
  *      Who has access: Anyone
  * 6. Copy the deployed Web App URL (https://script.google.com/macros/s/.../exec)
- *    and paste it into admin.html -> Knowledge Sources & AI Config -> Save Live!
+ *    and paste it into /admin/ -> Knowledge Well & Drive -> Save Live!
  *
  * OPTIONAL DAILY AUTO-SYNC TRIGGER:
  * - In Apps Script -> Triggers -> Add Trigger -> runScheduledDriveSync -> Time-driven -> Day timer.
@@ -42,7 +42,7 @@ const KEK_CRISIS_PATTERNS = [
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: "KEK AI & Pastoral Hub (Path A: Google Apps Script + Drive + GmailApp)",
+    service: "KEK AI Backend (Path A: Google Apps Script + Drive + GmailApp)",
     costTier: "$0/month",
     actions: [
       "concierge",
