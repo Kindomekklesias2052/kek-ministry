@@ -55,7 +55,7 @@ async function verifyFirebaseAdmin(idToken, env) {
 
 async function callGemini(env, systemPrompt, userPrompt, opts = {}) {
   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY secret not set on Worker.");
-  const model = opts.model || "gemini-2.5-flash-lite";
+  const model = opts.model || "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
   const generationConfig = {
     temperature: typeof opts.temperature === "number" ? opts.temperature : 0.35,
@@ -181,7 +181,7 @@ export default {
           env,
           "You are an apostolic editorial writer for Kingdom Ekklesias Koinonia (KEK). Produce clean semantic HTML article bodies and SEO metadata faithful to KEK doctrine.",
           `${body.titleHint ? "TITLE: " + body.titleHint + "\n" : ""}TRANSCRIPT:\n${transcript.slice(0, 22000)}`,
-          { model: "gemini-2.5-flash", maxOutputTokens: 2800, jsonSchema: schema }
+          { model: "gemini-3.8-flash", maxOutputTokens: 2800, jsonSchema: schema }
         );
         return jsonOut({ ok: true, article: JSON.parse(out.text), model: out.model }, 200, headers);
       }

@@ -411,12 +411,11 @@ function callGemini(systemPrompt, userPrompt, opts) {
     throw new Error("GEMINI_API_KEY is not configured in Apps Script Properties yet.");
   }
 
-  const model = (opts && opts.model) || "gemini-2.5-flash-lite";
-  const url =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(model) +
-    ":generateContent?key=" +
-    encodeURIComponent(apiKey);
+  const primaryModel = (opts && opts.model) || "gemini-3.5-flash-lite";
+  const fallbackModels = (opts && Array.isArray(opts.fallbackModels))
+    ? opts.fallbackModels
+    : ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const candidates = [primaryModel].concat(fallbackModels.filter(function (m) { return m !== primaryModel; }));
 
   const generationConfig = {
     temperature: (opts && typeof opts.temperature === "number") ? opts.temperature : 0.35,
@@ -433,23 +432,33 @@ function callGemini(systemPrompt, userPrompt, opts) {
     generationConfig: generationConfig
   };
 
-  const res = UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true
-  });
+  let lastErr = "Gemini request failed.";
+  for (let i = 0; i < candidates.length; i++) {
+    const model = candidates[i];
+    const url =
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(model) +
+      ":generateContent?key=" +
+      encodeURIComponent(apiKey);
 
-  const code = res.getResponseCode();
-  const data = JSON.parse(res.getContentText() || "{}");
-  if (code !== 200) {
-    const errMsg = (data && data.error && data.error.message) || ("Gemini HTTP " + code);
-    throw new Error(errMsg);
+    const res = UrlFetchApp.fetch(url, {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+
+    const code = res.getResponseCode();
+    const data = JSON.parse(res.getContentText() || "{}");
+    if (code === 200) {
+      const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+      const text = (parts || []).map(function (p) { return p.text || ""; }).join("").trim();
+      return { text: text, model: model };
+    }
+    lastErr = (data && data.error && data.error.message) || ("Gemini HTTP " + code);
   }
 
-  const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-  const text = (parts || []).map(function (p) { return p.text || ""; }).join("").trim();
-  return { text: text, model: model };
+  throw new Error(lastErr);
 }
 
 // ============================================================================
@@ -508,7 +517,7 @@ function handleConcierge(body) {
     "RETRIEVED KEK SOURCES:\n" + contextBlock + "\n\n" +
     "VISITOR QUESTION:\n" + message;
 
-  const result = callGemini(systemPrompt, userPrompt, { model: "gemini-2.5-flash-lite", maxOutputTokens: 700 });
+  const result = callGemini(systemPrompt, userPrompt, { model: "gemini-3.5-flash-lite", maxOutputTokens: 700 });
 
   const citations = combined.map(function (p) {
     return {
@@ -581,7 +590,8 @@ function handleSermonToArticle(body) {
     "SERMON NOTES / TRANSCRIPT:\n" + transcript.slice(0, 22000);
 
   const res = callGemini(systemPrompt, userPrompt, {
-    model: "gemini-2.5-flash",
+    model: "gemini-3.8-flash",
+    fallbackModels: ["gemini-3.6-flash", "gemini-3.5-flash-lite"],
     temperature: 0.4,
     maxOutputTokens: 2800,
     jsonSchema: schema

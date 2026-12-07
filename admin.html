@@ -950,7 +950,8 @@
         // PHASE 4: ZERO-COST AI, GOOGLE DRIVE KNOWLEDGE WELL & VERDICT/TESTIMONY MAILER
         // =========================================================================
         const ADMIN_EMAILS_LIST = ["k.mwangi012@gmail.com"];
-        let activeAiEndpointUrl = localStorage.getItem("kek_ai_endpoint_url") || "";
+        const DEFAULT_AI_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbw3PoZ2AhOeChdRSXO8rfpT-HMZR_YJxR9tsX3NHbJqAHFW7iUZqpwQeJwnXPiLHTF_/exec";
+        let activeAiEndpointUrl = localStorage.getItem("kek_ai_endpoint_url") || DEFAULT_AI_ENDPOINT_URL;
         let driveFoldersList = [];
         let syncedDriveSources = [];
         let repoPdfDocs = [];
@@ -1073,16 +1074,18 @@
             // 2. Public AI Endpoint Config
             try {
                 const pubSnap = await getDoc(doc(db, "knowledge_sources", "public_config"));
-                if (pubSnap.exists()) {
+                if (pubSnap.exists() && pubSnap.data().ai_endpoint_url) {
                     const cfg = pubSnap.data();
-                    activeAiEndpointUrl = cfg.ai_endpoint_url || "";
-                    if (document.getElementById("ai-endpoint-url")) document.getElementById("ai-endpoint-url").value = activeAiEndpointUrl;
+                    activeAiEndpointUrl = cfg.ai_endpoint_url;
                     if (document.getElementById("ai-deployment-path") && cfg.deployment_path) {
                         document.getElementById("ai-deployment-path").value = cfg.deployment_path;
                     }
-                    if (activeAiEndpointUrl) localStorage.setItem("kek_ai_endpoint_url", activeAiEndpointUrl);
+                    localStorage.setItem("kek_ai_endpoint_url", activeAiEndpointUrl);
                 }
             } catch (_) {}
+            if (document.getElementById("ai-endpoint-url")) {
+                document.getElementById("ai-endpoint-url").value = activeAiEndpointUrl || DEFAULT_AI_ENDPOINT_URL;
+            }
 
             // 3. Admin-Only Google Drive Folders Config
             try {

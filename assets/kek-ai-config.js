@@ -9,7 +9,7 @@
 (function () {
   window.KEK_AI_CONFIG = {
     defaultPath: "apps-script",
-    endpointUrl: "",
+    endpointUrl: "https://script.google.com/macros/s/AKfycbw3PoZ2AhOeChdRSXO8rfpT-HMZR_YJxR9tsX3NHbJqAHFW7iUZqpwQeJwnXPiLHTF_/exec",
     knowledgeIndexUrl: "assets/kek-knowledge.json",
     pastoralPhone: "+254 727 953 458",
     pastoralWhatsApp: "254727953458",
