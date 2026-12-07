@@ -140,7 +140,7 @@
       { key: "about", label: "About & Pillars", href: `${ROOT}about/` },
       { key: "watches", label: "24/7 Watches", href: `${ROOT}watches/` },
       { key: "resources", label: "Resources", href: `${ROOT}resources/` },
-      { key: "partners", label: "Partners", href: `${ROOT}partners/` },
+      { key: "partners", label: "Aaron &amp; Hur Intercession", href: `${ROOT}partners/` },
       { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },
       { key: "portal", label: "Portal", href: `${ROOT}portal.html` }
     ];
@@ -209,7 +209,7 @@
               <li><a href="${ROOT}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
-              <li><a href="${ROOT}partners/">Aaron &amp; Hur International Covering</a></li>
+              <li><a href="${ROOT}partners/">Aaron &amp; Hur Intercession</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
             </ul>
           </div>
