@@ -185,30 +185,112 @@ function readCacheJson(fileName) {
   }
 }
 
+function stripHtmlToText(html) {
+  return String(html || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<\/(p|div|h1|h2|h3|h4|h5|h6|li|tr|br|section|article)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractGoogleSlidesText(presentationId) {
+  const pres = SlidesApp.openById(presentationId);
+  const slides = pres.getSlides();
+  const parts = [];
+  for (let i = 0; i < slides.length; i++) {
+    const slide = slides[i];
+    const slideBits = [];
+    const elements = slide.getPageElements();
+    for (let j = 0; j < elements.length; j++) {
+      const el = elements[j];
+      const type = el.getPageElementType();
+      if (type === SlidesApp.PageElementType.SHAPE) {
+        try {
+          const txt = el.asShape().getText().asString().trim();
+          if (txt) slideBits.push(txt);
+        } catch (_) {}
+      } else if (type === SlidesApp.PageElementType.TABLE) {
+        try {
+          const tbl = el.asTable();
+          for (let r = 0; r < tbl.getNumRows(); r++) {
+            for (let c = 0; c < tbl.getNumColumns(); c++) {
+              const cellTxt = tbl.getCell(r, c).getText().asString().trim();
+              if (cellTxt) slideBits.push(cellTxt);
+            }
+          }
+        } catch (_) {}
+      }
+    }
+    // Also capture presenter speaker notes if present
+    try {
+      const notes = slide.getNotesPage().getSpeakerNotesShape().getText().asString().trim();
+      if (notes) slideBits.push("Notes: " + notes);
+    } catch (_) {}
+    if (slideBits.length > 0) {
+      parts.push("Slide " + (i + 1) + ": " + slideBits.join(" | "));
+    }
+  }
+  return parts.join("\n");
+}
+
 function extractDriveFileText(file) {
   const mime = file.getMimeType();
   const id = file.getId();
+  const name = file.getName() || "";
 
-  // Google Docs
+  // 1. Google Docs
   if (mime === MimeType.GOOGLE_DOCS) {
     return DocumentApp.openById(id).getBody().getText() || "";
   }
 
-  // Plain text / Markdown / CSV / JSON
+  // 2. Google Slides (Presentations)
+  if (mime === MimeType.GOOGLE_SLIDES) {
+    try {
+      return extractGoogleSlidesText(id);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  // 3. HTML files (.html / .htm)
+  if (mime === MimeType.HTML || mime === "text/html" || /\.html?$/i.test(name)) {
+    try {
+      return stripHtmlToText(file.getBlob().getDataAsString() || "");
+    } catch (_) {
+      return "";
+    }
+  }
+
+  // 4. Plain text / Markdown / CSV / JSON
   if (
     mime === MimeType.PLAIN_TEXT ||
     mime === "text/markdown" ||
     mime === "text/csv" ||
     mime === "application/json" ||
-    /\.(txt|md|markdown)$/i.test(file.getName())
+    /\.(txt|md|markdown)$/i.test(name)
   ) {
     return file.getBlob().getDataAsString() || "";
   }
 
-  // PDFs: use Advanced Drive Service (if enabled) to temporarily convert to Google Doc text, then trash temp copy
-  if (mime === MimeType.PDF && typeof Drive !== "undefined" && Drive.Files) {
+  // 5. PDFs & Word (.docx/.doc): convert via Advanced Drive API (v3) -> Google Doc -> read -> trash temp copy
+  if (
+    (mime === MimeType.PDF ||
+      mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+      mime === "application/msword" ||
+      /\.(pdf|docx?)$/i.test(name)) &&
+    typeof Drive !== "undefined" &&
+    Drive.Files
+  ) {
     try {
-      const resource = { name: "_kek_tmp_" + file.getName(), mimeType: MimeType.GOOGLE_DOCS };
+      const resource = { name: "_kek_tmp_" + name, mimeType: MimeType.GOOGLE_DOCS };
       const copied = Drive.Files.copy(resource, id);
       const txt = DocumentApp.openById(copied.id).getBody().getText() || "";
       DriveApp.getFileById(copied.id).setTrashed(true);
@@ -218,7 +300,42 @@ function extractDriveFileText(file) {
     }
   }
 
+  // 6. PowerPoint Presentations (.pptx/.ppt): convert via Advanced Drive API (v3) -> Google Slides -> read -> trash temp copy
+  if (
+    (mime === "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
+      mime === "application/vnd.ms-powerpoint" ||
+      /\.pptx?$/i.test(name)) &&
+    typeof Drive !== "undefined" &&
+    Drive.Files
+  ) {
+    try {
+      const resource = { name: "_kek_tmp_" + name, mimeType: MimeType.GOOGLE_SLIDES };
+      const copied = Drive.Files.copy(resource, id);
+      const txt = extractGoogleSlidesText(copied.id);
+      DriveApp.getFileById(copied.id).setTrashed(true);
+      return txt;
+    } catch (_) {
+      return "";
+    }
+  }
+
   return "";
+}
+
+function collectFolderFilesRecursive(folder, maxFiles, depth, outArr) {
+  if (outArr.length >= maxFiles || depth > 3) return;
+  const files = folder.getFiles();
+  while (files.hasNext() && outArr.length < maxFiles) {
+    const f = files.next();
+    if (!f.isTrashed()) outArr.push(f);
+  }
+  const subs = folder.getFolders();
+  while (subs.hasNext() && outArr.length < maxFiles) {
+    const sub = subs.next();
+    if (!sub.isTrashed() && sub.getName() !== KEK_INDEX_FOLDER_NAME) {
+      collectFolderFilesRecursive(sub, maxFiles, depth + 1, outArr);
+    }
+  }
 }
 
 function chunkString(text, maxChars, overlap) {
@@ -275,13 +392,16 @@ function handleSyncDriveFolders(body, adminEmail) {
       continue;
     }
 
-    const files = folder.getFiles();
-    let count = 0;
-    while (files.hasNext() && count < 60) {
-      const file = files.next();
-      if (file.isTrashed()) continue;
-      count++;
+    const folderFiles = [];
+    collectFolderFilesRecursive(folder, 100, 0, folderFiles);
+    for (let fIdx = 0; fIdx < folderFiles.length; fIdx++) {
+      const file = folderFiles[fIdx];
       const text = extractDriveFileText(file);
+      if (!text) {
+        if (/(pdf|pptx?|docx?)$/i.test(file.getName()) && (typeof Drive === "undefined" || !Drive.Files)) {
+          warnings.push("Skipped '" + file.getName() + "' — enable Services (+) -> Drive API in Apps Script to index PDFs/PPTX/DOCX.");
+        }
+      }
       const pieces = chunkString(text, 720, 70);
 
       const sourceMeta = {
