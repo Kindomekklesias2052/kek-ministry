@@ -1,0 +1,12 @@
+# Optional Future Switch (Path B — $0/Month Cloudflare Workers Free + Resend Free)
+# Primary setup uses Path A (backend/kek-ai-apps-script.gs).
+# To switch later: `cd worker && npx wrangler secret put GEMINI_API_KEY && npx wrangler secret put RESEND_API_KEY && npx wrangler deploy`
+name = "kek-ai-pastoral-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://kingdomekklesiaskoinonia.org,http://localhost:8765,http://127.0.0.1:8765"
+ADMIN_EMAILS = "k.mwangi012@gmail.com"
+FIREBASE_WEB_API_KEY = "AIzaSyDuNJ180UReiuc0dVnKZZLbX-1toT-ndxc"
+RESEND_FROM_EMAIL = "KEK Courtroom Desk <courtroom@kingdomekklesiaskoinonia.org>"

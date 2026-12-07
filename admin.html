@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <meta name="theme-color" content="#0c1b33">
+    <meta name="robots" content="noindex, nofollow">
     <title>Apostolic Executive Command Desk | Kingdom Ekklesias Koinonia</title>
     <link rel="icon" type="image/png" href="kek-emblem.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -302,6 +303,76 @@
             gap: 14px;
         }
 
+        .scope-badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .scope-badge.public {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .scope-badge.admin_only {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .ai-preview-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: var(--gold-bright);
+            border: 1px solid var(--navy);
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-navy:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        .btn-whatsapp {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         @media (max-width: 768px) {
             .data-table { display: block; overflow-x: auto; }
         }
@@ -400,6 +471,9 @@
             <button type="button" class="tab-btn active" onclick="switchAdminTab('members', this)">👥 KEK Citizens Roster</button>
             <button type="button" class="tab-btn" onclick="switchAdminTab('academy', this)">📚 Academy &amp; Enrollments</button>
             <button type="button" class="tab-btn" onclick="switchAdminTab('decrees', this)">🛡️ Altar Decrees Moderation</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('knowledge', this)">📂 Knowledge Well &amp; Drive</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('sermon-ai', this)">✍️ Sermon-to-SEO AI</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('verdict-mailer', this)">⚖️ Verdict &amp; Testimony Mailer</button>
             <button type="button" class="tab-btn" onclick="switchAdminTab('audit', this)">📜 Master Audit Ledger</button>
         </div>
 
@@ -511,7 +585,209 @@
             </div>
         </div>
 
-        <!-- TAB 4: SYSTEM AUDIT LEDGER -->
+        <!-- TAB 4: KNOWLEDGE WELL & GOOGLE DRIVE FOLDERS ($0/MONTH PATH A PRIMARY) -->
+        <div id="tab-knowledge" class="tab-panel">
+            <div class="panel-box">
+                <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">🔌 Zero-Cost AI &amp; Pastoral Endpoint Config</h3>
+                <p style="color: var(--slate); font-size: 0.85rem; margin-bottom: 14px;">
+                    Primary setup uses <strong>Path A ($0/month): Google Apps Script + GmailApp + Google Drive</strong> (deploy <code>backend/kek-ai-apps-script.gs</code> and paste its Web App URL below). You can switch to <strong>Path B (Cloudflare Worker + Resend Free)</strong> anytime by replacing the URL here — zero code edits needed.
+                </p>
+                <div class="course-form-grid">
+                    <div class="form-group">
+                        <label for="ai-deployment-path">Active $0 Deployment Path</label>
+                        <select id="ai-deployment-path" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                            <option value="apps-script">Path A (Primary): Google Apps Script + GmailApp + Drive ($0)</option>
+                            <option value="cloudflare-worker">Path B (Optional Future Switch): Cloudflare Worker + Resend ($0)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="ai-endpoint-url">Deployed AI &amp; Pastoral Web App URL (https://...)</label>
+                        <input type="url" id="ai-endpoint-url" placeholder="https://script.google.com/macros/s/.../exec">
+                    </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                    <button type="button" id="save-ai-endpoint-btn" class="btn-gold">💾 Save Live Endpoint to Firestore</button>
+                    <button type="button" id="test-ai-endpoint-btn" class="btn-navy">🔍 Test Endpoint Connection</button>
+                </div>
+                <div id="ai-endpoint-status" class="status-msg"></div>
+            </div>
+
+            <div class="panel-box">
+                <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">📂 Google Drive Multi-Folder Knowledge Well</h3>
+                <p style="color: var(--slate); font-size: 0.85rem; margin-bottom: 14px;">
+                    Connect designated Google Drive folders containing teachings, sermon transcripts, manuals, and decrees. Choose <strong>Public Concierge</strong> for approved ministry resources or <strong>Admin-Only</strong> for private pastoral references (strictly excluded from public visitor chat).
+                </p>
+
+                <div class="course-form-grid" style="align-items:end;margin-bottom:14px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="drv-folder-name">Folder Label</label>
+                        <input type="text" id="drv-folder-name" placeholder="e.g. KEK Teachings &amp; Transcripts">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="drv-folder-id">Google Drive Folder ID (or Folder URL)</label>
+                        <input type="text" id="drv-folder-id" placeholder="e.g. 1AbCDeFgHiJkLmNoPqRsTuVwXyZ">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="drv-folder-scope">Access Scope</label>
+                        <select id="drv-folder-scope" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                            <option value="public">Public Concierge + Admin AI</option>
+                            <option value="admin_only">Admin-Only (Private Pastoral / Drafts)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="button" id="add-drv-folder-btn" class="btn-navy" style="width:100%;padding:10px 14px;">➕ Add Drive Folder</button>
+                    </div>
+                </div>
+
+                <table class="data-table" style="margin-bottom:14px;">
+                    <thead>
+                        <tr>
+                            <th>Folder Name</th>
+                            <th>Drive Folder ID</th>
+                            <th>Scope</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="drv-folders-tbody">
+                        <tr><td colspan="4">No Google Drive folders linked yet.</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                    <button type="button" id="save-sync-drive-btn" class="btn-gold">🔄 Save &amp; Sync Google Drive Folders Now</button>
+                    <button type="button" id="refresh-drive-sources-btn" class="btn-navy">📋 Refresh Synced Sources List</button>
+                </div>
+                <div id="drv-sync-status" class="status-msg"></div>
+
+                <div style="margin-top:18px;">
+                    <h4 style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 8px;">Indexed Knowledge Sources (10 Repo PDFs + Synced Google Drive)</h4>
+                    <div id="indexed-sources-summary" style="font-size:0.82rem;color:var(--slate);margin-bottom:10px;">Loading 10-PDF local index...</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Origin / Folder</th>
+                                <th>Scope</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="indexed-sources-tbody">
+                            <tr><td colspan="4">Loading indexed knowledge base...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: SERMON-TO-SEO-ARTICLE STUDIO (GEMINI FREE TIER + DRIVE PULL) -->
+        <div id="tab-sermon-ai" class="tab-panel">
+            <div class="panel-box">
+                <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">✍️ Sermon-to-SEO-Article Generator (Gemini Free Tier)</h3>
+                <p style="color: var(--slate); font-size: 0.85rem; margin-bottom: 14px;">
+                    Pull a sermon transcript directly from your connected <strong>Google Drive Teachings folder</strong> OR paste sermon notes / YouTube transcript below to generate a search-ready KEK teaching article with SEO metadata, Scripture Index, FAQs, and JSON-LD.
+                </p>
+
+                <div class="course-form-grid">
+                    <div class="form-group">
+                        <label for="sermon-drive-select">Pull Directly From Synced Google Drive Doc (Optional)</label>
+                        <select id="sermon-drive-select" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                            <option value="">-- Paste notes below or select a synced Drive doc --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sermon-title-hint">Suggested Article Title (Optional)</label>
+                        <input type="text" id="sermon-title-hint" placeholder="e.g. Silencing Accusations in the Courts of Heaven">
+                    </div>
+                    <div class="form-group">
+                        <label for="sermon-youtube-url">YouTube Broadcast Link (Optional)</label>
+                        <input type="url" id="sermon-youtube-url" placeholder="https://youtube.com/watch?v=...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sermon-transcript">Sermon Notes / Audio Transcript</label>
+                    <textarea id="sermon-transcript" rows="7" placeholder="Paste sermon transcript, outline, or teaching notes here (or pick a Google Drive doc above)..."></textarea>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="button" id="generate-sermon-article-btn" class="btn-gold">✨ Generate SEO Article via Gemini</button>
+                    <button type="button" id="copy-article-html-btn" class="btn-navy" style="display:none;">📋 Copy Full Static HTML</button>
+                    <button type="button" id="download-article-html-btn" class="btn-navy" style="display:none;">⬇️ Download Ready-to-Publish .html</button>
+                </div>
+                <div id="sermon-ai-status" class="status-msg"></div>
+
+                <div id="sermon-ai-output" class="ai-preview-box" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 6: POST-SESSION VERDICT, DECREE & TESTIMONY REQUEST EMAILER -->
+        <div id="tab-verdict-mailer" class="tab-panel">
+            <div class="panel-box">
+                <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">⚖️ Post-Session Courtroom Verdict, Decree &amp; Testimony Request Emailer</h3>
+                <p style="color: var(--slate); font-size: 0.85rem; margin-bottom: 14px;">
+                    Select a session from Firestore <code>courtroom_bookings</code> (or type recipient details manually) to send a branded KEK Verdict &amp; Decree Scroll with an <strong>Aaron &amp; Hur Partnership invite</strong> and personalized <strong><code>/testimonies/?request=1</code> link</strong> via <strong>Path A ($0 GmailApp)</strong> or <strong>Path B (Resend)</strong> — or send a 1-click WhatsApp Testimony Request.
+                </p>
+
+                <div class="form-group">
+                    <label for="verdict-booking-select">Pre-Fill From Recent Courtroom Sessions (Firestore)</label>
+                    <select id="verdict-booking-select" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                        <option value="">-- Select a booked session to auto-fill or enter manually below --</option>
+                    </select>
+                </div>
+
+                <div class="course-form-grid">
+                    <div class="form-group">
+                        <label for="vd-name">Petitioner Full Name *</label>
+                        <input type="text" id="vd-name" placeholder="e.g. Jane Wanjiku">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-email">Petitioner Email *</label>
+                        <input type="email" id="vd-email" placeholder="petitioner@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-whatsapp">WhatsApp Number (For 1-Click Testimony Request)</label>
+                        <input type="tel" id="vd-whatsapp" placeholder="+2547...">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-ref">Booking / Docket Reference</label>
+                        <input type="text" id="vd-ref" placeholder="KEK-BK-2026...">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-docket">Session Docket</label>
+                        <input type="text" id="vd-docket" value="Courts of Heaven Legislative Session">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-date">Session Date</label>
+                        <input type="text" id="vd-date" placeholder="e.g. 2026-12-09">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vd-verdicts">Courtroom Verdicts &amp; Spoken Decrees *</label>
+                    <textarea id="vd-verdicts" rows="5" placeholder="1. Petitioned the Righteous Judge under the Blood of Yeshua...&#10;2. Annulled generational liens and decreed alignment with the destiny scroll..."></textarea>
+                </div>
+
+                <div class="course-form-grid">
+                    <div class="form-group">
+                        <label for="vd-scriptures">Scripture Anchors</label>
+                        <input type="text" id="vd-scriptures" value="Job 22:28 • Hebrews 12:23 • Isaiah 43:26 • Revelation 12:11">
+                    </div>
+                    <div class="form-group">
+                        <label for="vd-next-steps">Enforcement &amp; Follow-Up Notes (Optional)</label>
+                        <input type="text" id="vd-next-steps" placeholder="e.g. Stand daily at the 3:00 PM / Midnight Watch and declare these verdicts for 21 days.">
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+                    <button type="button" id="send-verdict-email-btn" class="btn-gold">📨 Send Verdict &amp; Decree Scroll (+ Aaron &amp; Hur &amp; Testimony Link)</button>
+                    <button type="button" id="send-testimony-email-btn" class="btn-navy">🙌 Send Standalone Testimony Request Email</button>
+                    <a href="#" id="whatsapp-testimony-btn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">📲 1-Click WhatsApp Testimony Request</a>
+                </div>
+                <div id="verdict-mailer-status" class="status-msg"></div>
+            </div>
+        </div>
+
+        <!-- TAB 7: SYSTEM AUDIT LEDGER -->
         <div id="tab-audit" class="tab-panel">
             <div class="panel-box">
                 <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin-top: 0;">Master Immutable Audit Ledger (All Members)</h3>
@@ -665,7 +941,400 @@
                     <td>${l.details || "—"}</td>
                 </tr>
             `).join("") || '<tr><td colspan="5">No audit entries found.</td></tr>';
+
+            // 5. Phase 4: Load Knowledge Sources, Drive Folders & Courtroom Bookings
+            await loadPhase4AdminTools();
         }
+
+        // =========================================================================
+        // PHASE 4: ZERO-COST AI, GOOGLE DRIVE KNOWLEDGE WELL & VERDICT/TESTIMONY MAILER
+        // =========================================================================
+        const ADMIN_EMAILS_LIST = ["k.mwangi012@gmail.com"];
+        let activeAiEndpointUrl = localStorage.getItem("kek_ai_endpoint_url") || "";
+        let driveFoldersList = [];
+        let syncedDriveSources = [];
+        let repoPdfDocs = [];
+        let courtroomBookingsCache = [];
+        let lastGeneratedArticleFullHtml = "";
+        let lastGeneratedSlug = "kek-teaching-article";
+
+        function extractDriveFolderId(raw) {
+            const val = String(raw || "").trim();
+            const match = val.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : val;
+        }
+
+        async function callPhase4Backend(payload) {
+            const url = (document.getElementById("ai-endpoint-url")?.value || activeAiEndpointUrl || "").trim();
+            if (!url || !url.startsWith("https://")) {
+                throw new Error("Please paste and save your deployed Google Apps Script (Path A) or Cloudflare Worker (Path B) URL in the Knowledge Well tab first.");
+            }
+            const idToken = adminUser ? await adminUser.getIdToken() : "";
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ ...payload, idToken })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status} from AI backend.`);
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || "Backend returned an error.");
+            return data;
+        }
+
+        function renderDriveFoldersTable() {
+            const tbody = document.getElementById("drv-folders-tbody");
+            if (!tbody) return;
+            if (driveFoldersList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">No Google Drive folders linked yet. Add a Folder ID above to expand the KEK Knowledge Well.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = driveFoldersList.map((f, idx) => `
+                <tr>
+                    <td><strong>${(f.name || "Untitled Folder").replace(/</g, "&lt;")}</strong></td>
+                    <td><code>${(f.folderId || "").replace(/</g, "&lt;")}</code></td>
+                    <td><span class="scope-badge ${f.scope === "admin_only" ? "admin_only" : "public"}">${f.scope === "admin_only" ? "Admin-Only" : "Public Concierge"}</span></td>
+                    <td><button type="button" class="btn-danger remove-drv-btn" data-idx="${idx}">Remove</button></td>
+                </tr>
+            `).join("");
+
+            tbody.querySelectorAll(".remove-drv-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.getAttribute("data-idx"));
+                    driveFoldersList.splice(idx, 1);
+                    renderDriveFoldersTable();
+                });
+            });
+        }
+
+        function renderIndexedSourcesTable() {
+            const summary = document.getElementById("indexed-sources-summary");
+            const tbody = document.getElementById("indexed-sources-tbody");
+            const driveSelect = document.getElementById("sermon-drive-select");
+            if (!tbody) return;
+
+            const pubDriveCount = syncedDriveSources.filter(s => s.scope !== "admin_only").length;
+            const admDriveCount = syncedDriveSources.filter(s => s.scope === "admin_only").length;
+            if (summary) {
+                summary.textContent = `Active Well: ${repoPdfDocs.length} Repository PDFs (Public) + ${pubDriveCount} Public Drive Docs + ${admDriveCount} Admin-Only Drive Docs.`;
+            }
+
+            const rows = [
+                ...repoPdfDocs.map(d => ({
+                    title: `📄 ${d.title}`,
+                    origin: "Repository PDF (assets/kek-knowledge.json)",
+                    scope: "public",
+                    details: `${d.pageCount} pages • ${d.sizeKb} KB • ${d.chunkCount} chunks`
+                })),
+                ...syncedDriveSources.map(s => ({
+                    title: `📂 ${s.docTitle}`,
+                    origin: `Google Drive: ${s.folderName || s.folderId}`,
+                    scope: s.scope === "admin_only" ? "admin_only" : "public",
+                    details: `${s.chunkCount || 0} chunks • ${(s.charCount || 0).toLocaleString()} chars`
+                }))
+            ];
+
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td><strong>${r.title.replace(/</g, "&lt;")}</strong></td>
+                    <td>${r.origin.replace(/</g, "&lt;")}</td>
+                    <td><span class="scope-badge ${r.scope}">${r.scope === "admin_only" ? "Admin-Only" : "Public Concierge"}</span></td>
+                    <td>${r.details}</td>
+                </tr>
+            `).join("") || '<tr><td colspan="4">No sources indexed yet.</td></tr>';
+
+            if (driveSelect) {
+                driveSelect.innerHTML = '<option value="">-- Paste notes below or select a synced Drive doc --</option>' +
+                    syncedDriveSources.map(s => `<option value="${s.fileId}">[${s.scope === "admin_only" ? "Admin" : "Public"}] ${s.docTitle} (${s.folderName || "Drive"})</option>`).join("");
+            }
+        }
+
+        function updateWhatsAppTestimonyHref() {
+            const link = document.getElementById("whatsapp-testimony-btn");
+            if (!link) return;
+            const name = (document.getElementById("vd-name")?.value || "Beloved Partner").trim();
+            const rawPhone = (document.getElementById("vd-whatsapp")?.value || "").replace(/[^\d]/g, "");
+            const ref = (document.getElementById("vd-ref")?.value || "").trim();
+            const docket = (document.getElementById("vd-docket")?.value || "Courts of Heaven Session").trim();
+            const testUrl = `https://kingdomekklesiaskoinonia.org/testimonies/?request=1${ref ? "&ref=" + encodeURIComponent(ref) : ""}&name=${encodeURIComponent(name)}&docket=${encodeURIComponent(docket)}`;
+            const msg = `Shalom ${name}, checking in from Kingdom Ekklesias Koinonia (KEK) following your ${docket}. We would be honored to hear what the Lord has shifted! Share your testimony (Full Name, Initials, or Anonymous): ${testUrl}`;
+            link.href = rawPhone ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        }
+
+        async function loadPhase4AdminTools() {
+            // 1. Local 10-PDF RAG Index metadata
+            try {
+                const res = await fetch("assets/kek-knowledge.json");
+                if (res.ok) {
+                    const kb = await res.json();
+                    repoPdfDocs = kb.documents || [];
+                }
+            } catch (_) {}
+
+            // 2. Public AI Endpoint Config
+            try {
+                const pubSnap = await getDoc(doc(db, "knowledge_sources", "public_config"));
+                if (pubSnap.exists()) {
+                    const cfg = pubSnap.data();
+                    activeAiEndpointUrl = cfg.ai_endpoint_url || "";
+                    if (document.getElementById("ai-endpoint-url")) document.getElementById("ai-endpoint-url").value = activeAiEndpointUrl;
+                    if (document.getElementById("ai-deployment-path") && cfg.deployment_path) {
+                        document.getElementById("ai-deployment-path").value = cfg.deployment_path;
+                    }
+                    if (activeAiEndpointUrl) localStorage.setItem("kek_ai_endpoint_url", activeAiEndpointUrl);
+                }
+            } catch (_) {}
+
+            // 3. Admin-Only Google Drive Folders Config
+            try {
+                const drvSnap = await getDoc(doc(db, "knowledge_sources", "drive_folders"));
+                if (drvSnap.exists() && Array.isArray(drvSnap.data().folders)) {
+                    driveFoldersList = drvSnap.data().folders;
+                }
+            } catch (_) {}
+
+            renderDriveFoldersTable();
+            renderIndexedSourcesTable();
+
+            // 4. Load recent courtroom_bookings for Verdict & Testimony Mailer
+            try {
+                const bkSnap = await getDocs(collection(db, "courtroom_bookings"));
+                const list = [];
+                bkSnap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.created_at_iso || "").localeCompare(a.created_at_iso || ""));
+                courtroomBookingsCache = list;
+                const sel = document.getElementById("verdict-booking-select");
+                if (sel) {
+                    sel.innerHTML = '<option value="">-- Select a booked session to auto-fill or enter manually below --</option>' +
+                        list.slice(0, 40).map((b, idx) => `<option value="${idx}">${b.date_str || ""} • ${b.full_name || "Petitioner"} (${b.booking_ref || b.id}) — ${b.docket || ""}</option>`).join("");
+                }
+            } catch (_) {}
+
+            updateWhatsAppTestimonyHref();
+        }
+
+        document.getElementById("save-ai-endpoint-btn")?.addEventListener("click", async () => {
+            const url = (document.getElementById("ai-endpoint-url")?.value || "").trim();
+            const deploymentPath = document.getElementById("ai-deployment-path")?.value || "apps-script";
+            if (url && !url.startsWith("https://")) {
+                showMsg("ai-endpoint-status", "Endpoint URL must start with https://", "error");
+                return;
+            }
+            try {
+                await setDoc(doc(db, "knowledge_sources", "public_config"), {
+                    ai_endpoint_url: url,
+                    deployment_path: deploymentPath,
+                    public_source_count: repoPdfDocs.length + syncedDriveSources.filter(s => s.scope !== "admin_only").length,
+                    updated_at_iso: new Date().toISOString(),
+                    updated_by: adminProfile?.full_name || "KEK Admin",
+                    updated_by_uid: adminUser.uid
+                }, { merge: true });
+                activeAiEndpointUrl = url;
+                if (url) localStorage.setItem("kek_ai_endpoint_url", url);
+                else localStorage.removeItem("kek_ai_endpoint_url");
+                showMsg("ai-endpoint-status", `Saved live AI endpoint (${deploymentPath}) to Firestore! Concierge & Admin AI tools are now wired.`, "success");
+            } catch (err) {
+                showMsg("ai-endpoint-status", "Error saving endpoint: " + err.message, "error");
+            }
+        });
+
+        document.getElementById("test-ai-endpoint-btn")?.addEventListener("click", async () => {
+            const url = (document.getElementById("ai-endpoint-url")?.value || "").trim();
+            if (!url) {
+                showMsg("ai-endpoint-status", "Enter your deployed Web App URL first.", "error");
+                return;
+            }
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                showMsg("ai-endpoint-status", `Connected: ${data.service || "KEK AI Backend"} (${data.costTier || "$0"})`, "success");
+            } catch (err) {
+                showMsg("ai-endpoint-status", "Connection test failed: " + err.message, "error");
+            }
+        });
+
+        document.getElementById("add-drv-folder-btn")?.addEventListener("click", () => {
+            const name = (document.getElementById("drv-folder-name")?.value || "").trim();
+            const folderId = extractDriveFolderId(document.getElementById("drv-folder-id")?.value);
+            const scope = document.getElementById("drv-folder-scope")?.value || "public";
+            if (!folderId) {
+                showMsg("drv-sync-status", "Please enter a valid Google Drive Folder ID or URL.", "error");
+                return;
+            }
+            driveFoldersList = driveFoldersList.filter(f => f.folderId !== folderId);
+            driveFoldersList.push({ name: name || folderId, folderId, scope });
+            document.getElementById("drv-folder-name").value = "";
+            document.getElementById("drv-folder-id").value = "";
+            renderDriveFoldersTable();
+            showMsg("drv-sync-status", `Added folder "${name || folderId}" (${scope}). Click "Save & Sync Google Drive Folders Now" to index it.`, "success");
+        });
+
+        document.getElementById("save-sync-drive-btn")?.addEventListener("click", async () => {
+            try {
+                await setDoc(doc(db, "knowledge_sources", "drive_folders"), {
+                    folders: driveFoldersList.slice(0, 25),
+                    updated_at_iso: new Date().toISOString(),
+                    updated_by: adminProfile?.full_name || "KEK Admin",
+                    updated_by_uid: adminUser.uid
+                }, { merge: true });
+
+                showMsg("drv-sync-status", "Saved folders to Admin Firestore. Triggering Google Drive sync...", "success");
+                const syncRes = await callPhase4Backend({ action: "syncDriveFolders", folders: driveFoldersList });
+                syncedDriveSources = syncRes.sources || [];
+                renderIndexedSourcesTable();
+                const warnText = syncRes.warnings?.length ? ` Warnings: ${syncRes.warnings.join(" | ")}` : "";
+                showMsg("drv-sync-status", `Synced ${syncRes.publicSourceCount || 0} Public + ${syncRes.adminOnlySourceCount || 0} Admin-Only Drive docs (${(syncRes.publicChunkCount || 0) + (syncRes.adminOnlyChunkCount || 0)} chunks).${warnText}`, "success");
+                await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "DRIVE_KNOWLEDGE_SYNCED", "drive_folders", `Synced ${syncedDriveSources.length} Drive files`).catch(() => {});
+            } catch (err) {
+                showMsg("drv-sync-status", "Drive sync info: " + err.message, "error");
+            }
+        });
+
+        document.getElementById("refresh-drive-sources-btn")?.addEventListener("click", async () => {
+            try {
+                const res = await callPhase4Backend({ action: "listDriveSources" });
+                syncedDriveSources = res.sources || [];
+                renderIndexedSourcesTable();
+                showMsg("drv-sync-status", `Loaded ${syncedDriveSources.length} synced Google Drive documents.`, "success");
+            } catch (err) {
+                showMsg("drv-sync-status", err.message, "error");
+            }
+        });
+
+        // SERMON-TO-SEO STUDIO
+        document.getElementById("generate-sermon-article-btn")?.addEventListener("click", async () => {
+            const driveFileId = document.getElementById("sermon-drive-select")?.value || "";
+            const titleHint = (document.getElementById("sermon-title-hint")?.value || "").trim();
+            const youtubeUrl = (document.getElementById("sermon-youtube-url")?.value || "").trim();
+            const transcript = (document.getElementById("sermon-transcript")?.value || "").trim();
+            if (!transcript && !driveFileId) {
+                showMsg("sermon-ai-status", "Paste sermon notes/transcript or select a synced Google Drive doc first.", "error");
+                return;
+            }
+            const btn = document.getElementById("generate-sermon-article-btn");
+            btn.disabled = true;
+            btn.textContent = "⏳ Generating SEO Article with Gemini...";
+            try {
+                const res = await callPhase4Backend({ action: "sermonToArticle", transcript, driveFileId, titleHint, youtubeUrl });
+                const a = res.article;
+                lastGeneratedSlug = (a.slug || "kek-teaching-article").replace(/[^a-z0-9-]+/gi, "-").toLowerCase();
+                const jsonLd = JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    headline: a.seoTitle,
+                    description: a.metaDescription,
+                    author: { "@type": "Person", name: "Apostle Elizaphan Kamau Mwangi" },
+                    publisher: { "@type": "Organization", name: "Kingdom Ekklesias Koinonia (KEK)" }
+                }, null, 2);
+
+                lastGeneratedArticleFullHtml = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${a.seoTitle} | Kingdom Ekklesias Koinonia</title>\n  <meta name="description" content="${a.metaDescription.replace(/"/g, "&quot;")}">\n  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/teachings/${lastGeneratedSlug}.html">\n  <script type="application/ld+json">\n${jsonLd}\n  <\/script>\n</head>\n<body>\n  <main style="max-width:70ch;margin:40px auto;padding:0 20px;font-family:Montserrat,sans-serif;line-height:1.7;">\n    <h1>${a.seoTitle}</h1>\n    <p><em>${a.summary}</em></p>\n    ${a.articleHtml}\n  </main>\n</body>\n</html>`;
+
+                const outBox = document.getElementById("sermon-ai-output");
+                outBox.style.display = "block";
+                outBox.innerHTML = `
+                    <div style="margin-bottom:10px;">
+                        <strong style="color:var(--navy);">SEO Title:</strong> ${a.seoTitle}<br>
+                        <strong style="color:var(--navy);">Meta Description:</strong> ${a.metaDescription}<br>
+                        <strong style="color:var(--navy);">Slug:</strong> <code>/teachings/${lastGeneratedSlug}.html</code><br>
+                        <strong style="color:var(--navy);">Scriptures:</strong> ${(a.scriptures || []).join(" • ")}
+                    </div>
+                    <hr style="border:0;border-top:1px solid #cbd5e1;margin:12px 0;">
+                    <div>${a.articleHtml}</div>
+                `;
+                document.getElementById("copy-article-html-btn").style.display = "inline-flex";
+                document.getElementById("download-article-html-btn").style.display = "inline-flex";
+                showMsg("sermon-ai-status", `Generated SEO article via ${res.model || "Gemini"}! Ready to copy or download.`, "success");
+            } catch (err) {
+                showMsg("sermon-ai-status", err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "✨ Generate SEO Article via Gemini";
+            }
+        });
+
+        document.getElementById("copy-article-html-btn")?.addEventListener("click", async () => {
+            if (!lastGeneratedArticleFullHtml) return;
+            await navigator.clipboard.writeText(lastGeneratedArticleFullHtml);
+            showMsg("sermon-ai-status", "Copied full static HTML article to clipboard!", "success");
+        });
+
+        document.getElementById("download-article-html-btn")?.addEventListener("click", () => {
+            if (!lastGeneratedArticleFullHtml) return;
+            const blob = new Blob([lastGeneratedArticleFullHtml], { type: "text/html;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${lastGeneratedSlug}.html`;
+            link.click();
+        });
+
+        // VERDICT, DECREE & TESTIMONY REQUEST EMAILER
+        document.getElementById("verdict-booking-select")?.addEventListener("change", (e) => {
+            const idx = e.target.value;
+            if (idx === "") return;
+            const b = courtroomBookingsCache[Number(idx)];
+            if (!b) return;
+            document.getElementById("vd-name").value = b.full_name || "";
+            document.getElementById("vd-email").value = b.email || "";
+            document.getElementById("vd-whatsapp").value = b.whatsapp || "";
+            document.getElementById("vd-ref").value = b.booking_ref || b.id || "";
+            document.getElementById("vd-docket").value = b.docket || "Courts of Heaven Legislative Session";
+            document.getElementById("vd-date").value = b.date_str || "";
+            updateWhatsAppTestimonyHref();
+        });
+
+        ["vd-name", "vd-whatsapp", "vd-ref", "vd-docket"].forEach(id => {
+            document.getElementById(id)?.addEventListener("input", updateWhatsAppTestimonyHref);
+        });
+
+        document.getElementById("send-verdict-email-btn")?.addEventListener("click", async () => {
+            const payload = {
+                action: "sendVerdictEmail",
+                fullName: document.getElementById("vd-name").value.trim(),
+                toEmail: document.getElementById("vd-email").value.trim(),
+                bookingRef: document.getElementById("vd-ref").value.trim(),
+                docket: document.getElementById("vd-docket").value.trim(),
+                sessionDate: document.getElementById("vd-date").value.trim(),
+                verdicts: document.getElementById("vd-verdicts").value.trim(),
+                scriptures: document.getElementById("vd-scriptures").value.trim(),
+                nextSteps: document.getElementById("vd-next-steps").value.trim()
+            };
+            if (!payload.toEmail || !payload.verdicts) {
+                showMsg("verdict-mailer-status", "Please enter Petitioner Email and Courtroom Verdicts & Decrees.", "error");
+                return;
+            }
+            const btn = document.getElementById("send-verdict-email-btn");
+            btn.disabled = true;
+            try {
+                const res = await callPhase4Backend(payload);
+                showMsg("verdict-mailer-status", `Verdict & Decree Scroll sent to ${payload.toEmail} via ${res.provider}! (Includes Aaron & Hur + Testimony links.)`, "success");
+                await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "VERDICT_EMAIL_SENT", payload.bookingRef || payload.toEmail, `Dispatched verdict email via ${res.provider}`).catch(() => {});
+            } catch (err) {
+                showMsg("verdict-mailer-status", err.message, "error");
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById("send-testimony-email-btn")?.addEventListener("click", async () => {
+            const payload = {
+                action: "sendTestimonyRequest",
+                fullName: document.getElementById("vd-name").value.trim() || "Beloved Partner",
+                toEmail: document.getElementById("vd-email").value.trim(),
+                bookingRef: document.getElementById("vd-ref").value.trim(),
+                docket: document.getElementById("vd-docket").value.trim(),
+                personalNote: document.getElementById("vd-next-steps").value.trim()
+            };
+            if (!payload.toEmail) {
+                showMsg("verdict-mailer-status", "Please enter Petitioner Email first.", "error");
+                return;
+            }
+            try {
+                const res = await callPhase4Backend(payload);
+                showMsg("verdict-mailer-status", `Personalized Testimony Request sent to ${payload.toEmail} via ${res.provider}!`, "success");
+                await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "TESTIMONY_REQUEST_SENT", payload.bookingRef || payload.toEmail, `Sent testimony invite via ${res.provider}`).catch(() => {});
+            } catch (err) {
+                showMsg("verdict-mailer-status", err.message, "error");
+            }
+        });
 
         // Publish New Course to classes_catalog
         document.getElementById("new-course-form").addEventListener("submit", async (e) => {
@@ -711,9 +1380,14 @@
             document.getElementById("admin-login-view").style.display = "none";
             document.getElementById("admin-logout-btn").style.display = "inline-flex";
 
-            if (profile && profile.role === "admin") {
+            const emailLow = (user.email || "").toLowerCase();
+            const isAuthorizedAdmin =
+                ADMIN_EMAILS_LIST.includes(emailLow) ||
+                (profile && (profile.role === "admin" || profile.role === "executive" || profile.is_admin === true));
+
+            if (isAuthorizedAdmin) {
                 adminUser = user;
-                adminProfile = profile;
+                adminProfile = profile || { kek_id: "ADMIN", full_name: user.displayName || "KEK Admin", role: "admin" };
                 document.getElementById("admin-denied-view").style.display = "none";
                 document.getElementById("admin-workspace").style.display = "block";
                 await loadAllAdminData();

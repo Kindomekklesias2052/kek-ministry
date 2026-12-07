@@ -1,0 +1,758 @@
+/**
+ * ============================================================================
+ * Kingdom Ekklesias Koinonia (KEK) — Phase 4 Zero-Cost AI & Pastoral Backend
+ * PATH A (PRIMARY — $0/Month, Zero New Platforms): Google Apps Script + GmailApp + Google Drive
+ * ============================================================================
+ *
+ * ONE-TIME SETUP (5 MINUTES, $0):
+ * 1. Go to https://script.google.com and create a new project named "KEK AI & Pastoral Hub"
+ *    (or paste into a new script file inside your existing KEK Apps Script project).
+ * 2. Get a FREE Gemini API key at https://aistudio.google.com/apikey (no credit card required).
+ * 3. In Apps Script -> Project Settings -> Script Properties, add:
+ *      GEMINI_API_KEY        = <your free Google AI Studio key>
+ *      ADMIN_EMAILS          = k.mwangi012@gmail.com
+ *      FIREBASE_WEB_API_KEY  = AIzaSyDuNJ180UReiuc0dVnKZZLbX-1toT-ndxc
+ *      (Optional for Path B email via Resend instead of free GmailApp):
+ *      RESEND_API_KEY        = <optional re_... key>
+ *      RESEND_FROM_EMAIL     = courtroom@kingdomekklesiaskoinonia.org
+ * 4. (Optional for PDF OCR in Google Drive): Services (+) -> enable "Drive API" (v3).
+ * 5. Click Deploy -> New deployment -> Web app:
+ *      Execute as: Me
+ *      Who has access: Anyone
+ * 6. Copy the deployed Web App URL (https://script.google.com/macros/s/.../exec)
+ *    and paste it into admin.html -> Knowledge Sources & AI Config -> Save Live!
+ *
+ * OPTIONAL DAILY AUTO-SYNC TRIGGER:
+ * - In Apps Script -> Triggers -> Add Trigger -> runScheduledDriveSync -> Time-driven -> Day timer.
+ */
+
+const KEK_DEFAULT_ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+const KEK_FIREBASE_API_KEY_FALLBACK = "AIzaSyDuNJ180UReiuc0dVnKZZLbX-1toT-ndxc";
+const KEK_SITE_BASE = "https://kingdomekklesiaskoinonia.org";
+const KEK_INDEX_FOLDER_NAME = "_KEK_AI_KNOWLEDGE_CACHE";
+const KEK_PUBLIC_CACHE_FILE = "kek_drive_public_chunks.json";
+const KEK_ADMIN_CACHE_FILE = "kek_drive_admin_chunks.json";
+
+const KEK_CRISIS_PATTERNS = [
+  /\b(kill myself|suicide|suicidal|end my life|want to die|hurt myself|self[- ]?harm|overdose)\b/i,
+  /\b(domestic violence|being abused|beating me|sexual assault|rape|child abuse)\b/i,
+  /\b(chest pain|can't breathe|having a stroke|emergency bleeding|unconscious)\b/i
+];
+
+function doGet() {
+  return jsonResponse({
+    ok: true,
+    service: "KEK AI & Pastoral Hub (Path A: Google Apps Script + Drive + GmailApp)",
+    costTier: "$0/month",
+    actions: [
+      "concierge",
+      "syncDriveFolders",
+      "listDriveSources",
+      "getDriveDocText",
+      "sermonToArticle",
+      "sendVerdictEmail",
+      "sendTestimonyRequest"
+    ]
+  });
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const body = JSON.parse(raw);
+    const action = String(body.action || "").trim();
+
+    if (action === "concierge") {
+      return jsonResponse(handleConcierge(body));
+    }
+
+    // All other actions are strictly Admin-only and require a verified Firebase Admin ID token
+    const adminCheck = verifyFirebaseAdminToken(body.idToken);
+    if (!adminCheck.ok) {
+      return jsonResponse({ ok: false, status: 403, error: adminCheck.error });
+    }
+
+    if (action === "syncDriveFolders") {
+      return jsonResponse(handleSyncDriveFolders(body, adminCheck.email));
+    }
+    if (action === "listDriveSources") {
+      return jsonResponse(handleListDriveSources());
+    }
+    if (action === "getDriveDocText") {
+      return jsonResponse(handleGetDriveDocText(body.fileId));
+    }
+    if (action === "sermonToArticle") {
+      return jsonResponse(handleSermonToArticle(body));
+    }
+    if (action === "sendVerdictEmail") {
+      return jsonResponse(handleSendVerdictEmail(body, adminCheck.email));
+    }
+    if (action === "sendTestimonyRequest") {
+      return jsonResponse(handleSendTestimonyRequest(body, adminCheck.email));
+    }
+
+    return jsonResponse({ ok: false, status: 400, error: "Unknown action: " + action });
+  } catch (err) {
+    return jsonResponse({ ok: false, status: 500, error: String(err && err.message ? err.message : err) });
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ============================================================================
+// 1. FIREBASE ADMIN TOKEN VERIFICATION (ZERO-DEPENDENCY REST LOOKUP)
+// ============================================================================
+function getAdminEmailList() {
+  const props = PropertiesService.getScriptProperties();
+  const raw = props.getProperty("ADMIN_EMAILS") || "";
+  const list = raw
+    .split(",")
+    .map(function (s) { return s.trim().toLowerCase(); })
+    .filter(Boolean);
+  return list.length > 0 ? list : KEK_DEFAULT_ADMIN_EMAILS;
+}
+
+function verifyFirebaseAdminToken(idToken) {
+  if (!idToken || typeof idToken !== "string" || idToken.length < 40) {
+    return { ok: false, error: "Missing Firebase Admin authentication token." };
+  }
+  const props = PropertiesService.getScriptProperties();
+  const webApiKey = props.getProperty("FIREBASE_WEB_API_KEY") || KEK_FIREBASE_API_KEY_FALLBACK;
+  const url = "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + encodeURIComponent(webApiKey);
+
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({ idToken: idToken }),
+    muteHttpExceptions: true
+  });
+
+  if (res.getResponseCode() !== 200) {
+    return { ok: false, error: "Invalid or expired Firebase session. Please sign in again." };
+  }
+
+  const data = JSON.parse(res.getContentText() || "{}");
+  const user = data && Array.isArray(data.users) && data.users[0];
+  if (!user || !user.email) {
+    return { ok: false, error: "Unable to resolve Firebase user identity." };
+  }
+
+  const email = String(user.email).toLowerCase();
+  const admins = getAdminEmailList();
+  if (admins.indexOf(email) === -1) {
+    return { ok: false, error: "Access denied: " + email + " is not an authorized KEK Admin." };
+  }
+
+  return { ok: true, email: email, uid: user.localId || "" };
+}
+
+// ============================================================================
+// 2. GOOGLE DRIVE MULTI-FOLDER KNOWLEDGE WELL (PUBLIC vs. ADMIN-ONLY SCOPES)
+// ============================================================================
+function getOrCreateCacheFolder() {
+  const iter = DriveApp.getFoldersByName(KEK_INDEX_FOLDER_NAME);
+  if (iter.hasNext()) return iter.next();
+  return DriveApp.createFolder(KEK_INDEX_FOLDER_NAME);
+}
+
+function writeCacheJson(fileName, payloadObj) {
+  const folder = getOrCreateCacheFolder();
+  const content = JSON.stringify(payloadObj);
+  const existing = folder.getFilesByName(fileName);
+  if (existing.hasNext()) {
+    const f = existing.next();
+    f.setContent(content);
+    return f.getId();
+  }
+  const created = folder.createFile(fileName, content, MimeType.PLAIN_TEXT);
+  return created.getId();
+}
+
+function readCacheJson(fileName) {
+  const iter = DriveApp.getFoldersByName(KEK_INDEX_FOLDER_NAME);
+  if (!iter.hasNext()) return { updatedAt: null, sources: [], chunks: [] };
+  const folder = iter.next();
+  const files = folder.getFilesByName(fileName);
+  if (!files.hasNext()) return { updatedAt: null, sources: [], chunks: [] };
+  try {
+    return JSON.parse(files.next().getBlob().getDataAsString() || "{}");
+  } catch (_) {
+    return { updatedAt: null, sources: [], chunks: [] };
+  }
+}
+
+function extractDriveFileText(file) {
+  const mime = file.getMimeType();
+  const id = file.getId();
+
+  // Google Docs
+  if (mime === MimeType.GOOGLE_DOCS) {
+    return DocumentApp.openById(id).getBody().getText() || "";
+  }
+
+  // Plain text / Markdown / CSV / JSON
+  if (
+    mime === MimeType.PLAIN_TEXT ||
+    mime === "text/markdown" ||
+    mime === "text/csv" ||
+    mime === "application/json" ||
+    /\.(txt|md|markdown)$/i.test(file.getName())
+  ) {
+    return file.getBlob().getDataAsString() || "";
+  }
+
+  // PDFs: use Advanced Drive Service (if enabled) to temporarily convert to Google Doc text, then trash temp copy
+  if (mime === MimeType.PDF && typeof Drive !== "undefined" && Drive.Files) {
+    try {
+      const resource = { name: "_kek_tmp_" + file.getName(), mimeType: MimeType.GOOGLE_DOCS };
+      const copied = Drive.Files.copy(resource, id);
+      const txt = DocumentApp.openById(copied.id).getBody().getText() || "";
+      DriveApp.getFileById(copied.id).setTrashed(true);
+      return txt;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  return "";
+}
+
+function chunkString(text, maxChars, overlap) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return [];
+  if (clean.length <= maxChars) return [clean];
+  const out = [];
+  let start = 0;
+  while (start < clean.length && out.length < 40) {
+    let end = Math.min(clean.length, start + maxChars);
+    if (end < clean.length) {
+      const dot = clean.lastIndexOf(". ", end);
+      if (dot > start + maxChars * 0.55) end = dot + 1;
+    }
+    const piece = clean.slice(start, end).trim();
+    if (piece.length > 40) out.push(piece);
+    if (end >= clean.length) break;
+    start = Math.max(end - overlap, start + 1);
+  }
+  return out;
+}
+
+function handleSyncDriveFolders(body, adminEmail) {
+  const props = PropertiesService.getScriptProperties();
+  let folders = Array.isArray(body.folders) ? body.folders : null;
+  if (folders) {
+    props.setProperty("DRIVE_FOLDERS_JSON", JSON.stringify(folders));
+  } else {
+    try {
+      folders = JSON.parse(props.getProperty("DRIVE_FOLDERS_JSON") || "[]");
+    } catch (_) {
+      folders = [];
+    }
+  }
+
+  const publicChunks = [];
+  const publicSources = [];
+  const adminChunks = [];
+  const adminSources = [];
+  const warnings = [];
+
+  for (let i = 0; i < folders.length; i++) {
+    const cfg = folders[i] || {};
+    const folderId = String(cfg.folderId || "").trim();
+    if (!folderId) continue;
+    const scope = cfg.scope === "admin_only" ? "admin_only" : "public";
+    const folderLabel = String(cfg.name || folderId).trim();
+
+    let folder;
+    try {
+      folder = DriveApp.getFolderById(folderId);
+    } catch (err) {
+      warnings.push("Could not open folder '" + folderLabel + "' (" + folderId + "): " + err.message);
+      continue;
+    }
+
+    const files = folder.getFiles();
+    let count = 0;
+    while (files.hasNext() && count < 60) {
+      const file = files.next();
+      if (file.isTrashed()) continue;
+      count++;
+      const text = extractDriveFileText(file);
+      const pieces = chunkString(text, 720, 70);
+
+      const sourceMeta = {
+        fileId: file.getId(),
+        docTitle: file.getName(),
+        folderName: folderLabel,
+        folderId: folderId,
+        scope: scope,
+        mimeType: file.getMimeType(),
+        fileUrl: file.getUrl(),
+        charCount: text.length,
+        chunkCount: pieces.length,
+        updatedAt: file.getLastUpdated().toISOString()
+      };
+
+      if (scope === "public") {
+        publicSources.push(sourceMeta);
+      } else {
+        adminSources.push(sourceMeta);
+      }
+
+      pieces.forEach(function (piece, idx) {
+        const chunkObj = {
+          id: "drv-" + file.getId().slice(0, 10) + "-" + (idx + 1),
+          sourceType: "google_drive",
+          scope: scope,
+          folderName: folderLabel,
+          docTitle: file.getName(),
+          fileId: file.getId(),
+          fileUrl: file.getUrl(),
+          text: piece
+        };
+        if (scope === "public") publicChunks.push(chunkObj);
+        else adminChunks.push(chunkObj);
+      });
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  writeCacheJson(KEK_PUBLIC_CACHE_FILE, {
+    updatedAt: nowIso,
+    syncedBy: adminEmail,
+    sources: publicSources,
+    chunks: publicChunks
+  });
+  writeCacheJson(KEK_ADMIN_CACHE_FILE, {
+    updatedAt: nowIso,
+    syncedBy: adminEmail,
+    sources: adminSources,
+    chunks: adminChunks
+  });
+
+  return {
+    ok: true,
+    updatedAt: nowIso,
+    publicSourceCount: publicSources.length,
+    adminOnlySourceCount: adminSources.length,
+    publicChunkCount: publicChunks.length,
+    adminOnlyChunkCount: adminChunks.length,
+    sources: publicSources.concat(adminSources),
+    warnings: warnings
+  };
+}
+
+function runScheduledDriveSync() {
+  handleSyncDriveFolders({}, "scheduled-trigger");
+}
+
+function handleListDriveSources() {
+  const pub = readCacheJson(KEK_PUBLIC_CACHE_FILE);
+  const adm = readCacheJson(KEK_ADMIN_CACHE_FILE);
+  return {
+    ok: true,
+    updatedAt: pub.updatedAt || adm.updatedAt || null,
+    publicSourceCount: (pub.sources || []).length,
+    adminOnlySourceCount: (adm.sources || []).length,
+    sources: (pub.sources || []).concat(adm.sources || [])
+  };
+}
+
+function handleGetDriveDocText(fileId) {
+  if (!fileId) return { ok: false, error: "fileId is required." };
+  const file = DriveApp.getFileById(String(fileId).trim());
+  const text = extractDriveFileText(file);
+  return {
+    ok: true,
+    fileId: file.getId(),
+    title: file.getName(),
+    url: file.getUrl(),
+    text: text.slice(0, 28000)
+  };
+}
+
+// ============================================================================
+// 3. BM25 / KEYWORD SCORING + GEMINI API CALLER (FREE TIER)
+// ============================================================================
+function scoreChunks(queryText, chunks, topK) {
+  const terms = String(queryText || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(function (w) { return w.length > 2; });
+  if (terms.length === 0 || !Array.isArray(chunks) || chunks.length === 0) return [];
+
+  const scored = chunks.map(function (ch) {
+    const hay = (String(ch.docTitle || "") + " " + String(ch.text || "")).toLowerCase();
+    let score = 0;
+    for (let i = 0; i < terms.length; i++) {
+      if (hay.indexOf(terms[i]) !== -1) {
+        score += (String(ch.docTitle || "").toLowerCase().indexOf(terms[i]) !== -1) ? 3 : 1;
+      }
+    }
+    return { chunk: ch, score: score };
+  });
+
+  return scored
+    .filter(function (s) { return s.score > 0; })
+    .sort(function (a, b) { return b.score - a.score; })
+    .slice(0, topK)
+    .map(function (s) { return s.chunk; });
+}
+
+function callGemini(systemPrompt, userPrompt, opts) {
+  const props = PropertiesService.getScriptProperties();
+  const apiKey = props.getProperty("GEMINI_API_KEY");
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured in Apps Script Properties yet.");
+  }
+
+  const model = (opts && opts.model) || "gemini-2.5-flash-lite";
+  const url =
+    "https://generativelanguage.googleapis.com/v1beta/models/" +
+    encodeURIComponent(model) +
+    ":generateContent?key=" +
+    encodeURIComponent(apiKey);
+
+  const generationConfig = {
+    temperature: (opts && typeof opts.temperature === "number") ? opts.temperature : 0.35,
+    maxOutputTokens: (opts && opts.maxOutputTokens) || 900
+  };
+  if (opts && opts.jsonSchema) {
+    generationConfig.responseMimeType = "application/json";
+    generationConfig.responseSchema = opts.jsonSchema;
+  }
+
+  const payload = {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+    generationConfig: generationConfig
+  };
+
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+
+  const code = res.getResponseCode();
+  const data = JSON.parse(res.getContentText() || "{}");
+  if (code !== 200) {
+    const errMsg = (data && data.error && data.error.message) || ("Gemini HTTP " + code);
+    throw new Error(errMsg);
+  }
+
+  const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+  const text = (parts || []).map(function (p) { return p.text || ""; }).join("").trim();
+  return { text: text, model: model };
+}
+
+// ============================================================================
+// 4. PUBLIC RAG SPIRITUAL CONCIERGE (STRICTLY PUBLIC SOURCES + CRISIS GUARDRAILS)
+// ============================================================================
+function handleConcierge(body) {
+  const message = String(body.message || "").trim().slice(0, 1500);
+  if (!message) return { ok: false, error: "Please enter a question." };
+
+  // Hard Crisis & Pastoral Guardrail (never rely solely on LLM for crisis deflection)
+  for (let i = 0; i < KEK_CRISIS_PATTERNS.length; i++) {
+    if (KEK_CRISIS_PATTERNS[i].test(message)) {
+      return {
+        ok: true,
+        crisisFlag: true,
+        reply:
+          "You are deeply valued, and you do not have to walk through this moment alone. Because this sounds urgent, please reach out immediately for live emergency or professional care:\n\n" +
+          "• Kenya Emergency / Crisis Support: Call 999 / 112 or Kenya Red Cross Toll-Free 1199 (Befrienders Kenya: +254 722 178 177)\n" +
+          "• International: Contact your local emergency number (e.g. 988 in US/Canada, 999/111 in UK)\n" +
+          "• KEK Pastoral Care Line: +254 727 953 458 (WhatsApp/Call) or ekmwangi@kingdomekklesiaskoinonia.org\n\n" +
+          "Please reach out to a trusted person or emergency responder right now.",
+        citations: []
+      };
+    }
+  }
+
+  // Merge client-supplied top repo-PDF passages + server-side synced PUBLIC Drive chunks ONLY
+  const repoPassages = Array.isArray(body.repoPassages) ? body.repoPassages.slice(0, 4) : [];
+  const pubDriveCache = readCacheJson(KEK_PUBLIC_CACHE_FILE);
+  const drivePassages = scoreChunks(message, pubDriveCache.chunks || [], 3);
+  const combined = repoPassages.concat(drivePassages).slice(0, 6);
+
+  const tzContext = String(body.timezoneContext || "").slice(0, 300);
+
+  const contextBlock = combined.length > 0
+    ? combined.map(function (p, idx) {
+        const ref = p.sourceType === "google_drive"
+          ? ("Drive: " + p.docTitle + " (" + (p.folderName || "Ministry Folder") + ")")
+          : (p.docTitle + (p.page ? " — Page " + p.page : ""));
+        return "[SOURCE " + (idx + 1) + ": " + ref + "]\n" + p.text;
+      }).join("\n\n")
+    : "No matching passages found in the KEK documents.";
+
+  const systemPrompt =
+    "You are the Kingdom Ekklesias Koinonia (KEK) Spiritual Concierge serving visitors of kingdomekklesiaskoinonia.org " +
+    "(Apostle Elizaphan Kamau Mwangi, Juja / Nairobi, Kenya).\n" +
+    "STRICT GROUNDING RULES:\n" +
+    "1. Answer ONLY using the provided KEK source excerpts and official KEK operational facts (Mon-Fri Courts of Heaven sessions, minimum 48h advance notice, EAT slots 10:00-11:00, 11:00-12:00, 14:00-15:00, 22:30-23:30 EAT; 24/7 Watch Hub anchored to Jerusalem Time; Aaron & Hur Partnership).\n" +
+    "2. Always cite the exact source document title (and page if given) when stating doctrinal or protocol details.\n" +
+    "3. If the answer is not in the provided KEK sources, honestly say so and invite the visitor to book a Courts of Heaven session or contact ekmwangi@kingdomekklesiaskoinonia.org.\n" +
+    "4. Reply in the EXACT language the visitor wrote in (English, Swahili, French, etc.).\n" +
+    "5. Never give medical, psychiatric, or legal advice. Keep answers warm, respectful, clear, and concise (under 220 words).";
+
+  const userPrompt =
+    (tzContext ? "LIVE TIMEZONE CONTEXT:\n" + tzContext + "\n\n" : "") +
+    "RETRIEVED KEK SOURCES:\n" + contextBlock + "\n\n" +
+    "VISITOR QUESTION:\n" + message;
+
+  const result = callGemini(systemPrompt, userPrompt, { model: "gemini-2.5-flash-lite", maxOutputTokens: 700 });
+
+  const citations = combined.map(function (p) {
+    return {
+      title: p.docTitle || "KEK Source",
+      page: p.page || null,
+      sourceType: p.sourceType || "repo_pdf",
+      url: p.sourceType === "google_drive" ? (p.fileUrl || "") : (p.pdfUrl || "")
+    };
+  });
+
+  return {
+    ok: true,
+    crisisFlag: false,
+    reply: result.text,
+    citations: citations,
+    model: result.model
+  };
+}
+
+// ============================================================================
+// 5. ADMIN SERMON-TO-SEO-ARTICLE GENERATOR (GEMINI FREE TIER)
+// ============================================================================
+function handleSermonToArticle(body) {
+  let transcript = String(body.transcript || "").trim();
+  const titleHint = String(body.titleHint || "").trim();
+  const youtubeUrl = String(body.youtubeUrl || "").trim();
+
+  if (!transcript && body.driveFileId) {
+    const docRes = handleGetDriveDocText(body.driveFileId);
+    transcript = docRes.text || "";
+  }
+  if (!transcript || transcript.length < 40) {
+    return { ok: false, error: "Please paste sermon notes/transcript (at least 40 characters) or select a Google Drive doc." };
+  }
+
+  const schema = {
+    type: "OBJECT",
+    properties: {
+      seoTitle: { type: "STRING" },
+      metaDescription: { type: "STRING" },
+      slug: { type: "STRING" },
+      summary: { type: "STRING" },
+      scriptures: { type: "ARRAY", items: { type: "STRING" } },
+      articleHtml: { type: "STRING" },
+      faqItems: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: {
+            question: { type: "STRING" },
+            answer: { type: "STRING" }
+          },
+          required: ["question", "answer"]
+        }
+      },
+      socialExcerpt: { type: "STRING" }
+    },
+    required: ["seoTitle", "metaDescription", "slug", "summary", "scriptures", "articleHtml", "faqItems", "socialExcerpt"]
+  };
+
+  const systemPrompt =
+    "You are an apostolic editorial writer for Kingdom Ekklesias Koinonia (KEK, kingdomekklesiaskoinonia.org, Apostle Elizaphan Kamau Mwangi). " +
+    "Transform sermon notes or transcripts into high-ranking, faithful SEO & AI-discoverable teaching articles. " +
+    "Preserve exact biblical accuracy and KEK apostolic vocabulary (Ekklesia, Koinonia, Courts of Heaven, Melchizedek Order, Goshen Cities Ecosystem). " +
+    "In articleHtml, use semantic <h2>, <h3>, <p>, <ul>, <blockquote> tags only (no <html> or <body> wrapper).";
+
+  const userPrompt =
+    (titleHint ? "SUGGESTED TITLE: " + titleHint + "\n" : "") +
+    (youtubeUrl ? "VIDEO URL: " + youtubeUrl + "\n" : "") +
+    "SERMON NOTES / TRANSCRIPT:\n" + transcript.slice(0, 22000);
+
+  const res = callGemini(systemPrompt, userPrompt, {
+    model: "gemini-2.5-flash",
+    temperature: 0.4,
+    maxOutputTokens: 2800,
+    jsonSchema: schema
+  });
+
+  const parsed = JSON.parse(res.text);
+  return { ok: true, article: parsed, model: res.model };
+}
+
+// ============================================================================
+// 6. ADMIN POST-SESSION VERDICT & DECREE + TESTIMONY REQUEST EMAILER ($0 GmailApp / Optional Resend)
+// ============================================================================
+function dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody) {
+  const props = PropertiesService.getScriptProperties();
+  const resendKey = props.getProperty("RESEND_API_KEY");
+  const resendFrom = props.getProperty("RESEND_FROM_EMAIL") || "KEK Courtroom Desk <courtroom@kingdomekklesiaskoinonia.org>";
+
+  if (resendKey) {
+    const res = UrlFetchApp.fetch("https://api.resend.com/emails", {
+      method: "post",
+      contentType: "application/json",
+      headers: { Authorization: "Bearer " + resendKey },
+      payload: JSON.stringify({
+        from: resendFrom,
+        to: [toEmail],
+        reply_to: "ekmwangi@kingdomekklesiaskoinonia.org",
+        subject: subject,
+        html: htmlBody,
+        text: plainBody
+      }),
+      muteHttpExceptions: true
+    });
+    const code = res.getResponseCode();
+    if (code >= 200 && code < 300) {
+      return { ok: true, provider: "resend", response: JSON.parse(res.getContentText() || "{}") };
+    }
+    throw new Error("Resend HTTP " + code + ": " + res.getContentText());
+  }
+
+  // Primary $0 Path A: Native GmailApp (zero extra accounts, zero cost)
+  GmailApp.sendEmail(toEmail, subject, plainBody, {
+    htmlBody: htmlBody,
+    name: "Kingdom Ekklesias Koinonia (KEK) — Courts of Heaven Desk",
+    replyTo: "ekmwangi@kingdomekklesiaskoinonia.org"
+  });
+  return { ok: true, provider: "gmailapp" };
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildTestimonyRequestUrl(ref, name, docket) {
+  const qs =
+    "request=1" +
+    (ref ? "&ref=" + encodeURIComponent(ref) : "") +
+    (name ? "&name=" + encodeURIComponent(name) : "") +
+    (docket ? "&docket=" + encodeURIComponent(docket) : "");
+  return KEK_SITE_BASE + "/testimonies/?" + qs;
+}
+
+function handleSendVerdictEmail(body, adminEmail) {
+  const toEmail = String(body.toEmail || "").trim();
+  const fullName = String(body.fullName || "Beloved Partner").trim();
+  const bookingRef = String(body.bookingRef || "").trim();
+  const docket = String(body.docket || "Courts of Heaven Legislative Session").trim();
+  const sessionDate = String(body.sessionDate || "").trim();
+  const verdicts = String(body.verdicts || "").trim();
+  const scriptures = String(body.scriptures || "Job 22:28 • Hebrews 12:23 • Isaiah 43:26").trim();
+  const nextSteps = String(body.nextSteps || "").trim();
+
+  if (!toEmail || toEmail.indexOf("@") === -1) {
+    return { ok: false, error: "Valid recipient email address is required." };
+  }
+  if (!verdicts) {
+    return { ok: false, error: "Please enter the Courtroom Verdicts & Decrees summary." };
+  }
+
+  const partnersUrl = KEK_SITE_BASE + "/intake.html";
+  const feedbackUrl = KEK_SITE_BASE + "/index.html?chamber=courtroom-101&feedback=1" +
+    (bookingRef ? "&ref=" + encodeURIComponent(bookingRef) : "") +
+    "&name=" + encodeURIComponent(fullName) +
+    "&email=" + encodeURIComponent(toEmail);
+  const testimonyUrl = buildTestimonyRequestUrl(bookingRef, fullName, docket);
+
+  const subject = "Official KEK Courtroom Verdict & Decree Scroll" + (bookingRef ? " [" + bookingRef + "]" : "");
+
+  const htmlBody =
+    '<div style="font-family:Montserrat,Arial,sans-serif;max-width:640px;margin:0 auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
+      '<div style="background:#0a1628;color:#ffffff;padding:24px 28px;border-bottom:4px solid #c59b27;">' +
+        '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#e6be49;font-weight:700;">Kingdom Ekklesias Koinonia (KEK)</div>' +
+        '<h1 style="font-family:Georgia,serif;margin:6px 0 4px;font-size:22px;color:#ffffff;">Post-Session Courtroom Verdict &amp; Decree Scroll</h1>' +
+        '<div style="font-size:13px;color:#cbd5e1;">' + escapeHtml(docket) + (sessionDate ? " &bull; " + escapeHtml(sessionDate) : "") + (bookingRef ? " &bull; Ref: " + escapeHtml(bookingRef) : "") + '</div>' +
+      '</div>' +
+      '<div style="padding:24px 28px;color:#1e293b;line-height:1.68;font-size:14px;">' +
+        '<p>Shalom <strong>' + escapeHtml(fullName) + '</strong>,</p>' +
+        '<p>Thank you for standing in the Courts of Heaven with Kingdom Ekklesias Koinonia. Below is your written summary of the legislative verdicts, decrees, and scripture anchors established during your session:</p>' +
+        '<div style="background:#ffffff;border:1px solid #e2e8f0;border-left:4px solid #c59b27;border-radius:8px;padding:16px 18px;margin:16px 0;white-space:pre-wrap;">' + escapeHtml(verdicts) + '</div>' +
+        '<p><strong>Scripture Anchors:</strong> ' + escapeHtml(scriptures) + '</p>' +
+        (nextSteps ? '<p><strong>Recommended Enforcement &amp; Follow-Up:</strong><br>' + escapeHtml(nextSteps).replace(/\n/g, "<br>") + '</p>' : '') +
+        '<div style="background:#0a1628;color:#f8fafc;border-radius:10px;padding:18px 20px;margin:22px 0;border:1px solid #c59b27;">' +
+          '<div style="color:#e6be49;font-weight:700;font-size:15px;margin-bottom:6px;">🛡️ Guard Your Verdict — Join the Aaron &amp; Hur Altar Covering</div>' +
+          '<p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;">Just as Aaron and Hur held up Moses\' hands until victory was secured (Exodus 17:12), partner with dedicated KEK watchmen who stand daily over your household, decrees, and destiny.</p>' +
+          '<a href="' + partnersUrl + '" style="display:inline-block;background:#c59b27;color:#0a1628;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:6px;font-size:13px;">Explore Aaron &amp; Hur Covering &rarr;</a>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">' +
+          '<a href="' + testimonyUrl + '" style="display:inline-block;background:#16a34a;color:#ffffff;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:13px;margin-right:8px;">🙌 Share Your Testimony</a>' +
+          '<a href="' + feedbackUrl + '" style="display:inline-block;background:#0a1628;color:#e6be49;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:13px;">📝 Session Feedback &amp; Seed</a>' +
+        '</div>' +
+        '<p style="margin-top:24px;font-size:12px;color:#64748b;">Grace &amp; Dominion,<br><strong>Kingdom Ekklesias Koinonia (KEK)</strong> &bull; Led by Apostle Elizaphan Kamau Mwangi<br>WhatsApp Desk: +254 727 953 458 &bull; ekmwangi@kingdomekklesiaskoinonia.org</p>' +
+      '</div>' +
+    '</div>';
+
+  const plainBody =
+    "Shalom " + fullName + ",\n\n" +
+    "POST-SESSION COURTROOM VERDICT & DECREE SCROLL (" + docket + ")\n" +
+    (bookingRef ? "Reference: " + bookingRef + "\n" : "") +
+    (sessionDate ? "Date: " + sessionDate + "\n" : "") +
+    "\nVERDICTS & DECREES:\n" + verdicts + "\n\n" +
+    "SCRIPTURES: " + scriptures + "\n" +
+    (nextSteps ? "\nNEXT STEPS:\n" + nextSteps + "\n" : "") +
+    "\nGuard Your Verdict via Aaron & Hur Covering: " + partnersUrl + "\n" +
+    "Share Your Testimony: " + testimonyUrl + "\n" +
+    "Post-Session Feedback: " + feedbackUrl + "\n\n" +
+    "Kingdom Ekklesias Koinonia (KEK) | +254 727 953 458";
+
+  const sent = dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody);
+  return { ok: true, provider: sent.provider, sentBy: adminEmail, testimonyUrl: testimonyUrl };
+}
+
+function handleSendTestimonyRequest(body, adminEmail) {
+  const toEmail = String(body.toEmail || "").trim();
+  const fullName = String(body.fullName || "Beloved Partner").trim();
+  const bookingRef = String(body.bookingRef || "").trim();
+  const docket = String(body.docket || "Courts of Heaven Session").trim();
+  const personalNote = String(body.personalNote || "").trim();
+
+  if (!toEmail || toEmail.indexOf("@") === -1) {
+    return { ok: false, error: "Valid recipient email address is required." };
+  }
+
+  const testimonyUrl = buildTestimonyRequestUrl(bookingRef, fullName, docket);
+  const subject = "Shalom " + fullName + " — Share What the Lord Has Done (KEK Testimony)";
+
+  const htmlBody =
+    '<div style="font-family:Montserrat,Arial,sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
+      '<div style="background:#0a1628;color:#ffffff;padding:22px 26px;border-bottom:4px solid #c59b27;">' +
+        '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#e6be49;font-weight:700;">Kingdom Ekklesias Koinonia (KEK)</div>' +
+        '<h1 style="font-family:Georgia,serif;margin:6px 0 0;font-size:21px;color:#ffffff;">We Would Love to Hear Your Testimony</h1>' +
+      '</div>' +
+      '<div style="padding:24px 26px;color:#1e293b;line-height:1.68;font-size:14px;">' +
+        '<p>Shalom <strong>' + escapeHtml(fullName) + '</strong>,</p>' +
+        '<p>"And they overcame him by the blood of the Lamb and by the word of their testimony" (Revelation 12:11). We are checking in following your <strong>' + escapeHtml(docket) + '</strong> session to celebrate what the Father has shifted in your life, family, or enterprise.</p>' +
+        (personalNote ? '<div style="background:#ffffff;border-left:4px solid #c59b27;padding:12px 14px;margin:14px 0;font-style:italic;">' + escapeHtml(personalNote) + '</div>' : '') +
+        '<p>You may choose whether to display your full name, initials only, or remain anonymous—every testimony is reviewed pastorally before publishing.</p>' +
+        '<p style="margin:20px 0;"><a href="' + testimonyUrl + '" style="display:inline-block;background:#c59b27;color:#0a1628;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:7px;font-size:14px;">🙌 Share Your Testimony Now &rarr;</a></p>' +
+        '<p style="font-size:12px;color:#64748b;">Kingdom Ekklesias Koinonia (KEK) &bull; +254 727 953 458 &bull; ekmwangi@kingdomekklesiaskoinonia.org</p>' +
+      '</div>' +
+    '</div>';
+
+  const plainBody =
+    "Shalom " + fullName + ",\n\n" +
+    "We are checking in following your " + docket + " session and would be honored to hear what the Lord has done.\n" +
+    (personalNote ? "\n" + personalNote + "\n" : "") +
+    "\nShare your testimony here (Full Name, Initials, or Anonymous): " + testimonyUrl + "\n\n" +
+    "Kingdom Ekklesias Koinonia (KEK) | +254 727 953 458";
+
+  const sent = dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody);
+  return { ok: true, provider: sent.provider, sentBy: adminEmail, testimonyUrl: testimonyUrl };
+}

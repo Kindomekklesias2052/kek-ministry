@@ -191,6 +191,51 @@ rules_version = '2';
 //       - updated_by: string (optional, 0..120)
 //       - updated_by_uid: string (optional, 0..128)
 //
+// 15. Collection: knowledge_sources (AI Concierge Knowledge Base config — strict public/admin separation)
+//     Document ID: 'public_config' (Non-PII public read; Admin-only create/update/delete)
+//     Fields:
+//       - ai_endpoint_url: string (optional, 0..300, '' or https://...)
+//       - deployment_path: string (optional, 'apps-script' | 'cloudflare-worker')
+//       - public_source_count: int (optional, 0..500)
+//       - last_synced_iso: string (optional, 0..64)
+//       - updated_at_iso: string (optional, 0..64)
+//       - updated_at: timestamp (optional)
+//       - updated_by: string (optional, 0..120)
+//       - updated_by_uid: string (optional, 0..128)
+//     Document ID: 'drive_folders' (STRICTLY Admin-only read/create/update/delete — never expose private Drive folder IDs)
+//     Fields:
+//       - folders: list (required, 0..25 bounded folder metadata maps or strings)
+//       - last_sync_summary: string (optional, 0..500)
+//       - last_synced_iso: string (optional, 0..64)
+//       - updated_at_iso: string (optional, 0..64)
+//       - updated_at: timestamp (optional)
+//       - updated_by: string (optional, 0..120)
+//       - updated_by_uid: string (optional, 0..128)
+//
+// 16. Collection: testimonies (Moderated Testimonies Portal & Post-Session Testimony Requests)
+//     Document ID: {testimonyId}
+//     Access: Public read ONLY when status == 'approved' (Admin reads all);
+//             Public create ONLY with status == 'pending' and without approved_by;
+//             Admin-only update and delete.
+//     PII Guard: Approved testimonies MUST NOT contain a non-empty email field.
+//     Fields:
+//       - display_name: string (required, 1..120)
+//       - privacy_mode: string (required, 'full_name' | 'initials' | 'anonymous')
+//       - category: string (required, 1..100)
+//       - title: string (required, 2..160)
+//       - body: string (required, 10..4000)
+//       - status: string (required, 'pending' | 'approved' | 'hidden')
+//       - booking_ref: string (optional, 0..64)
+//       - location: string (optional, 0..120)
+//       - scripture: string (optional, 0..120)
+//       - video_url: string (optional, 0..300, '' or https://...)
+//       - email: string (optional, 0..160, valid email if non-empty; forbidden/empty when status == 'approved')
+//       - created_at_iso: string (optional, 0..64)
+//       - created_at: timestamp (optional)
+//       - updated_at_iso: string (optional, 0..64)
+//       - updated_at: timestamp (optional)
+//       - approved_by: string (optional, 0..120, admin-only)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -599,6 +644,86 @@ service cloud.firestore {
         isOptionalBoundedString(data, 'updated_by_uid', 0, 128);
     }
 
+    function isValidPublicKnowledgeConfig(data) {
+      return hasOnlyAllowedFields(data, [
+          'ai_endpoint_url', 'deployment_path', 'public_source_count',
+          'last_synced_iso', 'updated_at_iso', 'updated_at',
+          'updated_by', 'updated_by_uid'
+        ]) &&
+        (!('ai_endpoint_url' in data) ||
+         (isBoundedString(data.ai_endpoint_url, 0, 300) &&
+          (data.ai_endpoint_url == '' ||
+           data.ai_endpoint_url.matches('^https://.*')))) &&
+        (!('deployment_path' in data) ||
+         (data.deployment_path is string &&
+          data.deployment_path in ['apps-script', 'cloudflare-worker'])) &&
+        (!('public_source_count' in data) ||
+         (data.public_source_count is int &&
+          data.public_source_count >= 0 &&
+          data.public_source_count <= 500)) &&
+        isOptionalBoundedString(data, 'last_synced_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_by', 0, 120) &&
+        isOptionalBoundedString(data, 'updated_by_uid', 0, 128);
+    }
+
+    function isValidDriveFoldersConfig(data) {
+      return hasRequiredFields(data, ['folders']) &&
+        hasOnlyAllowedFields(data, [
+          'folders', 'last_sync_summary', 'last_synced_iso',
+          'updated_at_iso', 'updated_at', 'updated_by', 'updated_by_uid'
+        ]) &&
+        data.folders is list &&
+        data.folders.size() <= 25 &&
+        (data.folders.size() == 0 ||
+         (data.folders[0] is map && data.folders[0].keys().size() <= 20) ||
+         isBoundedString(data.folders[0], 1, 200)) &&
+        isOptionalBoundedString(data, 'last_sync_summary', 0, 500) &&
+        isOptionalBoundedString(data, 'last_synced_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_by', 0, 120) &&
+        isOptionalBoundedString(data, 'updated_by_uid', 0, 128);
+    }
+
+    function isValidTestimony(data) {
+      return hasRequiredFields(data, [
+          'display_name', 'privacy_mode', 'category', 'title', 'body', 'status'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'display_name', 'privacy_mode', 'category', 'title', 'body', 'status',
+          'booking_ref', 'location', 'scripture', 'video_url', 'email',
+          'created_at_iso', 'created_at', 'updated_at_iso', 'updated_at',
+          'approved_by'
+        ]) &&
+        isBoundedString(data.display_name, 1, 120) &&
+        data.privacy_mode is string &&
+        data.privacy_mode in ['full_name', 'initials', 'anonymous'] &&
+        isBoundedString(data.category, 1, 100) &&
+        isBoundedString(data.title, 2, 160) &&
+        isBoundedString(data.body, 10, 4000) &&
+        data.status is string &&
+        data.status in ['pending', 'approved', 'hidden'] &&
+        isOptionalBoundedString(data, 'booking_ref', 0, 64) &&
+        isOptionalBoundedString(data, 'location', 0, 120) &&
+        isOptionalBoundedString(data, 'scripture', 0, 120) &&
+        (!('video_url' in data) ||
+         (isBoundedString(data.video_url, 0, 300) &&
+          (data.video_url == '' ||
+           data.video_url.matches('^https://.*')))) &&
+        (!('email' in data) ||
+         data.email == '' ||
+         isValidEmail(data.email)) &&
+        // Prevent PII exposure on publicly readable approved testimonies
+        (data.status != 'approved' || !('email' in data) || data.email == '') &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'approved_by', 0, 120);
+    }
+
     // ===============================================================
     // 1. Radio & 24/7 Altar Broadcast Rules
     // ===============================================================
@@ -768,6 +893,38 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isAdmin() &&
         isValidAvailabilityDate(request.resource.data, dateIso);
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // 4. AI Concierge Knowledge Base Configuration
+    // ===============================================================
+
+    match /knowledge_sources/{docId} {
+      // Only `public_config` is publicly readable; `drive_folders` is strictly Admin-only
+      // so private Google Drive folder IDs and pastoral metadata are never exposed.
+      allow read: if docId == 'public_config' || isAdmin();
+      allow create, update: if isAdmin() && (
+        (docId == 'public_config' && isValidPublicKnowledgeConfig(request.resource.data)) ||
+        (docId == 'drive_folders' && isValidDriveFoldersConfig(request.resource.data))
+      );
+      allow delete: if isAdmin() && docId in ['public_config', 'drive_folders'];
+    }
+
+    // ===============================================================
+    // 5. Moderated Testimonies Portal & Testimony Requests
+    // ===============================================================
+
+    match /testimonies/{testimonyId} {
+      // Public visitors may only read approved testimonies (never pending/hidden or PII).
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      // Public visitors may submit new testimonies strictly as 'pending' without admin fields.
+      allow create: if isValidTestimony(request.resource.data) && (
+        isAdmin() ||
+        (request.resource.data.status == 'pending' &&
+         !('approved_by' in request.resource.data))
+      );
+      allow update: if isAdmin() && isValidTestimony(request.resource.data);
       allow delete: if isAdmin();
     }
 

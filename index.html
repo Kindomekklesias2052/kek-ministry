@@ -4033,8 +4033,12 @@
             applyIndexReadingMode(savedReadingMode, Boolean(fromQuery || fromHash));
 
             if (params.get("book") === "1") {
-                activateChamber("courtroom-101");
-                renderCourtSubTab("court-booking");
+                if (params.get("docket")) {
+                    openBookingWithDocket(params.get("docket"));
+                } else {
+                    activateChamber("courtroom-101");
+                    renderCourtSubTab("court-booking");
+                }
             } else if (params.get("feedback") === "1") {
                 activateChamber("courtroom-101");
                 renderCourtSubTab("court-feedback");
@@ -4816,7 +4820,8 @@
         });
     </script>
 
-    <!-- Synchronized 24/7 Altar Radio Footer & Timezone Engine -->
+    <!-- Portable AI Endpoint Config & Synchronized 24/7 Altar Radio Footer -->
+    <script src="assets/kek-ai-config.js"></script>
     <script src="kek-nav.js"></script>
 </body>
 </html>
