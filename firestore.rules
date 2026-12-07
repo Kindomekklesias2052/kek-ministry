@@ -52,7 +52,8 @@ rules_version = '2';
 //      - uid: string (required, 1..128, immutable for non-admin, must match userId)
 //      - kek_id: string (required, 1..40, immutable for non-admin)
 //      - full_name: string (required, 1..120)
-//      - role: string (required, 'member' | 'admin'; non-admin create must be 'member', immutable for non-admin)
+//      - role: string (required, 'member' | 'admin' | 'executive'; non-admin create must be 'member', immutable for non-admin)
+//      - is_admin: bool (optional, admin-only; forbidden on non-admin create, immutable for non-admin)
 //      - email: string (optional, 0..160)
 //      - whatsapp: string (optional, 0..40)
 //      - country: string (optional, 0..100)
@@ -128,8 +129,9 @@ rules_version = '2';
 //     Document ID: {slotKey} (must match slot_key)
 //     Fields:
 //       - slot_key: string (required, 3..64, must equal slotKey)
+//       - slot_id: string (optional, 0..64)
 //       - date_str: string (required, 4..40)
-//       - time_eat: string (required, 3..40)
+//       - time_eat: string (required, 3..80)
 //       - status: string (required, 'booked' | 'blocked' | 'available' | 'cancelled' | 'completed'; public create must be 'booked')
 //       - booking_ref: string (required, 3..64)
 //       - locked_at_iso: string (optional, 0..64)
@@ -145,8 +147,9 @@ rules_version = '2';
 //       - email: string (required, valid email, 3..160)
 //       - whatsapp: string (required, 5..40)
 //       - date_str: string (required, 4..40)
-//       - time_eat: string (required, 3..40)
+//       - time_eat: string (required, 3..80)
 //       - slot_key: string (required, 3..64)
+//       - slot_id: string (optional, 0..64)
 //       - status: string (required, 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'rescheduled' | 'no-show'; public create must be 'confirmed')
 //       - Optional visitor/admin metadata: location, country, timezone, petition_summary,
 //         petition_notes, notes, brief, prayer_focus, session_mode, meet_link, meeting_link,
@@ -162,6 +165,31 @@ rules_version = '2';
 //       - Optional metadata: booking_ref, full_name, email, would_recommend (bool),
 //         uid, kek_id, created_at, created_at_iso, updated_at,
 //         reviewed (bool, admin-only), admin_notes (admin-only)
+//
+// 13. Collection: courtroom_availability (Non-PII recurring daily EAT slots config)
+//     Document ID: 'config'
+//     Access: Public read (explicitly requested for public booking page); Admin-only create/update/delete.
+//     Fields:
+//       - default_slots: list (required, 0..24 slot maps with id, startH, startM, endH, endM, label)
+//       - updated_at_iso: string (optional, 0..64)
+//       - updated_at: timestamp (optional)
+//       - updated_by: string (optional, 0..120)
+//       - updated_by_uid: string (optional, 0..128)
+//
+// 14. Collection: courtroom_availability_dates (Non-PII per-date availability overrides)
+//     Document ID: {dateIso} (YYYY-MM-DD, matches ^[0-9]{4}-[0-9]{2}-[0-9]{2}$)
+//     Access: Public read (explicitly requested for public booking page); Admin-only create/update/delete.
+//     Fields:
+//       - date: string (required, must equal dateIso, YYYY-MM-DD)
+//       - block_whole_day: bool (optional)
+//       - allow_weekend: bool (optional)
+//       - reason: string (optional, 0..160)
+//       - blocked_slot_ids: list (optional, 0..30 bounded strings)
+//       - extra_slots: list (optional, 0..24 slot maps)
+//       - updated_at_iso: string (optional, 0..64)
+//       - updated_at: timestamp (optional)
+//       - updated_by: string (optional, 0..120)
+//       - updated_by_uid: string (optional, 0..128)
 //
 // ===============================================================
 
@@ -184,14 +212,22 @@ service cloud.firestore {
       return isSignedIn() && resource.data.uid == request.auth.uid;
     }
 
+    function isMemberDocAdmin(memberData) {
+      return memberData.get('role', '') in ['admin', 'executive'] ||
+        memberData.get('is_admin', false) == true;
+    }
+
     function isAdmin() {
       return isSignedIn() && (
         ('email' in request.auth.token &&
          request.auth.token.email == 'k.mwangi012@gmail.com' &&
-         'email_verified' in request.auth.token &&
-         request.auth.token.email_verified == true) ||
+         (('email_verified' in request.auth.token &&
+           request.auth.token.email_verified == true) ||
+          ('firebase' in request.auth.token &&
+           'sign_in_provider' in request.auth.token.firebase &&
+           request.auth.token.firebase.sign_in_provider == 'google.com'))) ||
         (exists(/databases/$(database)/documents/members/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/members/$(request.auth.uid)).data.get('role', '') == 'admin')
+         isMemberDocAdmin(get(/databases/$(database)/documents/members/$(request.auth.uid)).data))
       );
     }
 
@@ -300,13 +336,14 @@ service cloud.firestore {
       return hasRequiredFields(data, ['uid', 'kek_id', 'full_name', 'role']) &&
         hasOnlyAllowedFields(data, [
           'uid', 'kek_id', 'full_name', 'email', 'whatsapp',
-          'country', 'location', 'office_role', 'role',
+          'country', 'location', 'office_role', 'role', 'is_admin',
           'joined_at', 'created_at', 'updated_at'
         ]) &&
         isBoundedString(data.uid, 1, 128) &&
         isBoundedString(data.kek_id, 1, 40) &&
         isBoundedString(data.full_name, 1, 120) &&
-        data.role in ['member', 'admin'] &&
+        data.role in ['member', 'admin', 'executive'] &&
+        isOptionalBool(data, 'is_admin') &&
         isOptionalBoundedString(data, 'email', 0, 160) &&
         isOptionalBoundedString(data, 'whatsapp', 0, 40) &&
         isOptionalBoundedString(data, 'country', 0, 100) &&
@@ -412,13 +449,14 @@ service cloud.firestore {
           'slot_key', 'date_str', 'time_eat', 'status', 'booking_ref'
         ]) &&
         hasOnlyAllowedFields(data, [
-          'slot_key', 'date_str', 'time_eat', 'status', 'booking_ref',
+          'slot_key', 'slot_id', 'date_str', 'time_eat', 'status', 'booking_ref',
           'locked_at_iso', 'locked_at', 'created_at', 'updated_at', 'updated_at_iso'
         ]) &&
         isBoundedString(data.slot_key, 3, 64) &&
         data.slot_key == slotKey &&
+        isOptionalBoundedString(data, 'slot_id', 0, 64) &&
         isBoundedString(data.date_str, 4, 40) &&
-        isBoundedString(data.time_eat, 3, 40) &&
+        isBoundedString(data.time_eat, 3, 80) &&
         data.status in ['booked', 'blocked', 'available', 'cancelled', 'completed'] &&
         isBoundedString(data.booking_ref, 3, 64) &&
         isOptionalBoundedString(data, 'locked_at_iso', 0, 64) &&
@@ -435,7 +473,7 @@ service cloud.firestore {
         ]) &&
         hasOnlyAllowedFields(data, [
           'booking_ref', 'docket', 'full_name', 'email', 'whatsapp',
-          'date_str', 'time_eat', 'slot_key', 'status',
+          'date_str', 'time_eat', 'slot_key', 'slot_id', 'status',
           'date_label', 'time_label', 'day_label',
           'location', 'country', 'timezone', 'petition_summary',
           'petition_notes', 'prayer_request', 'notes', 'brief', 'prayer_focus',
@@ -450,8 +488,9 @@ service cloud.firestore {
         isValidEmail(data.email) &&
         isBoundedString(data.whatsapp, 5, 40) &&
         isBoundedString(data.date_str, 4, 40) &&
-        isBoundedString(data.time_eat, 3, 40) &&
+        isBoundedString(data.time_eat, 3, 80) &&
         isBoundedString(data.slot_key, 3, 64) &&
+        isOptionalBoundedString(data, 'slot_id', 0, 64) &&
         data.status in ['confirmed', 'pending', 'completed', 'cancelled', 'rescheduled', 'no-show'] &&
         isOptionalBoundedString(data, 'date_label', 0, 80) &&
         isOptionalBoundedString(data, 'time_label', 0, 80) &&
@@ -506,6 +545,60 @@ service cloud.firestore {
         isOptionalBoundedString(data, 'admin_notes', 0, 1000);
     }
 
+    function isValidAvailabilitySlotItem(slot) {
+      return slot is map &&
+        slot.keys().size() <= 10 &&
+        slot.keys().hasAll(['id', 'startH', 'startM', 'endH', 'endM', 'label']) &&
+        isBoundedString(slot.id, 1, 64) &&
+        (slot.startH is int || slot.startH is float) && slot.startH >= 0 && slot.startH <= 23 &&
+        (slot.startM is int || slot.startM is float) && slot.startM >= 0 && slot.startM <= 59 &&
+        (slot.endH is int || slot.endH is float) && slot.endH >= 0 && slot.endH <= 24 &&
+        (slot.endM is int || slot.endM is float) && slot.endM >= 0 && slot.endM <= 59 &&
+        isBoundedString(slot.label, 1, 120);
+    }
+
+    function isValidAvailabilityConfig(data) {
+      return hasRequiredFields(data, ['default_slots']) &&
+        hasOnlyAllowedFields(data, [
+          'default_slots', 'updated_at_iso', 'updated_at',
+          'updated_by', 'updated_by_uid'
+        ]) &&
+        data.default_slots is list &&
+        data.default_slots.size() <= 24 &&
+        (data.default_slots.size() == 0 || isValidAvailabilitySlotItem(data.default_slots[0])) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_by', 0, 120) &&
+        isOptionalBoundedString(data, 'updated_by_uid', 0, 128);
+    }
+
+    function isValidAvailabilityDate(data, dateIso) {
+      return dateIso.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        hasRequiredFields(data, ['date']) &&
+        hasOnlyAllowedFields(data, [
+          'date', 'block_whole_day', 'allow_weekend', 'reason',
+          'blocked_slot_ids', 'extra_slots',
+          'updated_at_iso', 'updated_at', 'updated_by', 'updated_by_uid'
+        ]) &&
+        data.date is string &&
+        data.date == dateIso &&
+        isOptionalBool(data, 'block_whole_day') &&
+        isOptionalBool(data, 'allow_weekend') &&
+        isOptionalBoundedString(data, 'reason', 0, 160) &&
+        (!('blocked_slot_ids' in data) ||
+         (data.blocked_slot_ids is list &&
+          data.blocked_slot_ids.size() <= 30 &&
+          (data.blocked_slot_ids.size() == 0 || isBoundedString(data.blocked_slot_ids[0], 1, 64)))) &&
+        (!('extra_slots' in data) ||
+         (data.extra_slots is list &&
+          data.extra_slots.size() <= 24 &&
+          (data.extra_slots.size() == 0 || isValidAvailabilitySlotItem(data.extra_slots[0])))) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_by', 0, 120) &&
+        isOptionalBoundedString(data, 'updated_by_uid', 0, 128);
+    }
+
     // ===============================================================
     // 1. Radio & 24/7 Altar Broadcast Rules
     // ===============================================================
@@ -552,13 +645,15 @@ service cloud.firestore {
           isAdmin() ||
           (isOwner(userId) &&
            request.resource.data.uid == request.auth.uid &&
-           request.resource.data.role == 'member')
+           request.resource.data.role == 'member' &&
+           !('is_admin' in request.resource.data))
         );
       allow update: if isValidMember(request.resource.data) && (
         isAdmin() ||
         (isOwner(userId) &&
-         areImmutableFieldsUnchanged(['role', 'uid', 'kek_id', 'created_at', 'joined_at']) &&
+         areImmutableFieldsUnchanged(['role', 'is_admin', 'uid', 'kek_id', 'created_at', 'joined_at']) &&
          request.resource.data.role == resource.data.role &&
+         request.resource.data.get('is_admin', false) == resource.data.get('is_admin', false) &&
          request.resource.data.uid == resource.data.uid &&
          request.resource.data.kek_id == resource.data.kek_id)
       );
@@ -656,6 +751,23 @@ service cloud.firestore {
       );
       allow read: if isAdmin();
       allow update: if isAdmin() && isValidCourtroomFeedback(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /courtroom_availability/{docId} {
+      // Non-PII recurring daily EAT slot schedule — public read for booking page; Admin-only write
+      allow read: if true;
+      allow create, update: if isAdmin() &&
+        docId == 'config' &&
+        isValidAvailabilityConfig(request.resource.data);
+      allow delete: if isAdmin() && docId == 'config';
+    }
+
+    match /courtroom_availability_dates/{dateIso} {
+      // Non-PII per-date availability overrides (YYYY-MM-DD) — public read for booking page; Admin-only write
+      allow read: if true;
+      allow create, update: if isAdmin() &&
+        isValidAvailabilityDate(request.resource.data, dateIso);
       allow delete: if isAdmin();
     }
 
