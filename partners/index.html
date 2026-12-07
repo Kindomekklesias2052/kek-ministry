@@ -318,13 +318,25 @@
                 </select>
               </div>
               <div class="form-field">
-                <label for="attendanceMode">Physical Assemblies &amp; Gathering Access Preference *</label>
-                <select id="attendanceMode" name="Gathering Preference" class="kek-select" required>
-                  <option value="" disabled selected>-- Select Access Preference --</option>
-                  <option value="Physical Attendee (Nairobi / Regional Venues)">Physical Attendee (Send Venue &amp; Meeting Notifications)</option>
-                  <option value="Virtual / Remote Partner (Zoom / Google Meet Live Stream)">Virtual / Remote Partner (Send Live Stream Links &amp; Audio Recordings)</option>
+                <label for="subscriptionTerm">Subscription Commitment Term *</label>
+                <select id="subscriptionTerm" name="Subscription Term Selected" class="kek-select" required>
+                  <option value="" disabled selected>-- Select Subscription Term --</option>
+                  <option value="3 Months">3 Months (3m — Quarterly Season)</option>
+                  <option value="6 Months">6 Months (6m — Semi-Annual Season)</option>
+                  <option value="12 Months">12 Months (12m — 1-Year Covenant)</option>
+                  <option value="18 Months">18 Months (18m — 1.5-Year Covenant)</option>
+                  <option value="24 Months">24 Months (24m — 2-Year Covenant)</option>
+                  <option value="36 Months">36 Months (36m — 3-Year Covenant)</option>
                 </select>
               </div>
+            </div>
+            <div class="form-field">
+              <label for="attendanceMode">Physical Assemblies &amp; Gathering Access Preference *</label>
+              <select id="attendanceMode" name="Gathering Preference" class="kek-select" required>
+                <option value="" disabled selected>-- Select Access Preference --</option>
+                <option value="Physical Attendee (Nairobi / Regional Venues)">Physical Attendee (Send Venue &amp; Meeting Notifications)</option>
+                <option value="Virtual / Remote Partner (Zoom / Google Meet Live Stream)">Virtual / Remote Partner (Send Live Stream Links &amp; Audio Recordings)</option>
+              </select>
             </div>
 
             <div class="form-divider">3. Confidential Prayer Dossier &amp; Specific Dockets</div>
@@ -343,10 +355,10 @@
               <textarea id="urgentPlea" name="90 Day Urgent Breakthrough Request" class="kek-textarea" rows="3" placeholder="What specific legal verdict or breakthrough are you trusting God to manifest over the next 3 months?"></textarea>
             </div>
 
-            <div class="form-divider">4. 3-Month Covenant Accord</div>
+            <div class="form-divider" id="covenant-accord-heading">4. Covenant Subscription Accord (3m / 6m / 12m / 18m / 24m / 36m)</div>
             <label class="checkbox-row">
-              <input type="checkbox" id="covenantCommitment" name="3-Month Covenant Agreement" required>
-              <span><strong>3-Month Altar Covenant Accord:</strong> I commit to standing in agreement with my assigned intercessors for a minimum 3-month season, honoring my monthly partnership seed to strengthen the watchmen and enforce Kingdom verdicts over my household.</span>
+              <input type="checkbox" id="covenantCommitment" name="Covenant Subscription Agreement" required>
+              <span id="covenant-accord-text"><strong>Altar Covenant Accord:</strong> I commit to standing in agreement with my assigned intercessors for my selected subscription term (3, 6, 12, 18, 24, or 36 months), honoring my monthly partnership seed to strengthen the watchmen and enforce Kingdom verdicts over my household.</span>
             </label>
             <label class="checkbox-row">
               <input type="checkbox" id="confidentialityAck" name="Confidentiality Policy Agreement" required>
@@ -418,6 +430,14 @@
       });
 
       usdInput?.addEventListener("input", renderConvertedViews);
+
+      document.getElementById("subscriptionTerm")?.addEventListener("change", (e) => {
+        const term = e.target.value;
+        const txt = document.getElementById("covenant-accord-text");
+        if (txt && term) {
+          txt.innerHTML = `<strong>${term} Altar Covenant Accord:</strong> I commit to standing in agreement with my assigned intercessors for my selected <strong>${term}</strong> covenant season, honoring my monthly partnership seed to strengthen the watchmen and enforce Kingdom verdicts over my household.`;
+        }
+      });
 
       document.querySelectorAll("[data-pick-tier]").forEach((a) => {
         a.addEventListener("click", () => {
