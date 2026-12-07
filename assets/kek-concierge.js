@@ -356,14 +356,14 @@
       <div class="kek-concierge-head">
         <div>
           <div class="kek-concierge-title">✨ KEK Spiritual Concierge</div>
-          <div class="kek-concierge-sub">Grounded in KEK's 10 PDFs &amp; Ministry Sources • Multilingual</div>
+          <div class="kek-concierge-sub">Grounded in KEK's Resources &amp; Ministry Sources • Multilingual</div>
         </div>
         <button type="button" class="kek-concierge-close" id="kek-c-close" aria-label="Close Concierge">✕</button>
       </div>
       <div class="kek-concierge-quick">
         <button type="button" class="kek-c-chip" id="kek-c-triage-btn">⚖️ 3-Q Docket Triage</button>
         <button type="button" class="kek-c-chip" id="kek-c-tz-btn">🌍 EAT / IST Times</button>
-        <button type="button" class="kek-c-chip" id="kek-c-pdf-btn">📚 10 PDFs Overview</button>
+        <button type="button" class="kek-c-chip" id="kek-c-pdf-btn">📚 Resources Overview</button>
       </div>
       <div class="kek-concierge-feed" id="kek-c-feed" aria-live="polite"></div>
       <form class="kek-concierge-form" id="kek-c-form">
@@ -389,7 +389,7 @@
 
     appendMessage(
       "bot",
-      `Shalom! I am the <strong>KEK Spiritual Concierge</strong>. Ask me anything from our <strong>10 foundational Courts of Heaven &amp; Goshen PDFs</strong> (in English, Swahili, French, or any language), convert session times to your local timezone, or start the <strong>3-Question Docket Triage</strong> above.`
+      `Shalom! I am the <strong>KEK Spiritual Concierge</strong>. Ask me anything from our <strong>Courts of Heaven &amp; Goshen resources</strong> (in English, Swahili, French, or any language), convert session times to your local timezone, or start the <strong>3-Question Docket Triage</strong> above.`
     );
 
     panel.querySelector("#kek-c-close").addEventListener("click", () => {
@@ -499,7 +499,7 @@
         return;
       }
 
-      const thinkingEl = appendMessage("bot", `<em>Searching KEK's 10 PDFs &amp; synced ministry sources...</em>`);
+      const thinkingEl = appendMessage("bot", `<em>Searching KEK's resources &amp; synced ministry sources...</em>`);
       sendBtn.disabled = true;
 
       try {
@@ -559,10 +559,10 @@
             `<div class="kek-c-cites">${cites}</div>`;
         } else {
           thinkingEl.innerHTML =
-            `I didn't find a direct passage for that phrasing in our 10 PDFs yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen 8 Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.`;
+            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen 8 Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.`;
         }
       } catch (err) {
-        thinkingEl.innerHTML = `Could not reach the KEK Knowledge Well right now (${escapeHtml(err.message)}). You can still explore all 10 PDFs in our Resources library or book a session directly.`;
+        thinkingEl.innerHTML = `Could not reach the KEK Knowledge Well right now (${escapeHtml(err.message)}). You can still explore our Resources library or book a session directly.`;
       } finally {
         sendBtn.disabled = false;
         feed.scrollTop = feed.scrollHeight;

@@ -139,7 +139,7 @@
       { key: "home", label: "Home", href: `${ROOT}` },
       { key: "about", label: "About & Pillars", href: `${ROOT}about/` },
       { key: "watches", label: "24/7 Watches", href: `${ROOT}watches/` },
-      { key: "resources", label: "10 PDFs", href: `${ROOT}resources/` },
+      { key: "resources", label: "Resources", href: `${ROOT}resources/` },
       { key: "partners", label: "Partners", href: `${ROOT}partners/` },
       { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },
       { key: "portal", label: "Portal", href: `${ROOT}portal.html` }
@@ -208,7 +208,7 @@
               <li><a href="${ROOT}about/">Who We Are, 3 Mandates &amp; 8 Goshen Pillars</a></li>
               <li><a href="${ROOT}book-session/">Book a Courts of Heaven Session</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
-              <li><a href="${ROOT}resources/">10 Foundational PDFs &amp; Decrees</a></li>
+              <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
               <li><a href="${ROOT}partners/">Aaron &amp; Hur International Covering</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
             </ul>
