@@ -559,7 +559,7 @@
             `<div class="kek-c-cites">${cites}</div>`;
         } else {
           thinkingEl.innerHTML =
-            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen 8 Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.`;
+            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.`;
         }
       } catch (err) {
         thinkingEl.innerHTML = `Could not reach the KEK Knowledge Well right now (${escapeHtml(err.message)}). You can still explore our Resources library or book a session directly.`;

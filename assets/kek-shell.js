@@ -205,7 +205,7 @@
           <div>
             <h4>Sanctuary Routes</h4>
             <ul>
-              <li><a href="${ROOT}about/">Who We Are, 3 Mandates &amp; 8 Goshen Pillars</a></li>
+              <li><a href="${ROOT}about/">Who We Are, Mandates &amp; Goshen Pillars</a></li>
               <li><a href="${ROOT}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
