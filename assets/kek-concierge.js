@@ -199,8 +199,8 @@
         color: #f8fafc;
         border: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 8px;
-        min-width: 34px;
-        min-height: 34px;
+        min-width: 44px;
+        min-height: 44px;
         cursor: pointer;
         font-weight: 700;
       }
@@ -217,8 +217,9 @@
         color: #e6be49;
         border: 1px solid rgba(197, 155, 39, 0.45);
         border-radius: 999px;
-        padding: 5px 10px;
-        font-size: 0.72rem;
+        padding: 8px 12px;
+        min-height: 40px;
+        font-size: 0.75rem;
         font-weight: 700;
         cursor: pointer;
       }
@@ -333,6 +334,16 @@
           left: 10px;
           bottom: 112px;
           width: auto;
+        }
+        .kek-c-chip {
+          min-height: 44px;
+        }
+        .kek-concierge-input {
+          font-size: 16px;
+          min-height: 44px;
+        }
+        .kek-concierge-send {
+          min-height: 44px;
         }
       }
     `;

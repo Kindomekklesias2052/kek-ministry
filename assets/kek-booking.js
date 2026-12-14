@@ -529,14 +529,66 @@ function refreshActiveBookingUI() {
 // =========================================================================
 document.addEventListener("DOMContentLoaded", () => {
   const docketInput = document.getElementById("bk-docket");
+  const docketSelect = document.getElementById("bk-docket-select");
   const bkDate = document.getElementById("bk-date");
 
-  function selectDocketCard(docketVal) {
-    if (docketInput) docketInput.value = docketVal;
-    document.querySelectorAll(".wiz-docket-card").forEach((c) => {
-      c.classList.toggle("is-selected", c.getAttribute("data-docket-val") === docketVal);
+  const CANONICAL_DOCKETS = [
+    { val: "Personal Battles & Destiny Constraints", aliases: ["personal", "destiny", "health", "soul", "docket-1", "1"] },
+    { val: "Generational & Family Altars", aliases: ["generational", "family", "bloodline", "altars", "docket-2", "2"] },
+    { val: "Financial, Business, & Career Shifting", aliases: ["financial", "business", "career", "goshen", "wealth", "debt", "docket-3", "3"] },
+    { val: "Ministry Alignment & Spiritual Authority", aliases: ["ministry", "authority", "leadership", "calling", "docket-4", "4"] },
+    { val: "Territorial & Jurisdictional Clearance", aliases: ["territorial", "jurisdictional", "land", "city", "nation", "docket-5", "5"] }
+  ];
+
+  function resolveCanonicalDocket(raw) {
+    const clean = String(raw || "").trim().toLowerCase();
+    if (!clean) return null;
+    const exact = CANONICAL_DOCKETS.find((d) => d.val.toLowerCase() === clean);
+    if (exact) return exact.val;
+    const byAlias = CANONICAL_DOCKETS.find((d) => d.aliases.some((a) => clean === a || clean.includes(a)));
+    if (byAlias) return byAlias.val;
+    const partial = CANONICAL_DOCKETS.find((d) => d.val.toLowerCase().includes(clean));
+    return partial ? partial.val : null;
+  }
+
+  function activatePageTab(tabId) {
+    document.querySelectorAll("[data-page-tab]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-page-tab") === tabId);
+    });
+    document.querySelectorAll(".page-tab-pane").forEach((p) => {
+      p.classList.toggle("is-active", p.id === tabId);
     });
   }
+
+  function selectDocketCard(docketVal) {
+    const resolved = resolveCanonicalDocket(docketVal) || docketVal;
+    if (!resolved) return;
+    if (docketInput) docketInput.value = resolved;
+    if (docketSelect) docketSelect.value = resolved;
+    document.querySelectorAll(".wiz-docket-card").forEach((c) => {
+      c.classList.toggle("is-selected", c.getAttribute("data-docket-val") === resolved);
+    });
+    updateStep3Summary();
+  }
+
+  function activateDocketAndScroll(rawDocket, { advanceToStep2 = false } = {}) {
+    const resolved = resolveCanonicalDocket(rawDocket);
+    if (!resolved) return false;
+    activatePageTab("pane-wizard");
+    selectDocketCard(resolved);
+    setWizardStep(advanceToStep2 ? 2 : 1);
+    const wizardEl = document.getElementById("booking-wizard");
+    if (wizardEl) {
+      requestAnimationFrame(() => {
+        wizardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    return true;
+  }
+
+  docketSelect?.addEventListener("change", () => {
+    selectDocketCard(docketSelect.value);
+  });
 
   document.addEventListener("click", (e) => {
     const dCard = e.target.closest(".wiz-docket-card");
@@ -559,9 +611,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const quickBook = e.target.closest("[data-quick-docket]");
     if (quickBook) {
       e.preventDefault();
-      selectDocketCard(quickBook.getAttribute("data-quick-docket"));
-      setWizardStep(2);
-      document.getElementById("booking-wizard")?.scrollIntoView({ behavior: "smooth" });
+      activateDocketAndScroll(quickBook.getAttribute("data-quick-docket"), { advanceToStep2: false });
     }
   });
 
@@ -577,9 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Page section tabs (Booking Wizard vs Overview vs Feedback)
   document.querySelectorAll("[data-page-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-page-tab");
-      document.querySelectorAll("[data-page-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".page-tab-pane").forEach((p) => p.classList.toggle("is-active", p.id === target));
+      activatePageTab(btn.getAttribute("data-page-tab"));
     });
   });
 
@@ -600,17 +648,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const urlDocket = params.get("docket");
   if (urlDocket) {
-    const matchCard = Array.from(document.querySelectorAll(".wiz-docket-card")).find(
-      (c) => c.getAttribute("data-docket-val")?.toLowerCase() === urlDocket.toLowerCase()
-    );
-    if (matchCard) {
-      selectDocketCard(matchCard.getAttribute("data-docket-val"));
-      setWizardStep(2);
-    }
+    activateDocketAndScroll(urlDocket, { advanceToStep2: false });
   }
   if (window.location.hash === "#feedback" || params.get("feedback") === "1") {
-    const fbTabBtn = document.querySelector('[data-page-tab="pane-feedback"]');
-    fbTabBtn?.click();
+    activatePageTab("pane-feedback");
     if (params.get("ref") && document.getElementById("fb-ref")) document.getElementById("fb-ref").value = params.get("ref");
     if (params.get("name") && document.getElementById("fb-name")) document.getElementById("fb-name").value = params.get("name");
     if (params.get("email") && document.getElementById("fb-email")) document.getElementById("fb-email").value = params.get("email");

@@ -158,9 +158,12 @@
             <span id="kek-top-watch-text">Syncing EAT / IST...</span>
           </a>
 
-          <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
-            ☰ Menu
-          </button>
+          <div class="kek-nav-mobile-actions">
+            <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
+            <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
+              ☰
+            </button>
+          </div>
 
           <nav class="kek-nav-links" id="kek-main-nav" aria-label="Primary Navigation">
             ${navItems
@@ -169,7 +172,7 @@
                   `<a href="${item.href}" class="kek-nav-link${activeRoute === item.key ? " is-active" : ""}">${item.label}</a>`
               )
               .join("")}
-            <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book 1-on-1 Session</a>
+            <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
           </nav>
         </div>
       </header>
@@ -180,7 +183,7 @@
     menuBtn?.addEventListener("click", () => {
       const open = mainNav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "✕ Close" : "☰ Menu";
+      menuBtn.textContent = open ? "✕" : "☰";
     });
   }
 
@@ -227,7 +230,10 @@
         </div>
         <div class="kek-footer-bottom">
           <span>&copy; 2026 Kingdom Ekklesias Koinonia (KEK). All Rights Reserved.</span>
-          <span>Nairobi (EAT) &bull; Jerusalem (IST) &bull; Global Ekklesia Circuit</span>
+          <span style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:14px;">
+            <span>Nairobi (EAT) &bull; Jerusalem (IST) &bull; Global Ekklesia Circuit</span>
+            <a href="${ROOT}admin/" rel="nofollow" class="kek-footer-staff-link">Staff Desk</a>
+          </span>
         </div>
       </footer>
     `;
@@ -456,7 +462,10 @@
       const tz = info.timezones;
       const topWatchEl = document.getElementById("kek-top-watch-text");
       if (topWatchEl) {
-        topWatchEl.innerHTML = `<strong>EAT</strong> ${tz.nairobi.short} &bull; <strong>IST</strong> ${tz.jerusalem.short} &bull; ${info.watchShort}`;
+        const wShortParts = info.watchShort.split("•");
+        const wCode = (wShortParts[0] || "").trim();
+        const wLabel = (wShortParts[1] || "").trim();
+        topWatchEl.innerHTML = `<strong>EAT</strong> ${tz.nairobi.short} &bull; <strong>IST</strong> ${tz.jerusalem.short} &bull; ${wCode}${wLabel ? `<span class="kek-watch-pill-long"> &bull; ${wLabel}</span>` : ""}`;
       }
       if (watchBadge) watchBadge.textContent = `⏱️ ${info.watchName}`;
 

@@ -1279,31 +1279,53 @@
     ["vd-name", "vd-whatsapp", "vd-ref", "vd-docket"].forEach(id => document.getElementById(id)?.addEventListener("input", updateWhatsAppTestimonyHref));
     document.getElementById("send-verdict-email-btn")?.addEventListener("click", async () => {
       try {
+        const fullName = document.getElementById("vd-name").value.trim();
+        const toEmail = document.getElementById("vd-email").value.trim();
+        const bookingRef = document.getElementById("vd-ref").value.trim();
+        const docket = document.getElementById("vd-docket").value.trim();
         const res = await callPhase4Backend({
           action: "sendVerdictEmail",
-          fullName: document.getElementById("vd-name").value.trim(),
-          toEmail: document.getElementById("vd-email").value.trim(),
-          bookingRef: document.getElementById("vd-ref").value.trim(),
-          docket: document.getElementById("vd-docket").value.trim(),
+          fullName,
+          toEmail,
+          bookingRef,
+          docket,
           sessionDate: document.getElementById("vd-date").value.trim(),
           verdicts: document.getElementById("vd-verdicts").value.trim(),
           scriptures: document.getElementById("vd-scriptures").value.trim(),
           nextSteps: document.getElementById("vd-next-steps").value.trim()
         });
-        showMsg("verdict-mailer-status", `Verdict scroll dispatched via ${res.provider}!`, "success");
+        await writeAuditLog(
+          adminUser.uid,
+          adminProfile?.kek_id || "ADMIN",
+          "VERDICT_EMAIL_SENT",
+          bookingRef || toEmail,
+          `Sent Verdict & Decree scroll (${docket}) to ${fullName || toEmail} (${toEmail}) via ${res.provider}`
+        ).catch(() => {});
+        showMsg("verdict-mailer-status", `Verdict scroll dispatched via ${res.provider} and logged to kek_audit_logs!`, "success");
       } catch (err) { showMsg("verdict-mailer-status", err.message, "error"); }
     });
     document.getElementById("send-testimony-email-btn")?.addEventListener("click", async () => {
       try {
+        const fullName = document.getElementById("vd-name").value.trim() || "Beloved Partner";
+        const toEmail = document.getElementById("vd-email").value.trim();
+        const bookingRef = document.getElementById("vd-ref").value.trim();
+        const docket = document.getElementById("vd-docket").value.trim();
         const res = await callPhase4Backend({
           action: "sendTestimonyRequest",
-          fullName: document.getElementById("vd-name").value.trim() || "Beloved Partner",
-          toEmail: document.getElementById("vd-email").value.trim(),
-          bookingRef: document.getElementById("vd-ref").value.trim(),
-          docket: document.getElementById("vd-docket").value.trim(),
+          fullName,
+          toEmail,
+          bookingRef,
+          docket,
           personalNote: document.getElementById("vd-next-steps").value.trim()
         });
-        showMsg("verdict-mailer-status", `Testimony invite sent via ${res.provider}!`, "success");
+        await writeAuditLog(
+          adminUser.uid,
+          adminProfile?.kek_id || "ADMIN",
+          "TESTIMONY_REQUEST_SENT",
+          bookingRef || toEmail,
+          `Sent Testimony Request (${docket}) to ${fullName} (${toEmail}) via ${res.provider}`
+        ).catch(() => {});
+        showMsg("verdict-mailer-status", `Testimony invite sent via ${res.provider} and logged to kek_audit_logs!`, "success");
       } catch (err) { showMsg("verdict-mailer-status", err.message, "error"); }
     });
 

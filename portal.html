@@ -16,6 +16,7 @@
     <link rel="icon" type="image/png" href="kek-icon-192.png">
     <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/kek-theme.css">
     <!-- Lightweight client-side QR Code generator (no external image API calls) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -36,25 +37,10 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
             margin: 0;
             background-color: var(--light-bg);
             color: #1e293b;
-            padding-bottom: 72px;
-        }
-
-        @media (max-width: 760px) {
-            body {
-                padding-bottom: 104px;
-            }
-        }
-
-        /* HEADER */
-        header {
-            background: var(--navy);
-            border-bottom: 2px solid rgba(197, 155, 39, 0.5);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
         }
 
         .nav-container {
@@ -224,10 +210,11 @@
         .auth-tab {
             border: none;
             background: transparent;
-            padding: 9px 6px;
+            padding: 10px 6px;
+            min-height: 44px;
             border-radius: 7px;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--slate);
             cursor: pointer;
@@ -500,10 +487,11 @@
             border: 1px solid #cbd5e1;
             color: var(--navy);
             padding: 10px 16px;
+            min-height: 44px;
             border-radius: 8px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             cursor: pointer;
         }
 
@@ -591,25 +579,9 @@
         }
     </style>
 </head>
-<body>
+<body data-kek-route="portal">
 
-    <header>
-        <div class="nav-container">
-            <a href="./" class="logo">
-                <img src="assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='kek-emblem.png';" alt="KEK Emblem">
-                KINGDOM EKKLESIAS <span>KOINONIA</span>
-            </a>
-            <div class="nav-links">
-                <a href="./">Home</a>
-                <a href="about/">About</a>
-                <a href="watches/">24/7 Watch Hub</a>
-                <a href="resources/">Resources</a>
-                <a href="partners/">Aaron &amp; Hur Intercession</a>
-                <a href="book-session/" style="color: var(--gold-bright);">Book Session</a>
-                <button type="button" id="logout-btn" class="btn-gold" style="display: none; padding: 8px 14px; font-size: 0.8rem;">Sign Out</button>
-            </div>
-        </div>
-    </header>
+    <div id="kek-header-mount"></div>
 
     <section class="portal-hero">
         <h1>KEK Member &amp; Ekklesias Academy Portal</h1>
@@ -704,9 +676,9 @@
                 <p style="margin: 0; color: #cbd5e1; font-size: 0.88rem;" id="dash-meta">Member &bull; Kingdom Ekklesias Koinonia</p>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="index.html?chamber=courtroom-101&amp;book=1" class="btn-gold">📅 Book Judicial Session</a>
-                <a href="index.html?chamber=courtroom-101&amp;feedback=1" class="btn-outline-gold">📝 Session Feedback &amp; Blessing</a>
-                <a href="watch-hub.html" class="btn-outline-gold">🛡️ 24/7 Watch Hub</a>
+                <a href="book-session/" class="btn-gold">📅 Book Judicial Session</a>
+                <a href="book-session/#feedback" class="btn-outline-gold">📝 Session Feedback &amp; Blessing</a>
+                <a href="watches/" class="btn-outline-gold">🛡️ 24/7 Watch Hub</a>
                 <button type="button" id="dash-download-qr-btn" class="btn-navy" style="border-color: var(--gold);">
                     📱 Save QR Pass
                 </button>
@@ -1077,7 +1049,7 @@
             }
         });
 
-        document.getElementById("logout-btn").addEventListener("click", async () => {
+        document.getElementById("logout-btn")?.addEventListener("click", async () => {
             await signOut(auth);
         });
         document.getElementById("dash-logout-btn")?.addEventListener("click", async () => {
@@ -1332,7 +1304,8 @@
                 }
                 document.getElementById("auth-view").style.display = "block";
                 document.getElementById("dashboard-view").style.display = "none";
-                document.getElementById("logout-btn").style.display = "none";
+                const topLogoutOff = document.getElementById("logout-btn");
+                if (topLogoutOff) topLogoutOff.style.display = "none";
 
                 // If opened via QR Quick-Pass (?autogoogle=1), trigger Google Sign-In automatically once
                 if (params.get("autogoogle") === "1" && !qrAutoTriggered) {
@@ -1353,7 +1326,8 @@
 
             document.getElementById("auth-view").style.display = "none";
             document.getElementById("dashboard-view").style.display = "block";
-            document.getElementById("logout-btn").style.display = "inline-flex";
+            const topLogoutOn = document.getElementById("logout-btn");
+            if (topLogoutOn) topLogoutOn.style.display = "inline-flex";
 
             renderLoginThreeTimezones();
             if (loginTzTimer) clearInterval(loginTzTimer);
@@ -1375,6 +1349,8 @@
         });
     </script>
 
-    <script src="kek-nav.js" defer></script>
+    <div id="kek-footer-mount"></div>
+    <script src="assets/kek-ai-config.js"></script>
+    <script src="assets/kek-shell.js"></script>
 </body>
 </html>

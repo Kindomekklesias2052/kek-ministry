@@ -248,7 +248,7 @@
         </div>
 
         <!-- KENYA M-PESA & INTERNATIONAL STEWARDSHIP CHANNELS ($0 PLATFORM FEE) -->
-        <div class="giving-channel-grid">
+        <div id="online-giving" class="giving-channel-grid">
           <div class="giving-box">
             <h3>🇰🇪 Kenya Mobile Money (M-Pesa / Airtel)</h3>
             <p>Direct Stewardship &amp; Partnership Line: <strong style="color:#e6be49;">+254 727 953 458</strong> (Apostle Elizaphan Kamau Mwangi / KEK Desk). Zero third-party platform fees—100% goes directly to the altar and assigned watchmen.</p>
@@ -259,19 +259,21 @@
           </div>
 
           <div class="giving-box">
-            <h3>🌍 International Remit (USD / GBP / EUR)</h3>
-            <p>For international partners in the USA, UK, Europe, Australia, and Diaspora: send via <strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or request official SWIFT bank details directly from our executive office.</p>
+            <h3>🌍 International Online Giving &amp; Remit (USD / GBP / EUR)</h3>
+            <p>For international partners in the USA, UK, Europe, Australia, and Diaspora: give via <strong>Card / Online Giving (Paystack / Flutterwave / Stripe)</strong>, send via <strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or request official SWIFT bank details.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" id="intl-card-giving-btn" class="kek-btn-gold" data-gateway="paystack-flutterwave-stripe">💳 Card / International Online Giving (USD/GBP/EUR)</button>
               <a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Aaron%20%26%20Hur%20Giving%20Details" class="kek-btn-outline">✉️ Request SWIFT / Wire Details</a>
-              <a href="../book-session/" class="kek-btn-gold">📅 Book Courtroom Alignment</a>
+              <a href="../book-session/" class="kek-btn-outline">📅 Book Courtroom Alignment</a>
             </div>
+            <div id="intl-card-giving-notice" role="status" aria-live="polite" style="display:none;margin-top:12px;background:rgba(197,155,39,0.14);border:1px solid rgba(230,190,73,0.55);border-radius:10px;padding:12px 14px;font-size:0.86rem;line-height:1.6;color:#f8fafc;"></div>
           </div>
         </div>
 
         <!-- CONFIDENTIAL PARTNER INTAKE DOSSIER (PRESERVED FORMSPREE mppapvnl) -->
         <div id="enroll-dossier" class="intake-card">
           <div style="text-align:center;margin-bottom:20px;">
-            <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="KEK Emblem" width="64" height="64" style="border-radius:50%;border:2px solid var(--gold);margin-bottom:8px;">
+            <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="KEK Emblem" width="64" height="64" loading="lazy" decoding="async" style="border-radius:50%;border:2px solid var(--gold);margin-bottom:8px;">
             <h2 class="kek-section-title" style="margin-bottom:4px;">Partner Confidential Intake &amp; Prayer Dossier</h2>
             <p style="color:var(--slate);margin:0;">All submissions are handled with strict pastoral confidentiality.</p>
           </div>
@@ -454,6 +456,25 @@
           setTimeout(() => (copyBtn.textContent = "📋 Copy +254 727 953 458"), 2500);
         } catch (_) {
           copyBtn.textContent = "+254 727 953 458";
+        }
+      });
+
+      // Ready-to-wire International Online Giving Gateway (Paystack / Flutterwave / Stripe)
+      // Set window.KEK_ONLINE_GIVING_URL = "https://paystack.shop/pay/..." (or Flutterwave / Stripe link) once merchant onboarding is complete.
+      const ONLINE_GIVING_CHECKOUT_URL = window.KEK_ONLINE_GIVING_URL || "";
+      const cardGivingBtn = document.getElementById("intl-card-giving-btn");
+      const cardGivingNotice = document.getElementById("intl-card-giving-notice");
+      cardGivingBtn?.addEventListener("click", () => {
+        if (ONLINE_GIVING_CHECKOUT_URL && ONLINE_GIVING_CHECKOUT_URL.startsWith("https://")) {
+          window.open(ONLINE_GIVING_CHECKOUT_URL, "_blank", "noopener,noreferrer");
+          return;
+        }
+        if (cardGivingNotice) {
+          cardGivingNotice.style.display = "block";
+          cardGivingNotice.innerHTML =
+            `<strong>💳 Card / International Online Giving (USD / GBP / EUR):</strong> Secure card checkout via <strong>Paystack / Flutterwave / Stripe</strong> is ready for activation. ` +
+            `In the meantime, you can give immediately via <strong>SendWave / WorldRemit / Remitly / Wise</strong> to M-Pesa Global <strong>+254 727 953 458</strong> or email ` +
+            `<a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Card%20%2F%20SWIFT%20Giving" style="color:#e6be49;font-weight:700;">kingdom.ekklesias.inv@gmail.com</a> for direct wire details.`;
         }
       });
 

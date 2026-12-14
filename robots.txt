@@ -8,30 +8,50 @@ Disallow: /cms
 Disallow: /cms/
 Disallow: /playlist.html
 
-# Explicitly welcome Search & AI Answer Engines
+# Explicitly welcome Search & AI Answer Engines (RFC 9309: repeat Disallow per group)
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
 Disallow: /cms/
+Disallow: /playlist.html
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
 Disallow: /cms/
+Disallow: /playlist.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
 Disallow: /cms/
+Disallow: /playlist.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
 Disallow: /cms/
+Disallow: /playlist.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
 Disallow: /cms/
+Disallow: /playlist.html
 
 Sitemap: https://kingdomekklesiaskoinonia.org/sitemap.xml

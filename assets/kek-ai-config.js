@@ -14,8 +14,8 @@
     pastoralPhone: "+254 727 953 458",
     pastoralWhatsApp: "254727953458",
     pastoralEmail: "ekmwangi@kingdomekklesiaskoinonia.org",
-    bookingPageUrl: "index.html?chamber=courtroom-101&book=1",
-    partnersPageUrl: "intake.html",
-    testimoniesPageUrl: "testimonies/index.html"
+    bookingPageUrl: "book-session/",
+    partnersPageUrl: "partners/",
+    testimoniesPageUrl: "testimonies/"
   };
 })();
