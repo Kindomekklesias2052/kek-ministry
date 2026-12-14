@@ -15,7 +15,7 @@
     pastoralWhatsApp: "254727953458",
     pastoralEmail: "ekmwangi@kingdomekklesiaskoinonia.org",
     bookingPageUrl: "book-session/",
-    partnersPageUrl: "partners/",
+    partnersPageUrl: "aaron-and-hur/",
     testimoniesPageUrl: "testimonies/"
   };
 })();

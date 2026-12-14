@@ -1,0 +1,10 @@
+{
+  "name": "kek-ministry-static-site",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Kingdom Ekklesias Koinonia (KEK) static GitHub Pages site tooling (zero runtime dependencies).",
+  "scripts": {
+    "prerender:shell": "node scripts/prerender-shell.mjs",
+    "verify:crawl": "node scripts/verify-crawl.mjs"
+  }
+}

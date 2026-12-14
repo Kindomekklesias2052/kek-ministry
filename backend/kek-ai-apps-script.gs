@@ -847,7 +847,7 @@ function handleSendVerdictEmail(body, adminEmail) {
     return { ok: false, error: "Please enter the Courtroom Verdicts & Decrees summary." };
   }
 
-  const partnersUrl = KEK_SITE_BASE + "/partners/";
+  const partnersUrl = KEK_SITE_BASE + "/aaron-and-hur/";
   const feedbackUrl = KEK_SITE_BASE + "/book-session/?" +
     (bookingRef ? "ref=" + encodeURIComponent(bookingRef) + "&" : "") +
     "name=" + encodeURIComponent(fullName) +

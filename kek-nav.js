@@ -25,7 +25,7 @@
       { icon: "📅", label: "Book Judicial Session", badge: "Book", href: "index.html?chamber=courtroom-101&book=1", pageMatch: "" },
       { icon: "⏱️", label: "24/7 Watch & Hebrew Cal", badge: "Live", href: "watch-hub.html", pageMatch: "watch-hub.html" },
       { icon: "🎓", label: "Member & Classes Portal", badge: "Portal", href: "portal.html", pageMatch: "portal.html" },
-      { icon: "📋", label: "Aaron & Hur Coverage Page", badge: "Watch", href: "intake.html", pageMatch: "intake.html" },
+      { icon: "📋", label: "Aaron & Hur Intercession", badge: "Watch", href: "aaron-and-hur/", pageMatch: "aaron-and-hur" },
       { icon: "🔒", label: "Privacy & Confidentiality", badge: "Policy", href: "privacy.html", pageMatch: "privacy.html" }
     ];
 
