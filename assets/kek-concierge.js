@@ -140,10 +140,15 @@
       .replace(/https?:\/\/kingdomekklesiaskoinonia\.org\/partners\/?/gi, "https://kingdomekklesiaskoinonia.org/aaron-and-hur/");
     // Bold **text**
     safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    // Auto-link KEK URLs & emails cleanly
+    // Render Markdown links [Label](https://kingdomekklesiaskoinonia.org/...) cleanly without raw brackets
     safe = safe.replace(
-      /(https:\/\/kingdomekklesiaskoinonia\.org[^\s<)]*)/gi,
-      '<a href="$1" style="color:#f0cf65;font-weight:700;text-decoration:underline;">$1</a>'
+      /\[([^\]]+)\]\((https:\/\/kingdomekklesiaskoinonia\.org[^)\s]*)\)/gi,
+      '<a href="$2" style="color:#f0cf65;font-weight:700;text-decoration:underline;">$1</a>'
+    );
+    // Auto-link any remaining bare KEK URLs & emails cleanly
+    safe = safe.replace(
+      /(^|[^"'>=])(https:\/\/kingdomekklesiaskoinonia\.org[^\s<)]*)/gi,
+      '$1<a href="$2" style="color:#f0cf65;font-weight:700;text-decoration:underline;">$2</a>'
     );
     safe = safe.replace(
       /\b(ekmwangi@kingdomekklesiaskoinonia\.org|kingdom\.ekklesias\.inv@gmail\.com)\b/gi,
