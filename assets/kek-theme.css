@@ -1148,23 +1148,12 @@ img {
   border-top: 1px solid rgba(197, 155, 39, 0.35);
 }
 
-@media (max-width: 760px) {
-  .kek-jump-tab {
-    top: auto;
-    bottom: 112px;
-    transform: none;
-    padding: 8px 10px;
-    border-radius: 0 999px 999px 0;
-    flex-direction: row;
-    gap: 5px;
-  }
-  .kek-jump-tab-label {
-    writing-mode: horizontal-tb;
-    transform: none;
-    font-size: 0.72rem;
-  }
-  .kek-jump-search {
-    font-size: 16px;
+/* Hide Quick Jump on phones / tablets / mobile web apps where the top 3-line menu is active */
+@media (max-width: 1180px), (hover: none) and (pointer: coarse) {
+  .kek-jump-tab,
+  .kek-jump-drawer,
+  .kek-jump-backdrop {
+    display: none !important;
   }
 }
 
