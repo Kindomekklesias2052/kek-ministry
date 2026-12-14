@@ -137,10 +137,11 @@
   if (headerMount) {
     const navItems = [
       { key: "home", label: "Home", href: `${ROOT}` },
-      { key: "about", label: "About & Pillars", href: `${ROOT}about/` },
-      { key: "watches", label: "24/7 Watches", href: `${ROOT}watches/` },
+      { key: "about", label: "About", href: `${ROOT}about/` },
+      { key: "watches", label: "Watches", href: `${ROOT}watches/` },
       { key: "resources", label: "Resources", href: `${ROOT}resources/` },
       { key: "partners", label: "Aaron &amp; Hur Intercession", href: `${ROOT}partners/` },
+      { key: "giving", label: "Giving", href: `${ROOT}giving/` },
       { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },
       { key: "portal", label: "Portal", href: `${ROOT}portal.html` }
     ];
@@ -213,6 +214,7 @@
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
               <li><a href="${ROOT}partners/">Aaron &amp; Hur Intercession</a></li>
+              <li><a href="${ROOT}giving/">Give, Tithes &amp; Offerings</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
             </ul>
           </div>
@@ -532,6 +534,7 @@
     const CANONICAL_ORIGIN = "https://kingdomekklesiaskoinonia.org";
     const SHARE_FACILITIES = [
       { key: "book-session", label: "⚖️ 1-on-1 Prayer Booking", path: "/book-session/", title: "Book a Courtrooms of Heaven Session (1-on-1 Prayer) | KEK", text: "Shalom! Book your private 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (Mon–Fri, 48-hr notice):" },
+      { key: "giving", label: "💛 Giving, Tithes & Offerings", path: "/giving/", title: "Give, Tithes & Offerings | Kingdom Ekklesias Koinonia", text: "Shalom! Give tithes, offerings, or Kingdom seeds to Kingdom Ekklesias Koinonia (NCBA M-Pesa Paybill 880100, Acc: 879346 or International Giving):" },
       { key: "partners", label: "🛡️ Aaron & Hur Intercession", path: "/partners/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
       { key: "watches", label: "🕯️ 24/7 Watch & Radio Hub", path: "/watches/", title: "24/7 Tabernacle of David Watch & Altar Radio | KEK", text: "Shalom! Join the 24/7 Tabernacle of David Watch Grid, Hebrew Calendar & synchronized Altar Radio:" },
       { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
@@ -703,6 +706,138 @@
       copy: (path, btnEl) => copyCanonical(buildCanonicalUrl(path), btnEl),
       open: (opts) => populateShareModal(opts || {})
     };
+  }
+
+  // =========================================================================
+  // 7. COLLAPSIBLE LEFT QUICK-JUMP NAVIGATION DRAWER (JUMP TO ANY POINT)
+  // =========================================================================
+  if (activeRoute !== "admin" && !document.getElementById("kek-jump-toggle")) {
+    const JUMP_GROUPS = [
+      {
+        heading: "Main Sanctuary",
+        items: [
+          { icon: "🏛️", label: "Home", href: `${ROOT}`, route: "home" },
+          { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
+          { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
+          { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" }
+        ]
+      },
+      {
+        heading: "Stewardship & Covering",
+        items: [
+          { icon: "💛", label: "Give, Tithes & Offerings", href: `${ROOT}giving/`, route: "giving" },
+          { icon: "💳", label: "NCBA Paybill & Card Giving", href: `${ROOT}giving/#giving-channels` },
+          { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}partners/`, route: "partners" },
+          { icon: "📋", label: "Partner Intake Dossier", href: `${ROOT}partners/#enroll-dossier` }
+        ]
+      },
+      {
+        heading: "Courtrooms & 24/7 Altar",
+        items: [
+          { icon: "⚖️", label: "Book 1-on-1 Prayer Session", href: `${ROOT}book-session/`, route: "book-session" },
+          { icon: "📝", label: "Post-Session Feedback", href: `${ROOT}book-session/#feedback` },
+          { icon: "🕯️", label: "24/7 Watch & Hebrew Hub", href: `${ROOT}watches/`, route: "watches" },
+          { icon: "📚", label: "Resources & 10 PDFs", href: `${ROOT}resources/`, route: "resources" }
+        ]
+      },
+      {
+        heading: "About & Goshen Ecosystem",
+        items: [
+          { icon: "📖", label: "Who We Are & Koinonia", href: `${ROOT}about/#about`, route: "about" },
+          { icon: "👑", label: "Core Governance Mandates", href: `${ROOT}about/#mandates` },
+          { icon: "🌾", label: "Goshen Pillars", href: `${ROOT}about/#goshen-pillars` },
+          { icon: "⚙️", label: "Functional Pillars", href: `${ROOT}about/#services` },
+          { icon: "🗂️", label: "Ministry Work Log", href: `${ROOT}about/#logs` },
+          { icon: "🤝", label: "Engage & Onboarding Forms", href: `${ROOT}about/#forms` },
+          { icon: "🖼️", label: "Regional Photo Gallery", href: `${ROOT}about/#gallery` },
+          { icon: "🔒", label: "Privacy & Confidentiality", href: `${ROOT}privacy.html`, route: "privacy" }
+        ]
+      }
+    ];
+
+    const jumpTab = document.createElement("button");
+    jumpTab.type = "button";
+    jumpTab.id = "kek-jump-toggle";
+    jumpTab.className = "kek-jump-tab";
+    jumpTab.setAttribute("aria-expanded", "false");
+    jumpTab.setAttribute("aria-controls", "kek-jump-drawer");
+    jumpTab.setAttribute("aria-label", "Open Left Quick-Jump Navigation");
+    jumpTab.innerHTML = `<span class="kek-jump-tab-icon" aria-hidden="true">🧭</span><span class="kek-jump-tab-label">Quick Jump</span>`;
+
+    const jumpBackdrop = document.createElement("div");
+    jumpBackdrop.id = "kek-jump-backdrop";
+    jumpBackdrop.className = "kek-jump-backdrop";
+
+    const jumpDrawer = document.createElement("aside");
+    jumpDrawer.id = "kek-jump-drawer";
+    jumpDrawer.className = "kek-jump-drawer";
+    jumpDrawer.setAttribute("aria-label", "KEK Quick-Jump Website Navigation");
+    jumpDrawer.innerHTML = `
+      <div class="kek-jump-head">
+        <div>
+          <div class="kek-jump-title">🧭 KEK Quick Jump</div>
+          <div class="kek-jump-sub">Jump directly to any page or section</div>
+        </div>
+        <button type="button" id="kek-jump-close" class="kek-jump-close" aria-label="Close Quick Jump">&times;</button>
+      </div>
+      <div class="kek-jump-search-wrap">
+        <input type="search" id="kek-jump-filter" class="kek-jump-search" placeholder="Filter sections (e.g. Giving, Goshen, Watch)..." aria-label="Filter navigation links">
+      </div>
+      <div class="kek-jump-body" id="kek-jump-body">
+        ${JUMP_GROUPS.map(
+          (g) => `
+          <div class="kek-jump-group" data-jump-group>
+            <div class="kek-jump-group-title">${g.heading}</div>
+            ${g.items
+              .map(
+                (it) =>
+                  `<a href="${it.href}" class="kek-jump-link${it.route && activeRoute === it.route ? " is-active" : ""}" data-jump-link><span class="kek-jump-ico" aria-hidden="true">${it.icon}</span><span>${it.label}</span></a>`
+              )
+              .join("")}
+          </div>`
+        ).join("")}
+      </div>
+      <div class="kek-jump-foot">
+        <button type="button" class="kek-btn-gold" style="width:100%;min-height:44px;font-size:0.84rem;" data-kek-share="">🔗 Share Any KEK Link</button>
+      </div>
+    `;
+
+    document.body.appendChild(jumpTab);
+    document.body.appendChild(jumpBackdrop);
+    document.body.appendChild(jumpDrawer);
+
+    const setJumpOpen = (open) => {
+      jumpDrawer.classList.toggle("is-open", open);
+      jumpBackdrop.classList.toggle("is-open", open);
+      jumpTab.setAttribute("aria-expanded", String(open));
+    };
+
+    jumpTab.addEventListener("click", () => setJumpOpen(!jumpDrawer.classList.contains("is-open")));
+    jumpBackdrop.addEventListener("click", () => setJumpOpen(false));
+    jumpDrawer.querySelector("#kek-jump-close").addEventListener("click", () => setJumpOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && jumpDrawer.classList.contains("is-open")) setJumpOpen(false);
+    });
+
+    jumpDrawer.addEventListener("click", (e) => {
+      if (e.target.closest("[data-jump-link]") || e.target.closest("[data-kek-share]")) {
+        setJumpOpen(false);
+      }
+    });
+
+    const filterInput = jumpDrawer.querySelector("#kek-jump-filter");
+    filterInput?.addEventListener("input", () => {
+      const q = filterInput.value.toLowerCase().trim();
+      jumpDrawer.querySelectorAll("[data-jump-group]").forEach((grp) => {
+        let visibleInGroup = 0;
+        grp.querySelectorAll("[data-jump-link]").forEach((a) => {
+          const match = !q || a.textContent.toLowerCase().includes(q);
+          a.style.display = match ? "flex" : "none";
+          if (match) visibleInGroup++;
+        });
+        grp.style.display = visibleInGroup > 0 ? "block" : "none";
+      });
+    });
   }
 
   // Register PWA Service Worker cleanly across all routes
