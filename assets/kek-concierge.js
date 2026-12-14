@@ -122,6 +122,111 @@
   let knowledgeCache = null;
   let resolvedEndpointUrl = (window.KEK_AI_CONFIG && window.KEK_AI_CONFIG.endpointUrl) || localStorage.getItem("kek_ai_endpoint_url") || "";
   let triageState = null;
+  const conversationHistory = [];
+
+  function recordHistory(role, rawText) {
+    const clean = String(rawText || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 1000);
+    if (!clean) return;
+    conversationHistory.push({ role: role === "model" ? "model" : "user", text: clean });
+    while (conversationHistory.length > 8) conversationHistory.shift();
+  }
+
+  function formatReplyHtml(rawText) {
+    let safe = escapeHtml(rawText || "");
+    // Override any accidental legacy booking references if an older backend/PDF slips through
+    safe = safe
+      .replace(/Google Calendar Booking Engine/gi, "KEK Courtrooms of Heaven Booking Desk (https://kingdomekklesiaskoinonia.org/book-session/)")
+      .replace(/https?:\/\/kindomekklesias2052\.github\.io\/kek-ministry\/intake\.html/gi, "https://kingdomekklesiaskoinonia.org/aaron-and-hur/")
+      .replace(/https?:\/\/kingdomekklesiaskoinonia\.org\/partners\/?/gi, "https://kingdomekklesiaskoinonia.org/aaron-and-hur/");
+    // Bold **text**
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    // Auto-link KEK URLs & emails cleanly
+    safe = safe.replace(
+      /(https:\/\/kingdomekklesiaskoinonia\.org[^\s<)]*)/gi,
+      '<a href="$1" style="color:#f0cf65;font-weight:700;text-decoration:underline;">$1</a>'
+    );
+    safe = safe.replace(
+      /\b(ekmwangi@kingdomekklesiaskoinonia\.org|kingdom\.ekklesias\.inv@gmail\.com)\b/gi,
+      '<a href="mailto:$1" style="color:#f0cf65;font-weight:700;text-decoration:underline;">$1</a>'
+    );
+    return safe.replace(/\n/g, "<br>");
+  }
+
+  function buildContextualInvitations(userText, replyText, recommendedResource, prefix) {
+    const combined = `${userText || ""} ${replyText || ""}`.toLowerCase();
+    const links = [];
+    const seenHref = new Set();
+    const addLink = (label, href, isPrimary = false) => {
+      if (seenHref.has(href)) return;
+      seenHref.add(href);
+      const style = isPrimary ? ' style="background:#c59b27;color:#081326;padding:6px 11px;"' : "";
+      links.push(`<a class="kek-c-cite-link"${style} href="${href}">${label}</a>`);
+    };
+
+    const inferred = inferDocketSlugFromText(combined);
+    if (inferred) {
+      addLink(`⚖️ Book: ${escapeHtml(inferred.label)} &rarr;`, `${prefix}book-session/?docket=${encodeURIComponent(inferred.slug)}`, true);
+    } else if (/\b(book|session|appointment|schedule|prayer|court|docket|maombi|pri[eè]re|oraci[oó]n|ora[cç][aã]o)\b/.test(combined)) {
+      addLink("⚖️ Book 1-on-1 Prayer Session &rarr;", `${prefix}book-session/`, true);
+    }
+
+    if (/\b(aaron|hur|intercess|covering|daily cover|covenant partner|vanguard|shield)\b/.test(combined)) {
+      addLink("🛡️ Explore Aaron &amp; Hur Intercession &rarr;", `${prefix}aaron-and-hur/`);
+    }
+    if (/\b(give|giving|offering|love gift|paybill|mpesa|m-pesa|ncba|seed|tithe|co-partner|donate)\b/.test(combined)) {
+      addLink("💛 Giving &amp; NCBA Paybill &rarr;", `${prefix}giving/`);
+    }
+    if (/\b(watch|radio|hebrew|jerusalem|24\/7|tabernacle|altar|moedim|feast)\b/.test(combined)) {
+      addLink("🕯️ Enter 24/7 Watch &amp; Radio Hub &rarr;", `${prefix}watches/`);
+    }
+    if (/\b(testimon|praise|breakthrough|miracle|share what)\b/.test(combined)) {
+      addLink("🙌 Read Breakthrough Testimonies &rarr;", `${prefix}testimonies/`);
+    }
+    if (/\b(goshen|mandate|pillar|who we are|apostle|about kek|koinonia|fellowship)\b/.test(combined)) {
+      addLink("📖 About KEK &amp; Goshen Pillars &rarr;", `${prefix}about/`);
+    }
+    if (/\b(portal|academy|member|citizen id|course|class)\b/.test(combined)) {
+      addLink("🎓 Member &amp; Academy Portal &rarr;", `${prefix}portal.html`);
+    }
+
+    // Only offer a single recommended resource link when helpful (never a raw dump of 6 sources!)
+    const wantsResource = /\b(pdf|handbook|decree|blueprint|resource|read|download|guide|study|booklet|teach|document)\b/.test(combined);
+    if (recommendedResource && recommendedResource.title && (wantsResource || links.length < 2)) {
+      const resHref = recommendedResource.url && recommendedResource.url.startsWith("http")
+        ? recommendedResource.url
+        : `${prefix}${recommendedResource.url || "resources/"}`;
+      const targetAttr = recommendedResource.url ? ' target="_blank" rel="noopener noreferrer"' : "";
+      links.push(`<a class="kek-c-cite-link" href="${resHref}"${targetAttr}>📚 Recommended: ${escapeHtml(recommendedResource.title)}</a>`);
+    } else if (links.length === 0) {
+      addLink("⚖️ Book 1-on-1 Session &rarr;", `${prefix}book-session/`, true);
+      addLink("📚 Explore KEK Resources &rarr;", `${prefix}resources/`);
+    }
+
+    return `<div class="kek-c-cites">${links.slice(0, 3).join("")}</div>`;
+  }
+
+  function buildFollowUpPrompts(userText, langCode) {
+    const s = String(userText || "").toLowerCase();
+    let prompts;
+    if (langCode === "sw") {
+      prompts = ["Saa ngapi za maombi kwa eneo langu?", "Nisaidie kuchagua docket ya maombi", "Eleza kuhusu Aaron & Hur"];
+    } else if (langCode === "fr") {
+      prompts = ["Convertir les horaires EAT dans mon fuseau", "Aidez-moi à choisir un dossier", "Parlez-moi d'Aaron & Hur"];
+    } else if (langCode === "es") {
+      prompts = ["Ver horarios EAT en mi zona horaria", "Ayúdame a elegir un caso de oración", "Cuéntame sobre Aarón y Hur"];
+    } else if (langCode === "pt") {
+      prompts = ["Converter horários EAT para meu fuso", "Ajude-me a escolher uma pauta", "Fale sobre Arão e Hur"];
+    } else if (/\b(book|session|docket|slot)\b/.test(s)) {
+      prompts = ["Convert EAT slots to my timezone", "How do I prepare for a session?", "Tell me about Aaron & Hur covering"];
+    } else if (/\b(aaron|hur|give|giving|paybill)\b/.test(s)) {
+      prompts = ["How do I book a 1-on-1 session?", "Show me Giving & NCBA Paybill", "Explore 24/7 Watch Hub"];
+    } else {
+      prompts = ["Help me choose the right prayer docket", "Convert EAT session times to my timezone", "Recommend a KEK resource for me"];
+    }
+    return `<div class="kek-c-followups">${prompts
+      .map((p) => `<button type="button" class="kek-c-followup-pill" data-followup-q="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
+      .join("")}</div>`;
+  }
 
   function resolveRootPrefix() {
     const path = window.location.pathname || "/";
@@ -404,6 +509,48 @@
         background: rgba(197, 155, 39, 0.25);
         color: #e6be49;
       }
+      .kek-c-followups {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .kek-c-followup-pill {
+        background: rgba(11, 107, 69, 0.24);
+        color: #d1fae5;
+        border: 1px solid rgba(134, 239, 172, 0.38);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .kek-c-followup-pill:hover {
+        background: #c59b27;
+        color: #081326;
+        border-color: #e6be49;
+      }
+      .kek-c-typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 0;
+      }
+      .kek-c-typing span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e6be49;
+        display: inline-block;
+        animation: kekPulseDot 1.2s infinite ease-in-out;
+      }
+      .kek-c-typing span:nth-child(2) { animation-delay: 0.2s; }
+      .kek-c-typing span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes kekPulseDot {
+        0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+        40% { opacity: 1; transform: scale(1.1); }
+      }
       .kek-concierge-form {
         display: flex;
         gap: 6px;
@@ -501,7 +648,26 @@
     }
 
     const initialLang = detectVisitorLanguage("");
-    appendMessage("bot", (LANG_META[initialLang] || LANG_META.en).greeting);
+    const liveWatch = window.KEKTimezones && typeof window.KEKTimezones.getActiveWatchInfo === "function"
+      ? window.KEKTimezones.getActiveWatchInfo(new Date())
+      : null;
+    const watchWelcome = liveWatch
+      ? `<div style="font-size:0.74rem;color:#86efac;margin-bottom:6px;">🕯️ Live Altar: ${escapeHtml(liveWatch.watchName)}</div>`
+      : "";
+    appendMessage(
+      "bot",
+      watchWelcome +
+      (LANG_META[initialLang] || LANG_META.en).greeting +
+      buildFollowUpPrompts("welcome", initialLang)
+    );
+
+    feed.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-followup-q]");
+      if (pill) {
+        const q = pill.getAttribute("data-followup-q");
+        if (q) handleUserQuestion(q);
+      }
+    });
 
     panel.querySelector("#kek-c-close").addEventListener("click", () => {
       panel.style.display = "none";
@@ -632,20 +798,23 @@
         return;
       }
 
-      const thinkingEl = appendMessage("bot", `<em>Searching KEK's resources &amp; synced ministry sources (${escapeHtml(lang.name)})...</em>`);
+      const thinkingEl = appendMessage(
+        "bot",
+        `<span class="kek-c-typing" aria-label="Thinking"><span></span><span></span><span></span></span> <em style="margin-left:6px;font-size:0.78rem;color:#cbd5e1;">Reflecting on KEK's ministry wisdom...</em>`
+      );
       sendBtn.disabled = true;
+      recordHistory("user", text);
 
       try {
         const kb = await loadKnowledgeIndex();
         const topPassages = retrieveTopPassages(text, kb, 4);
         const endpoint = await loadPublicEndpointFromFirestore();
         const tzInfo = buildTimezoneSummaryText(langCode);
-        const inferredDocket = inferDocketSlugFromText(text);
-        const docketCtaHtml = inferredDocket
-          ? `<div style="margin-top:8px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${prefix}book-session/?docket=${encodeURIComponent(inferredDocket.slug)}">📅 Book: ${escapeHtml(inferredDocket.label)} &rarr;</a></div>`
-          : "";
+        const fallbackResource = topPassages[0]
+          ? { title: topPassages[0].docTitle, sourceType: "repo_pdf", url: topPassages[0].pdfUrl }
+          : null;
 
-        // 2. If $0 Serverless Endpoint (Path A Apps Script or Path B Worker) is configured, run full multilingual Gemini RAG + Drive Sources
+        // 2. If $0 Serverless Endpoint (Path A Apps Script or Path B Worker) is configured, run full multilingual conversational Gemini RAG
         if (endpoint && endpoint.startsWith("https://")) {
           const res = await fetch(endpoint, {
             method: "POST",
@@ -654,6 +823,7 @@
               action: "concierge",
               message: text,
               detectedLanguage: lang.name,
+              history: conversationHistory.slice(0, -1).slice(-6),
               repoPassages: topPassages,
               timezoneContext: tzInfo.contextLine
             })
@@ -661,45 +831,42 @@
           if (res.ok) {
             const data = await res.json();
             if (data.ok && data.reply) {
-              const citeLinks = (data.citations || [])
-                .filter((c) => c && c.title)
-                .map((c) => {
-                  const href = c.url && c.url.startsWith("http") ? c.url : `${prefix}${c.url || "resources/"}`;
-                  const label = c.sourceType === "google_drive"
-                    ? `📂 ${c.title}`
-                    : `📄 ${c.title}${c.page ? ` (p.${c.page})` : ""}`;
-                  return `<a class="kek-c-cite-link" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
-                })
-                .join("");
+              recordHistory("model", data.reply);
+              const recRes = data.recommendedResource || fallbackResource;
+              const inviteHtml = data.crisisFlag
+                ? ""
+                : buildContextualInvitations(text, data.reply, recRes, prefix) + buildFollowUpPrompts(text, langCode);
 
               thinkingEl.className = `kek-c-msg ${data.crisisFlag ? "crisis" : "bot"}`;
-              thinkingEl.innerHTML =
-                escapeHtml(data.reply).replace(/\n/g, "<br>") +
-                (citeLinks ? `<div class="kek-c-cites">${citeLinks}</div>` : "") +
-                docketCtaHtml;
+              thinkingEl.innerHTML = formatReplyHtml(data.reply) + inviteHtml;
               return;
             }
           }
         }
 
-        // 3. Offline / Pre-Key Local Grounded Fallback (works immediately at $0 using local BM25 over KEK resources!)
+        // 3. Offline / Fallback Warm Guided Response (never dumps raw PDF citation lists!)
         if (topPassages.length > 0) {
-          const excerpts = topPassages.slice(0, 2).map((p) => {
-            const snippet = p.text.length > 260 ? p.text.slice(0, 260) + "…" : p.text;
-            return `<div style="margin-bottom:8px;"><strong style="color:#e6be49;">${escapeHtml(p.docTitle)} (Page ${p.page}):</strong><br>${escapeHtml(snippet)}</div>`;
-          }).join("");
-          const cites = topPassages.slice(0, 3).map(
-            (p) => `<a class="kek-c-cite-link" href="${prefix}${p.pdfUrl}" target="_blank" rel="noopener noreferrer">📄 Open ${escapeHtml(p.docTitle)} (p.${p.page})</a>`
-          ).join("");
+          const cleanSnippet = topPassages[0].text
+            .replace(/Google Calendar Booking Engine/gi, "KEK Courtrooms of Heaven Booking Desk")
+            .replace(/https?:\/\/kindomekklesias2052\.github\.io\/kek-ministry\/intake\.html/gi, "kingdomekklesiaskoinonia.org/aaron-and-hur/");
+          const excerpt = cleanSnippet.length > 280 ? cleanSnippet.slice(0, 280) + "…" : cleanSnippet;
+          const offlineReply =
+            `Shalom! Here is an insight from our ministry resources on this:\n\n` +
+            `"${excerpt}"\n\n` +
+            `Would you like to explore this deeper in a private 1-on-1 Courtrooms of Heaven session or browse our Resources library?`;
+          recordHistory("model", offlineReply);
           thinkingEl.innerHTML =
-            `<div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">📚 Direct KEK Resource Excerpts (${escapeHtml(lang.name)}):</div>` +
-            excerpts +
-            `<div class="kek-c-cites">${cites}</div>` +
-            docketCtaHtml;
+            formatReplyHtml(offlineReply) +
+            buildContextualInvitations(text, offlineReply, fallbackResource, prefix) +
+            buildFollowUpPrompts(text, langCode);
         } else {
+          const openReply =
+            `Shalom! I'd love to help you navigate Kingdom Ekklesias Koinonia. You can book a private 1-on-1 Courtrooms of Heaven prayer session, join our 24/7 Watch Hub, explore Aaron & Hur Intercession, or browse our Resources library.\n\nWhat area of your life, family, or calling can we stand with you on today?`;
+          recordHistory("model", openReply);
           thinkingEl.innerHTML =
-            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.` +
-            docketCtaHtml;
+            formatReplyHtml(openReply) +
+            buildContextualInvitations(text, openReply, null, prefix) +
+            buildFollowUpPrompts(text, langCode);
         }
       } catch (err) {
         thinkingEl.innerHTML = `Could not reach the KEK Knowledge Well right now (${escapeHtml(err.message)}). You can still explore our Resources library or book a session directly.`;

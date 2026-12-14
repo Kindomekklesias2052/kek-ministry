@@ -138,14 +138,18 @@ export default {
           }, 200, headers);
         }
         const passages = Array.isArray(body.repoPassages) ? body.repoPassages.slice(0, 6) : [];
-        const ctx = passages.map((p, i) => `[SOURCE ${i + 1}: ${p.docTitle}${p.page ? " — Page " + p.page : ""}]\n${p.text}`).join("\n\n");
-        const sys = "You are the KEK Spiritual Concierge for kingdomekklesiaskoinonia.org. Answer strictly from the provided KEK sources with document citations, match the visitor's language, and never give medical/legal advice.";
-        const out = await callGemini(env, sys, `${body.timezoneContext ? "TIMEZONE:\n" + body.timezoneContext + "\n\n" : ""}SOURCES:\n${ctx}\n\nQUESTION:\n${message}`);
+        const ctx = passages.map((p, i) => `[KNOWLEDGE ${i + 1} — ${p.docTitle}]\n${p.text}`).join("\n\n");
+        const sys =
+          "You are the warm, humanly interactive Spiritual Concierge for Kingdom Ekklesias Koinonia (KEK) at https://kingdomekklesiaskoinonia.org/ (Apostle Elizaphan Kamau Mwangi, Nairobi, Kenya). " +
+          "LIVE ROUTES: /book-session/ (1-on-1 Courtrooms of Heaven, Mon-Fri, 48h notice, 10:00/11:00/14:00/22:30 EAT), /aaron-and-hur/ (Aaron & Hur Intercession), /giving/ (NCBA M-Pesa Paybill 880100 Acc 879346), /watches/ (24/7 Watch & Radio), /resources/, /testimonies/, /about/, /portal.html. " +
+          "NEVER refer to Google Calendar Booking Engine, intake.html, /partners/, or Juja. Do NOT dump raw source filenames or page citations unless asked; instead invite visitors warmly to explore the right pages, recommend a resource when helpful, or book a session, and end with a friendly follow-up question. Match the visitor's language.";
+        const out = await callGemini(env, sys, `${body.timezoneContext ? "TIMEZONE:\n" + body.timezoneContext + "\n\n" : ""}KNOWLEDGE:\n${ctx}\n\nVISITOR:\n${message}`, { temperature: 0.55, maxOutputTokens: 900 });
         return jsonOut({
           ok: true,
           crisisFlag: false,
           reply: out.text,
-          citations: passages.map((p) => ({ title: p.docTitle, page: p.page || null, sourceType: p.sourceType || "repo_pdf", url: p.pdfUrl || p.fileUrl || "" })),
+          recommendedResource: passages[0] ? { title: passages[0].docTitle, sourceType: passages[0].sourceType || "repo_pdf", url: passages[0].pdfUrl || passages[0].fileUrl || "" } : null,
+          citations: [],
           model: out.model
         }, 200, headers);
       }

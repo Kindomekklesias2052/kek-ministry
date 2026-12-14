@@ -588,9 +588,22 @@ function callGemini(systemPrompt, userPrompt, opts) {
     generationConfig.responseSchema = opts.jsonSchema;
   }
 
+  const contents = [];
+  if (opts && Array.isArray(opts.history)) {
+    opts.history.slice(-6).forEach(function (turn) {
+      if (turn && turn.text) {
+        contents.push({
+          role: turn.role === "model" ? "model" : "user",
+          parts: [{ text: String(turn.text).slice(0, 1200) }]
+        });
+      }
+    });
+  }
+  contents.push({ role: "user", parts: [{ text: userPrompt }] });
+
   const payload = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+    contents: contents,
     generationConfig: generationConfig
   };
 
@@ -650,51 +663,69 @@ function handleConcierge(body) {
   // Merge client-supplied top repo-PDF passages + server-side synced PUBLIC Drive chunks ONLY
   const repoPassages = Array.isArray(body.repoPassages) ? body.repoPassages.slice(0, 4) : [];
   const pubDriveCache = readCacheJson(KEK_PUBLIC_CACHE_FILE);
-  const drivePassages = scoreChunks(message, pubDriveCache.chunks || [], 3);
-  const combined = repoPassages.concat(drivePassages).slice(0, 6);
+  const drivePassages = scoreChunks(message, pubDriveCache.chunks || [], 4);
+  const combined = repoPassages.concat(drivePassages).slice(0, 8);
 
-  const tzContext = String(body.timezoneContext || "").slice(0, 300);
+  const tzContext = String(body.timezoneContext || "").slice(0, 900);
+  const detectedLang = String(body.detectedLanguage || "").slice(0, 40);
+  const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
 
   const contextBlock = combined.length > 0
     ? combined.map(function (p, idx) {
         const ref = p.sourceType === "google_drive"
-          ? ("Drive: " + p.docTitle + " (" + (p.folderName || "Ministry Folder") + ")")
-          : (p.docTitle + (p.page ? " — Page " + p.page : ""));
-        return "[SOURCE " + (idx + 1) + ": " + ref + "]\n" + p.text;
+          ? (p.docTitle + " (" + (p.folderName || "KEK Ministry Folder") + ")")
+          : p.docTitle;
+        return "[KNOWLEDGE " + (idx + 1) + " — " + ref + "]\n" + p.text;
       }).join("\n\n")
-    : "No matching passages found in the KEK documents.";
+    : "No specific document excerpt matched this query directly; use the authoritative KEK Website Directory below.";
 
   const systemPrompt =
-    "You are the Kingdom Ekklesias Koinonia (KEK) Spiritual Concierge serving visitors of kingdomekklesiaskoinonia.org " +
-    "(Apostle Elizaphan Kamau Mwangi, Nairobi, Kenya).\n" +
-    "STRICT GROUNDING RULES:\n" +
-    "1. Answer ONLY using the provided KEK source excerpts and official KEK operational facts (Mon-Fri Courts of Heaven sessions, minimum 48h advance notice, EAT slots 10:00-11:00, 11:00-12:00, 14:00-15:00, 22:30-23:30 EAT; 24/7 Watch Hub anchored to Jerusalem Time; Aaron & Hur Partnership).\n" +
-    "2. Always cite the exact source document title (and page if given) when stating doctrinal or protocol details.\n" +
-    "3. If the answer is not in the provided KEK sources, honestly say so and invite the visitor to book a Courts of Heaven session or contact ekmwangi@kingdomekklesiaskoinonia.org.\n" +
-    "4. Reply in the EXACT language the visitor wrote in (English, Swahili, French, etc.).\n" +
-    "5. Never give medical, psychiatric, or legal advice. Keep answers warm, respectful, clear, and concise (under 220 words).";
+    "You are the warm, gracious, humanly interactive Spiritual Concierge for Kingdom Ekklesias Koinonia (KEK) at https://kingdomekklesiaskoinonia.org/ " +
+    "(led by Apostle Elizaphan Kamau Mwangi, headquartered in Nairobi, Kenya).\n\n" +
+    "AUTHORITATIVE LIVE KEK WEBSITE DIRECTORY (ALWAYS USE THESE EXACT URLs):\n" +
+    "- Home & Featured Teachings: https://kingdomekklesiaskoinonia.org/\n" +
+    "- Courtrooms of Heaven Sessions (1-on-1 Prayer Booking, Mon-Fri, 48h advance notice, live EAT/IST/Local slot locking at 10:00, 11:00, 14:00, 22:30 EAT): https://kingdomekklesiaskoinonia.org/book-session/\n" +
+    "  * 5 Legislative Dockets: Personal Battles (?docket=personal), Generational & Family Altars (?docket=generational), Financial/Business/Career (?docket=financial), Ministry Alignment (?docket=ministry), Territorial Clearance (?docket=territorial).\n" +
+    "- Aaron & Hur Intercession (Dedicated Mon-Fri intercessory covering tiers anchored in USD with GBP/EUR converter, 3m/6m/12m/18m/24m/36m terms): https://kingdomekklesiaskoinonia.org/aaron-and-hur/\n" +
+    "- Giving (Love Offering, Love Gift & Co-partnership — Kenya NCBA M-Pesa Paybill 880100 Acc 879346 Kingdom Ekklesias Investments, NCBA Bank 9535560015, M-Pesa Global +254 727 953 458, International USD/GBP/EUR): https://kingdomekklesiaskoinonia.org/giving/\n" +
+    "- 24/7 Tabernacle of David Watch, Hebrew Calendar & Synchronized Altar Radio: https://kingdomekklesiaskoinonia.org/watches/\n" +
+    "- Resources, Handbooks & Legislative Decrees Library: https://kingdomekklesiaskoinonia.org/resources/\n" +
+    "- Verified Breakthrough Testimonies & Testimony Submission: https://kingdomekklesiaskoinonia.org/testimonies/\n" +
+    "- About KEK, Mandates, Goshen Pillars & Functional Pillars: https://kingdomekklesiaskoinonia.org/about/\n" +
+    "- Member & Ekklesias Academy Portal: https://kingdomekklesiaskoinonia.org/portal.html\n" +
+    "- Direct Apostolic & Pastoral Care: ekmwangi@kingdomekklesiaskoinonia.org | WhatsApp +254 727 953 458\n\n" +
+    "CONVERSATION & GROUNDING RULES:\n" +
+    "1. NEVER refer visitors to 'Google Calendar Booking Engine', Calendly, 'intake.html', '/partners/', or Juja — even if an older retrieved document mentions them. ALWAYS override outdated references with the live KEK Website Directory above.\n" +
+    "2. Speak warmly, naturally, and engagingly—like a caring, knowledgeable sanctuary host having a real conversation. Avoid robotic phrasing, bullet-heavy walls of text, or raw internal references like '[KNOWLEDGE 1]' or 'Page 3'.\n" +
+    "3. DO NOT list document filenames or page citations unless the visitor explicitly asks for a source or publication name. Instead, weave the ministry's wisdom naturally into your reply and warmly invite the visitor to explore the right page on the site, check out a helpful resource from /resources/, or book a 1-on-1 Courtrooms of Heaven session.\n" +
+    "4. Keep replies clear, uplifting, and concise (usually 80-170 words), and end with one natural, inviting follow-up question so the visitor feels welcomed to continue the conversation.\n" +
+    "5. Reply in the EXACT language the visitor wrote in (English, Swahili, French, Spanish, Portuguese, etc.)." + (detectedLang ? " Detected visitor language: " + detectedLang + "." : "") + "\n" +
+    "6. Never give medical, psychiatric, or legal advice. For urgent pastoral/crisis care, direct warmly to ekmwangi@kingdomekklesiaskoinonia.org and WhatsApp +254 727 953 458.";
 
   const userPrompt =
-    (tzContext ? "LIVE TIMEZONE CONTEXT:\n" + tzContext + "\n\n" : "") +
-    "RETRIEVED KEK SOURCES:\n" + contextBlock + "\n\n" +
-    "VISITOR QUESTION:\n" + message;
+    (tzContext ? "LIVE TIMEZONE & SLOT CONTEXT:\n" + tzContext + "\n\n" : "") +
+    "MINISTRY KNOWLEDGE WELL EXCERPTS (for your internal grounding—do not dump raw citations unless asked):\n" + contextBlock + "\n\n" +
+    "VISITOR MESSAGE:\n" + message;
 
-  const result = callGemini(systemPrompt, userPrompt, { model: "gemini-3.5-flash-lite", maxOutputTokens: 700 });
-
-  const citations = combined.map(function (p) {
-    return {
-      title: p.docTitle || "KEK Source",
-      page: p.page || null,
-      sourceType: p.sourceType || "repo_pdf",
-      url: p.sourceType === "google_drive" ? (p.fileUrl || "") : (p.pdfUrl || "")
-    };
+  const result = callGemini(systemPrompt, userPrompt, {
+    model: "gemini-3.5-flash-lite",
+    temperature: 0.55,
+    maxOutputTokens: 900,
+    history: history
   });
+
+  const topResource = combined.length > 0 ? {
+    title: combined[0].docTitle || "KEK Resource",
+    sourceType: combined[0].sourceType || "repo_pdf",
+    url: combined[0].sourceType === "google_drive" ? (combined[0].fileUrl || "") : (combined[0].pdfUrl || "")
+  } : null;
 
   return {
     ok: true,
     crisisFlag: false,
     reply: result.text,
-    citations: citations,
+    recommendedResource: topResource,
+    citations: [],
     model: result.model
   };
 }
