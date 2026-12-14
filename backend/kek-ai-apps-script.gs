@@ -874,83 +874,6 @@ function handleSendVerdictEmail(body, adminEmail) {
   return { ok: true, provider: sent.provider, sentBy: adminEmail, testimonyUrl: testimonyUrl };
 }
 
-function handleSendAppointmentUpdate(body, adminEmail) {
-  const mode = String(body.mode || "rescheduled").trim().toLowerCase();
-  const isReschedule = mode === "rescheduled";
-  const toEmail = String(body.toEmail || "").trim();
-  const fullName = String(body.fullName || "Beloved Petitioner").trim();
-  const bookingRef = String(body.bookingRef || "").trim();
-  const docket = String(body.docket || "Courts of Heaven Legislative Session").trim();
-  const oldDate = String(body.oldDate || "").trim();
-  const oldTimeEat = String(body.oldTimeEat || "").trim();
-  const newDate = String(body.newDate || "").trim();
-  const newTimeEat = String(body.newTimeEat || "").trim();
-  const eatSummary = String(body.eatSummary || (newDate + " • " + newTimeEat)).trim();
-  const istSummary = String(body.istSummary || "").trim();
-  const meetLink = String(body.meetLink || "").trim();
-  const reason = String(body.reason || "").trim();
-  const gcalUrl = String(body.gcalUrl || "").trim();
-
-  if (!toEmail || toEmail.indexOf("@") === -1) {
-    return { ok: false, error: "Valid recipient email address is required." };
-  }
-
-  const subject = (isReschedule
-    ? "Updated KEK Courtrooms of Heaven Appointment Schedule"
-    : "Confirmed: Direct KEK Courtrooms of Heaven Appointment") + (bookingRef ? " [" + bookingRef + "]" : "");
-
-  const heading = isReschedule
-    ? "Your Appointment Time Slot Has Been Updated"
-    : "Direct Courtrooms of Heaven Appointment Confirmed";
-
-  const intro = isReschedule
-    ? "Your 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (KEK) has been shifted to a new time slot:"
-    : "Your private 1-on-1 Courtrooms of Heaven prayer session has been directly scheduled by the KEK Executive Desk:";
-
-  const htmlBody =
-    '<div style="font-family:Montserrat,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f3f6f8;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
-      '<div style="background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);color:#ffffff;padding:24px 28px;border-bottom:4px solid #c99a24;">' +
-        '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia (KEK)</div>' +
-        '<h1 style="font-family:Georgia,serif;margin:6px 0 4px;font-size:21px;color:#ffffff;">' + heading + '</h1>' +
-        '<div style="font-size:13px;color:#e6ecf2;">' + escapeHtml(docket) + (bookingRef ? " &bull; Ref: " + escapeHtml(bookingRef) : "") + '</div>' +
-      '</div>' +
-      '<div style="padding:24px 28px;color:#132235;line-height:1.68;font-size:14px;">' +
-        '<p>Shalom <strong>' + escapeHtml(fullName) + '</strong>,</p>' +
-        '<p>' + intro + '</p>' +
-        (isReschedule && oldDate ? '<div style="background:#fee2e2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;margin-bottom:12px;font-size:13px;color:#7f1d1d;"><strong>Previous Schedule:</strong> ' + escapeHtml(oldDate) + (oldTimeEat ? " &bull; " + escapeHtml(oldTimeEat) : "") + '</div>' : '') +
-        '<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0b6b45;border-radius:8px;padding:16px 18px;margin:14px 0;">' +
-          '<div><strong>' + (isReschedule ? "NEW " : "") + 'Nairobi Time (EAT):</strong> ' + escapeHtml(eatSummary) + '</div>' +
-          (istSummary ? '<div><strong>' + (isReschedule ? "NEW " : "") + 'Jerusalem Time (IST):</strong> ' + escapeHtml(istSummary) + '</div>' : '') +
-          '<div><strong>Docket:</strong> ' + escapeHtml(docket) + '</div>' +
-          (bookingRef ? '<div><strong>Docket Reference:</strong> ' + escapeHtml(bookingRef) + '</div>' : '') +
-          (meetLink ? '<div style="margin-top:8px;"><strong>Session Join Link:</strong> <a href="' + escapeHtml(meetLink) + '" style="color:#0b6b45;font-weight:700;">' + escapeHtml(meetLink) + '</a></div>' : '') +
-        '</div>' +
-        (reason ? '<p><strong>Note from KEK Desk:</strong> ' + escapeHtml(reason) + '</p>' : '') +
-        '<div style="margin:18px 0;">' +
-          (gcalUrl ? '<a href="' + escapeHtml(gcalUrl) + '" style="display:inline-block;background:#c99a24;color:#0a1a33;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;margin-right:8px;">📅 Add to Google Calendar</a>' : '') +
-          (meetLink ? '<a href="' + escapeHtml(meetLink) + '" style="display:inline-block;background:#0b6b45;color:#ffffff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;">🎥 Open Session Link</a>' : '') +
-        '</div>' +
-        '<p style="font-size:12px;color:#475569;margin-top:20px;">Need to coordinate anything before the session? Reply to this email or WhatsApp our desk at <strong>+254 727 953 458</strong>.<br><strong>Kingdom Ekklesias Koinonia (KEK)</strong> &bull; Nairobi, Kenya</p>' +
-      '</div>' +
-    '</div>';
-
-  const plainBody =
-    "Shalom " + fullName + ",\n\n" +
-    heading.toUpperCase() + "\n" +
-    (bookingRef ? "Reference: " + bookingRef + "\n" : "") +
-    "Docket: " + docket + "\n" +
-    (isReschedule && oldDate ? "Previous Schedule: " + oldDate + (oldTimeEat ? " | " + oldTimeEat : "") + "\n" : "") +
-    (isReschedule ? "NEW " : "") + "Nairobi (EAT): " + eatSummary + "\n" +
-    (istSummary ? (isReschedule ? "NEW " : "") + "Jerusalem (IST): " + istSummary + "\n" : "") +
-    (meetLink ? "Join Link: " + meetLink + "\n" : "") +
-    (reason ? "Note: " + reason + "\n" : "") +
-    (gcalUrl ? "Add to Google Calendar: " + gcalUrl + "\n" : "") +
-    "\nKingdom Ekklesias Koinonia (KEK) | WhatsApp: +254 727 953 458";
-
-  const sent = dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody);
-  return { ok: true, provider: sent.provider, sentBy: adminEmail, mode: mode };
-}
-
 function handleSendTestimonyRequest(body, adminEmail) {
   const toEmail = String(body.toEmail || "").trim();
   const fullName = String(body.fullName || "Beloved Partner").trim();
@@ -992,6 +915,9 @@ function handleSendTestimonyRequest(body, adminEmail) {
   return { ok: true, provider: sent.provider, sentBy: adminEmail, testimonyUrl: testimonyUrl };
 }
 
+// ============================================================================
+// 7. ADMIN DIRECT OVERRIDE & RESCHEDULE APPOINTMENT EMAILER ($0 GmailApp / Resend)
+// ============================================================================
 function handleSendAppointmentUpdate(body, adminEmail) {
   const mode = String(body.mode || "rescheduled").trim().toLowerCase();
   const isReschedule = mode === "rescheduled";
