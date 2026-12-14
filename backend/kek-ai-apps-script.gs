@@ -714,10 +714,13 @@ function handleConcierge(body) {
     history: history
   });
 
-  const topResource = combined.length > 0 ? {
-    title: combined[0].docTitle || "KEK Resource",
-    sourceType: combined[0].sourceType || "repo_pdf",
-    url: combined[0].sourceType === "google_drive" ? (combined[0].fileUrl || "") : (combined[0].pdfUrl || "")
+  // SECURITY: Never return private Google Drive file URLs or IDs to public visitors.
+  // Only public website PDFs (repo_pdf) may be surfaced as optional recommended resources.
+  const firstPublicRepoDoc = combined.find(function (p) { return p && p.sourceType !== "google_drive" && p.pdfUrl; });
+  const topResource = firstPublicRepoDoc ? {
+    title: firstPublicRepoDoc.docTitle || "KEK Resource",
+    sourceType: "repo_pdf",
+    url: firstPublicRepoDoc.pdfUrl
   } : null;
 
   return {

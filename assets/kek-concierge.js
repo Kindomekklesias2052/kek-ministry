@@ -194,9 +194,10 @@
       addLink("🎓 Member &amp; Academy Portal &rarr;", `${prefix}portal.html`);
     }
 
-    // Only offer a single recommended resource link when helpful (never a raw dump of 6 sources!)
+    // Only offer a single recommended public website resource when helpful (never expose Google Drive links to public visitors!)
+    const isDriveUrl = recommendedResource && /drive\.google\.com|docs\.google\.com/i.test(String(recommendedResource.url || ""));
     const wantsResource = /\b(pdf|handbook|decree|blueprint|resource|read|download|guide|study|booklet|teach|document)\b/.test(combined);
-    if (recommendedResource && recommendedResource.title && (wantsResource || links.length < 2)) {
+    if (recommendedResource && recommendedResource.title && !isDriveUrl && recommendedResource.sourceType !== "google_drive" && (wantsResource || links.length < 2)) {
       const resHref = recommendedResource.url && recommendedResource.url.startsWith("http")
         ? recommendedResource.url
         : `${prefix}${recommendedResource.url || "resources/"}`;
