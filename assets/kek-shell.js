@@ -251,16 +251,43 @@
     window.__KEK_RADIO_INITIALIZED__ = true;
 
     const GLOBAL_RADIO_EPOCH_MS = window.KEK_RADIO_EPOCH_MS || Date.UTC(2026, 0, 1, 0, 0, 0);
+    const TRACK_TITLE_MAP = {
+      "2023-03-14 21.14.55 Governing Lord": "Apostolic Governance: The Governing Lord",
+      "2023-03-19 07.54.07 AFRICA": "Apostolic Governance & Courtroom Prayer (Africa Watch I)",
+      "2023-03-19 21.46.56 AFRICA": "Territorial Alignment & Intercession (Africa Watch II)",
+      "2023-04-22 22.06.35 Kingdom Equipping Center": "Kingdom Equipping: Courts of Heaven Protocols",
+      "2023-04-29 22.20.34 Kingdom Equipping Center": "Kingdom Equipping: Priesthood & Melchizedek Order",
+      "2023-05-04 20.21.23 KEF": "Ekklesia Legislative Assembly & Territorial Watch",
+      "2023-05-06 21.52.19 Kingdom Equipping Center": "Kingdom Equipping: Sonship & Governance Maturity",
+      "2023-05-13 22.15.46 Kingdom Equipping Center": "Kingdom Equipping: Goshen Cities & Covenant Builders",
+      "2023-05-27 21.37.53 Kingdom Equipping Center": "Kingdom Equipping: Binding, Loosing & Altar Decrees"
+    };
+
+    function formatTrackTitle(rawTitle) {
+      const s = String(rawTitle || "").trim();
+      if (!s) return "Apostolic Governance & Courtroom Prayer";
+      if (TRACK_TITLE_MAP[s]) return TRACK_TITLE_MAP[s];
+      const cleaned = s
+        .replace(/^\d{4}-\d{2}-\d{2}[\s_]+\d{2}[.:]\d{2}(?:[.:]\d{2})?[\s_-]*/i, "")
+        .replace(/\.(mp3|m4a|wav|ogg)$/i, "")
+        .replace(/[_]+/g, " ")
+        .trim();
+      if (!cleaned || /^africa$/i.test(cleaned)) return "Apostolic Governance & Courtroom Prayer (Africa Watch)";
+      if (/^kef$/i.test(cleaned)) return "Ekklesia Legislative Assembly & Territorial Watch";
+      return cleaned;
+    }
+    window.KEKFormatTrackTitle = formatTrackTitle;
+
     const DEFAULT_PLAYLIST = window.KEK_FALLBACK_TRACKS || [
-      { id: "kek-01", title: "2023-03-14 21.14.55 Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
-      { id: "kek-02", title: "2023-03-19 07.54.07 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
-      { id: "kek-03", title: "2023-03-19 21.46.56 AFRICA", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
-      { id: "kek-04", title: "2023-04-22 22.06.35 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
-      { id: "kek-05", title: "2023-04-29 22.20.34 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
-      { id: "kek-06", title: "2023-05-04 20.21.23 KEF", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
-      { id: "kek-07", title: "2023-05-06 21.52.19 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
-      { id: "kek-08", title: "2023-05-13 22.15.46 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
-      { id: "kek-09", title: "2023-05-27 21.37.53 Kingdom Equipping Center", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
+      { id: "kek-01", title: TRACK_TITLE_MAP["2023-03-14 21.14.55 Governing Lord"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
+      { id: "kek-02", title: TRACK_TITLE_MAP["2023-03-19 07.54.07 AFRICA"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
+      { id: "kek-03", title: TRACK_TITLE_MAP["2023-03-19 21.46.56 AFRICA"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
+      { id: "kek-04", title: TRACK_TITLE_MAP["2023-04-22 22.06.35 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
+      { id: "kek-05", title: TRACK_TITLE_MAP["2023-04-29 22.20.34 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
+      { id: "kek-06", title: TRACK_TITLE_MAP["2023-05-04 20.21.23 KEF"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
+      { id: "kek-07", title: TRACK_TITLE_MAP["2023-05-06 21.52.19 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
+      { id: "kek-08", title: TRACK_TITLE_MAP["2023-05-13 22.15.46 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
+      { id: "kek-09", title: TRACK_TITLE_MAP["2023-05-27 21.37.53 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
     ];
 
     let navPlaylist = [...DEFAULT_PLAYLIST];
@@ -477,13 +504,13 @@
 
       if (hasHubMaster() && !hubDetail) hubDetail = window.KEK_HUB_RADIO_CONTROL.getState();
       if (hubDetail) {
-        const label = hubDetail.isLive ? `🔴 LIVE: ${hubDetail.liveHost}` : (hubDetail.trackTitle || "24/7 Altar");
-        trackInfo.innerHTML = `<strong>EAT:</strong> ${tz.nairobi.time} &bull; <strong>IST:</strong> ${tz.jerusalem.time} &bull; <strong>Altar:</strong> ${label}`;
+        const label = hubDetail.isLive ? `🔴 LIVE: ${hubDetail.liveHost}` : formatTrackTitle(hubDetail.trackTitle || "24/7 Altar");
+        trackInfo.innerHTML = `<strong>EAT:</strong> ${tz.nairobi.time} &bull; <strong>IST:</strong> ${tz.jerusalem.time} &bull; <strong>24/7 Altar:</strong> ${label}`;
       } else {
         const s = getSyncedTrack();
         const label = isLiveNow()
           ? `🔴 LIVE PRAYER: ${remoteLive.host_name || "Watchman"} — <a href="${ROOT}watches/" style="color:#fde047;">Join Hub</a>`
-          : s.track.title;
+          : formatTrackTitle(s.track.title);
         trackInfo.innerHTML = `<strong>EAT:</strong> ${tz.nairobi.time} &bull; <strong>IST:</strong> ${tz.jerusalem.time} &bull; <strong>24/7 Altar:</strong> ${label}`;
       }
       window.dispatchEvent(new CustomEvent("kek:watch-tick", { detail: info }));

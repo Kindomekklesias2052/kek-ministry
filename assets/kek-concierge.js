@@ -10,9 +10,98 @@
 
   const CRISIS_PATTERNS = [
     /\b(kill myself|suicide|suicidal|end my life|want to die|hurt myself|self[- ]?harm|overdose)\b/i,
-    /\b(domestic violence|being abused|beating me|sexual assault|rape|child abuse)\b/i,
+    /\b(kujiua|nataka kufa|kujidhuru|se suicider|me tuer|suicidio|quitarme la vida|matarme|suic[ií]dio|me matar)\b/i,
+    /\b(domestic violence|being abused|beating me|sexual assault|rape|child abuse|unyanyasaji|violence conjugale|violencia dom[eé]stica)\b/i,
     /\b(chest pain|can't breathe|having a stroke|emergency bleeding|unconscious)\b/i
   ];
+
+  const URGENT_PASTORAL_PATTERNS = [
+    /\b(urgent pastoral|pastoral emergency|urgent prayer|crisis prayer|bereavement|loved one died|death in the family|hospitalized|critical condition|severe attack|spiritual emergency|need apostle urgently|speak to apostle|direct pastoral)\b/i,
+    /\b(dharura ya kichungaji|ombi la dharura|msiba|hospitalini|urgente pastoral|urgence pastorale|oraci[oó]n urgente|emerg[eê]ncia pastoral|ora[cç][aã]o urgente)\b/i
+  ];
+
+  const TIMEZONE_QUERY_PATTERN = /\b(time\s*zone|timezone|what time|session times?|eat slots?|booking hours?|10:00|11:00|14:00|22:30|saa ngapi|masaa ya maombi|heure|fuseau|hora|horario|zona horaria|fuso hor[aá]rio)\b/i;
+
+  const LANG_META = {
+    en: {
+      name: "English",
+      greeting: `Shalom! I am the <strong>KEK Spiritual Concierge</strong>. Ask me anything from our <strong>Courts of Heaven &amp; Goshen resources</strong> (English, Swahili, French, Spanish, or Portuguese), convert EAT session slots to your local timezone, or start the <strong>3-Question Docket Triage</strong> above.`,
+      crisisTitle: "⚠️ Immediate Care & Crisis Support",
+      crisisBody: "You are deeply valued, and you do not have to walk through this alone. Please contact live emergency care right now and reach our Apostolic Pastoral Desk directly:",
+      pastoralTitle: "🕊️ Urgent Pastoral & Apostolic Care Desk",
+      pastoralBody: "For urgent pastoral counsel, bereavement, or immediate spiritual crisis, please reach <strong>Apostle Elizaphan Kamau Mwangi's</strong> pastoral office directly right now:",
+      tzTitle: "🌍 Live KEK Altar Timezone Alignment",
+      slotsHeading: "Standard Mon–Fri Courtroom Slots (48+ hrs notice):",
+      bookBtn: "📅 Book Courtrooms of Heaven Session &rarr;"
+    },
+    sw: {
+      name: "Swahili",
+      greeting: `Shalom! Mimi ni <strong>Msaidizi wa Kiroho wa KEK</strong>. Uliza chochote kuhusu <strong>Mahakama za Mbinguni na rasilimali za Goshen</strong> (Kiswahili, Kiingereza, Kifaransa, Kihispania, Kireno), badilisha nyakati za EAT kwenda saa za eneo lako, au anza <strong>Triage ya Docket</strong> hapo juu.`,
+      crisisTitle: "⚠️ Msaada wa Haraka wa Dharura na Kichungaji",
+      crisisBody: "Una thamani kubwa mbele za Mungu, na hauko peke yako. Tafadhali wasiliana na huduma ya dharura mara moja na ofisi yetu ya kichungaji:",
+      pastoralTitle: "🕊️ Ofisi ya Dharura ya Kichungaji (KEK)",
+      pastoralBody: "Kwa maombi ya dharura, msiba, au ushauri wa haraka wa kichungaji, wasiliana moja kwa moja na ofisi ya <strong>Mtume Elizaphan Kamau Mwangi</strong>:",
+      tzTitle: "🌍 Saa za Madhabahu ya KEK (EAT / IST / Eneo Lako)",
+      slotsHeading: "Nyakati za Vikao vya Jumatatu–Ijumaa (taarifa ya saa 48+):",
+      bookBtn: "📅 Weka Nafasi ya Kikao (1-on-1) &rarr;"
+    },
+    fr: {
+      name: "French",
+      greeting: `Shalom ! Je suis le <strong>Concierge Spirituel KEK</strong>. Posez vos questions sur les <strong>Cours du Ciel et les ressources Goshen</strong> (anglais, swahili, français, espagnol, portugais), convertissez les créneaux EAT dans votre fuseau horaire ou lancez le <strong>Triage de Dossier</strong> ci-dessus.`,
+      crisisTitle: "⚠️ Soutien d'Urgence et Accompagnement Pastoral",
+      crisisBody: "Votre vie est précieuse et vous n'êtes pas seul(e). Veuillez contacter immédiatement les secours locaux ainsi que notre bureau pastoral :",
+      pastoralTitle: "🕊️ Bureau Pastoral d'Urgence (KEK)",
+      pastoralBody: "Pour une urgence pastorale, un deuil ou un besoin immédiat de prière, contactez directement le bureau de l'<strong>Apôtre Elizaphan Kamau Mwangi</strong> :",
+      tzTitle: "🌍 Alignement des Fuseaux Horaires de l'Autel KEK",
+      slotsHeading: "Créneaux standards Lun–Ven (préavis 48h+) :",
+      bookBtn: "📅 Réserver une Session 1-on-1 &rarr;"
+    },
+    es: {
+      name: "Spanish",
+      greeting: `¡Shalom! Soy el <strong>Conserje Espiritual de KEK</strong>. Pregunta sobre las <strong>Cortes del Cielo y recursos de Gosén</strong> (inglés, suajili, francés, español o portugués), convierte los horarios EAT a tu zona horaria o inicia el <strong>Triaje de Casos</strong> arriba.`,
+      crisisTitle: "⚠️ Apoyo de Emergencia y Cuidado Pastoral Inmediato",
+      crisisBody: "Tu vida es valiosa y no estás solo/a. Contacta de inmediato a los servicios de emergencia locales y a nuestra oficina pastoral:",
+      pastoralTitle: "🕊️ Oficina Pastoral de Urgencia (KEK)",
+      pastoralBody: "Para una urgencia pastoral, duelo o crisis espiritual inmediata, comunícate directamente con la oficina del <strong>Apóstol Elizaphan Kamau Mwangi</strong>:",
+      tzTitle: "🌍 Horarios del Altar KEK en Tu Zona Horaria",
+      slotsHeading: "Horarios estándar Lun–Vie (48+ horas de aviso):",
+      bookBtn: "📅 Reservar Sesión 1-a-1 &rarr;"
+    },
+    pt: {
+      name: "Portuguese",
+      greeting: `Shalom! Sou o <strong>Concierge Espiritual da KEK</strong>. Pergunte sobre os <strong>Tribunais do Céu e recursos de Gósen</strong> (inglês, suaíli, francês, espanhol ou português), converta os horários EAT para seu fuso horário ou inicie a <strong>Triagem de Pauta</strong> acima.`,
+      crisisTitle: "⚠️ Apoio de Emergência e Cuidado Pastoral Imediato",
+      crisisBody: "Sua vida é preciosa e você não está sozinho(a). Procure atendimento de emergência agora mesmo e fale com nosso escritório pastoral:",
+      pastoralTitle: "🕊️ Escritório Pastoral de Urgência (KEK)",
+      pastoralBody: "Para emergência pastoral, luto ou crise espiritual imediata, entre em contato diretamente com o escritório do <strong>Apóstolo Elizaphan Kamau Mwangi</strong>:",
+      tzTitle: "🌍 Alinhamento de Fuso Horário do Altar KEK",
+      slotsHeading: "Horários padrão Seg–Sex (aviso mínimo de 48h):",
+      bookBtn: "📅 Agendar Sessão 1-a-1 &rarr;"
+    }
+  };
+
+  function detectVisitorLanguage(text = "") {
+    const s = String(text || "").toLowerCase();
+    if (/\b(habari|jambo|asante|tafadhali|maombi|mungu|saa ngapi|nataka|msaada|kichungaji|mahakama|dharura|karibu|bwana|nisaidie|ninahitaji)\b/.test(s)) return "sw";
+    if (/\b(bonjour|bonsoir|merci|pri[eè]re|seigneur|dieu|besoin|comment|heure|r[eé]server|urgence|s'il vous pla[iî]t|pouvez-vous|je veux|famille)\b/.test(s)) return "fr";
+    if (/\b(hola|gracias|oraci[oó]n|dios|se[nñ]or|ayuda|necesito|c[oó]mo|hora|reservar|urgencia|por favor|familia|tribunal|quiero)\b/.test(s)) return "es";
+    if (/\b(ol[aá]|obrigado|obrigada|ora[cç][aã]o|deus|senhor|ajuda|preciso|hor[aá]rio|agendar|emerg[eê]ncia|por favor|fam[ií]lia|quero)\b/.test(s)) return "pt";
+    if (!s) {
+      const navLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+      if (LANG_META[navLang]) return navLang;
+    }
+    return "en";
+  }
+
+  function inferDocketSlugFromText(text = "") {
+    const s = String(text || "").toLowerCase();
+    if (/\b(bloodline|generational|family|marriage|marital|ancestral|curse|familia|famille|ukoo)\b/.test(s)) return { slug: "generational", label: TRIAGE_DOCKETS.family };
+    if (/\b(debt|financial|finance|business|career|money|prosperity|provision|biashara|fedha|finances|finanzas|finan[cç]as)\b/.test(s)) return { slug: "financial", label: TRIAGE_DOCKETS.financial };
+    if (/\b(ministry|calling|apostolic|pastor|leadership|mantle|authority|huduma|minist[eè]re|ministerio|minist[eé]rio)\b/.test(s)) return { slug: "ministry", label: TRIAGE_DOCKETS.ministry };
+    if (/\b(territorial|land|nation|city|goshen|jurisdiction|taifa|territoire|territorio)\b/.test(s)) return { slug: "territorial", label: TRIAGE_DOCKETS.territorial };
+    if (/\b(personal|destiny|delay|health|healing|battle|prayer session|book|docket|maombi|pri[eè]re|oraci[oó]n|ora[cç][aã]o)\b/.test(s)) return { slug: "personal", label: TRIAGE_DOCKETS.personal };
+    return null;
+  }
 
   const TRIAGE_DOCKETS = {
     personal: "Personal Battles & Destiny Constraints",
@@ -20,6 +109,14 @@
     financial: "Financial, Business, & Career Shifting",
     ministry: "Ministry Alignment & Spiritual Authority",
     territorial: "Territorial & Jurisdictional Clearance"
+  };
+
+  const TRIAGE_SLUGS = {
+    personal: "personal",
+    family: "generational",
+    financial: "financial",
+    ministry: "ministry",
+    territorial: "territorial"
   };
 
   let knowledgeCache = null;
@@ -110,9 +207,11 @@
       .map((x) => x.chunk);
   }
 
-  function buildTimezoneSummaryText() {
+  function buildTimezoneSummaryText(langCode = "en") {
+    const lang = LANG_META[langCode] || LANG_META.en;
+    const prefix = resolveRootPrefix();
     const now = new Date();
-    const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+    const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Nairobi";
     const fmt = (tz) =>
       new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(now);
     const watchInfo = window.KEKTimezones && typeof window.KEKTimezones.getActiveWatchInfo === "function"
@@ -137,16 +236,19 @@
     });
 
     return {
-      contextLine: `Now — Jerusalem (IST): ${fmt("Asia/Jerusalem")} | Nairobi (EAT): ${fmt("Africa/Nairobi")} | Visitor (${localZone}): ${fmt(localZone)}${watchInfo ? " | Active Watch: " + watchInfo.watchName : ""}`,
+      contextLine: `Detected Language: ${lang.name} | Now — Jerusalem (IST): ${fmt("Asia/Jerusalem")} | Nairobi (EAT): ${fmt("Africa/Nairobi")} | Visitor (${localZone}): ${fmt(localZone)}${watchInfo ? " | Active Watch: " + watchInfo.watchName : ""} | Mon-Fri Slots (local): ${slotLines.join(" ; ")}`,
       html: `
         <div style="font-size:0.82rem;line-height:1.55;">
-          <div style="font-weight:700;color:#e6be49;margin-bottom:6px;">🌍 Live KEK Altar Timezone Alignment</div>
+          <div style="font-weight:700;color:#e6be49;margin-bottom:6px;">${lang.tzTitle}</div>
           <div><strong>Jerusalem (IST):</strong> ${fmt("Asia/Jerusalem")} &bull; <strong>Nairobi (EAT):</strong> ${fmt("Africa/Nairobi")}</div>
           <div><strong>Your Local (${escapeHtml(localZone)}):</strong> ${fmt(localZone)}</div>
           ${watchInfo ? `<div style="margin-top:4px;color:#86efac;"><strong>Active Watch:</strong> ${escapeHtml(watchInfo.watchName)}</div>` : ""}
           <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.14);">
-            <strong>Standard Mon–Fri Courtroom Slots (48+ hrs notice):</strong><br>
+            <strong>${lang.slotsHeading}</strong><br>
             ${slotLines.map((l) => l.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")).join("<br>")}
+          </div>
+          <div style="margin-top:10px;">
+            <a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${prefix}book-session/">${lang.bookBtn}</a>
           </div>
         </div>
       `
@@ -378,7 +480,7 @@
       </div>
       <div class="kek-concierge-feed" id="kek-c-feed" aria-live="polite"></div>
       <form class="kek-concierge-form" id="kek-c-form">
-        <input type="text" class="kek-concierge-input" id="kek-c-input" placeholder="Ask in English, Swahili, French..." autocomplete="off" required>
+        <input type="text" class="kek-concierge-input" id="kek-c-input" placeholder="Ask in English, Swahili, French, Spanish, Portuguese..." autocomplete="off" required>
         <button type="submit" class="kek-concierge-send" id="kek-c-send">Send</button>
       </form>
     `;
@@ -398,17 +500,15 @@
       return div;
     }
 
-    appendMessage(
-      "bot",
-      `Shalom! I am the <strong>KEK Spiritual Concierge</strong>. Ask me anything from our <strong>Courts of Heaven &amp; Goshen resources</strong> (in English, Swahili, French, or any language), convert session times to your local timezone, or start the <strong>3-Question Docket Triage</strong> above.`
-    );
+    const initialLang = detectVisitorLanguage("");
+    appendMessage("bot", (LANG_META[initialLang] || LANG_META.en).greeting);
 
     panel.querySelector("#kek-c-close").addEventListener("click", () => {
       panel.style.display = "none";
     });
 
     panel.querySelector("#kek-c-tz-btn").addEventListener("click", () => {
-      appendMessage("bot", buildTimezoneSummaryText().html);
+      appendMessage("bot", buildTimezoneSummaryText(initialLang).html);
     });
 
     panel.querySelector("#kek-c-pdf-btn").addEventListener("click", async () => {
@@ -420,10 +520,10 @@
         ).join("");
         appendMessage(
           "bot",
-          `<strong>All ${kb.totalDocuments} KEK Foundational PDFs Indexed (${kb.totalChunks} passages):</strong><div class="kek-c-cites">${links}</div>`
+          `<strong>KEK Indexed Resources (${kb.totalDocuments} documents &bull; ${kb.totalChunks} passages):</strong><div class="kek-c-cites">${links}</div>`
         );
       } catch (err) {
-        appendMessage("bot", `Could not load PDF catalog: ${escapeHtml(err.message)}`);
+        appendMessage("bot", `Could not load resources catalog: ${escapeHtml(err.message)}`);
       }
     });
 
@@ -478,8 +578,9 @@
                     recommendedKey = "family";
                   }
                   const docketName = TRIAGE_DOCKETS[recommendedKey] || TRIAGE_DOCKETS.personal;
+                  const docketSlug = TRIAGE_SLUGS[recommendedKey] || "personal";
                   const prefix = resolveRootPrefix();
-                  const bookHref = `${prefix}book-session/?docket=${encodeURIComponent(docketName)}`;
+                  const bookHref = `${prefix}book-session/?docket=${encodeURIComponent(docketSlug)}`;
                   appendMessage(
                     "bot",
                     `<strong>Recommended Courts of Heaven Docket:</strong><br><span style="color:#e6be49;font-weight:800;">${escapeHtml(docketName)}</span><br><br>Sessions run <strong>Monday–Friday</strong> with a <strong>48-hour advance notice</strong>.<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${bookHref}">📅 Book This Docket &rarr;</a><a class="kek-c-cite-link" href="${prefix}aaron-and-hur/">🛡️ Need Daily Cover? Aaron &amp; Hur</a></div>`
@@ -497,28 +598,52 @@
 
     async function handleUserQuestion(text) {
       appendMessage("user", escapeHtml(text));
+      const langCode = detectVisitorLanguage(text);
+      const lang = LANG_META[langCode] || LANG_META.en;
+      const prefix = resolveRootPrefix();
 
-      // 1. Instant Client-Side Crisis & Pastoral Guardrail
+      // 1. Instant Client-Side Life-Safety Crisis Guardrail (EN/SW/FR/ES/PT)
       if (CRISIS_PATTERNS.some((rx) => rx.test(text))) {
         appendMessage(
           "crisis",
-          `<strong>⚠️ Immediate Care &amp; Crisis Support</strong><br>You are deeply valued, and you do not have to walk through this alone. Please contact live emergency or crisis care right now:<br><br>` +
+          `<strong>${lang.crisisTitle}</strong><br>${lang.crisisBody}<br><br>` +
           `• <strong>Kenya Emergency:</strong> Call <strong>999 / 112</strong> &bull; Kenya Red Cross: <strong>1199</strong> &bull; Befrienders Kenya: <strong>+254 722 178 177</strong><br>` +
           `• <strong>International:</strong> Call your local emergency line (<strong>988</strong> US/Canada, <strong>999 / 111</strong> UK)<br>` +
-          `• <strong>KEK Pastoral Care:</strong> <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="color:#fde047;font-weight:700;">WhatsApp +254 727 953 458</a> or <strong>ekmwangi@kingdomekklesiaskoinonia.org</strong>`
+          `• <strong>KEK Pastoral Care:</strong> <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org?subject=Urgent%20Pastoral%20Care%20Request" style="color:#fde047;font-weight:700;">ekmwangi@kingdomekklesiaskoinonia.org</a> &bull; <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="color:#fde047;font-weight:700;">WhatsApp +254 727 953 458</a>`
         );
         return;
       }
 
-      const thinkingEl = appendMessage("bot", `<em>Searching KEK's resources &amp; synced ministry sources...</em>`);
+      // 1b. Urgent Pastoral / Bereavement / Spiritual Crisis Escalation -> ekmwangi@kingdomekklesiaskoinonia.org
+      if (URGENT_PASTORAL_PATTERNS.some((rx) => rx.test(text))) {
+        appendMessage(
+          "crisis",
+          `<strong>${lang.pastoralTitle}</strong><br>${lang.pastoralBody}<br><br>` +
+          `• <strong>Direct Email:</strong> <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org?subject=Urgent%20Pastoral%20Support%20Request" style="color:#fde047;font-weight:700;">ekmwangi@kingdomekklesiaskoinonia.org</a><br>` +
+          `• <strong>WhatsApp / SMS Desk:</strong> <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="color:#fde047;font-weight:700;">+254 727 953 458</a><br>` +
+          `• <a href="${prefix}book-session/" style="color:#fde047;font-weight:700;">Book a 1-on-1 Courtrooms of Heaven Session &rarr;</a>`
+        );
+        return;
+      }
+
+      // 1c. Instant EAT Booking Slot Conversion into Visitor's Local Timezone
+      if (TIMEZONE_QUERY_PATTERN.test(text)) {
+        appendMessage("bot", buildTimezoneSummaryText(langCode).html);
+        return;
+      }
+
+      const thinkingEl = appendMessage("bot", `<em>Searching KEK's resources &amp; synced ministry sources (${escapeHtml(lang.name)})...</em>`);
       sendBtn.disabled = true;
 
       try {
         const kb = await loadKnowledgeIndex();
         const topPassages = retrieveTopPassages(text, kb, 4);
         const endpoint = await loadPublicEndpointFromFirestore();
-        const tzInfo = buildTimezoneSummaryText();
-        const prefix = resolveRootPrefix();
+        const tzInfo = buildTimezoneSummaryText(langCode);
+        const inferredDocket = inferDocketSlugFromText(text);
+        const docketCtaHtml = inferredDocket
+          ? `<div style="margin-top:8px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${prefix}book-session/?docket=${encodeURIComponent(inferredDocket.slug)}">📅 Book: ${escapeHtml(inferredDocket.label)} &rarr;</a></div>`
+          : "";
 
         // 2. If $0 Serverless Endpoint (Path A Apps Script or Path B Worker) is configured, run full multilingual Gemini RAG + Drive Sources
         if (endpoint && endpoint.startsWith("https://")) {
@@ -528,6 +653,7 @@
             body: JSON.stringify({
               action: "concierge",
               message: text,
+              detectedLanguage: lang.name,
               repoPassages: topPassages,
               timezoneContext: tzInfo.contextLine
             })
@@ -549,13 +675,14 @@
               thinkingEl.className = `kek-c-msg ${data.crisisFlag ? "crisis" : "bot"}`;
               thinkingEl.innerHTML =
                 escapeHtml(data.reply).replace(/\n/g, "<br>") +
-                (citeLinks ? `<div class="kek-c-cites">${citeLinks}</div>` : "");
+                (citeLinks ? `<div class="kek-c-cites">${citeLinks}</div>` : "") +
+                docketCtaHtml;
               return;
             }
           }
         }
 
-        // 3. Offline / Pre-Key Local Grounded Fallback (works immediately at $0 using local BM25 over the 10 KEK PDFs!)
+        // 3. Offline / Pre-Key Local Grounded Fallback (works immediately at $0 using local BM25 over KEK resources!)
         if (topPassages.length > 0) {
           const excerpts = topPassages.slice(0, 2).map((p) => {
             const snippet = p.text.length > 260 ? p.text.slice(0, 260) + "…" : p.text;
@@ -565,12 +692,14 @@
             (p) => `<a class="kek-c-cite-link" href="${prefix}${p.pdfUrl}" target="_blank" rel="noopener noreferrer">📄 Open ${escapeHtml(p.docTitle)} (p.${p.page})</a>`
           ).join("");
           thinkingEl.innerHTML =
-            `<div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">📚 Direct KEK PDF Grounded Excerpts:</div>` +
+            `<div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">📚 Direct KEK Resource Excerpts (${escapeHtml(lang.name)}):</div>` +
             excerpts +
-            `<div class="kek-c-cites">${cites}</div>`;
+            `<div class="kek-c-cites">${cites}</div>` +
+            docketCtaHtml;
         } else {
           thinkingEl.innerHTML =
-            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.`;
+            `I didn't find a direct passage for that phrasing in our resources yet. Try asking about <strong>Courts of Heaven</strong>, <strong>Bloodline Cleansing</strong>, <strong>Goshen Pillars</strong>, <strong>Debt Discharge</strong>, or <strong>Aaron &amp; Hur Covering</strong> — or use <strong>⚖️ 3-Q Docket Triage</strong> above to book a private session.` +
+            docketCtaHtml;
         }
       } catch (err) {
         thinkingEl.innerHTML = `Could not reach the KEK Knowledge Well right now (${escapeHtml(err.message)}). You can still explore our Resources library or book a session directly.`;

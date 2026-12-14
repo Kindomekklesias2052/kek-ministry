@@ -297,11 +297,30 @@
         </div>
 
         <div class="kek-live-strip" aria-live="polite">
-          <span id="home-live-watch">Synchronizing Nairobi (EAT) &amp; Jerusalem (IST) Altar Clocks...</span>
+          <span id="home-live-watch">Nairobi (EAT) &bull; Jerusalem (IST) Live Altar Watch</span>
           <span id="home-hebrew-date"><strong>Hebrew Cycle:</strong> Year 5787</span>
           <button type="button" id="home-install-btn" style="background:none;border:none;color:#e6be49;font-weight:700;cursor:pointer;font-size:0.86rem;text-decoration:underline;min-height:44px;">📲 Install KEK App</button>
           <button type="button" data-kek-share="/" data-share-title="Kingdom Ekklesias Koinonia (KEK)" data-share-text="Shalom! Visit Kingdom Ekklesias Koinonia (KEK) — Courts of Heaven 1-on-1 Sessions, 24/7 Watch Hub &amp; Aaron &amp; Hur Intercession:" style="background:none;border:none;color:#f8fafc;font-weight:700;cursor:pointer;font-size:0.86rem;text-decoration:underline;min-height:44px;">🔗 Share KEK Links</button>
         </div>
+        <script>
+          (function () {
+            try {
+              var now = new Date();
+              var fmt = function (tz) {
+                return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+              };
+              var fmtShort = function (tz) {
+                return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+              };
+              var eat = fmt("Africa/Nairobi");
+              var ist = fmt("Asia/Jerusalem");
+              var pill = document.getElementById("kek-top-watch-text");
+              if (pill) pill.innerHTML = "<strong>EAT</strong> " + fmtShort("Africa/Nairobi") + " &bull; <strong>IST</strong> " + fmtShort("Asia/Jerusalem");
+              var strip = document.getElementById("home-live-watch");
+              if (strip) strip.innerHTML = "<strong>Nairobi (EAT):</strong> " + eat + " &bull; <strong>Jerusalem (IST):</strong> " + ist;
+            } catch (_) {}
+          })();
+        </script>
       </div>
     </section>
 
