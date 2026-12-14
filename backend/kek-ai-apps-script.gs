@@ -10,7 +10,8 @@
  * 2. Get a FREE Gemini API key at https://aistudio.google.com/apikey (no credit card required).
  * 3. In Apps Script -> Project Settings -> Script Properties, add:
  *      GEMINI_API_KEY        = <your free Google AI Studio key>
- *      ADMIN_EMAILS          = k.mwangi012@gmail.com
+ *      ADMIN_EMAILS          = k.mwangi012@gmail.com,kingdom.ekklesias.inv@gmail.com,ekmwangi@kingdomekklesiaskoinonia.org,elikamau14@gmail.com
+ *      ADMIN_NOTIFY_EMAILS   = kingdom.ekklesias.inv@gmail.com
  *      FIREBASE_WEB_API_KEY  = AIzaSyDuNJ180UReiuc0dVnKZZLbX-1toT-ndxc
  *      (Optional for Path B email via Resend instead of free GmailApp):
  *      RESEND_API_KEY        = <optional re_... key>
@@ -26,7 +27,12 @@
  * - In Apps Script -> Triggers -> Add Trigger -> runScheduledDriveSync -> Time-driven -> Day timer.
  */
 
-const KEK_DEFAULT_ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+const KEK_DEFAULT_ADMIN_EMAILS = [
+  "k.mwangi012@gmail.com",
+  "kingdom.ekklesias.inv@gmail.com",
+  "ekmwangi@kingdomekklesiaskoinonia.org",
+  "elikamau14@gmail.com"
+];
 const KEK_FIREBASE_API_KEY_FALLBACK = "AIzaSyDuNJ180UReiuc0dVnKZZLbX-1toT-ndxc";
 const KEK_SITE_BASE = "https://kingdomekklesiaskoinonia.org";
 const KEK_INDEX_FOLDER_NAME = "_KEK_AI_KNOWLEDGE_CACHE";
@@ -117,11 +123,15 @@ function jsonResponse(obj) {
 function getAdminEmailList() {
   const props = PropertiesService.getScriptProperties();
   const raw = props.getProperty("ADMIN_EMAILS") || "";
-  const list = raw
+  const extra = raw
     .split(",")
     .map(function (s) { return s.trim().toLowerCase(); })
     .filter(Boolean);
-  return list.length > 0 ? list : KEK_DEFAULT_ADMIN_EMAILS;
+  const merged = KEK_DEFAULT_ADMIN_EMAILS.map(function (s) { return s.trim().toLowerCase(); });
+  extra.forEach(function (e) {
+    if (merged.indexOf(e) === -1) merged.push(e);
+  });
+  return merged;
 }
 
 function verifyFirebaseAdminToken(idToken) {
@@ -945,19 +955,12 @@ function authorizeCalendarAndMail() {
   return { ok: true, calendar: cal.getName(), account: me, remainingEmailQuota: quota };
 }
 
-function getAdminNotifyEmails(adminEmail) {
+function getAdminNotifyEmails() {
   const props = PropertiesService.getScriptProperties();
   const customRaw = props.getProperty("ADMIN_NOTIFY_EMAILS") || "";
   const list = customRaw
     ? customRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean)
-    : [
-        adminEmail || "k.mwangi012@gmail.com",
-        "ekmwangi@kingdomekklesiaskoinonia.org",
-        "kingdom.ekklesias.inv@gmail.com"
-      ];
-  if (adminEmail && list.map(function (x) { return x.toLowerCase(); }).indexOf(adminEmail.toLowerCase()) === -1) {
-    list.unshift(adminEmail);
-  }
+    : ["kingdom.ekklesias.inv@gmail.com"];
   return list;
 }
 
@@ -1197,7 +1200,7 @@ function handleSendAppointmentUpdate(body, adminEmail) {
   let emailError = "";
 
   if (shouldSendEmail) {
-    const adminList = getAdminNotifyEmails(adminEmail);
+    const adminList = getAdminNotifyEmails();
     const primaryRecipient = (toEmail && toEmail.indexOf("@") !== -1) ? toEmail : adminList[0];
 
     const subject = (isReschedule
