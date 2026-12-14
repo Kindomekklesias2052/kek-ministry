@@ -251,23 +251,32 @@
           </p>
         </div>
 
-        <!-- KENYA M-PESA & INTERNATIONAL STEWARDSHIP CHANNELS ($0 PLATFORM FEE) -->
+        <!-- KENYA M-PESA PAYBILL (NCBA) & INTERNATIONAL STEWARDSHIP CHANNELS ($0 PLATFORM FEE) -->
         <div id="online-giving" class="giving-channel-grid">
           <div class="giving-box">
-            <h3>🇰🇪 Kenya Mobile Money (M-Pesa / Airtel)</h3>
-            <p>Direct Stewardship &amp; Partnership Line: <strong style="color:#e6be49;">+254 727 953 458</strong> (Apostle Elizaphan Kamau Mwangi / KEK Desk). Zero third-party platform fees—100% goes directly to the altar and assigned watchmen.</p>
+            <h3>🇰🇪 Kenya M-Pesa Paybill (NCBA Bank) &amp; Mobile Money</h3>
+            <p>Give directly via <strong>Lipa na M-Pesa → Pay Bill</strong> with zero third-party platform fees—100% goes straight to the altar and assigned watchmen:</p>
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(230,190,73,0.45);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:0.9rem;line-height:1.7;">
+              <div><strong>M-Pesa Paybill (NCBA):</strong> <span style="color:#e6be49;font-family:monospace;font-size:1.05rem;font-weight:800;">880100</span></div>
+              <div><strong>Account Number:</strong> <span style="color:#e6be49;font-family:monospace;font-size:1.05rem;font-weight:800;">879346</span> <span style="color:#cbd5e1;">(Kingdom Ekklesias Investments)</span></div>
+              <div><strong>Direct Bank Deposit (NCBA):</strong> <span style="color:#f8fafc;font-family:monospace;font-weight:700;">9535560015</span></div>
+              <div><strong>Direct M-Pesa / WhatsApp Desk:</strong> <span style="color:#e6be49;font-weight:700;">+254 727 953 458</span></div>
+            </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" id="copy-mpesa-btn" class="kek-btn-gold">📋 Copy +254 727 953 458</button>
-              <a href="https://wa.me/254727953458?text=Shalom%20KEK%20Desk%2C%20I%20would%20like%20to%20confirm%20my%20Aaron%20%26%20Hur%20M-Pesa%20partnership%20seed." target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Confirm via WhatsApp</a>
+              <button type="button" class="kek-btn-gold" data-copy-val="880100" data-copy-label="📋 Copy Paybill (880100)">📋 Copy Paybill (880100)</button>
+              <button type="button" class="kek-btn-outline" data-copy-val="879346" data-copy-label="📋 Copy Acc No. (879346)">📋 Copy Acc No. (879346)</button>
+              <button type="button" id="copy-mpesa-btn" class="kek-btn-outline" data-copy-val="+254727953458" data-copy-label="📋 Copy +254 727 953 458">📋 Copy +254 727 953 458</button>
+              <a href="https://wa.me/254727953458?text=Shalom%20KEK%20Desk%2C%20I%20have%20sent%20my%20Aaron%20%26%20Hur%20seed%20via%20NCBA%20Paybill%20880100%20(Acc%20879346)." target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Confirm via WhatsApp</a>
             </div>
           </div>
 
           <div class="giving-box">
-            <h3>🌍 International Online Giving &amp; Remit (USD / GBP / EUR)</h3>
-            <p>For international partners in the USA, UK, Europe, Australia, and Diaspora: give via <strong>Card / Online Giving (Paystack / Flutterwave / Stripe)</strong>, send via <strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or request official SWIFT bank details.</p>
+            <h3>🌍 International Online Giving &amp; Bank Remit (USD / GBP / EUR)</h3>
+            <p>For international partners in the USA, UK, Europe, Australia, and Diaspora: give via <strong>Card / Online Giving (Paystack — Visa, Mastercard &amp; M-Pesa STK)</strong>, send via <strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or wire to <strong>NCBA Bank Kenya (Acc: 9535560015 — Kingdom Ekklesias Investments)</strong>.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button type="button" id="intl-card-giving-btn" class="kek-btn-gold" data-gateway="paystack-flutterwave-stripe">💳 Card / International Online Giving (USD/GBP/EUR)</button>
-              <a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Aaron%20%26%20Hur%20Giving%20Details" class="kek-btn-outline">✉️ Request SWIFT / Wire Details</a>
+              <button type="button" class="kek-btn-outline" data-copy-val="9535560015" data-copy-label="📋 Copy NCBA Acc (9535560015)">📋 Copy NCBA Acc (9535560015)</button>
+              <a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Aaron%20%26%20Hur%20SWIFT%20Details" class="kek-btn-outline">✉️ Request SWIFT / Wire Details</a>
               <a href="../book-session/" class="kek-btn-outline">📅 Book Courtroom Alignment</a>
             </div>
             <div id="intl-card-giving-notice" role="status" aria-live="polite" style="display:none;margin-top:12px;background:rgba(197,155,39,0.14);border:1px solid rgba(230,190,73,0.55);border-radius:10px;padding:12px 14px;font-size:0.86rem;line-height:1.6;color:#f8fafc;"></div>
@@ -452,19 +461,22 @@
         });
       });
 
-      const copyBtn = document.getElementById("copy-mpesa-btn");
-      copyBtn?.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText("+254727953458");
-          copyBtn.textContent = "✓ Copied +254 727 953 458";
-          setTimeout(() => (copyBtn.textContent = "📋 Copy +254 727 953 458"), 2500);
-        } catch (_) {
-          copyBtn.textContent = "+254 727 953 458";
-        }
+      document.querySelectorAll("[data-copy-val]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.getAttribute("data-copy-val") || "";
+          const orig = btn.getAttribute("data-copy-label") || btn.textContent;
+          try {
+            await navigator.clipboard.writeText(val);
+            btn.textContent = `✓ Copied ${val}`;
+            setTimeout(() => (btn.textContent = orig), 2500);
+          } catch (_) {
+            btn.textContent = val;
+          }
+        });
       });
 
       // Ready-to-wire International Online Giving Gateway (Paystack / Flutterwave / Stripe)
-      // Set window.KEK_ONLINE_GIVING_URL = "https://paystack.shop/pay/..." (or Flutterwave / Stripe link) once merchant onboarding is complete.
+      // Set window.KEK_ONLINE_GIVING_URL = "https://paystack.shop/pay/..." once Paystack Live Mode is approved.
       const ONLINE_GIVING_CHECKOUT_URL = window.KEK_ONLINE_GIVING_URL || "";
       const cardGivingBtn = document.getElementById("intl-card-giving-btn");
       const cardGivingNotice = document.getElementById("intl-card-giving-notice");
@@ -476,9 +488,10 @@
         if (cardGivingNotice) {
           cardGivingNotice.style.display = "block";
           cardGivingNotice.innerHTML =
-            `<strong>💳 Card / International Online Giving (USD / GBP / EUR):</strong> Secure card checkout via <strong>Paystack / Flutterwave / Stripe</strong> is ready for activation. ` +
-            `In the meantime, you can give immediately via <strong>SendWave / WorldRemit / Remitly / Wise</strong> to M-Pesa Global <strong>+254 727 953 458</strong> or email ` +
-            `<a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Card%20%2F%20SWIFT%20Giving" style="color:#e6be49;font-weight:700;">kingdom.ekklesias.inv@gmail.com</a> for direct wire details.`;
+            `<strong>💳 Card / International Online Giving (USD / GBP / EUR):</strong> Paystack online checkout (Visa, Mastercard &amp; M-Pesa STK) is currently completing activation. ` +
+            `In the meantime, give immediately via <strong>NCBA M-Pesa Paybill 880100 (Acc: 879346)</strong>, <strong>NCBA Bank Account 9535560015</strong> (<em>Kingdom Ekklesias Investments</em>), ` +
+            `<strong>M-Pesa Global (SendWave / WorldRemit / Remitly / Wise)</strong> to <strong>+254 727 953 458</strong>, or email ` +
+            `<a href="mailto:kingdom.ekklesias.inv@gmail.com?subject=International%20Card%20%2F%20SWIFT%20Giving" style="color:#e6be49;font-weight:700;">kingdom.ekklesias.inv@gmail.com</a> for SWIFT wire details.`;
         }
       });
 
