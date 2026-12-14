@@ -135,49 +135,51 @@
   // =========================================================================
   const headerMount = document.getElementById("kek-header-mount");
   if (headerMount) {
-    const navItems = [
-      { key: "home", label: "Home", href: `${ROOT}` },
-      { key: "about", label: "About", href: `${ROOT}about/` },
-      { key: "watches", label: "Watches", href: `${ROOT}watches/` },
-      { key: "resources", label: "Resources", href: `${ROOT}resources/` },
-      { key: "partners", label: "Aaron &amp; Hur Intercession", href: `${ROOT}partners/` },
-      { key: "giving", label: "Giving", href: `${ROOT}giving/` },
-      { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },
-      { key: "portal", label: "Portal", href: `${ROOT}portal.html` }
-    ];
+    if (!headerMount.querySelector(".kek-navbar")) {
+      const navItems = [
+        { key: "home", label: "Home", href: `${ROOT}` },
+        { key: "about", label: "About", href: `${ROOT}about/` },
+        { key: "watches", label: "Watches", href: `${ROOT}watches/` },
+        { key: "resources", label: "Resources", href: `${ROOT}resources/` },
+        { key: "aaron-and-hur", label: "Aaron &amp; Hur Intercession", href: `${ROOT}aaron-and-hur/` },
+        { key: "giving", label: "Giving", href: `${ROOT}giving/` },
+        { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },
+        { key: "portal", label: "Portal", href: `${ROOT}portal.html` }
+      ];
 
-    headerMount.innerHTML = `
-      <header class="kek-navbar">
-        <div class="kek-navbar-inner">
-          <a href="${ROOT}" class="kek-nav-brand">
-            <img src="${ROOT}assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='${ROOT}kek-emblem.png';" alt="Kingdom Ekklesias Koinonia Emblem" width="38" height="38">
-            <span>KEK</span>
-          </a>
+      headerMount.innerHTML = `
+        <header class="kek-navbar">
+          <div class="kek-navbar-inner">
+            <a href="${ROOT}" class="kek-nav-brand">
+              <img src="${ROOT}assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='${ROOT}kek-emblem.png';" alt="Kingdom Ekklesias Koinonia Emblem" width="38" height="38">
+              <span>KEK</span>
+            </a>
 
-          <a href="${ROOT}watches/" class="kek-watch-pill" id="kek-top-watch-pill" title="Live Nairobi EAT &amp; Jerusalem IST Altar Watch">
-            <span class="kek-watch-dot" aria-hidden="true"></span>
-            <span id="kek-top-watch-text">Syncing EAT / IST...</span>
-          </a>
+            <a href="${ROOT}watches/" class="kek-watch-pill" id="kek-top-watch-pill" title="Live Nairobi EAT &amp; Jerusalem IST Altar Watch">
+              <span class="kek-watch-dot" aria-hidden="true"></span>
+              <span id="kek-top-watch-text">Syncing EAT / IST...</span>
+            </a>
 
-          <div class="kek-nav-mobile-actions">
-            <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
-            <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
-              ☰
-            </button>
+            <div class="kek-nav-mobile-actions">
+              <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
+              <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
+                ☰
+              </button>
+            </div>
+
+            <nav class="kek-nav-links" id="kek-main-nav" aria-label="Primary Navigation">
+              ${navItems
+                .map(
+                  (item) =>
+                    `<a href="${item.href}" class="kek-nav-link${activeRoute === item.key ? " is-active" : ""}">${item.label}</a>`
+                )
+                .join("")}
+              <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
+            </nav>
           </div>
-
-          <nav class="kek-nav-links" id="kek-main-nav" aria-label="Primary Navigation">
-            ${navItems
-              .map(
-                (item) =>
-                  `<a href="${item.href}" class="kek-nav-link${activeRoute === item.key ? " is-active" : ""}">${item.label}</a>`
-              )
-              .join("")}
-            <a href="${ROOT}book-session/" class="kek-nav-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
-          </nav>
-        </div>
-      </header>
-    `;
+        </header>
+      `;
+    }
 
     const menuBtn = document.getElementById("kek-mobile-menu-btn");
     const mainNav = document.getElementById("kek-main-nav");
@@ -192,7 +194,7 @@
   // 3. CLEAN PUBLIC FOOTER (ZERO /admin EXPOSURE)
   // =========================================================================
   const footerMount = document.getElementById("kek-footer-mount");
-  if (footerMount) {
+  if (footerMount && !footerMount.querySelector(".kek-footer")) {
     footerMount.innerHTML = `
       <footer class="kek-footer">
         <div class="kek-footer-grid">
@@ -213,7 +215,7 @@
               <li><a href="${ROOT}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
-              <li><a href="${ROOT}partners/">Aaron &amp; Hur Intercession</a></li>
+              <li><a href="${ROOT}aaron-and-hur/">Aaron &amp; Hur Intercession</a></li>
               <li><a href="${ROOT}giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
             </ul>
@@ -536,7 +538,7 @@
     const SHARE_FACILITIES = [
       { key: "book-session", label: "⚖️ 1-on-1 Prayer Booking", path: "/book-session/", title: "Book a Courtrooms of Heaven Session (1-on-1 Prayer) | KEK", text: "Shalom! Book your private 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (Mon–Fri, 48-hr notice):" },
       { key: "giving", label: "💛 Love Offering, Love Gift & Co-partnership", path: "/giving/", title: "Love Offering, Love Gift & Co-partnership | Kingdom Ekklesias Koinonia", text: "Shalom! Sow a Love Offering, Love Gift, or Co-partnership seed into Kingdom Ekklesias Koinonia (NCBA M-Pesa Paybill 880100, Acc: 879346 or International Giving):" },
-      { key: "partners", label: "🛡️ Aaron & Hur Intercession", path: "/partners/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
+      { key: "aaron-and-hur", label: "🛡️ Aaron & Hur Intercession", path: "/aaron-and-hur/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
       { key: "watches", label: "🕯️ 24/7 Watch & Radio Hub", path: "/watches/", title: "24/7 Tabernacle of David Watch & Altar Radio | KEK", text: "Shalom! Join the 24/7 Tabernacle of David Watch Grid, Hebrew Calendar & synchronized Altar Radio:" },
       { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
       { key: "testimonies", label: "🙌 Breakthrough Testimonies", path: "/testimonies/?request=1", title: "Verified Breakthrough Testimonies | KEK", text: "Shalom! Read verified Courts of Heaven breakthrough testimonies or share what the Lord has done:" },
@@ -728,8 +730,8 @@
         items: [
           { icon: "💛", label: "Love Offering, Gift & Co-partnership", href: `${ROOT}giving/`, route: "giving" },
           { icon: "💳", label: "NCBA Paybill & Card Giving", href: `${ROOT}giving/#giving-channels` },
-          { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}partners/`, route: "partners" },
-          { icon: "📋", label: "Partner Intake Dossier", href: `${ROOT}partners/#enroll-dossier` }
+          { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}aaron-and-hur/`, route: "aaron-and-hur" },
+          { icon: "📋", label: "Aaron & Hur Intake Dossier", href: `${ROOT}aaron-and-hur/#enroll-dossier` }
         ]
       },
       {
@@ -738,7 +740,7 @@
           { icon: "⚖️", label: "Book 1-on-1 Prayer Session", href: `${ROOT}book-session/`, route: "book-session" },
           { icon: "📝", label: "Post-Session Feedback", href: `${ROOT}book-session/#feedback` },
           { icon: "🕯️", label: "24/7 Watch & Hebrew Hub", href: `${ROOT}watches/`, route: "watches" },
-          { icon: "📚", label: "Resources & 10 PDFs", href: `${ROOT}resources/`, route: "resources" }
+          { icon: "📚", label: "Resources & Decrees", href: `${ROOT}resources/`, route: "resources" }
         ]
       },
       {
