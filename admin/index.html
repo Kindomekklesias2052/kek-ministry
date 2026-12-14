@@ -245,6 +245,66 @@
     .slot-toggle-btn.is-open { background: #dcfce7; color: #166534; }
     .slot-toggle-btn.is-blocked { background: #fee2e2; color: #991b1b; }
     .ai-preview-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin-top: 16px; font-size: 0.9rem; line-height: 1.65; }
+    .override-panel {
+      background: linear-gradient(145deg, #0a1a33 0%, #0d3a44 55%, #0b6b45 100%);
+      color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(10, 26, 51, 0.16);
+    }
+    .override-panel h3 { font-family: 'Cinzel', serif; color: var(--gold-bright); margin: 0 0 6px; }
+    .override-panel label { color: #e2e8f0; }
+    .override-panel input, .override-panel select, .override-panel textarea {
+      background: rgba(6, 17, 36, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+    .tz-preview-pill {
+      background: rgba(6, 17, 36, 0.72);
+      border: 1px solid rgba(230, 190, 73, 0.55);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #f8fafc;
+      margin: 10px 0 14px;
+      line-height: 1.6;
+    }
+    .tz-preview-pill strong { color: var(--gold-bright); }
+    .admin-receipt-card {
+      background: #ffffff;
+      color: #132235;
+      border: 2px solid #0b6b45;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .admin-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(6, 17, 36, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .admin-modal-backdrop.is-open { display: flex; }
+    .admin-modal {
+      background: #ffffff;
+      color: #132235;
+      border-top: 5px solid var(--gold);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+    .scope-badge.rescheduled { background: #dbeafe; color: #1e40af; }
   </style>
 </head>
 <body data-kek-route="admin">
@@ -329,13 +389,99 @@
 
     <!-- TAB 1: APPOINTMENTS CONTROL DESK -->
     <div id="tab-appointments" class="tab-panel active">
+      <!-- DIRECT ADMIN OVERRIDE SCHEDULER (BYPASSES 48-HR & WEEKEND LIMITS) -->
+      <div class="override-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+          <h3>⚡ Schedule Direct Admin Appointment (Overrides 48-Hr &amp; Weekend Rules)</h3>
+          <span style="background:rgba(230,190,73,0.18);border:1px solid var(--gold-bright);color:var(--gold-bright);font-size:0.74rem;font-weight:800;padding:4px 10px;border-radius:999px;">ANY DATE &bull; ANY TIME (EAT)</span>
+        </div>
+        <p style="color:#cbd5e1;font-size:0.86rem;margin:0 0 16px;">
+          Assign an immediate, same-day, weekend, or custom-time Courts of Heaven session directly from Admin. Saves to Firestore <code>courtroom_bookings</code>, locks the slot in <code>courtroom_slots</code>, logs to <code>kek_audit_logs</code>, and generates instant WhatsApp, Calendar &amp; Email confirmations for the client.
+        </p>
+
+        <form id="admin-direct-booking-form">
+          <div class="course-form-grid">
+            <div class="form-group">
+              <label for="dir-date">Appointment Date (Any Day — Today / Weekend OK) *</label>
+              <input type="date" id="dir-date" required onclick="if(this.showPicker) this.showPicker();" style="color-scheme:dark;cursor:pointer;">
+            </div>
+            <div class="form-group">
+              <label for="dir-slot-preset">Time Window (Nairobi EAT) *</label>
+              <select id="dir-slot-preset" required>
+                <option value="slot-1000">10:00 AM – 11:00 AM EAT</option>
+                <option value="slot-1100">11:00 AM – 12:00 Noon EAT</option>
+                <option value="slot-1400">14:00 – 15:00 EAT (2:00 PM – 3:00 PM)</option>
+                <option value="slot-2230">22:30 – 23:30 EAT (10:30 PM – 11:30 PM)</option>
+                <option value="custom">✨ Custom EAT Time Window (Pick Any Start &amp; End)</option>
+              </select>
+            </div>
+            <div class="form-group" id="dir-custom-start-wrap" style="display:none;">
+              <label for="dir-custom-start">Custom Start (EAT) *</label>
+              <input type="time" id="dir-custom-start" value="16:00" style="color-scheme:dark;">
+            </div>
+            <div class="form-group" id="dir-custom-end-wrap" style="display:none;">
+              <label for="dir-custom-end">Custom End (EAT) *</label>
+              <input type="time" id="dir-custom-end" value="17:00" style="color-scheme:dark;">
+            </div>
+          </div>
+
+          <div id="dir-tz-preview" class="tz-preview-pill">Calculating Nairobi (EAT) &amp; Jerusalem (IST) alignment...</div>
+
+          <div class="course-form-grid">
+            <div class="form-group">
+              <label for="dir-name">Petitioner Full Name *</label>
+              <input type="text" id="dir-name" required maxlength="120" placeholder="e.g. Jane Wanjiku">
+            </div>
+            <div class="form-group">
+              <label for="dir-email">Petitioner Email *</label>
+              <input type="email" id="dir-email" required maxlength="160" placeholder="client@example.com">
+            </div>
+            <div class="form-group">
+              <label for="dir-whatsapp">WhatsApp Number (With Country Code) *</label>
+              <input type="tel" id="dir-whatsapp" required maxlength="40" placeholder="+254 7XX XXX XXX">
+            </div>
+          </div>
+
+          <div class="course-form-grid">
+            <div class="form-group">
+              <label for="dir-docket">Legislative Docket *</label>
+              <select id="dir-docket" required>
+                <option value="Personal Battles &amp; Destiny Constraints">Personal Battles &amp; Destiny Constraints</option>
+                <option value="Generational &amp; Family Altars">Generational &amp; Family Altars</option>
+                <option value="Financial, Business, &amp; Career Shifting">Financial, Business, &amp; Career Shifting</option>
+                <option value="Ministry Alignment &amp; Spiritual Authority">Ministry Alignment &amp; Spiritual Authority</option>
+                <option value="Territorial &amp; Jurisdictional Clearance">Territorial &amp; Jurisdictional Clearance</option>
+                <option value="Special Apostolic Direct Consultation">Special Apostolic Direct Consultation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dir-meet">Google Meet / Zoom Link (Optional)</label>
+              <input type="url" id="dir-meet" maxlength="500" placeholder="https://meet.google.com/... or https://zoom.us/...">
+            </div>
+            <div class="form-group">
+              <label for="dir-notes">Session Focus / Admin Note (Optional)</label>
+              <input type="text" id="dir-notes" maxlength="500" placeholder="e.g. Urgent apostolic session — 48-hr override approved">
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="dir-send-email" checked style="width:18px;height:18px;">
+            <span>Send official appointment confirmation email to petitioner automatically (via KEK AI Backend)</span>
+          </label>
+
+          <button type="submit" id="dir-submit-btn" class="btn-gold">⚡ Create Direct Appointment &amp; Lock Slot</button>
+          <div id="dir-booking-status" class="status-msg"></div>
+        </form>
+        <div id="dir-booking-receipt" style="display:none;"></div>
+      </div>
+
       <div class="panel-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;">📅 Scheduled Courts of Heaven Sessions (Firestore Live)</h3>
           <button type="button" id="refresh-bookings-btn" class="btn-navy">🔄 Refresh Bookings</button>
         </div>
         <p style="color:var(--slate);font-size:0.86rem;margin:0 0 14px;">
-          View all sessions recorded in Firestore <code>courtroom_bookings</code>, release locked time slots in <code>courtroom_slots</code>, or click <strong>Send Verdict / Request Testimony</strong> to pre-fill the pastoral emailer.
+          View all sessions recorded in Firestore <code>courtroom_bookings</code>, click <strong>🗓️ Shift / Reschedule</strong> to move any session to a new date/time and notify the client, release locked slots, or click <strong>⚖️ Verdict / Testimony</strong>.
         </p>
         <div id="bookings-admin-status" class="status-msg"></div>
         <table class="data-table">
@@ -350,6 +496,73 @@
           </thead>
           <tbody id="bookings-tbody"><tr><td colspan="5">Loading courtroom bookings...</td></tr></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- SHIFT / RESCHEDULE BOOKED SESSION MODAL -->
+    <div id="reschedule-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rs-modal-title">
+      <div class="admin-modal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+          <div>
+            <h3 id="rs-modal-title" style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 4px;">🗓️ Shift / Reschedule Booked Session</h3>
+            <div id="rs-current-summary" style="font-size:0.86rem;color:var(--slate);"></div>
+          </div>
+          <button type="button" id="rs-close-btn" aria-label="Close Reschedule Modal" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;min-width:40px;min-height:40px;font-size:1.4rem;cursor:pointer;">&times;</button>
+        </div>
+
+        <form id="admin-reschedule-form">
+          <input type="hidden" id="rs-doc-id">
+          <div class="course-form-grid">
+            <div class="form-group">
+              <label for="rs-new-date">New Date (Any Day — Overrides 48-Hr &amp; Weekends) *</label>
+              <input type="date" id="rs-new-date" required onclick="if(this.showPicker) this.showPicker();" style="cursor:pointer;">
+            </div>
+            <div class="form-group">
+              <label for="rs-slot-preset">New EAT Time Window *</label>
+              <select id="rs-slot-preset" required>
+                <option value="slot-1000">10:00 AM – 11:00 AM EAT</option>
+                <option value="slot-1100">11:00 AM – 12:00 Noon EAT</option>
+                <option value="slot-1400">14:00 – 15:00 EAT (2:00 PM – 3:00 PM)</option>
+                <option value="slot-2230">22:30 – 23:30 EAT (10:30 PM – 11:30 PM)</option>
+                <option value="custom">✨ Custom EAT Time Window</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="course-form-grid" id="rs-custom-time-row" style="display:none;">
+            <div class="form-group">
+              <label for="rs-custom-start">Custom Start (EAT) *</label>
+              <input type="time" id="rs-custom-start" value="16:00">
+            </div>
+            <div class="form-group">
+              <label for="rs-custom-end">Custom End (EAT) *</label>
+              <input type="time" id="rs-custom-end" value="17:00">
+            </div>
+          </div>
+
+          <div id="rs-tz-preview" style="background:#eef4f1;border:1px solid #0b6b45;border-radius:8px;padding:10px 12px;font-size:0.86rem;color:#0a1a33;margin-bottom:14px;"></div>
+
+          <div class="form-group">
+            <label for="rs-meet">Meeting Link (Google Meet / Zoom — Optional)</label>
+            <input type="url" id="rs-meet" maxlength="500" placeholder="https://meet.google.com/...">
+          </div>
+          <div class="form-group">
+            <label for="rs-reason">Update Message / Reason to Client (Optional)</label>
+            <textarea id="rs-reason" rows="2" maxlength="500" placeholder="e.g. Shifted to an earlier window as agreed on WhatsApp."></textarea>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="rs-send-email" checked style="width:18px;height:18px;">
+            <span>Send updated time slot email to client automatically (via KEK AI Backend)</span>
+          </label>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="submit" id="rs-submit-btn" class="btn-gold" style="flex:1;">✅ Confirm Shift, Free Old Slot &amp; Lock New Slot</button>
+            <button type="button" id="rs-cancel-btn" class="btn-navy">Close</button>
+          </div>
+          <div id="rs-status" class="status-msg"></div>
+        </form>
+
+        <div id="rs-receipt-box" style="display:none;margin-top:16px;"></div>
       </div>
     </div>
 
@@ -702,8 +915,436 @@
     document.getElementById("denied-signout-btn")?.addEventListener("click", handleLogout);
 
     // =========================================================================
-    // 1. APPOINTMENTS DESK (FIRESTORE + SLOT RELEASE + VERDICT BRIDGE)
+    // 1. APPOINTMENTS DESK (DIRECT OVERRIDE BOOKING + SHIFT/RESCHEDULE + VERDICT)
     // =========================================================================
+    function getTodayEatIso() {
+      const eatNow = new Date(Date.now() + 3 * 3600 * 1000);
+      return eatNow.toISOString().slice(0, 10);
+    }
+
+    function buildAdminEatDate(dateStr, h, m) {
+      return new Date(`${dateStr}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+03:00`);
+    }
+
+    function fmtAdminZoneRange(startDate, endDate, tz) {
+      const d = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", year: "numeric" }).format(startDate);
+      const t1 = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(startDate);
+      const t2 = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(endDate);
+      return `${d} • ${t1} – ${t2}`;
+    }
+
+    function resolveAdminSlotChoice(presetVal, customStartVal, customEndVal) {
+      if (presetVal !== "custom") {
+        const found = DEFAULT_RECURRING_SLOTS.find(s => s.id === presetVal) || liveRecurringSlots.find(s => s.id === presetVal);
+        if (found) return { ...found };
+      }
+      const s = parseTimeInput(customStartVal);
+      const e = parseTimeInput(customEndVal);
+      if (!s || !e || e.h * 60 + e.m <= s.h * 60 + s.m) return null;
+      const id = `admin-${String(s.h).padStart(2, "0")}${String(s.m).padStart(2, "0")}-${String(e.h).padStart(2, "0")}${String(e.m).padStart(2, "0")}`;
+      return { id, startH: s.h, startM: s.m, endH: e.h, endM: e.m, label: formatSlotLabel(s.h, s.m, e.h, e.m, "") };
+    }
+
+    function buildAdminGCalUrl(title, startDate, endDate, details, location) {
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: title,
+        dates: `${fmt(startDate)}/${fmt(endDate)}`,
+        details,
+        location: location || "Kingdom Ekklesias Koinonia (KEK) — Online Courtroom"
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function downloadAdminIcs(ref, title, startDate, endDate, details, location) {
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const escIcs = (s) => String(s || "").replace(/\n/g, "\\n").replace(/,/g, "\\,");
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kingdom Ekklesias Koinonia//KEK Admin Desk//EN",
+        "BEGIN:VEVENT",
+        `UID:${ref}@kingdomekklesiaskoinonia.org`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(startDate)}`,
+        `DTEND:${fmt(endDate)}`,
+        `SUMMARY:${escIcs(title)}`,
+        `DESCRIPTION:${escIcs(details)}`,
+        `LOCATION:${escIcs(location || "Kingdom Ekklesias Koinonia (Online Courtroom)")}`,
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      a.download = `${ref}.ics`;
+      a.click();
+    }
+
+    function refreshDirectTzPreview() {
+      const dateVal = document.getElementById("dir-date")?.value;
+      const preset = document.getElementById("dir-slot-preset")?.value;
+      const isCustom = preset === "custom";
+      document.getElementById("dir-custom-start-wrap").style.display = isCustom ? "block" : "none";
+      document.getElementById("dir-custom-end-wrap").style.display = isCustom ? "block" : "none";
+      const box = document.getElementById("dir-tz-preview");
+      if (!box || !dateVal) return;
+      const slot = resolveAdminSlotChoice(preset, document.getElementById("dir-custom-start")?.value, document.getElementById("dir-custom-end")?.value);
+      if (!slot) {
+        box.innerHTML = `<span style="color:#fca5a5;">End time must be after Start time.</span>`;
+        return;
+      }
+      const sDate = buildAdminEatDate(dateVal, slot.startH, slot.startM);
+      const eDate = buildAdminEatDate(dateVal, slot.endH, slot.endM);
+      box.innerHTML = `<strong>🇰🇪 Nairobi (EAT):</strong> ${esc(fmtAdminZoneRange(sDate, eDate, "Africa/Nairobi"))} &nbsp;&bull;&nbsp; <strong>🇮🇱 Jerusalem (IST):</strong> ${esc(fmtAdminZoneRange(sDate, eDate, "Asia/Jerusalem"))}`;
+    }
+
+    const dirDateInput = document.getElementById("dir-date");
+    if (dirDateInput && !dirDateInput.value) dirDateInput.value = getTodayEatIso();
+    ["dir-date", "dir-slot-preset", "dir-custom-start", "dir-custom-end"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", refreshDirectTzPreview);
+      document.getElementById(id)?.addEventListener("input", refreshDirectTzPreview);
+    });
+    refreshDirectTzPreview();
+
+    document.getElementById("admin-direct-booking-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("dir-submit-btn");
+      const receiptEl = document.getElementById("dir-booking-receipt");
+      const dateStr = document.getElementById("dir-date").value;
+      const preset = document.getElementById("dir-slot-preset").value;
+      const slot = resolveAdminSlotChoice(preset, document.getElementById("dir-custom-start").value, document.getElementById("dir-custom-end").value);
+      if (!dateStr || !slot) return showMsg("dir-booking-status", "Please choose a valid Date and Start/End EAT time.", "error");
+
+      const fullName = document.getElementById("dir-name").value.trim().slice(0, 120);
+      const email = document.getElementById("dir-email").value.trim().slice(0, 160);
+      const whatsapp = document.getElementById("dir-whatsapp").value.trim().slice(0, 40);
+      const docket = document.getElementById("dir-docket").value.slice(0, 150);
+      const meetLink = document.getElementById("dir-meet").value.trim().slice(0, 500);
+      const notes = document.getElementById("dir-notes").value.trim().slice(0, 500);
+      const sendEmail = Boolean(document.getElementById("dir-send-email")?.checked);
+
+      const bookingRef = `KEK-ADM-${dateStr.replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const slotKey = `${dateStr}_${slot.id}`.slice(0, 64);
+      const nowIso = new Date().toISOString();
+      const sDate = buildAdminEatDate(dateStr, slot.startH, slot.startM);
+      const eDate = buildAdminEatDate(dateStr, slot.endH, slot.endM);
+      const eatStr = fmtAdminZoneRange(sDate, eDate, "Africa/Nairobi");
+      const istStr = fmtAdminZoneRange(sDate, eDate, "Asia/Jerusalem");
+
+      btn.disabled = true;
+      btn.textContent = "Creating Direct Appointment...";
+      try {
+        await setDoc(doc(db, "courtroom_slots", slotKey), {
+          slot_key: slotKey,
+          slot_id: String(slot.id).slice(0, 64),
+          date_str: dateStr,
+          time_eat: String(slot.label).slice(0, 80),
+          status: "booked",
+          booking_ref: bookingRef,
+          locked_at_iso: nowIso,
+          locked_at: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "courtroom_bookings"), {
+          booking_ref: bookingRef,
+          docket,
+          full_name: fullName,
+          email,
+          whatsapp,
+          date_str: dateStr,
+          time_eat: String(slot.label).slice(0, 80),
+          slot_key: slotKey,
+          slot_id: String(slot.id).slice(0, 64),
+          status: "confirmed",
+          timezone: "Africa/Nairobi (Admin Direct Override)",
+          notes: notes || "Direct Admin Appointment (48-Hr Override)",
+          admin_notes: `Direct appointment scheduled by ${adminProfile?.full_name || adminUser.email}`,
+          meet_link: meetLink,
+          source: "admin_override",
+          uid: adminUser.uid,
+          kek_id: adminProfile?.kek_id || "ADMIN",
+          created_at_iso: nowIso,
+          created_at: serverTimestamp()
+        });
+
+        await writeAuditLog(
+          adminUser.uid,
+          adminProfile?.kek_id || "ADMIN",
+          "ADMIN_DIRECT_BOOKING",
+          bookingRef,
+          `Direct override session for ${fullName} (${email}) on ${dateStr} • ${slot.label} [${docket}]`
+        ).catch(() => {});
+
+        const calTitle = `[KEK Courts] ${docket} (${bookingRef})`;
+        const calDetails = [
+          `Docket Reference: ${bookingRef}`,
+          `Petitioner: ${fullName}`,
+          `Nairobi (EAT): ${eatStr}`,
+          `Jerusalem (IST): ${istStr}`,
+          meetLink ? `Meeting Link: ${meetLink}` : "",
+          notes ? `Note: ${notes}` : "",
+          `KEK Desk WhatsApp: +254 727 953 458`
+        ].filter(Boolean).join("\n");
+        const gcalUrl = buildAdminGCalUrl(calTitle, sDate, eDate, calDetails, meetLink);
+
+        let emailNote = "Email auto-send skipped (unchecked).";
+        if (sendEmail) {
+          try {
+            const mailRes = await callPhase4Backend({
+              action: "sendAppointmentUpdate",
+              mode: "created",
+              fullName,
+              toEmail: email,
+              bookingRef,
+              docket,
+              newDate: dateStr,
+              newTimeEat: slot.label,
+              eatSummary: eatStr,
+              istSummary: istStr,
+              meetLink,
+              reason: notes,
+              gcalUrl
+            });
+            emailNote = `Confirmation email dispatched automatically via ${mailRes.provider}!`;
+          } catch (mailErr) {
+            emailNote = `Saved in Firestore! (Auto-email skipped: ${mailErr.message} — use 1-Click WhatsApp or Pre-Filled Email below, or redeploy KEK AI Backend Apps Script to enable automatic email.)`;
+          }
+        }
+
+        const waDigits = whatsapp.replace(/[^\d]/g, "");
+        const waMsg = [
+          `Shalom ${fullName},`,
+          `Your Kingdom Ekklesias Koinonia (KEK) 1-on-1 Courtrooms of Heaven appointment has been directly scheduled:`,
+          `• Ref: ${bookingRef}`,
+          `• Docket: ${docket}`,
+          `• Nairobi (EAT): ${eatStr}`,
+          `• Jerusalem (IST): ${istStr}`,
+          meetLink ? `• Join Link: ${meetLink}` : "",
+          notes ? `• Note: ${notes}` : "",
+          `• Add to Google Calendar: ${gcalUrl}`
+        ].filter(Boolean).join("\n");
+        const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        const mailtoHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`KEK Direct Appointment Confirmed [${bookingRef}] — ${dateStr}`)}&body=${encodeURIComponent(waMsg)}`;
+
+        receiptEl.style.display = "block";
+        receiptEl.innerHTML = `
+          <div class="admin-receipt-card">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong style="color:#0b6b45;">✓ DIRECT APPOINTMENT SAVED &amp; SLOT LOCKED</strong>
+              <code style="font-weight:800;color:#0a1a33;">${esc(bookingRef)}</code>
+            </div>
+            <div style="font-size:0.88rem;line-height:1.65;margin-bottom:12px;">
+              <strong>Petitioner:</strong> ${esc(fullName)} (${esc(email)} &bull; ${esc(whatsapp)})<br>
+              <strong>Nairobi (EAT):</strong> ${esc(eatStr)}<br>
+              <strong>Jerusalem (IST):</strong> ${esc(istStr)}<br>
+              <span style="color:#475569;">${esc(emailNote)}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">📲 Send WhatsApp Invite to Client</a>
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold">📅 Add to Google Calendar ↗</a>
+              <button type="button" id="dir-dl-ics" class="btn-navy">⬇ Download .ics Invite</button>
+              <a href="${mailtoHref}" class="btn-navy">✉️ Open Pre-Filled Email</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("dir-dl-ics")?.addEventListener("click", () => downloadAdminIcs(bookingRef, calTitle, sDate, eDate, calDetails, meetLink));
+        showMsg("dir-booking-status", `Direct appointment ${bookingRef} created for ${fullName}!`, "success");
+        e.target.reset();
+        document.getElementById("dir-date").value = dateStr;
+        refreshDirectTzPreview();
+        await loadBookingsTable();
+      } catch (err) {
+        showMsg("dir-booking-status", `Error creating appointment: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ Create Direct Appointment & Lock Slot";
+      }
+    });
+
+    // SHIFT / RESCHEDULE MODAL LOGIC
+    let activeRescheduleBooking = null;
+    const rsModal = document.getElementById("reschedule-modal");
+
+    function refreshRescheduleTzPreview() {
+      const dateVal = document.getElementById("rs-new-date")?.value;
+      const preset = document.getElementById("rs-slot-preset")?.value;
+      document.getElementById("rs-custom-time-row").style.display = preset === "custom" ? "grid" : "none";
+      const box = document.getElementById("rs-tz-preview");
+      if (!box || !dateVal) return;
+      const slot = resolveAdminSlotChoice(preset, document.getElementById("rs-custom-start")?.value, document.getElementById("rs-custom-end")?.value);
+      if (!slot) {
+        box.innerHTML = `<strong style="color:#dc2626;">End time must be after Start time.</strong>`;
+        return;
+      }
+      const sDate = buildAdminEatDate(dateVal, slot.startH, slot.startM);
+      const eDate = buildAdminEatDate(dateVal, slot.endH, slot.endM);
+      box.innerHTML = `<strong>New Nairobi (EAT):</strong> ${esc(fmtAdminZoneRange(sDate, eDate, "Africa/Nairobi"))}<br><strong>New Jerusalem (IST):</strong> ${esc(fmtAdminZoneRange(sDate, eDate, "Asia/Jerusalem"))}`;
+    }
+
+    ["rs-new-date", "rs-slot-preset", "rs-custom-start", "rs-custom-end"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", refreshRescheduleTzPreview);
+      document.getElementById(id)?.addEventListener("input", refreshRescheduleTzPreview);
+    });
+
+    function openRescheduleModal(booking) {
+      activeRescheduleBooking = booking;
+      document.getElementById("rs-doc-id").value = booking.id;
+      document.getElementById("rs-current-summary").innerHTML =
+        `<strong>${esc(booking.full_name)}</strong> (${esc(booking.booking_ref || booking.id)}) &bull; Current: <strong>${esc(booking.date_str)} • ${esc(booking.time_eat || booking.slot_id)}</strong>`;
+      document.getElementById("rs-new-date").value = booking.date_str || getTodayEatIso();
+      const presetSel = document.getElementById("rs-slot-preset");
+      const knownSlot = DEFAULT_RECURRING_SLOTS.some(s => s.id === booking.slot_id);
+      presetSel.value = knownSlot ? booking.slot_id : "custom";
+      document.getElementById("rs-meet").value = booking.meet_link || booking.meeting_link || "";
+      document.getElementById("rs-reason").value = "";
+      document.getElementById("rs-status").className = "status-msg";
+      document.getElementById("rs-receipt-box").style.display = "none";
+      refreshRescheduleTzPreview();
+      rsModal.classList.add("is-open");
+    }
+
+    const closeRescheduleModal = () => rsModal?.classList.remove("is-open");
+    document.getElementById("rs-close-btn")?.addEventListener("click", closeRescheduleModal);
+    document.getElementById("rs-cancel-btn")?.addEventListener("click", closeRescheduleModal);
+    rsModal?.addEventListener("click", (e) => { if (e.target === rsModal) closeRescheduleModal(); });
+
+    document.getElementById("admin-reschedule-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeRescheduleBooking) return;
+      const b = activeRescheduleBooking;
+      const btn = document.getElementById("rs-submit-btn");
+      const newDate = document.getElementById("rs-new-date").value;
+      const preset = document.getElementById("rs-slot-preset").value;
+      const newSlot = resolveAdminSlotChoice(preset, document.getElementById("rs-custom-start").value, document.getElementById("rs-custom-end").value);
+      if (!newDate || !newSlot) return showMsg("rs-status", "Select a valid New Date and EAT Start/End time.", "error");
+
+      const newMeet = document.getElementById("rs-meet").value.trim().slice(0, 500);
+      const reason = document.getElementById("rs-reason").value.trim().slice(0, 500);
+      const sendEmail = Boolean(document.getElementById("rs-send-email")?.checked);
+
+      const oldSlotKey = b.slot_key || `${b.date_str}_${b.slot_id}`;
+      const newSlotKey = `${newDate}_${newSlot.id}`.slice(0, 64);
+      const bookingRef = b.booking_ref || b.id;
+      const nowIso = new Date().toISOString();
+      const sDate = buildAdminEatDate(newDate, newSlot.startH, newSlot.startM);
+      const eDate = buildAdminEatDate(newDate, newSlot.endH, newSlot.endM);
+      const eatStr = fmtAdminZoneRange(sDate, eDate, "Africa/Nairobi");
+      const istStr = fmtAdminZoneRange(sDate, eDate, "Asia/Jerusalem");
+
+      btn.disabled = true;
+      btn.textContent = "Shifting Session & Locking New Slot...";
+      try {
+        if (oldSlotKey && oldSlotKey !== newSlotKey && !oldSlotKey.includes("undefined")) {
+          await deleteDoc(doc(db, "courtroom_slots", oldSlotKey)).catch(() => {});
+        }
+        await setDoc(doc(db, "courtroom_slots", newSlotKey), {
+          slot_key: newSlotKey,
+          slot_id: String(newSlot.id).slice(0, 64),
+          date_str: newDate,
+          time_eat: String(newSlot.label).slice(0, 80),
+          status: "booked",
+          booking_ref: String(bookingRef).slice(0, 64),
+          locked_at_iso: nowIso,
+          updated_at_iso: nowIso,
+          updated_at: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "courtroom_bookings", b.id), {
+          date_str: newDate,
+          time_eat: String(newSlot.label).slice(0, 80),
+          slot_id: String(newSlot.id).slice(0, 64),
+          slot_key: newSlotKey,
+          status: "rescheduled",
+          meet_link: newMeet,
+          admin_notes: `${reason ? reason + " | " : ""}Shifted from ${b.date_str} (${b.time_eat || b.slot_id}) by ${adminProfile?.full_name || adminUser.email}`.slice(0, 1800),
+          rescheduled_at_iso: nowIso,
+          updated_at_iso: nowIso,
+          updated_at: serverTimestamp()
+        });
+
+        await writeAuditLog(
+          adminUser.uid,
+          adminProfile?.kek_id || "ADMIN",
+          "ADMIN_BOOKING_RESCHEDULED",
+          bookingRef,
+          `Shifted ${b.full_name} from ${b.date_str} (${b.time_eat || b.slot_id}) to ${newDate} (${newSlot.label})`
+        ).catch(() => {});
+
+        const calTitle = `[KEK Courts — Updated] ${b.docket || "Courts of Heaven Session"} (${bookingRef})`;
+        const calDetails = [
+          `Docket Reference: ${bookingRef}`,
+          `Petitioner: ${b.full_name}`,
+          `Updated Nairobi (EAT): ${eatStr}`,
+          `Updated Jerusalem (IST): ${istStr}`,
+          newMeet ? `Meeting Link: ${newMeet}` : "",
+          reason ? `Note from KEK Desk: ${reason}` : "",
+          `KEK Desk WhatsApp: +254 727 953 458`
+        ].filter(Boolean).join("\n");
+        const gcalUrl = buildAdminGCalUrl(calTitle, sDate, eDate, calDetails, newMeet);
+
+        let emailNote = "Client email skipped (unchecked).";
+        if (sendEmail && b.email) {
+          try {
+            const mailRes = await callPhase4Backend({
+              action: "sendAppointmentUpdate",
+              mode: "rescheduled",
+              fullName: b.full_name,
+              toEmail: b.email,
+              bookingRef,
+              docket: b.docket || "Courts of Heaven Session",
+              oldDate: b.date_str,
+              oldTimeEat: b.time_eat || b.slot_id,
+              newDate,
+              newTimeEat: newSlot.label,
+              eatSummary: eatStr,
+              istSummary: istStr,
+              meetLink: newMeet,
+              reason,
+              gcalUrl
+            });
+            emailNote = `Updated schedule email sent automatically to ${b.email} via ${mailRes.provider}!`;
+          } catch (mailErr) {
+            emailNote = `Reschedule saved in Firestore! (Auto-email skipped: ${mailErr.message} — click WhatsApp or Pre-Filled Email below to notify client immediately.)`;
+          }
+        }
+
+        const waDigits = String(b.whatsapp || "").replace(/[^\d]/g, "");
+        const waMsg = [
+          `Shalom ${b.full_name},`,
+          `Your Kingdom Ekklesias Koinonia (KEK) 1-on-1 Courtrooms of Heaven session (${bookingRef}) has been updated to a new time slot:`,
+          `• Previous: ${b.date_str} • ${b.time_eat || b.slot_id}`,
+          `• NEW Nairobi (EAT): ${eatStr}`,
+          `• NEW Jerusalem (IST): ${istStr}`,
+          newMeet ? `• Join Link: ${newMeet}` : "",
+          reason ? `• Note: ${reason}` : "",
+          `• Updated Google Calendar Link: ${gcalUrl}`
+        ].filter(Boolean).join("\n");
+        const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+        const mailtoHref = `mailto:${encodeURIComponent(b.email || "")}?subject=${encodeURIComponent(`Updated KEK Appointment Schedule [${bookingRef}] — ${newDate}`)}&body=${encodeURIComponent(waMsg)}`;
+
+        const rBox = document.getElementById("rs-receipt-box");
+        rBox.style.display = "block";
+        rBox.innerHTML = `
+          <div class="admin-receipt-card">
+            <strong style="color:#0b6b45;">✓ SESSION SHIFTED — OLD SLOT FREED &amp; NEW SLOT LOCKED</strong>
+            <p style="font-size:0.86rem;color:#334155;margin:6px 0 12px;">${esc(emailNote)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">📲 Send Updated Time via WhatsApp</a>
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold">📅 Updated Google Calendar ↗</a>
+              <button type="button" id="rs-dl-ics" class="btn-navy">⬇ Download Updated .ics</button>
+              <a href="${mailtoHref}" class="btn-navy">✉️ Open Pre-Filled Email</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("rs-dl-ics")?.addEventListener("click", () => downloadAdminIcs(bookingRef, calTitle, sDate, eDate, calDetails, newMeet));
+        showMsg("rs-status", `Session ${bookingRef} shifted to ${newDate} • ${newSlot.label}!`, "success");
+        await loadBookingsTable();
+      } catch (err) {
+        showMsg("rs-status", `Error shifting session: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Confirm Shift, Free Old Slot & Lock New Slot";
+      }
+    });
+
     async function loadBookingsTable() {
       const tbody = document.getElementById("bookings-tbody");
       try {
@@ -722,12 +1363,13 @@
 
         tbody.innerHTML = list.slice(0, 60).map((b, i) => `
           <tr>
-            <td><strong>${esc(b.booking_ref || b.id)}</strong><br>${esc(b.date_str)}<br><small>${esc(b.time_eat || b.slot_id)}</small></td>
+            <td><strong>${esc(b.booking_ref || b.id)}</strong><br>${esc(b.date_str)}<br><small>${esc(b.time_eat || b.slot_id)}</small>${b.source === "admin_override" ? '<br><span class="scope-badge admin_only">Admin Override</span>' : ""}</td>
             <td><strong>${esc(b.full_name)}</strong><br>${esc(b.email)}<br>${esc(b.whatsapp)}</td>
-            <td><strong>${esc(b.docket)}</strong><br><small>${esc((b.notes || "").slice(0, 140))}</small></td>
-            <td><span class="scope-badge ${b.status === "cancelled" ? "hidden" : "approved"}">${esc(b.status || "confirmed")}</span></td>
+            <td><strong>${esc(b.docket)}</strong><br><small>${esc((b.notes || "").slice(0, 140))}</small>${b.meet_link ? `<br><a href="${esc(b.meet_link)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;font-weight:700;color:#0b6b45;">🔗 Join Link ↗</a>` : ""}</td>
+            <td><span class="scope-badge ${b.status === "cancelled" ? "hidden" : (b.status === "rescheduled" ? "rescheduled" : "approved")}">${esc(b.status || "confirmed")}</span></td>
             <td>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn-gold bk-shift-btn" data-idx="${i}" style="padding:6px 10px;min-height:36px;font-size:0.76rem;">🗓️ Shift / Reschedule</button>
                 <button type="button" class="btn-navy bk-verdict-btn" data-idx="${i}" style="padding:6px 10px;min-height:36px;font-size:0.76rem;">⚖️ Verdict / Testimony</button>
                 <button type="button" class="btn-danger bk-release-btn" data-id="${esc(b.id)}" data-slot-key="${esc(b.slot_key || `${b.date_str}_${b.slot_id}`)}" style="padding:6px 10px;min-height:36px;">🚫 Cancel &amp; Free Slot</button>
               </div>
@@ -741,6 +1383,12 @@
 
     document.getElementById("refresh-bookings-btn")?.addEventListener("click", loadBookingsTable);
     document.getElementById("bookings-tbody")?.addEventListener("click", async (e) => {
+      const sBtn = e.target.closest(".bk-shift-btn");
+      if (sBtn) {
+        const b = courtroomBookingsCache[Number(sBtn.getAttribute("data-idx"))];
+        if (b) openRescheduleModal(b);
+        return;
+      }
       const vBtn = e.target.closest(".bk-verdict-btn");
       if (vBtn) {
         const b = courtroomBookingsCache[Number(vBtn.getAttribute("data-idx"))];
