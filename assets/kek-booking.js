@@ -568,6 +568,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".wiz-docket-card").forEach((c) => {
       c.classList.toggle("is-selected", c.getAttribute("data-docket-val") === resolved);
     });
+    const shareDocketBtn = document.getElementById("bk-share-docket-btn");
+    if (shareDocketBtn) {
+      const entry = CANONICAL_DOCKETS.find((d) => d.val === resolved);
+      const slug = entry ? entry.aliases[0] : "personal";
+      shareDocketBtn.setAttribute("data-kek-share", `/book-session/?docket=${slug}`);
+      shareDocketBtn.setAttribute("data-share-title", `Book ${resolved} | KEK Courtrooms of Heaven`);
+      shareDocketBtn.setAttribute("data-share-text", `Shalom! Book your 1-on-1 Courtrooms of Heaven prayer session (${resolved}) with Kingdom Ekklesias Koinonia:`);
+    }
     updateStep3Summary();
   }
 

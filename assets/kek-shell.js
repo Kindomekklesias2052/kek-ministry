@@ -225,6 +225,7 @@
               <li><a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer">KEK WhatsApp Community ↗</a></li>
               <li><a href="https://t.me/+_ehoRz2YkgA3M2Nk" target="_blank" rel="noopener noreferrer">Telegram Ekklesia Channel ↗</a></li>
               <li><a href="${ROOT}privacy.html">Privacy &amp; Pastoral Confidentiality</a></li>
+              <li><button type="button" data-kek-share="" style="background:none;border:none;color:#e6be49;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;padding:0;min-height:44px;display:inline-flex;align-items:center;">🔗 Share KEK Portal Links</button></li>
             </ul>
           </div>
         </div>
@@ -522,6 +523,186 @@
       document.body.appendChild(s);
     });
     document.body.appendChild(cBtn);
+  }
+
+  // =========================================================================
+  // 6. CANONICAL 1-CLICK SHARE & COPY LINK HUB (ALWAYS kingdomekklesiaskoinonia.org)
+  // =========================================================================
+  if (activeRoute !== "admin" && !window.KEKShare) {
+    const CANONICAL_ORIGIN = "https://kingdomekklesiaskoinonia.org";
+    const SHARE_FACILITIES = [
+      { key: "book-session", label: "⚖️ 1-on-1 Prayer Booking", path: "/book-session/", title: "Book a Courtrooms of Heaven Session (1-on-1 Prayer) | KEK", text: "Shalom! Book your private 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (Mon–Fri, 48-hr notice):" },
+      { key: "partners", label: "🛡️ Aaron & Hur Intercession", path: "/partners/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
+      { key: "watches", label: "🕯️ 24/7 Watch & Radio Hub", path: "/watches/", title: "24/7 Tabernacle of David Watch & Altar Radio | KEK", text: "Shalom! Join the 24/7 Tabernacle of David Watch Grid, Hebrew Calendar & synchronized Altar Radio:" },
+      { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
+      { key: "testimonies", label: "🙌 Breakthrough Testimonies", path: "/testimonies/?request=1", title: "Verified Breakthrough Testimonies | KEK", text: "Shalom! Read verified Courts of Heaven breakthrough testimonies or share what the Lord has done:" },
+      { key: "portal", label: "🎓 Member & Academy Portal", path: "/portal.html", title: "KEK Member & Ekklesias Academy Portal", text: "Shalom! Access your KEK Digital Citizen ID, Member Dossier, and Ekklesias Academy classes:" },
+      { key: "home", label: "🏛️ Main KEK Website", path: "/", title: "Kingdom Ekklesias Koinonia (KEK)", text: "Shalom! Visit Kingdom Ekklesias Koinonia (KEK) — Courts of Heaven, 24/7 Watch Hub & Goshen Ecosystem:" }
+    ];
+
+    function buildCanonicalUrl(rawPath) {
+      if (rawPath && /^https:\/\/kingdomekklesiaskoinonia\.org/i.test(rawPath)) return rawPath;
+      const p = String(rawPath || "").trim();
+      if (!p) {
+        const curPath = (window.location.pathname || "/").replace(/\/index\.html$/i, "/");
+        return `${CANONICAL_ORIGIN}${curPath.startsWith("/") ? curPath : "/" + curPath}${window.location.search || ""}`;
+      }
+      return `${CANONICAL_ORIGIN}${p.startsWith("/") ? p : "/" + p}`;
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById("kek-share-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "kek-share-toast";
+        toast.className = "kek-share-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    async function copyCanonical(url, btnEl) {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (__) {}
+        ta.remove();
+      }
+      showToast(`✓ Copied: ${url}`);
+      if (btnEl) {
+        const orig = btnEl.dataset.origLabel || btnEl.textContent;
+        btnEl.dataset.origLabel = orig;
+        btnEl.textContent = "✓ Link Copied!";
+        clearTimeout(btnEl._t);
+        btnEl._t = setTimeout(() => { btnEl.textContent = orig; }, 2200);
+      }
+    }
+
+    function ensureShareModal() {
+      let backdrop = document.getElementById("kek-share-modal");
+      if (backdrop) return backdrop;
+      backdrop = document.createElement("div");
+      backdrop.id = "kek-share-modal";
+      backdrop.className = "kek-share-modal-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-labelledby", "kek-share-modal-title");
+      backdrop.innerHTML = `
+        <div class="kek-share-modal">
+          <div class="kek-share-modal-head">
+            <div>
+              <h3 id="kek-share-modal-title">🔗 Share KEK Sanctuary Link</h3>
+              <p>Official portal links always use <strong>kingdomekklesiaskoinonia.org</strong></p>
+            </div>
+            <button type="button" id="kek-share-close" class="kek-share-close" aria-label="Close Share Dialog">&times;</button>
+          </div>
+          <div class="kek-share-url-row">
+            <input type="text" id="kek-share-url-input" class="kek-share-url-input" readonly aria-label="Official Shareable URL">
+            <button type="button" id="kek-share-copy-btn" class="kek-btn-gold">📋 Copy</button>
+          </div>
+          <div class="kek-share-actions">
+            <a id="kek-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">💬 WhatsApp</a>
+            <a id="kek-share-tg" href="#" target="_blank" rel="noopener noreferrer" class="kek-btn-navy">✈️ Telegram</a>
+            <a id="kek-share-fb" href="#" target="_blank" rel="noopener noreferrer" class="kek-btn-navy">👍 Facebook</a>
+            <a id="kek-share-mail" href="#" class="kek-btn-navy">✉️ Email</a>
+            <button type="button" id="kek-share-native" class="kek-btn-outline" style="display:none;color:#0a1628!important;border-color:#0a1628;">📲 Device Share</button>
+          </div>
+          <div class="kek-share-facilities-label">Quick-Switch Any KEK Facility Link:</div>
+          <div class="kek-share-facilities">
+            ${SHARE_FACILITIES.map((f) => `<button type="button" class="kek-share-fac-btn" data-share-fac="${f.key}">${f.label}</button>`).join("")}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const close = () => backdrop.classList.remove("is-open");
+      backdrop.querySelector("#kek-share-close").addEventListener("click", close);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("is-open")) close(); });
+
+      backdrop.querySelector("#kek-share-copy-btn").addEventListener("click", (e) => {
+        copyCanonical(backdrop.querySelector("#kek-share-url-input").value, e.currentTarget);
+      });
+
+      backdrop.querySelector("#kek-share-native").addEventListener("click", () => {
+        if (navigator.share) {
+          navigator.share({
+            title: backdrop._shareMeta?.title || "Kingdom Ekklesias Koinonia (KEK)",
+            text: backdrop._shareMeta?.text || "",
+            url: backdrop._shareMeta?.url || CANONICAL_ORIGIN
+          }).catch(() => {});
+        }
+      });
+
+      backdrop.querySelectorAll("[data-share-fac]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fac = SHARE_FACILITIES.find((f) => f.key === btn.getAttribute("data-share-fac"));
+          if (fac) populateShareModal({ path: fac.path, title: fac.title, text: fac.text, activeKey: fac.key });
+        });
+      });
+
+      return backdrop;
+    }
+
+    function populateShareModal({ path, title, text, activeKey }) {
+      const backdrop = ensureShareModal();
+      const url = buildCanonicalUrl(path);
+      const shareTitle = title || document.title || "Kingdom Ekklesias Koinonia (KEK)";
+      const shareText = text || "Shalom! Explore Kingdom Ekklesias Koinonia (KEK):";
+      backdrop._shareMeta = { url, title: shareTitle, text: shareText };
+
+      backdrop.querySelector("#kek-share-url-input").value = url;
+      backdrop.querySelector("#kek-share-wa").href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${url}`)}`;
+      backdrop.querySelector("#kek-share-tg").href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`;
+      backdrop.querySelector("#kek-share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+      backdrop.querySelector("#kek-share-mail").href = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(`${shareText}\n\n${url}`)}`;
+
+      const nativeBtn = backdrop.querySelector("#kek-share-native");
+      nativeBtn.style.display = typeof navigator.share === "function" ? "inline-flex" : "none";
+
+      backdrop.querySelectorAll("[data-share-fac]").forEach((b) => {
+        const fac = SHARE_FACILITIES.find((f) => f.key === b.getAttribute("data-share-fac"));
+        const match = activeKey ? b.getAttribute("data-share-fac") === activeKey : (fac && buildCanonicalUrl(fac.path) === url);
+        b.classList.toggle("is-active", Boolean(match));
+      });
+
+      backdrop.classList.add("is-open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-kek-copy]");
+      if (copyBtn) {
+        e.preventDefault();
+        copyCanonical(buildCanonicalUrl(copyBtn.getAttribute("data-kek-copy")), copyBtn);
+        return;
+      }
+      const shareBtn = e.target.closest("[data-kek-share]");
+      if (shareBtn) {
+        e.preventDefault();
+        populateShareModal({
+          path: shareBtn.getAttribute("data-kek-share"),
+          title: shareBtn.getAttribute("data-share-title"),
+          text: shareBtn.getAttribute("data-share-text")
+        });
+      }
+    });
+
+    window.KEKShare = {
+      buildCanonicalUrl,
+      copy: (path, btnEl) => copyCanonical(buildCanonicalUrl(path), btnEl),
+      open: (opts) => populateShareModal(opts || {})
+    };
   }
 
   // Register PWA Service Worker cleanly across all routes

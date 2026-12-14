@@ -727,6 +727,212 @@ img {
 }
 
 /* ==========================================================================
+   1-CLICK CANONICAL SHARE BAR, MODAL & TOAST (kingdomekklesiaskoinonia.org)
+   ========================================================================== */
+.kek-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.kek-share-btn-subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fafc !important;
+  border: 1px solid rgba(230, 190, 73, 0.55);
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 44px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.kek-share-btn-subtle:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+}
+
+.kek-share-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2700;
+  background: rgba(6, 14, 28, 0.78);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.kek-share-modal-backdrop.is-open {
+  display: flex;
+}
+
+.kek-share-modal {
+  background: var(--white);
+  color: var(--ink);
+  border-top: 5px solid var(--gold);
+  border-radius: 16px;
+  max-width: 540px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.kek-share-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kek-share-modal-head h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--navy);
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.kek-share-modal-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--slate);
+}
+
+.kek-share-close {
+  background: #f1f5f9;
+  color: var(--navy);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.kek-share-url-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.kek-share-url-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--navy);
+  font-family: monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.kek-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.kek-share-actions > * {
+  flex: 1 1 115px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+
+.kek-share-facilities-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-text-light);
+  margin-bottom: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.kek-share-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.kek-share-fac-btn {
+  background: #f8fafc;
+  color: var(--navy);
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 40px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kek-share-fac-btn.is-active,
+.kek-share-fac-btn:hover {
+  background: var(--navy);
+  color: var(--gold-bright);
+  border-color: var(--navy);
+}
+
+.kek-share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2800;
+  background: var(--navy);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100vw - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kek-share-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 760px) {
+  .kek-share-url-row {
+    flex-direction: column;
+  }
+  .kek-share-fac-btn {
+    min-height: 44px;
+  }
+  .kek-share-toast {
+    bottom: 122px;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE MOBILE DRAWER (KENYA 3G/4G MOBILE FIRST)
    ========================================================================== */
 @media (max-width: 1180px) {
