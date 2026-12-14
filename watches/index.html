@@ -31,12 +31,14 @@
 
     <style>
         :root {
-            --navy: #0c1b33;
-            --navy-deep: #060e1c;
-            --gold: #c59b27;
-            --gold-bright: #e3bc4b;
-            --slate: #475569;
-            --light-bg: #f8fafc;
+            --navy: #0a1a33;
+            --navy-deep: #061124;
+            --emerald: #0b6b45;
+            --gold: #c99a24;
+            --gold-bright: #f0cf65;
+            --silver: #c4cfda;
+            --slate: #445566;
+            --light-bg: #f3f6f8;
             --white: #ffffff;
             --live-green: #22c55e;
             --live-red: #ef4444;
@@ -160,11 +162,14 @@
 
         /* ABOVE-THE-FOLD HERO & ACTIVE JERUSALEM WATCH + HEBREW CALENDAR COMMAND DISPLAY */
         .hub-hero {
-            background: radial-gradient(circle at top, #162f59 0%, #0c1b33 65%, #060e1c 100%);
+            background:
+              radial-gradient(ellipse 75% 65% at 50% 0%, rgba(16, 134, 88, 0.56) 0%, rgba(11, 107, 69, 0.2) 45%, transparent 72%),
+              linear-gradient(160deg, #0b243f 0%, #0a1a33 55%, #061124 100%);
             color: var(--white);
             padding: 20px 24px 24px;
             text-align: center;
             border-bottom: 4px solid var(--gold);
+            box-shadow: inset 0 -2px 0 rgba(230, 236, 242, 0.48);
         }
 
         .hero-kicker {

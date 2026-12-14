@@ -37,12 +37,13 @@
     .page-tab-pane { display: none; }
     .page-tab-pane.is-active { display: block; }
     .booking-shell {
-      background: linear-gradient(145deg, #0a1628 0%, #13233d 100%);
+      background: linear-gradient(145deg, #0a1a33 0%, #0d2f45 55%, #0b5d40 100%);
       color: #f8fafc;
-      border: 1.5px solid rgba(197, 155, 39, 0.5);
+      border: 1.5px solid var(--silver-bright);
+      border-top: 4px solid var(--gold);
       border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 14px 36px rgba(10, 22, 40, 0.16);
+      box-shadow: 0 14px 36px rgba(10, 26, 51, 0.22);
     }
     .wiz-indicator {
       display: grid;
@@ -276,7 +277,7 @@
         <div class="kek-pill-bar" role="tablist" aria-label="Courts of Heaven Sections">
           <button type="button" class="kek-pill-btn active" data-page-tab="pane-wizard">📅 3-Step Booking Wizard</button>
           <button type="button" class="kek-pill-btn" data-page-tab="pane-overview">⚖️ Overview &amp; 3 Matrices</button>
-          <button type="button" class="kek-pill-btn" data-page-tab="pane-feedback">📝 Post-Session Feedback &amp; Blessing</button>
+          <button type="button" class="kek-pill-btn" data-page-tab="pane-feedback">📝 Post-Session Feedback &amp; Love Gift</button>
         </div>
 
         <!-- PANE 1: 3-STEP BOOKING WIZARD -->
@@ -491,9 +492,9 @@
         <!-- PANE 3: POST-SESSION FEEDBACK & COVENANT BLESSING -->
         <div id="pane-feedback" class="page-tab-pane">
           <div class="booking-shell">
-            <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 8px;font-size:1.35rem;">📝 Post-Session Verification, Feedback &amp; Covenant Blessing</h2>
+            <h2 style="font-family:'Cinzel',Georgia,serif;color:var(--gold-bright);margin:0 0 8px;font-size:1.35rem;">📝 Post-Session Verification, Feedback &amp; Love Offering / Love Gift</h2>
             <p style="color:#cbd5e1;margin:0 0 18px;font-size:0.94rem;">
-              Completed a session (or received the 30-minute follow-up link)? Confirm whether your session was carried out, share your feedback, or sow a covenant blessing below.
+              Completed a session (or received the 30-minute follow-up link)? Confirm whether your session was carried out, share your feedback, or sow a <strong>Love Offering</strong>, <strong>Love Gift</strong>, or <strong>Co-partnership</strong> seed below.
             </p>
 
             <form id="kek-feedback-form">
@@ -544,8 +545,8 @@
                   <span>Paybill: <strong style="display:inline;color:#e6be49;">880100</strong> &bull; Acc: <strong style="display:inline;color:#e6be49;">879346</strong> (Kingdom Ekklesias Investments) &bull; Direct: +254 727 953 458</span>
                 </div>
                 <div class="tz-align-cell">
-                  <strong>💳 Card / International Online Giving (USD/GBP/EUR)</strong>
-                  <span><a href="../partners/#online-giving" style="color:#e6be49;">NCBA Bank (9535560015) &bull; Paystack / SWIFT Portal &rarr;</a></span>
+                  <strong>💳 Love Offering, Love Gift &amp; Co-partnership</strong>
+                  <span><a href="../giving/" style="color:#e6be49;">NCBA Bank (9535560015) &bull; Paystack / SWIFT Giving Page &rarr;</a></span>
                 </div>
                 <div class="tz-align-cell">
                   <strong>🤝 Aaron &amp; Hur Covering</strong>
@@ -554,8 +555,8 @@
               </div>
 
               <div class="bk-field" style="margin-bottom:18px;">
-                <label for="fb-giving-note">Covenant Seed / Minister Blessing Note (Optional)</label>
-                <input type="text" id="fb-giving-note" placeholder="e.g. Sent M-Pesa blessing / Requesting international giving details">
+                <label for="fb-giving-note">Love Offering / Love Gift / Co-partnership Note (Optional)</label>
+                <input type="text" id="fb-giving-note" placeholder="e.g. Sent Love Gift via NCBA Paybill 880100 / Joining Co-partnership">
               </div>
 
               <button type="submit" id="fb-submit-btn" class="kek-btn-gold">📨 Submit Session Feedback to Admin</button>

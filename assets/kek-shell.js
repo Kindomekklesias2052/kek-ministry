@@ -214,7 +214,7 @@
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
               <li><a href="${ROOT}partners/">Aaron &amp; Hur Intercession</a></li>
-              <li><a href="${ROOT}giving/">Give, Tithes &amp; Offerings</a></li>
+              <li><a href="${ROOT}giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
             </ul>
           </div>
@@ -273,7 +273,8 @@
     rStyle.textContent = `
       .kek-radio-footer {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600;
-        background: rgba(6, 14, 28, 0.97); border-top: 2px solid #c59b27;
+        background: linear-gradient(90deg, #061124 0%, #0a1a33 40%, #0a4235 76%, #061124 100%);
+        border-top: 2.5px solid #c99a24; box-shadow: inset 0 1px 0 rgba(230, 236, 242, 0.45);
         color: #f8fafc; padding: 8px 14px; font-family: 'Montserrat', sans-serif;
       }
       .kek-radio-inner {
@@ -506,10 +507,10 @@
     cBtn.setAttribute("aria-label", "Open KEK AI Spiritual Concierge");
     cBtn.textContent = "✨ Ask KEK AI";
     cBtn.style.cssText =
-      "position:fixed;right:16px;bottom:84px;z-index:2400;background:linear-gradient(135deg,#0c1b33 0%,#162f59 100%);" +
-      "color:#e6be49;border:1.5px solid #c59b27;border-radius:999px;padding:10px 16px;min-height:44px;" +
+      "position:fixed;right:16px;bottom:84px;z-index:2400;background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);" +
+      "color:#f0cf65;border:1.5px solid #c99a24;border-radius:999px;padding:10px 16px;min-height:44px;" +
       "font-family:'Montserrat',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;" +
-      "box-shadow:0 8px 24px rgba(0,0,0,0.42);display:inline-flex;align-items:center;gap:6px;";
+      "box-shadow:0 8px 24px rgba(6,17,36,0.48), inset 0 0 0 1px rgba(230,236,242,0.4);display:inline-flex;align-items:center;gap:6px;";
     if (window.innerWidth <= 760) cBtn.style.bottom = "112px";
 
     cBtn.addEventListener("click", () => {
@@ -534,7 +535,7 @@
     const CANONICAL_ORIGIN = "https://kingdomekklesiaskoinonia.org";
     const SHARE_FACILITIES = [
       { key: "book-session", label: "⚖️ 1-on-1 Prayer Booking", path: "/book-session/", title: "Book a Courtrooms of Heaven Session (1-on-1 Prayer) | KEK", text: "Shalom! Book your private 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (Mon–Fri, 48-hr notice):" },
-      { key: "giving", label: "💛 Giving, Tithes & Offerings", path: "/giving/", title: "Give, Tithes & Offerings | Kingdom Ekklesias Koinonia", text: "Shalom! Give tithes, offerings, or Kingdom seeds to Kingdom Ekklesias Koinonia (NCBA M-Pesa Paybill 880100, Acc: 879346 or International Giving):" },
+      { key: "giving", label: "💛 Love Offering, Love Gift & Co-partnership", path: "/giving/", title: "Love Offering, Love Gift & Co-partnership | Kingdom Ekklesias Koinonia", text: "Shalom! Sow a Love Offering, Love Gift, or Co-partnership seed into Kingdom Ekklesias Koinonia (NCBA M-Pesa Paybill 880100, Acc: 879346 or International Giving):" },
       { key: "partners", label: "🛡️ Aaron & Hur Intercession", path: "/partners/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
       { key: "watches", label: "🕯️ 24/7 Watch & Radio Hub", path: "/watches/", title: "24/7 Tabernacle of David Watch & Altar Radio | KEK", text: "Shalom! Join the 24/7 Tabernacle of David Watch Grid, Hebrew Calendar & synchronized Altar Radio:" },
       { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
@@ -725,7 +726,7 @@
       {
         heading: "Stewardship & Covering",
         items: [
-          { icon: "💛", label: "Give, Tithes & Offerings", href: `${ROOT}giving/`, route: "giving" },
+          { icon: "💛", label: "Love Offering, Gift & Co-partnership", href: `${ROOT}giving/`, route: "giving" },
           { icon: "💳", label: "NCBA Paybill & Card Giving", href: `${ROOT}giving/#giving-channels` },
           { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}partners/`, route: "partners" },
           { icon: "📋", label: "Partner Intake Dossier", href: `${ROOT}partners/#enroll-dossier` }

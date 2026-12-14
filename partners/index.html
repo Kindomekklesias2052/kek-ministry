@@ -59,11 +59,16 @@
       margin: 26px 0;
     }
     .giving-box {
-      background: linear-gradient(145deg, #0a1628 0%, #13233d 100%);
+      background: linear-gradient(145deg, #06442c 0%, #0b6b45 58%, #093c34 100%);
       color: #f8fafc;
-      border: 1.5px solid rgba(197, 155, 39, 0.5);
+      border: 1.5px solid var(--silver-bright);
+      border-top: 4px solid var(--gold);
       border-radius: 14px;
       padding: 22px;
+      box-shadow: 0 12px 28px rgba(10, 26, 51, 0.18);
+    }
+    .giving-box:nth-child(2) {
+      background: linear-gradient(145deg, #0a1a33 0%, #122c52 58%, #0a3c35 100%);
     }
     .giving-box h3 {
       font-family: 'Cinzel', Georgia, serif;
@@ -247,7 +252,7 @@
 
         <div class="kek-card" style="margin-top:20px;background:#fefcf3;border-color:var(--gold);">
           <p class="kek-prose" style="margin:0;color:var(--ink);">
-            <strong>💡 Important Giving Guideline &amp; Purpose:</strong> The monthly contribution serves as an honorable stipend for your assigned intercessors (1 Timothy 5:18) and a love offering to advance core ministry operations and territorial watches. Tier figures are provided for guidance—anyone is welcome to contribute as the Lord enables them. Every seed faithfully sown empowers the watchmen and strengthens the altar.
+            <strong>💡 Love Offering, Love Gift &amp; Co-partnership Guideline:</strong> Your monthly <strong>Co-partnership</strong>, <strong>Love Offering</strong>, or <strong>Love Gift</strong> serves as an honorable stipend for your assigned intercessors (1 Timothy 5:18) and empowers core ministry operations and territorial watches. Tier figures are provided for guidance—anyone is welcome to give as the Lord enables them. For one-time giving without enrollment, visit our <a href="../giving/" style="color:var(--emerald-text);font-weight:700;">Love Offering, Love Gift &amp; Co-partnership Page &rarr;</a>.
           </p>
         </div>
 
@@ -329,7 +334,7 @@
                   <option value="Covenant Partner ($200 - $299 / month)">1. Covenant Partner ($200 – $299 / month)</option>
                   <option value="Kingdom Vanguard ($300 - $449 / month)">2. Kingdom Vanguard ($300 – $449 / month)</option>
                   <option value="Shield Partner ($450 - $1,000 / month)">3. Shield Partner ($450 – $1,000 / month)</option>
-                  <option value="Voluntary Seed / Custom Covenant Offering">Custom Seed / Voluntary Contribution</option>
+                  <option value="Voluntary Seed / Custom Covenant Offering">Love Offering / Love Gift / Custom Co-partnership</option>
                 </select>
               </div>
               <div class="form-field">
