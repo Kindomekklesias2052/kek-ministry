@@ -1157,8 +1157,17 @@ img {
   }
 }
 
+.kek-footer a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.kek-mobile-nav-rich {
+  display: none;
+}
+
 /* ==========================================================================
-   RESPONSIVE MOBILE DRAWER (KENYA 3G/4G MOBILE FIRST)
+   RESPONSIVE MOBILE DRAWER (QUICK-JUMP GRADE NAVIGATOR ON PHONES / PWA)
    ========================================================================== */
 @media (max-width: 1180px) {
   .kek-navbar-inner {
@@ -1178,16 +1187,51 @@ img {
     top: 100%;
     left: 0;
     right: 0;
-    background: linear-gradient(180deg, #0a1a33 0%, #082e2a 100%);
+    background: linear-gradient(180deg, #0a1a33 0%, #071929 55%, #061224 100%);
     border-bottom: 2.5px solid var(--gold);
     flex-direction: column;
     align-items: stretch;
-    padding: 12px 16px 18px;
-    gap: 6px;
-    box-shadow: 0 16px 32px rgba(6, 17, 36, 0.5);
+    padding: 0;
+    gap: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 18px 38px rgba(6, 17, 36, 0.65);
   }
   .kek-nav-links.is-open {
     display: flex;
+  }
+  .kek-nav-links.has-rich-mobile-nav > .kek-nav-link,
+  .kek-nav-links.has-rich-mobile-nav > .kek-nav-cta {
+    display: none;
+  }
+  .kek-nav-links.has-rich-mobile-nav .kek-mobile-nav-rich {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .kek-mobile-nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    background: linear-gradient(135deg, #0c1f3d 0%, #0a4235 100%);
+    border-bottom: 1.5px solid rgba(201, 154, 36, 0.55);
+  }
+  .kek-mobile-nav-body {
+    padding: 12px 14px 8px;
+  }
+  .kek-mobile-nav-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px 18px;
+    background: #060e1c;
+    border-top: 1px solid rgba(197, 155, 39, 0.35);
+  }
+  .kek-mobile-nav-rich .kek-jump-search {
+    font-size: 16px;
   }
   .kek-nav-link,
   .kek-nav-cta {

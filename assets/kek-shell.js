@@ -130,6 +130,80 @@
     };
   }
 
+  const KEK_JUMP_GROUPS = [
+    {
+      heading: "Main Sanctuary",
+      items: [
+        { icon: "🏛️", label: "Home", href: `${ROOT}`, route: "home" },
+        { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
+        { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
+        { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" }
+      ]
+    },
+    {
+      heading: "Stewardship & Covering",
+      items: [
+        { icon: "💛", label: "Love Offering, Gift & Co-partnership", href: `${ROOT}giving/`, route: "giving" },
+        { icon: "💳", label: "NCBA Paybill & Card Giving", href: `${ROOT}giving/#giving-channels` },
+        { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}aaron-and-hur/`, route: "aaron-and-hur" },
+        { icon: "📋", label: "Aaron & Hur Intake Dossier", href: `${ROOT}aaron-and-hur/#enroll-dossier` }
+      ]
+    },
+    {
+      heading: "Courtrooms & 24/7 Altar",
+      items: [
+        { icon: "⚖️", label: "Book 1-on-1 Prayer Session", href: `${ROOT}book-session/`, route: "book-session" },
+        { icon: "📝", label: "Post-Session Feedback", href: `${ROOT}book-session/#feedback` },
+        { icon: "🕯️", label: "24/7 Watch & Hebrew Hub", href: `${ROOT}watches/`, route: "watches" },
+        { icon: "📚", label: "Resources & Decrees", href: `${ROOT}resources/`, route: "resources" }
+      ]
+    },
+    {
+      heading: "About & Goshen Ecosystem",
+      items: [
+        { icon: "📖", label: "Who We Are & Koinonia", href: `${ROOT}about/#about`, route: "about" },
+        { icon: "👑", label: "Core Governance Mandates", href: `${ROOT}about/#mandates` },
+        { icon: "🌾", label: "Goshen Pillars", href: `${ROOT}about/#goshen-pillars` },
+        { icon: "⚙️", label: "Functional Pillars", href: `${ROOT}about/#services` },
+        { icon: "🗂️", label: "Ministry Work Log", href: `${ROOT}about/#logs` },
+        { icon: "🤝", label: "Engage & Onboarding Forms", href: `${ROOT}about/#forms` },
+        { icon: "🖼️", label: "Regional Photo Gallery", href: `${ROOT}about/#gallery` },
+        { icon: "🔒", label: "Privacy & Confidentiality", href: `${ROOT}privacy.html`, route: "privacy" }
+      ]
+    }
+  ];
+
+  function renderJumpGroupsHtml() {
+    return KEK_JUMP_GROUPS.map(
+      (g) => `
+      <div class="kek-jump-group" data-jump-group>
+        <div class="kek-jump-group-title">${g.heading}</div>
+        ${g.items
+          .map(
+            (it) =>
+              `<a href="${it.href}" class="kek-jump-link${it.route && activeRoute === it.route ? " is-active" : ""}" data-jump-link><span class="kek-jump-ico" aria-hidden="true">${it.icon}</span><span>${it.label}</span></a>`
+          )
+          .join("")}
+      </div>`
+    ).join("");
+  }
+
+  function bindJumpFilter(containerEl, inputEl) {
+    if (!containerEl || !inputEl) return;
+    inputEl.addEventListener("input", () => {
+      const q = inputEl.value.toLowerCase().trim();
+      containerEl.querySelectorAll("[data-jump-group]").forEach((grp) => {
+        let visibleInGroup = 0;
+        grp.querySelectorAll("[data-jump-link]").forEach((a) => {
+          const match = !q || a.textContent.toLowerCase().includes(q);
+          a.style.display = match ? "flex" : "none";
+          if (match) visibleInGroup++;
+        });
+        grp.style.display = visibleInGroup > 0 ? "block" : "none";
+      });
+    });
+  }
+
   // =========================================================================
   // 2. SINGLE STICKY TOP NAVBAR + COMPACT LIVE EAT/IST PILL
   // =========================================================================
@@ -183,10 +257,52 @@
 
     const menuBtn = document.getElementById("kek-mobile-menu-btn");
     const mainNav = document.getElementById("kek-main-nav");
-    menuBtn?.addEventListener("click", () => {
-      const open = mainNav.classList.toggle("is-open");
+    if (mainNav && !mainNav.querySelector("#kek-mobile-nav-rich")) {
+      const richMobile = document.createElement("div");
+      richMobile.id = "kek-mobile-nav-rich";
+      richMobile.className = "kek-mobile-nav-rich";
+      richMobile.innerHTML = `
+        <div class="kek-mobile-nav-head">
+          <div>
+            <div class="kek-jump-title">🧭 KEK Sanctuary Navigator</div>
+            <div class="kek-jump-sub">Jump directly to any page or section</div>
+          </div>
+          <button type="button" id="kek-mobile-nav-close" class="kek-jump-close" aria-label="Close Navigation Menu">&times;</button>
+        </div>
+        <div class="kek-jump-search-wrap">
+          <input type="search" id="kek-mobile-nav-filter" class="kek-jump-search" placeholder="Filter sections (e.g. Giving, Goshen, Watch)..." aria-label="Filter navigation links">
+        </div>
+        <div class="kek-mobile-nav-body">
+          ${renderJumpGroupsHtml()}
+        </div>
+        <div class="kek-mobile-nav-foot">
+          <a href="${ROOT}book-session/" class="kek-btn-gold" style="width:100%;min-height:44px;font-size:0.86rem;" data-jump-link>⚖️ Book 1-on-1 Prayer Session</a>
+          <button type="button" class="kek-btn-outline" style="width:100%;min-height:44px;font-size:0.84rem;" data-kek-share="">🔗 Share Any KEK Link</button>
+        </div>
+      `;
+      mainNav.appendChild(richMobile);
+      mainNav.classList.add("has-rich-mobile-nav");
+      bindJumpFilter(richMobile, richMobile.querySelector("#kek-mobile-nav-filter"));
+    }
+
+    const setMobileNavOpen = (open) => {
+      if (!mainNav || !menuBtn) return;
+      mainNav.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.textContent = open ? "✕" : "☰";
+    };
+
+    menuBtn?.addEventListener("click", () => {
+      setMobileNavOpen(!mainNav.classList.contains("is-open"));
+    });
+    mainNav?.querySelector("#kek-mobile-nav-close")?.addEventListener("click", () => setMobileNavOpen(false));
+    mainNav?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-jump-link]") || e.target.closest("[data-kek-share]")) {
+        setMobileNavOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mainNav?.classList.contains("is-open")) setMobileNavOpen(false);
     });
   }
 
@@ -739,52 +855,9 @@
   }
 
   // =========================================================================
-  // 7. COLLAPSIBLE LEFT QUICK-JUMP NAVIGATION DRAWER (JUMP TO ANY POINT)
+  // 7. COLLAPSIBLE LEFT QUICK-JUMP NAVIGATION DRAWER (DESKTOP / LAPTOP ONLY)
   // =========================================================================
   if (activeRoute !== "admin" && !document.getElementById("kek-jump-toggle")) {
-    const JUMP_GROUPS = [
-      {
-        heading: "Main Sanctuary",
-        items: [
-          { icon: "🏛️", label: "Home", href: `${ROOT}`, route: "home" },
-          { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
-          { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
-          { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" }
-        ]
-      },
-      {
-        heading: "Stewardship & Covering",
-        items: [
-          { icon: "💛", label: "Love Offering, Gift & Co-partnership", href: `${ROOT}giving/`, route: "giving" },
-          { icon: "💳", label: "NCBA Paybill & Card Giving", href: `${ROOT}giving/#giving-channels` },
-          { icon: "🛡️", label: "Aaron & Hur Intercession", href: `${ROOT}aaron-and-hur/`, route: "aaron-and-hur" },
-          { icon: "📋", label: "Aaron & Hur Intake Dossier", href: `${ROOT}aaron-and-hur/#enroll-dossier` }
-        ]
-      },
-      {
-        heading: "Courtrooms & 24/7 Altar",
-        items: [
-          { icon: "⚖️", label: "Book 1-on-1 Prayer Session", href: `${ROOT}book-session/`, route: "book-session" },
-          { icon: "📝", label: "Post-Session Feedback", href: `${ROOT}book-session/#feedback` },
-          { icon: "🕯️", label: "24/7 Watch & Hebrew Hub", href: `${ROOT}watches/`, route: "watches" },
-          { icon: "📚", label: "Resources & Decrees", href: `${ROOT}resources/`, route: "resources" }
-        ]
-      },
-      {
-        heading: "About & Goshen Ecosystem",
-        items: [
-          { icon: "📖", label: "Who We Are & Koinonia", href: `${ROOT}about/#about`, route: "about" },
-          { icon: "👑", label: "Core Governance Mandates", href: `${ROOT}about/#mandates` },
-          { icon: "🌾", label: "Goshen Pillars", href: `${ROOT}about/#goshen-pillars` },
-          { icon: "⚙️", label: "Functional Pillars", href: `${ROOT}about/#services` },
-          { icon: "🗂️", label: "Ministry Work Log", href: `${ROOT}about/#logs` },
-          { icon: "🤝", label: "Engage & Onboarding Forms", href: `${ROOT}about/#forms` },
-          { icon: "🖼️", label: "Regional Photo Gallery", href: `${ROOT}about/#gallery` },
-          { icon: "🔒", label: "Privacy & Confidentiality", href: `${ROOT}privacy.html`, route: "privacy" }
-        ]
-      }
-    ];
-
     const jumpTab = document.createElement("button");
     jumpTab.type = "button";
     jumpTab.id = "kek-jump-toggle";
@@ -814,18 +887,7 @@
         <input type="search" id="kek-jump-filter" class="kek-jump-search" placeholder="Filter sections (e.g. Giving, Goshen, Watch)..." aria-label="Filter navigation links">
       </div>
       <div class="kek-jump-body" id="kek-jump-body">
-        ${JUMP_GROUPS.map(
-          (g) => `
-          <div class="kek-jump-group" data-jump-group>
-            <div class="kek-jump-group-title">${g.heading}</div>
-            ${g.items
-              .map(
-                (it) =>
-                  `<a href="${it.href}" class="kek-jump-link${it.route && activeRoute === it.route ? " is-active" : ""}" data-jump-link><span class="kek-jump-ico" aria-hidden="true">${it.icon}</span><span>${it.label}</span></a>`
-              )
-              .join("")}
-          </div>`
-        ).join("")}
+        ${renderJumpGroupsHtml()}
       </div>
       <div class="kek-jump-foot">
         <button type="button" class="kek-btn-gold" style="width:100%;min-height:44px;font-size:0.84rem;" data-kek-share="">🔗 Share Any KEK Link</button>
@@ -855,19 +917,7 @@
       }
     });
 
-    const filterInput = jumpDrawer.querySelector("#kek-jump-filter");
-    filterInput?.addEventListener("input", () => {
-      const q = filterInput.value.toLowerCase().trim();
-      jumpDrawer.querySelectorAll("[data-jump-group]").forEach((grp) => {
-        let visibleInGroup = 0;
-        grp.querySelectorAll("[data-jump-link]").forEach((a) => {
-          const match = !q || a.textContent.toLowerCase().includes(q);
-          a.style.display = match ? "flex" : "none";
-          if (match) visibleInGroup++;
-        });
-        grp.style.display = visibleInGroup > 0 ? "block" : "none";
-      });
-    });
+    bindJumpFilter(jumpDrawer, jumpDrawer.querySelector("#kek-jump-filter"));
   }
 
   // Register PWA Service Worker cleanly across all routes
