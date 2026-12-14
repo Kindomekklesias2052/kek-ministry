@@ -52,7 +52,8 @@ function doGet() {
       "sermonToArticle",
       "sendVerdictEmail",
       "sendTestimonyRequest",
-      "sendAppointmentUpdate"
+      "sendAppointmentUpdate",
+      "cancelAppointment"
     ]
   });
 }
@@ -93,6 +94,9 @@ function doPost(e) {
     }
     if (action === "sendAppointmentUpdate") {
       return jsonResponse(handleSendAppointmentUpdate(body, adminCheck.email));
+    }
+    if (action === "cancelAppointment") {
+      return jsonResponse(handleCancelAppointment(body, adminCheck.email));
     }
 
     return jsonResponse({ ok: false, status: 400, error: "Unknown action: " + action });
@@ -752,40 +756,51 @@ function handleSermonToArticle(body) {
 // ============================================================================
 // 6. ADMIN POST-SESSION VERDICT & DECREE + TESTIMONY REQUEST EMAILER ($0 GmailApp / Optional Resend)
 // ============================================================================
-function dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody) {
+function dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody, ccList) {
   const props = PropertiesService.getScriptProperties();
   const resendKey = props.getProperty("RESEND_API_KEY");
   const resendFrom = props.getProperty("RESEND_FROM_EMAIL") || "KEK Courtroom Desk <courtroom@kingdomekklesiaskoinonia.org>";
+  const cleanCc = (Array.isArray(ccList) ? ccList : [])
+    .map(function (e) { return String(e || "").trim(); })
+    .filter(function (e) { return e && e.indexOf("@") !== -1 && e.toLowerCase() !== String(toEmail || "").trim().toLowerCase(); });
+  const uniqueCc = [];
+  cleanCc.forEach(function (e) {
+    if (uniqueCc.map(function (x) { return x.toLowerCase(); }).indexOf(e.toLowerCase()) === -1) uniqueCc.push(e);
+  });
 
   if (resendKey) {
+    const payload = {
+      from: resendFrom,
+      to: [toEmail],
+      reply_to: "ekmwangi@kingdomekklesiaskoinonia.org",
+      subject: subject,
+      html: htmlBody,
+      text: plainBody
+    };
+    if (uniqueCc.length > 0) payload.cc = uniqueCc;
     const res = UrlFetchApp.fetch("https://api.resend.com/emails", {
       method: "post",
       contentType: "application/json",
       headers: { Authorization: "Bearer " + resendKey },
-      payload: JSON.stringify({
-        from: resendFrom,
-        to: [toEmail],
-        reply_to: "ekmwangi@kingdomekklesiaskoinonia.org",
-        subject: subject,
-        html: htmlBody,
-        text: plainBody
-      }),
+      payload: JSON.stringify(payload),
       muteHttpExceptions: true
     });
     const code = res.getResponseCode();
     if (code >= 200 && code < 300) {
-      return { ok: true, provider: "resend", response: JSON.parse(res.getContentText() || "{}") };
+      return { ok: true, provider: "resend", cc: uniqueCc, response: JSON.parse(res.getContentText() || "{}") };
     }
     throw new Error("Resend HTTP " + code + ": " + res.getContentText());
   }
 
   // Primary $0 Path A: Native GmailApp (zero extra accounts, zero cost)
-  GmailApp.sendEmail(toEmail, subject, plainBody, {
+  const opts = {
     htmlBody: htmlBody,
     name: "Kingdom Ekklesias Koinonia (KEK) — Courts of Heaven Desk",
     replyTo: "ekmwangi@kingdomekklesiaskoinonia.org"
-  });
-  return { ok: true, provider: "gmailapp" };
+  };
+  if (uniqueCc.length > 0) opts.cc = uniqueCc.join(",");
+  GmailApp.sendEmail(toEmail, subject, plainBody, opts);
+  return { ok: true, provider: "gmailapp", cc: uniqueCc };
 }
 
 function escapeHtml(str) {
@@ -916,81 +931,377 @@ function handleSendTestimonyRequest(body, adminEmail) {
 }
 
 // ============================================================================
-// 7. ADMIN DIRECT OVERRIDE & RESCHEDULE APPOINTMENT EMAILER ($0 GmailApp / Resend)
+// 7. ADMIN DIRECT OVERRIDE, RESCHEDULE & CANCEL (GOOGLE CALENDAR + CLIENT & ADMIN EMAIL)
 // ============================================================================
+/**
+ * RUN THIS FUNCTION ONCE in Apps Script Editor (Select 'authorizeCalendarAndMail' -> Run)
+ * to grant Google Calendar & Gmail permissions to this Web App!
+ */
+function authorizeCalendarAndMail() {
+  const cal = CalendarApp.getDefaultCalendar();
+  const me = Session.getActiveUser().getEmail() || "Authorized Admin";
+  const quota = MailApp.getRemainingDailyQuota();
+  Logger.log("Authorized Calendar: " + cal.getName() + " | Account: " + me + " | Daily email quota left: " + quota);
+  return { ok: true, calendar: cal.getName(), account: me, remainingEmailQuota: quota };
+}
+
+function getAdminNotifyEmails(adminEmail) {
+  const props = PropertiesService.getScriptProperties();
+  const customRaw = props.getProperty("ADMIN_NOTIFY_EMAILS") || "";
+  const list = customRaw
+    ? customRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean)
+    : [
+        adminEmail || "k.mwangi012@gmail.com",
+        "ekmwangi@kingdomekklesiaskoinonia.org",
+        "kingdom.ekklesias.inv@gmail.com"
+      ];
+  if (adminEmail && list.map(function (x) { return x.toLowerCase(); }).indexOf(adminEmail.toLowerCase()) === -1) {
+    list.unshift(adminEmail);
+  }
+  return list;
+}
+
+function getCalendarMap() {
+  try {
+    return JSON.parse(PropertiesService.getScriptProperties().getProperty("KEK_CAL_MAP_JSON") || "{}");
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveCalendarMapEntry(bookingRef, eventId) {
+  if (!bookingRef || !eventId) return;
+  try {
+    const map = getCalendarMap();
+    map[bookingRef] = eventId;
+    // Keep map compact (latest 200 bookings)
+    const keys = Object.keys(map);
+    if (keys.length > 200) {
+      keys.slice(0, keys.length - 200).forEach(function (k) { delete map[k]; });
+    }
+    PropertiesService.getScriptProperties().setProperty("KEK_CAL_MAP_JSON", JSON.stringify(map));
+  } catch (_) {}
+}
+
+function getPrimaryBookingCalendar() {
+  const calId = PropertiesService.getScriptProperties().getProperty("CALENDAR_ID");
+  if (calId) {
+    const target = CalendarApp.getCalendarById(calId.trim());
+    if (target) return target;
+  }
+  return CalendarApp.getDefaultCalendar();
+}
+
+function findCalendarEventForBooking(bookingRef, oldDateStr, fullName, toEmail) {
+  const primaryCal = getPrimaryBookingCalendar();
+  const calendars = [primaryCal];
+  try {
+    CalendarApp.getAllOwnedCalendars().forEach(function (c) {
+      if (c.getId() !== primaryCal.getId()) calendars.push(c);
+    });
+  } catch (_) {}
+
+  // 1. Check saved Event ID map first
+  const savedId = bookingRef ? getCalendarMap()[bookingRef] : null;
+  if (savedId) {
+    for (let i = 0; i < calendars.length; i++) {
+      try {
+        const byId = calendars[i].getEventById(savedId);
+        if (byId) return { cal: calendars[i], event: byId };
+      } catch (_) {}
+    }
+  }
+
+  // 2. Search ±2 days around oldDateStr (or ±14 days from today if oldDateStr missing)
+  let searchStart;
+  let searchEnd;
+  if (oldDateStr && /^\d{4}-\d{2}-\d{2}$/.test(oldDateStr)) {
+    const base = new Date(oldDateStr + "T12:00:00+03:00");
+    searchStart = new Date(base.getTime() - 2 * 86400 * 1000);
+    searchEnd = new Date(base.getTime() + 2 * 86400 * 1000);
+  } else {
+    const now = new Date();
+    searchStart = new Date(now.getTime() - 7 * 86400 * 1000);
+    searchEnd = new Date(now.getTime() + 45 * 86400 * 1000);
+  }
+
+  const refLower = String(bookingRef || "").toLowerCase();
+  const nameLower = String(fullName || "").toLowerCase();
+  const emailLower = String(toEmail || "").toLowerCase();
+
+  function scanWindow(winStart, winEnd, refOnly) {
+    for (let cIdx = 0; cIdx < calendars.length; cIdx++) {
+      const cal = calendars[cIdx];
+      let events = [];
+      try {
+        events = cal.getEvents(winStart, winEnd);
+      } catch (_) {
+        continue;
+      }
+      // Pass A: Exact bookingRef match in title or description
+      if (refLower) {
+        for (let e = 0; e < events.length; e++) {
+          const hay = (events[e].getTitle() + " " + events[e].getDescription()).toLowerCase();
+          if (hay.indexOf(refLower) !== -1) return { cal: cal, event: events[e] };
+        }
+      }
+      if (refOnly) continue;
+      // Pass B: Client email or full name match on a KEK / Courtroom event
+      for (let e = 0; e < events.length; e++) {
+        const ev = events[e];
+        const title = String(ev.getTitle() || "").toLowerCase();
+        const desc = String(ev.getDescription() || "").toLowerCase();
+        const hay = title + " " + desc;
+        let guestHit = false;
+        if (emailLower) {
+          try {
+            guestHit = ev.getGuestList(true).some(function (g) {
+              return String(g.getEmail() || "").toLowerCase() === emailLower;
+            });
+          } catch (_) {}
+        }
+        const looksLikeKek = hay.indexOf("kek") !== -1 || hay.indexOf("court") !== -1 || hay.indexOf("docket") !== -1;
+        if ((guestHit && looksLikeKek) || (emailLower && hay.indexOf(emailLower) !== -1)) {
+          return { cal: cal, event: ev };
+        }
+        if (nameLower && nameLower.length > 3 && looksLikeKek && hay.indexOf(nameLower) !== -1) {
+          return { cal: cal, event: ev };
+        }
+      }
+    }
+    return null;
+  }
+
+  const nearHit = scanWindow(searchStart, searchEnd, false);
+  if (nearHit) return nearHit;
+
+  // 3. Fallback wide 90-day search by exact bookingRef (catches bookings already shifted once)
+  if (refLower) {
+    const now = new Date();
+    const wideStart = new Date(now.getTime() - 14 * 86400 * 1000);
+    const wideEnd = new Date(now.getTime() + 75 * 86400 * 1000);
+    return scanWindow(wideStart, wideEnd, true);
+  }
+  return null;
+}
+
+function syncAppointmentCalendarEvent(opts) {
+  if (!opts.startIso || !opts.endIso) {
+    return { status: "skipped", reason: "Missing startIso/endIso timestamps." };
+  }
+  const newStart = new Date(opts.startIso);
+  const newEnd = new Date(opts.endIso);
+  if (isNaN(newStart.getTime()) || isNaN(newEnd.getTime())) {
+    return { status: "skipped", reason: "Invalid start/end timestamp." };
+  }
+
+  const calTitle = "[KEK Courts] " + opts.docket + " — " + opts.fullName + (opts.bookingRef ? " (" + opts.bookingRef + ")" : "");
+  const calLocation = opts.meetLink || "Kingdom Ekklesias Koinonia (KEK) — Online Courtroom";
+  const calDesc = [
+    "Kingdom Ekklesias Koinonia (KEK) — 1-on-1 Courtrooms of Heaven Session",
+    opts.bookingRef ? "Docket Reference: " + opts.bookingRef : "",
+    "Petitioner: " + opts.fullName,
+    opts.toEmail ? "Email: " + opts.toEmail : "",
+    opts.whatsapp ? "WhatsApp: " + opts.whatsapp : "",
+    "Docket: " + opts.docket,
+    "Nairobi Time (EAT): " + opts.eatSummary,
+    opts.istSummary ? "Jerusalem Time (IST): " + opts.istSummary : "",
+    opts.meetLink ? "Join Link: " + opts.meetLink : "",
+    opts.reason ? "Admin Note: " + opts.reason : "",
+    "KEK Desk WhatsApp: +254 727 953 458"
+  ].filter(Boolean).join("\n");
+
+  const existing = opts.isReschedule
+    ? findCalendarEventForBooking(opts.bookingRef, opts.oldDate, opts.fullName, opts.toEmail)
+    : null;
+
+  if (existing && existing.event) {
+    const ev = existing.event;
+    ev.setTime(newStart, newEnd);
+    ev.setTitle(calTitle);
+    ev.setDescription(calDesc);
+    ev.setLocation(calLocation);
+    if (opts.toEmail && opts.toEmail.indexOf("@") !== -1) {
+      try {
+        const hasGuest = ev.getGuestList(true).some(function (g) {
+          return String(g.getEmail() || "").toLowerCase() === opts.toEmail.toLowerCase();
+        });
+        if (!hasGuest) ev.addGuest(opts.toEmail);
+      } catch (_) {}
+    }
+    saveCalendarMapEntry(opts.bookingRef, ev.getId());
+    return { status: "updated", calendarName: existing.cal.getName(), eventId: ev.getId() };
+  }
+
+  const primaryCal = getPrimaryBookingCalendar();
+  const createOpts = { description: calDesc, location: calLocation };
+  if (opts.toEmail && opts.toEmail.indexOf("@") !== -1) {
+    createOpts.guests = opts.toEmail;
+    createOpts.sendInvites = true;
+  }
+  const created = primaryCal.createEvent(calTitle, newStart, newEnd, createOpts);
+  saveCalendarMapEntry(opts.bookingRef, created.getId());
+  return { status: "created", calendarName: primaryCal.getName(), eventId: created.getId() };
+}
+
 function handleSendAppointmentUpdate(body, adminEmail) {
   const mode = String(body.mode || "rescheduled").trim().toLowerCase();
   const isReschedule = mode === "rescheduled";
   const toEmail = String(body.toEmail || "").trim();
   const fullName = String(body.fullName || "Beloved Petitioner").trim();
+  const whatsapp = String(body.whatsapp || "").trim();
   const bookingRef = String(body.bookingRef || "").trim();
   const docket = String(body.docket || "Courts of Heaven Legislative Session").trim();
   const oldDate = String(body.oldDate || "").trim();
   const oldTimeEat = String(body.oldTimeEat || "").trim();
   const newDate = String(body.newDate || "").trim();
   const newTimeEat = String(body.newTimeEat || "").trim();
+  const startIso = String(body.startIso || "").trim();
+  const endIso = String(body.endIso || "").trim();
   const eatSummary = String(body.eatSummary || (newDate + " • " + newTimeEat)).trim();
   const istSummary = String(body.istSummary || "").trim();
   const meetLink = String(body.meetLink || "").trim();
   const reason = String(body.reason || "").trim();
   const gcalUrl = String(body.gcalUrl || "").trim();
+  const shouldSendEmail = body.sendEmail !== false;
 
-  if (!toEmail || toEmail.indexOf("@") === -1) {
-    return { ok: false, error: "Valid recipient email address is required." };
+  // 1. Sync actual Google Calendar event (move existing or create new)
+  let calResult = { status: "skipped" };
+  try {
+    calResult = syncAppointmentCalendarEvent({
+      isReschedule: isReschedule,
+      bookingRef: bookingRef,
+      oldDate: oldDate,
+      startIso: startIso,
+      endIso: endIso,
+      fullName: fullName,
+      toEmail: toEmail,
+      whatsapp: whatsapp,
+      docket: docket,
+      eatSummary: eatSummary,
+      istSummary: istSummary,
+      meetLink: meetLink,
+      reason: reason
+    });
+  } catch (calErr) {
+    calResult = {
+      status: "error",
+      error: String(calErr && calErr.message ? calErr.message : calErr)
+    };
   }
 
-  const subject = (isReschedule
-    ? "Updated KEK Courtrooms of Heaven Appointment Schedule"
-    : "Confirmed: Direct KEK Courtrooms of Heaven Appointment") + (bookingRef ? " [" + bookingRef + "]" : "");
+  // 2. Send branded email to Client + CC all Admin Desk emails
+  let emailSent = false;
+  let emailProvider = "";
+  let ccAdmins = [];
+  let emailError = "";
 
-  const heading = isReschedule
-    ? "Your Appointment Time Slot Has Been Updated"
-    : "Direct Courtrooms of Heaven Appointment Confirmed";
+  if (shouldSendEmail) {
+    const adminList = getAdminNotifyEmails(adminEmail);
+    const primaryRecipient = (toEmail && toEmail.indexOf("@") !== -1) ? toEmail : adminList[0];
 
-  const intro = isReschedule
-    ? "Your 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (KEK) has been shifted to a new time slot:"
-    : "Your private 1-on-1 Courtrooms of Heaven prayer session has been directly scheduled by the KEK Executive Desk:";
+    const subject = (isReschedule
+      ? "Updated KEK Courtrooms of Heaven Appointment Schedule"
+      : "Confirmed: Direct KEK Courtrooms of Heaven Appointment") + (bookingRef ? " [" + bookingRef + "]" : "");
 
-  const htmlBody =
-    '<div style="font-family:Montserrat,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f3f6f8;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
-      '<div style="background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);color:#ffffff;padding:24px 28px;border-bottom:4px solid #c99a24;">' +
-        '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia (KEK)</div>' +
-        '<h1 style="font-family:Georgia,serif;margin:6px 0 4px;font-size:21px;color:#ffffff;">' + heading + '</h1>' +
-        '<div style="font-size:13px;color:#e6ecf2;">' + escapeHtml(docket) + (bookingRef ? " &bull; Ref: " + escapeHtml(bookingRef) : "") + '</div>' +
-      '</div>' +
-      '<div style="padding:24px 28px;color:#132235;line-height:1.68;font-size:14px;">' +
-        '<p>Shalom <strong>' + escapeHtml(fullName) + '</strong>,</p>' +
-        '<p>' + intro + '</p>' +
-        (isReschedule && oldDate ? '<div style="background:#fee2e2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;margin-bottom:12px;font-size:13px;color:#7f1d1d;"><strong>Previous Schedule:</strong> ' + escapeHtml(oldDate) + (oldTimeEat ? " &bull; " + escapeHtml(oldTimeEat) : "") + '</div>' : '') +
-        '<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0b6b45;border-radius:8px;padding:16px 18px;margin:14px 0;">' +
-          '<div><strong>' + (isReschedule ? "NEW " : "") + 'Nairobi Time (EAT):</strong> ' + escapeHtml(eatSummary) + '</div>' +
-          (istSummary ? '<div><strong>' + (isReschedule ? "NEW " : "") + 'Jerusalem Time (IST):</strong> ' + escapeHtml(istSummary) + '</div>' : '') +
-          '<div><strong>Docket:</strong> ' + escapeHtml(docket) + '</div>' +
-          (bookingRef ? '<div><strong>Docket Reference:</strong> ' + escapeHtml(bookingRef) + '</div>' : '') +
-          (meetLink ? '<div style="margin-top:8px;"><strong>Session Join Link:</strong> <a href="' + escapeHtml(meetLink) + '" style="color:#0b6b45;font-weight:700;">' + escapeHtml(meetLink) + '</a></div>' : '') +
+    const heading = isReschedule
+      ? "Your Appointment Time Slot Has Been Updated"
+      : "Direct Courtrooms of Heaven Appointment Confirmed";
+
+    const intro = isReschedule
+      ? "Your 1-on-1 Courtrooms of Heaven prayer session with Kingdom Ekklesias Koinonia (KEK) has been shifted to a new time slot:"
+      : "Your private 1-on-1 Courtrooms of Heaven prayer session has been directly scheduled by the KEK Executive Desk:";
+
+    const htmlBody =
+      '<div style="font-family:Montserrat,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f3f6f8;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
+        '<div style="background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);color:#ffffff;padding:24px 28px;border-bottom:4px solid #c99a24;">' +
+          '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia (KEK)</div>' +
+          '<h1 style="font-family:Georgia,serif;margin:6px 0 4px;font-size:21px;color:#ffffff;">' + heading + '</h1>' +
+          '<div style="font-size:13px;color:#e6ecf2;">' + escapeHtml(docket) + (bookingRef ? " &bull; Ref: " + escapeHtml(bookingRef) : "") + '</div>' +
         '</div>' +
-        (reason ? '<p><strong>Note from KEK Desk:</strong> ' + escapeHtml(reason) + '</p>' : '') +
-        '<div style="margin:18px 0;">' +
-          (gcalUrl ? '<a href="' + escapeHtml(gcalUrl) + '" style="display:inline-block;background:#c99a24;color:#0a1a33;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;margin-right:8px;">📅 Add to Google Calendar</a>' : '') +
-          (meetLink ? '<a href="' + escapeHtml(meetLink) + '" style="display:inline-block;background:#0b6b45;color:#ffffff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;">🎥 Open Session Link</a>' : '') +
+        '<div style="padding:24px 28px;color:#132235;line-height:1.68;font-size:14px;">' +
+          '<p>Shalom <strong>' + escapeHtml(fullName) + '</strong>,</p>' +
+          '<p>' + intro + '</p>' +
+          (isReschedule && oldDate ? '<div style="background:#fee2e2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;margin-bottom:12px;font-size:13px;color:#7f1d1d;"><strong>Previous Schedule:</strong> ' + escapeHtml(oldDate) + (oldTimeEat ? " &bull; " + escapeHtml(oldTimeEat) : "") + '</div>' : '') +
+          '<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0b6b45;border-radius:8px;padding:16px 18px;margin:14px 0;">' +
+            '<div><strong>' + (isReschedule ? "NEW " : "") + 'Nairobi Time (EAT):</strong> ' + escapeHtml(eatSummary) + '</div>' +
+            (istSummary ? '<div><strong>' + (isReschedule ? "NEW " : "") + 'Jerusalem Time (IST):</strong> ' + escapeHtml(istSummary) + '</div>' : '') +
+            '<div><strong>Docket:</strong> ' + escapeHtml(docket) + '</div>' +
+            (bookingRef ? '<div><strong>Docket Reference:</strong> ' + escapeHtml(bookingRef) + '</div>' : '') +
+            (whatsapp ? '<div><strong>Petitioner WhatsApp:</strong> ' + escapeHtml(whatsapp) + '</div>' : '') +
+            (meetLink ? '<div style="margin-top:8px;"><strong>Session Join Link:</strong> <a href="' + escapeHtml(meetLink) + '" style="color:#0b6b45;font-weight:700;">' + escapeHtml(meetLink) + '</a></div>' : '') +
+          '</div>' +
+          (reason ? '<p><strong>Note from KEK Desk:</strong> ' + escapeHtml(reason) + '</p>' : '') +
+          '<div style="margin:18px 0;">' +
+            (gcalUrl ? '<a href="' + escapeHtml(gcalUrl) + '" style="display:inline-block;background:#c99a24;color:#0a1a33;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;margin-right:8px;">📅 Add to Google Calendar</a>' : '') +
+            (meetLink ? '<a href="' + escapeHtml(meetLink) + '" style="display:inline-block;background:#0b6b45;color:#ffffff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;">🎥 Open Session Link</a>' : '') +
+          '</div>' +
+          '<p style="font-size:12px;color:#475569;margin-top:20px;">Need to coordinate anything before the session? Reply to this email or WhatsApp our desk at <strong>+254 727 953 458</strong>.<br><strong>Kingdom Ekklesias Koinonia (KEK)</strong> &bull; Nairobi, Kenya</p>' +
         '</div>' +
-        '<p style="font-size:12px;color:#475569;margin-top:20px;">Need to coordinate anything before the session? Reply to this email or WhatsApp our desk at <strong>+254 727 953 458</strong>.<br><strong>Kingdom Ekklesias Koinonia (KEK)</strong> &bull; Nairobi, Kenya</p>' +
-      '</div>' +
-    '</div>';
+      '</div>';
 
-  const plainBody =
-    "Shalom " + fullName + ",\n\n" +
-    heading.toUpperCase() + "\n" +
-    (bookingRef ? "Reference: " + bookingRef + "\n" : "") +
-    "Docket: " + docket + "\n" +
-    (isReschedule && oldDate ? "Previous Schedule: " + oldDate + (oldTimeEat ? " | " + oldTimeEat : "") + "\n" : "") +
-    (isReschedule ? "NEW " : "") + "Nairobi (EAT): " + eatSummary + "\n" +
-    (istSummary ? (isReschedule ? "NEW " : "") + "Jerusalem (IST): " + istSummary + "\n" : "") +
-    (meetLink ? "Join Link: " + meetLink + "\n" : "") +
-    (reason ? "Note: " + reason + "\n" : "") +
-    (gcalUrl ? "Add to Google Calendar: " + gcalUrl + "\n" : "") +
-    "\nKingdom Ekklesias Koinonia (KEK) | WhatsApp: +254 727 953 458";
+    const plainBody =
+      "Shalom " + fullName + ",\n\n" +
+      heading.toUpperCase() + "\n" +
+      (bookingRef ? "Reference: " + bookingRef + "\n" : "") +
+      "Docket: " + docket + "\n" +
+      (isReschedule && oldDate ? "Previous Schedule: " + oldDate + (oldTimeEat ? " | " + oldTimeEat : "") + "\n" : "") +
+      (isReschedule ? "NEW " : "") + "Nairobi (EAT): " + eatSummary + "\n" +
+      (istSummary ? (isReschedule ? "NEW " : "") + "Jerusalem (IST): " + istSummary + "\n" : "") +
+      (meetLink ? "Join Link: " + meetLink + "\n" : "") +
+      (reason ? "Note: " + reason + "\n" : "") +
+      (gcalUrl ? "Add to Google Calendar: " + gcalUrl + "\n" : "") +
+      "\nKingdom Ekklesias Koinonia (KEK) | WhatsApp: +254 727 953 458";
 
-  const sent = dispatchMinistryEmail(toEmail, subject, htmlBody, plainBody);
-  return { ok: true, provider: sent.provider, sentBy: adminEmail, mode: mode };
+    try {
+      const sent = dispatchMinistryEmail(primaryRecipient, subject, htmlBody, plainBody, adminList);
+      emailSent = true;
+      emailProvider = sent.provider;
+      ccAdmins = sent.cc || [];
+    } catch (mailErr) {
+      emailError = String(mailErr && mailErr.message ? mailErr.message : mailErr);
+    }
+  }
+
+  return {
+    ok: true,
+    mode: mode,
+    sentBy: adminEmail,
+    emailSent: emailSent,
+    provider: emailProvider,
+    sentTo: toEmail,
+    ccAdmins: ccAdmins,
+    emailError: emailError,
+    calendarStatus: calResult.status,
+    calendarName: calResult.calendarName || "",
+    calendarEventId: calResult.eventId || "",
+    calendarError: calResult.error || ""
+  };
+}
+
+function handleCancelAppointment(body, adminEmail) {
+  const bookingRef = String(body.bookingRef || "").trim();
+  const oldDate = String(body.oldDate || "").trim();
+  const fullName = String(body.fullName || "").trim();
+  const toEmail = String(body.toEmail || "").trim();
+  let calendarStatus = "not_found";
+  let calendarError = "";
+
+  try {
+    const existing = findCalendarEventForBooking(bookingRef, oldDate, fullName, toEmail);
+    if (existing && existing.event) {
+      existing.event.deleteEvent();
+      calendarStatus = "deleted";
+    }
+  } catch (err) {
+    calendarStatus = "error";
+    calendarError = String(err && err.message ? err.message : err);
+  }
+
+  return {
+    ok: true,
+    cancelledBy: adminEmail,
+    calendarStatus: calendarStatus,
+    calendarError: calendarError
+  };
 }

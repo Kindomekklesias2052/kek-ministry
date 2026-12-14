@@ -1085,29 +1085,46 @@
         ].filter(Boolean).join("\n");
         const gcalUrl = buildAdminGCalUrl(calTitle, sDate, eDate, calDetails, meetLink);
 
-        let emailNote = "Email auto-send skipped (unchecked).";
-        if (sendEmail) {
-          try {
-            const mailRes = await callPhase4Backend({
-              action: "sendAppointmentUpdate",
-              mode: "created",
-              fullName,
-              toEmail: email,
-              bookingRef,
-              docket,
-              newDate: dateStr,
-              newTimeEat: slot.label,
-              eatSummary: eatStr,
-              istSummary: istStr,
-              meetLink,
-              reason: notes,
-              gcalUrl
-            });
-            emailNote = `Confirmation email dispatched automatically via ${mailRes.provider}!`;
-          } catch (mailErr) {
-            emailNote = `Saved in Firestore! (Auto-email skipped: ${mailErr.message} — use 1-Click WhatsApp or Pre-Filled Email below, or redeploy KEK AI Backend Apps Script to enable automatic email.)`;
+        let syncLines = [];
+        try {
+          const mailRes = await callPhase4Backend({
+            action: "sendAppointmentUpdate",
+            mode: "created",
+            sendEmail,
+            fullName,
+            toEmail: email,
+            whatsapp,
+            bookingRef,
+            docket,
+            newDate: dateStr,
+            newTimeEat: slot.label,
+            startIso: sDate.toISOString(),
+            endIso: eDate.toISOString(),
+            eatSummary: eatStr,
+            istSummary: istStr,
+            meetLink,
+            reason: notes,
+            gcalUrl
+          });
+          if (mailRes.calendarStatus === "created" || mailRes.calendarStatus === "updated") {
+            syncLines.push(`📅 Google Calendar: Event ${mailRes.calendarStatus} on "${mailRes.calendarName || "Primary Calendar"}" (guest invite sent).`);
+          } else if (mailRes.calendarStatus === "error") {
+            syncLines.push(`⚠️ Google Calendar error: ${mailRes.calendarError} — open Apps Script and Run authorizeCalendarAndMail() once.`);
+          } else {
+            syncLines.push(`ℹ️ Google Calendar: ${mailRes.calendarStatus || "not synced"} (redeploy latest KEK AI Backend to enable auto-Calendar sync).`);
           }
+          if (!sendEmail) {
+            syncLines.push("✉️ Email: Skipped (unchecked).");
+          } else if (mailRes.emailSent) {
+            const ccTxt = (mailRes.ccAdmins || []).length ? ` + CC Admin (${mailRes.ccAdmins.join(", ")})` : "";
+            syncLines.push(`✉️ Email: Sent to ${mailRes.sentTo || email}${ccTxt} via ${mailRes.provider}!`);
+          } else {
+            syncLines.push(`⚠️ Email error: ${mailRes.emailError || "Could not send email"} — use 1-Click WhatsApp or Pre-Filled Email below.`);
+          }
+        } catch (mailErr) {
+          syncLines.push(`⚠️ Backend sync error: ${mailErr.message} — use 1-Click WhatsApp, Google Calendar link, or Pre-Filled Email below, and verify KEK AI Backend deployment.`);
         }
+        const emailNote = syncLines.join(" | ");
 
         const waDigits = whatsapp.replace(/[^\d]/g, "");
         const waMsg = [
@@ -1280,31 +1297,50 @@
         ].filter(Boolean).join("\n");
         const gcalUrl = buildAdminGCalUrl(calTitle, sDate, eDate, calDetails, newMeet);
 
-        let emailNote = "Client email skipped (unchecked).";
-        if (sendEmail && b.email) {
-          try {
-            const mailRes = await callPhase4Backend({
-              action: "sendAppointmentUpdate",
-              mode: "rescheduled",
-              fullName: b.full_name,
-              toEmail: b.email,
-              bookingRef,
-              docket: b.docket || "Courts of Heaven Session",
-              oldDate: b.date_str,
-              oldTimeEat: b.time_eat || b.slot_id,
-              newDate,
-              newTimeEat: newSlot.label,
-              eatSummary: eatStr,
-              istSummary: istStr,
-              meetLink: newMeet,
-              reason,
-              gcalUrl
-            });
-            emailNote = `Updated schedule email sent automatically to ${b.email} via ${mailRes.provider}!`;
-          } catch (mailErr) {
-            emailNote = `Reschedule saved in Firestore! (Auto-email skipped: ${mailErr.message} — click WhatsApp or Pre-Filled Email below to notify client immediately.)`;
+        let syncLines = [];
+        try {
+          const mailRes = await callPhase4Backend({
+            action: "sendAppointmentUpdate",
+            mode: "rescheduled",
+            sendEmail: Boolean(sendEmail && b.email),
+            fullName: b.full_name,
+            toEmail: b.email || "",
+            whatsapp: b.whatsapp || "",
+            bookingRef,
+            docket: b.docket || "Courts of Heaven Session",
+            oldDate: b.date_str,
+            oldTimeEat: b.time_eat || b.slot_id,
+            newDate,
+            newTimeEat: newSlot.label,
+            startIso: sDate.toISOString(),
+            endIso: eDate.toISOString(),
+            eatSummary: eatStr,
+            istSummary: istStr,
+            meetLink: newMeet,
+            reason,
+            gcalUrl
+          });
+          if (mailRes.calendarStatus === "updated") {
+            syncLines.push(`📅 Google Calendar: Existing event moved to new slot on "${mailRes.calendarName || "Primary Calendar"}".`);
+          } else if (mailRes.calendarStatus === "created") {
+            syncLines.push(`📅 Google Calendar: Created new updated event on "${mailRes.calendarName || "Primary Calendar"}".`);
+          } else if (mailRes.calendarStatus === "error") {
+            syncLines.push(`⚠️ Google Calendar error: ${mailRes.calendarError} — open Apps Script and Run authorizeCalendarAndMail() once.`);
+          } else {
+            syncLines.push(`ℹ️ Google Calendar: ${mailRes.calendarStatus || "not synced"} (redeploy latest KEK AI Backend to enable auto-Calendar sync).`);
           }
+          if (!sendEmail || !b.email) {
+            syncLines.push("✉️ Email: Skipped (unchecked or no client email).");
+          } else if (mailRes.emailSent) {
+            const ccTxt = (mailRes.ccAdmins || []).length ? ` + CC Admin (${mailRes.ccAdmins.join(", ")})` : "";
+            syncLines.push(`✉️ Email: Sent to ${b.email}${ccTxt} via ${mailRes.provider}!`);
+          } else {
+            syncLines.push(`⚠️ Email error: ${mailRes.emailError || "Could not send email"} — click WhatsApp or Pre-Filled Email below.`);
+          }
+        } catch (mailErr) {
+          syncLines.push(`⚠️ Backend sync error: ${mailErr.message} — use WhatsApp, Updated Google Calendar link, or Pre-Filled Email below.`);
         }
+        const emailNote = syncLines.join(" | ");
 
         const waDigits = String(b.whatsapp || "").replace(/[^\d]/g, "");
         const waMsg = [
@@ -1410,13 +1446,25 @@
         if (!confirm("Mark this booking cancelled and release its time slot in Firestore?")) return;
         const docId = rBtn.getAttribute("data-id");
         const slotKey = rBtn.getAttribute("data-slot-key");
+        const bkObj = courtroomBookingsCache.find(x => x.id === docId) || {};
         try {
-          await updateDoc(doc(db, "courtroom_bookings", docId), { status: "cancelled" });
+          await updateDoc(doc(db, "courtroom_bookings", docId), { status: "cancelled", cancelled_at_iso: new Date().toISOString() });
           if (slotKey && !slotKey.includes("undefined")) {
             await deleteDoc(doc(db, "courtroom_slots", slotKey)).catch(() => {});
           }
-          await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "BOOKING_CANCELLED_SLOT_FREED", docId, `Freed slot ${slotKey}`).catch(() => {});
-          showMsg("bookings-admin-status", `Booking ${docId} marked cancelled and slot ${slotKey} freed!`, "success");
+          let calNote = "";
+          try {
+            const cancelRes = await callPhase4Backend({
+              action: "cancelAppointment",
+              bookingRef: bkObj.booking_ref || docId,
+              oldDate: bkObj.date_str || "",
+              fullName: bkObj.full_name || "",
+              toEmail: bkObj.email || ""
+            });
+            if (cancelRes.calendarStatus === "deleted") calNote = " + Google Calendar event removed!";
+          } catch (_) {}
+          await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "BOOKING_CANCELLED_SLOT_FREED", docId, `Freed slot ${slotKey}${calNote}`).catch(() => {});
+          showMsg("bookings-admin-status", `Booking ${bkObj.booking_ref || docId} marked cancelled and slot ${slotKey} freed${calNote}`, "success");
           await loadBookingsTable();
         } catch (err) {
           showMsg("bookings-admin-status", err.message, "error");
@@ -1845,7 +1893,9 @@
     document.getElementById("test-ai-endpoint-btn")?.addEventListener("click", async () => {
       try {
         const data = await (await fetch(document.getElementById("ai-endpoint-url").value.trim())).json();
-        showMsg("ai-endpoint-status", `Connected: ${data.service || "KEK AI"} (${data.costTier || "$0"})`, "success");
+        const actions = Array.isArray(data.actions) ? data.actions : [];
+        const hasAppt = actions.includes("sendAppointmentUpdate") && actions.includes("cancelAppointment");
+        showMsg("ai-endpoint-status", `Connected: ${data.service || "KEK AI"} (${data.costTier || "$0"}) • Calendar & Reschedule Sync: ${hasAppt ? "ACTIVE ✓" : "OLD VERSION — Redeploy Code.gs!"}`, hasAppt ? "success" : "error");
       } catch (err) { showMsg("ai-endpoint-status", err.message, "error"); }
     });
     document.getElementById("add-drv-folder-btn")?.addEventListener("click", () => {
