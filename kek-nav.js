@@ -26,6 +26,7 @@
       { icon: "⏱️", label: "24/7 Watch & Hebrew Cal", badge: "Live", href: "watch-hub.html", pageMatch: "watch-hub.html" },
       { icon: "🎓", label: "Member & Classes Portal", badge: "Portal", href: "portal.html", pageMatch: "portal.html" },
       { icon: "📋", label: "Aaron & Hur Intercession", badge: "Watch", href: "aaron-and-hur/", pageMatch: "aaron-and-hur" },
+      { icon: "📰", label: "Newsletters & Publications", badge: "New", href: "newsletters.html", pageMatch: "newsletters.html" },
       { icon: "🔒", label: "Privacy & Confidentiality", badge: "Policy", href: "privacy.html", pageMatch: "privacy.html" }
     ];
 

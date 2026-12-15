@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model — Kingdom Ekklesias Koinonia (KEK)
+// Assumed Data Model â€” Kingdom Ekklesias Koinonia (KEK)
 // Project: kek-ministry
 // ===============================================================
 //
@@ -46,7 +46,7 @@ rules_version = '2';
 //      - updated_at: timestamp (optional)
 //      - updated_at_iso: string (optional, 0..64)
 //
-// 4. Collection: members (CONTAINS PII — owner or Admin read only)
+// 4. Collection: members (CONTAINS PII â€” owner or Admin read only)
 //    Document ID: {userId} (must match uid)
 //    Fields:
 //      - uid: string (required, 1..128, immutable for non-admin, must match userId)
@@ -101,7 +101,7 @@ rules_version = '2';
 //      - created_at: timestamp (optional)
 //      - updated_at: timestamp (optional)
 //
-// 8. Collection: class_enrollments (CONTAINS PII — owner or Admin read only)
+// 8. Collection: class_enrollments (CONTAINS PII â€” owner or Admin read only)
 //    Document ID: {enrollmentId}
 //    Fields:
 //      - uid: string (required, 1..128, must match auth uid on create)
@@ -138,7 +138,7 @@ rules_version = '2';
 //       - locked_at / created_at / updated_at: timestamp (optional)
 //       - updated_at_iso: string (optional, 0..64)
 //
-// 11. Collection: courtroom_bookings (CONTAINS PII — public create; Admin-only read/update/delete)
+// 11. Collection: courtroom_bookings (CONTAINS PII â€” public create; Admin-only read/update/delete)
 //     Document ID: {bookingId}
 //     Fields:
 //       - booking_ref: string (required, 3..64)
@@ -156,7 +156,7 @@ rules_version = '2';
 //         admin_notes (admin-only), uid, kek_id, source, created_at, created_at_iso,
 //         updated_at, updated_at_iso, submitted_at_iso
 //
-// 12. Collection: courtroom_feedback (Post-session feedback — public create; Admin-only read/update/delete)
+// 12. Collection: courtroom_feedback (Post-session feedback â€” public create; Admin-only read/update/delete)
 //     Document ID: {feedbackId}
 //     Fields:
 //       - docket: string (required, 1..150)
@@ -191,7 +191,7 @@ rules_version = '2';
 //       - updated_by: string (optional, 0..120)
 //       - updated_by_uid: string (optional, 0..128)
 //
-// 15. Collection: knowledge_sources (AI Concierge Knowledge Base config — strict public/admin separation)
+// 15. Collection: knowledge_sources (AI Concierge Knowledge Base config â€” strict public/admin separation)
 //     Document ID: 'public_config' (Non-PII public read; Admin-only create/update/delete)
 //     Fields:
 //       - ai_endpoint_url: string (optional, 0..300, '' or https://...)
@@ -202,7 +202,7 @@ rules_version = '2';
 //       - updated_at: timestamp (optional)
 //       - updated_by: string (optional, 0..120)
 //       - updated_by_uid: string (optional, 0..128)
-//     Document ID: 'drive_folders' (STRICTLY Admin-only read/create/update/delete — never expose private Drive folder IDs)
+//     Document ID: 'drive_folders' (STRICTLY Admin-only read/create/update/delete â€” never expose private Drive folder IDs)
 //     Fields:
 //       - folders: list (required, 0..25 bounded folder metadata maps or strings)
 //       - last_sync_summary: string (optional, 0..500)
@@ -235,6 +235,23 @@ rules_version = '2';
 //       - updated_at_iso: string (optional, 0..64)
 //       - updated_at: timestamp (optional)
 //       - approved_by: string (optional, 0..120, admin-only)
+//
+// 17. Collection: newsletters (Published Ministry Newsletters & Admin Drafts)
+//     Document ID: {newsletterId}
+//     Access: Public read ONLY when status == 'published' (Admin reads drafts & published);
+//             Admin-only create, update, and delete.
+//     Fields:
+//       - slug: string (required, 1..140)
+//       - batch_date: string (required, 4..32)
+//       - title: string (required, 1..240)
+//       - subtitle: string (optional, 0..400)
+//       - scripture_anchor: string (optional, 0..400)
+//       - body_markdown: string (required, 1..20000)
+//       - key_takeaways: list (optional, 0..15 bounded strings)
+//       - prayer_declaration: string (optional, 0..2000)
+//       - status: string (required, 'draft' | 'published')
+//       - published_at: string (optional, 0..64)
+//       - updated_at: string (optional, 0..64)
 //
 // ===============================================================
 
@@ -724,6 +741,33 @@ service cloud.firestore {
         isOptionalBoundedString(data, 'approved_by', 0, 120);
     }
 
+    function isValidNewsletter(data) {
+      return hasRequiredFields(data, [
+          'slug', 'batch_date', 'title', 'body_markdown', 'status'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'slug', 'batch_date', 'title', 'subtitle', 'scripture_anchor',
+          'body_markdown', 'key_takeaways', 'prayer_declaration',
+          'status', 'published_at', 'updated_at'
+        ]) &&
+        isBoundedString(data.slug, 1, 140) &&
+        isBoundedString(data.batch_date, 4, 32) &&
+        isBoundedString(data.title, 1, 240) &&
+        isOptionalBoundedString(data, 'subtitle', 0, 400) &&
+        isOptionalBoundedString(data, 'scripture_anchor', 0, 400) &&
+        isBoundedString(data.body_markdown, 1, 20000) &&
+        (!('key_takeaways' in data) ||
+         (data.key_takeaways is list &&
+          data.key_takeaways.size() <= 15 &&
+          (data.key_takeaways.size() == 0 ||
+           isBoundedString(data.key_takeaways[0], 1, 500)))) &&
+        isOptionalBoundedString(data, 'prayer_declaration', 0, 2000) &&
+        data.status is string &&
+        data.status in ['draft', 'published'] &&
+        isOptionalBoundedString(data, 'published_at', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at', 0, 64);
+    }
+
     // ===============================================================
     // 1. Radio & 24/7 Altar Broadcast Rules
     // ===============================================================
@@ -763,7 +807,7 @@ service cloud.firestore {
     // ===============================================================
 
     match /members/{userId} {
-      // Strictly protect PII (email, whatsapp) — owner or admin only
+      // Strictly protect PII (email, whatsapp) â€” owner or admin only
       allow read: if isOwner(userId) || isAdmin();
       allow create: if isValidMember(request.resource.data) &&
         request.resource.data.uid == userId && (
@@ -819,7 +863,7 @@ service cloud.firestore {
     }
 
     match /class_enrollments/{enrollmentId} {
-      // Contains member email — strictly owner or admin read only
+      // Contains member email â€” strictly owner or admin read only
       allow read: if isAdmin() || isDocOwner();
       allow create: if isSignedIn() &&
         isValidEnrollment(request.resource.data) &&
@@ -844,7 +888,7 @@ service cloud.firestore {
     // ===============================================================
 
     match /courtroom_slots/{slotKey} {
-      // Non-PII slot lock table — public read so visitors see booked slots in real time
+      // Non-PII slot lock table â€” public read so visitors see booked slots in real time
       allow read: if true;
       // Firestore `create` prevents overwriting an existing locked slot
       allow create: if isValidCourtroomSlot(request.resource.data, slotKey) && (
@@ -856,7 +900,7 @@ service cloud.firestore {
     }
 
     match /courtroom_bookings/{bookingId} {
-      // Contains visitor PII — public create only; Admin Control Desk manages reads/updates/deletes
+      // Contains visitor PII â€” public create only; Admin Control Desk manages reads/updates/deletes
       allow create: if isValidCourtroomBooking(request.resource.data) && (
         isAdmin() ||
         (request.resource.data.status == 'confirmed' &&
@@ -868,7 +912,7 @@ service cloud.firestore {
     }
 
     match /courtroom_feedback/{feedbackId} {
-      // Post-session feedback — public create; Admin-only read/moderation
+      // Post-session feedback â€” public create; Admin-only read/moderation
       allow create: if isValidCourtroomFeedback(request.resource.data) && (
         isAdmin() ||
         (!('reviewed' in request.resource.data) &&
@@ -880,7 +924,7 @@ service cloud.firestore {
     }
 
     match /courtroom_availability/{docId} {
-      // Non-PII recurring daily EAT slot schedule — public read for booking page; Admin-only write
+      // Non-PII recurring daily EAT slot schedule â€” public read for booking page; Admin-only write
       allow read: if true;
       allow create, update: if isAdmin() &&
         docId == 'config' &&
@@ -889,7 +933,7 @@ service cloud.firestore {
     }
 
     match /courtroom_availability_dates/{dateIso} {
-      // Non-PII per-date availability overrides (YYYY-MM-DD) — public read for booking page; Admin-only write
+      // Non-PII per-date availability overrides (YYYY-MM-DD) â€” public read for booking page; Admin-only write
       allow read: if true;
       allow create, update: if isAdmin() &&
         isValidAvailabilityDate(request.resource.data, dateIso);
@@ -929,6 +973,17 @@ service cloud.firestore {
     }
 
     // ===============================================================
+    // 6. Ministry Newsletters
+    // ===============================================================
+
+    match /newsletters/{newsletterId} {
+      // Only published newsletters are publicly readable; admins may read drafts too.
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update: if isAdmin() && isValidNewsletter(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
     // Default Deny Fallback
     // ===============================================================
 
@@ -937,3 +992,4 @@ service cloud.firestore {
     }
   }
 }
+
