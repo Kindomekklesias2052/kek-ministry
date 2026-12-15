@@ -712,13 +712,22 @@
 
         .webrtc-frame-box iframe {
             width: 100%;
-            height: 160px;
+            height: 170px;
             border: 0;
             display: block;
         }
 
+        .webrtc-frame-box.is-video iframe {
+            height: 360px;
+            min-height: 240px;
+        }
+
         #broadcaster-mic-frame-box iframe {
-            height: 250px;
+            height: 260px;
+        }
+
+        #broadcaster-mic-frame-box.is-video iframe {
+            height: 390px;
         }
 
         .war-room-links {
@@ -1408,12 +1417,12 @@
                             <audio id="altar-playlist-audio" preload="none"></audio>
 
                             <div class="webrtc-frame-box" id="listener-live-frame-box">
-                                <iframe id="listener-live-iframe" allow="autoplay; encrypted-media" title="KEK Live Watch Audio Receiver"></iframe>
+                                <iframe id="listener-live-iframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="KEK Live Watch Audio &amp; Video Receiver"></iframe>
                             </div>
 
                             <div class="broadcaster-console">
                                 <div id="broadcaster-guest-note" style="font-size: 0.78rem; color: #cbd5e1;">
-                                    Watchman Leader? <a href="../portal.html" style="color: var(--gold-bright); font-weight: 700;">Sign in with your KEK ID</a> to broadcast live prayer directly onto this stream.
+                                    Watchman Leader? <a href="../portal.html" style="color: var(--gold-bright); font-weight: 700;">Sign in with your KEK ID</a> to broadcast live prayer (audio or video) directly onto this stream.
                                 </div>
 
                                 <div id="broadcaster-member-controls" style="display: none;">
@@ -1422,15 +1431,21 @@
                                     </div>
                                     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                                         <button type="button" id="go-live-btn" class="btn-live-red">
-                                            🔴 Go Live on Watch (Auto-Takeover)
+                                            🎙️ Go Live (Audio Only)
+                                        </button>
+                                        <button type="button" id="go-live-video-btn" class="btn-gold" style="padding: 9px 14px; font-size: 0.8rem;">
+                                            📹 Go Live (Audio + Video)
                                         </button>
                                         <button type="button" id="end-live-btn" class="btn-navy" style="display: none; border-color: var(--gold);">
                                             ⏹ End Live Watch (Resume Playlist)
                                         </button>
+                                        <button type="button" id="admin-force-end-live-btn" class="btn-navy" style="display: none; border-color: #f87171; color: #fca5a5;">
+                                            🛡️ Admin: Reset Stuck Live
+                                        </button>
                                     </div>
 
                                     <div class="webrtc-frame-box" id="broadcaster-mic-frame-box">
-                                        <iframe id="broadcaster-mic-iframe" allow="microphone; autoplay; encrypted-media" title="KEK Watchman Live Microphone"></iframe>
+                                        <iframe id="broadcaster-mic-iframe" allow="camera; microphone; autoplay; encrypted-media; fullscreen; display-capture" allowfullscreen title="KEK Watchman Live Audio &amp; Video Studio"></iframe>
                                     </div>
                                 </div>
                             </div>
@@ -2468,7 +2483,12 @@
 
         const ALTAR_ROOM_ID = "KEKAltarWatch2026";
         const HEARTBEAT_TTL_MS = 90000;
-        const ADMIN_EMAILS = ["k.mwangi012@gmail.com"];
+        const ADMIN_EMAILS = [
+            "k.mwangi012@gmail.com",
+            "kingdom.ekklesias.inv@gmail.com",
+            "ekmwangi@kingdomekklesiaskoinonia.org",
+            "elikamau14@gmail.com"
+        ];
         const GLOBAL_RADIO_EPOCH_MS = Date.UTC(2026, 0, 1, 0, 0, 0);
 
         const formatTrackTitle = (raw) => {
@@ -2694,8 +2714,26 @@
             return true;
         }
 
+        function disconnectPlaylistAudio() {
+            if (errorRetryTimer) {
+                clearTimeout(errorRetryTimer);
+                errorRetryTimer = null;
+            }
+            playlistAudio.onloadedmetadata = null;
+            playlistAudio.pause();
+            if (playlistAudio.getAttribute("src")) {
+                playlistAudio.removeAttribute("src");
+                try { playlistAudio.load(); } catch (_) {}
+            }
+            stopAmbientSoakingPad();
+        }
+
         // Indefinite continuous playback: advances cleanly on natural track end or network error
         async function playSynchronizedAltarStream(advanceToNextFromStart = false) {
+            if (isHostingLive || isAltarActivelyLive(remoteLiveState)) {
+                disconnectPlaylistAudio();
+                return;
+            }
             if (errorRetryTimer) {
                 clearTimeout(errorRetryTimer);
                 errorRetryTimer = null;
@@ -2753,17 +2791,21 @@
 
         // Continuous indefinite rotation when any track finishes
         playlistAudio.addEventListener("ended", () => {
-            if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
+            if (listenerTunedIn && !isHostingLive && !isAltarActivelyLive(remoteLiveState)) {
                 playSynchronizedAltarStream(true);
             }
         });
 
         // Self-healing auto-skip if a track URL fails so 24/7 broadcast never stops
         playlistAudio.addEventListener("error", () => {
-            if (listenerTunedIn && !isAltarActivelyLive(remoteLiveState)) {
-                nowPlayingText.textContent = "🔄 Reconnecting stream — advancing to next altar broadcast...";
-                errorRetryTimer = setTimeout(() => playSynchronizedAltarStream(true), 1500);
-            }
+            if (!listenerTunedIn || isHostingLive || isAltarActivelyLive(remoteLiveState)) return;
+            if (!playlistAudio.getAttribute("src")) return;
+            nowPlayingText.textContent = "🔄 Reconnecting stream — advancing to next altar broadcast...";
+            errorRetryTimer = setTimeout(() => {
+                if (listenerTunedIn && !isHostingLive && !isAltarActivelyLive(remoteLiveState)) {
+                    playSynchronizedAltarStream(true);
+                }
+            }, 1500);
         });
 
         nextTrackBtn.addEventListener("click", async () => {
@@ -2800,26 +2842,33 @@
             }
 
             const goLiveBtn = document.getElementById("go-live-btn");
+            const goLiveVideoBtn = document.getElementById("go-live-video-btn");
+            const adminForceEndBtn = document.getElementById("admin-force-end-live-btn");
             const roleHint = document.getElementById("broadcaster-role-hint");
             if (!isHostingLive && currentUser) {
                 if (liveActive) {
-                    goLiveBtn.textContent = "🙏 Join Live Watch (Aaron & Hur Co-Intercessor)";
+                    goLiveBtn.textContent = "🎙️ Join Live (Audio Only)";
+                    if (goLiveVideoBtn) goLiveVideoBtn.textContent = "📹 Join Live (Audio + Video)";
                     roleHint.textContent = `${remoteLiveState.host_name} is currently live. Join the room to pray together:`;
                 } else {
-                    goLiveBtn.textContent = "🔴 Go Live on Watch (Auto-Takeover)";
-                    roleHint.textContent = "No watchman is live right now. Click below to take over the stream:";
+                    goLiveBtn.textContent = "🎙️ Go Live (Audio Only)";
+                    if (goLiveVideoBtn) goLiveVideoBtn.textContent = "📹 Go Live (Audio + Video)";
+                    roleHint.textContent = "No watchman is live right now. Choose Audio Only (3G-friendly) or Audio + Video to take over the stream:";
                 }
+            }
+            if (adminForceEndBtn) {
+                adminForceEndBtn.style.display = (isAdmin && liveActive && !isHostingLive) ? "inline-flex" : "none";
             }
 
             if (!listenerTunedIn) {
                 listenerBtn.textContent = "▶ Listen to Altar";
                 if (heroListenBtn) heroListenBtn.textContent = "▶ Listen to 24/7 Radio";
-                playlistAudio.pause();
-                stopAmbientSoakingPad();
+                disconnectPlaylistAudio();
                 listenerLiveBox.style.display = "none";
+                listenerLiveBox.classList.remove("is-video");
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
                 nowPlayingText.textContent = liveActive
-                    ? `LIVE NOW: ${remoteLiveState.host_name} (${remoteLiveState.watch_name}) — Press Listen to join`
+                    ? `LIVE NOW: ${remoteLiveState.host_name} (${String(remoteLiveState.watch_name || "").replace(/\s*\[VIDEO\]$/i, "")}) — Press Listen to join`
                     : "Standby — Press Listen to tune into the 24/7 Altar";
                 broadcastHubStateToNav();
                 return;
@@ -2829,28 +2878,31 @@
             if (heroListenBtn) heroListenBtn.textContent = "⏸ Pause 24/7 Radio";
 
             if (isHostingLive) {
-                playlistAudio.pause();
-                stopAmbientSoakingPad();
+                disconnectPlaylistAudio();
                 listenerLiveBox.style.display = "none";
+                listenerLiveBox.classList.remove("is-video");
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
-                nowPlayingText.textContent = "You are broadcasting LIVE to the Altar — speak clearly into your microphone below";
+                nowPlayingText.textContent = "🔴 You are broadcasting LIVE to the Altar — 24/7 playlist disconnected";
                 broadcastHubStateToNav("LIVE Watchman Broadcast");
                 return;
             }
 
             if (liveActive) {
-                playlistAudio.pause();
-                stopAmbientSoakingPad();
+                disconnectPlaylistAudio();
                 const roomName = remoteLiveState.room_id || ALTAR_ROOM_ID;
+                const isVideoBroadcast = /\[VIDEO\]/i.test(String(remoteLiveState.watch_name || ""));
                 const receiverUrl = `https://vdo.ninja/?room=${encodeURIComponent(roomName)}&view&cleanoutput&noheader&autostart`;
                 if (listenerLiveIframe.src !== receiverUrl) {
                     listenerLiveIframe.src = receiverUrl;
                 }
+                listenerLiveBox.classList.toggle("is-video", isVideoBroadcast);
                 listenerLiveBox.style.display = "block";
-                nowPlayingText.textContent = `🔴 LIVE PRAYER: ${remoteLiveState.host_name} (${remoteLiveState.host_kek_id}) — ${remoteLiveState.watch_name}`;
+                const cleanWatch = String(remoteLiveState.watch_name || "").replace(/\s*\[VIDEO\]$/i, "");
+                nowPlayingText.textContent = `🔴 LIVE ${isVideoBroadcast ? "VIDEO & AUDIO" : "PRAYER"}: ${remoteLiveState.host_name} (${remoteLiveState.host_kek_id}) — ${cleanWatch}`;
                 broadcastHubStateToNav(`LIVE: ${remoteLiveState.host_name}`);
             } else {
                 listenerLiveBox.style.display = "none";
+                listenerLiveBox.classList.remove("is-video");
                 if (listenerLiveIframe.src) listenerLiveIframe.src = "";
                 playSynchronizedAltarStream(false);
             }
@@ -2909,30 +2961,45 @@
         if (heroListenBtn) heroListenBtn.addEventListener("click", toggleListenerStream);
 
         const goLiveBtn = document.getElementById("go-live-btn");
+        const goLiveVideoBtn = document.getElementById("go-live-video-btn");
         const endLiveBtn = document.getElementById("end-live-btn");
+        const adminForceEndLiveBtn = document.getElementById("admin-force-end-live-btn");
         const micFrameBox = document.getElementById("broadcaster-mic-frame-box");
         const micIframe = document.getElementById("broadcaster-mic-iframe");
 
-        async function startWatchBroadcast() {
+        async function startWatchBroadcast(mode = "audio") {
             if (!currentUser || !currentProfile) return;
+            // HARD-DISCONNECT 24/7 playlist immediately before opening mic/camera so zero audio bleeds into the live stream!
+            isHostingLive = true;
+            disconnectPlaylistAudio();
+            if (listenerLiveIframe.src) listenerLiveIframe.src = "";
+            listenerLiveBox.style.display = "none";
+
+            const isVideo = mode === "video";
             const activeWatch = window.getActiveWatch();
             const joiningExisting = isAltarActivelyLive(remoteLiveState) && remoteLiveState.host_uid !== currentUser.uid;
 
-            isHostingLive = true;
             goLiveBtn.style.display = "none";
+            if (goLiveVideoBtn) goLiveVideoBtn.style.display = "none";
             endLiveBtn.style.display = "inline-flex";
 
             const label = `${currentProfile.full_name} (${currentProfile.kek_id})`;
-            micIframe.src = `https://vdo.ninja/?room=${encodeURIComponent(ALTAR_ROOM_ID)}&novideo&audiobitrate=64&autostart&easyexit&label=${encodeURIComponent(label)}`;
+            const mediaParams = isVideo
+                ? "quality=1&audiobitrate=64&videobitrate=800&autostart&easyexit"
+                : "novideo&audiobitrate=64&autostart&easyexit";
+            micIframe.src = `https://vdo.ninja/?room=${encodeURIComponent(ALTAR_ROOM_ID)}&${mediaParams}&label=${encodeURIComponent(label)}`;
+            micFrameBox.classList.toggle("is-video", isVideo);
             micFrameBox.style.display = "block";
+            syncAudioPlaybackState();
 
             if (!joiningExisting) {
+                const watchTag = isVideo ? `${activeWatch.name} [VIDEO]` : activeWatch.name;
                 await setDoc(doc(db, "altar_live", "status"), {
                     is_live: true,
                     host_uid: currentUser.uid,
                     host_kek_id: currentProfile.kek_id,
                     host_name: currentProfile.full_name,
-                    watch_name: activeWatch.name,
+                    watch_name: watchTag,
                     room_id: ALTAR_ROOM_ID,
                     started_at_iso: new Date().toISOString(),
                     last_heartbeat_ms: Date.now()
@@ -2950,7 +3017,7 @@
                 currentProfile.kek_id,
                 joiningExisting ? "WATCH_COINTERCESSOR_JOINED" : "WATCH_BROADCAST_STARTED",
                 activeWatch.id,
-                `${joiningExisting ? "Joined live watch room" : "Started live altar takeover"} during ${activeWatch.name}`
+                `${joiningExisting ? "Joined live watch room" : "Started live altar takeover"} (${isVideo ? "Audio+Video" : "Audio-Only"}) during ${activeWatch.name}`
             ).catch(() => {});
             syncAudioPlaybackState();
         }
@@ -2963,11 +3030,13 @@
                 heartbeatTimer = null;
             }
             micIframe.src = "";
+            micFrameBox.classList.remove("is-video");
             micFrameBox.style.display = "none";
             goLiveBtn.style.display = "inline-flex";
+            if (goLiveVideoBtn) goLiveVideoBtn.style.display = "inline-flex";
             endLiveBtn.style.display = "none";
 
-            if (wasPrimaryHost && currentUser) {
+            if ((wasPrimaryHost || isAdmin) && currentUser) {
                 await setDoc(doc(db, "altar_live", "status"), {
                     is_live: false,
                     ended_at_iso: new Date().toISOString(),
@@ -2977,8 +3046,18 @@
             syncAudioPlaybackState();
         }
 
-        goLiveBtn.addEventListener("click", startWatchBroadcast);
+        goLiveBtn.addEventListener("click", () => startWatchBroadcast("audio"));
+        goLiveVideoBtn?.addEventListener("click", () => startWatchBroadcast("video"));
         endLiveBtn.addEventListener("click", stopWatchBroadcast);
+        adminForceEndLiveBtn?.addEventListener("click", async () => {
+            if (!isAdmin || !currentUser) return;
+            await setDoc(doc(db, "altar_live", "status"), {
+                is_live: false,
+                ended_at_iso: new Date().toISOString(),
+                last_heartbeat_ms: 0
+            }, { merge: true }).catch(() => {});
+            syncAudioPlaybackState();
+        });
 
         window.addEventListener("beforeunload", () => {
             if (isHostingLive && remoteLiveState.host_uid === currentUser?.uid) {

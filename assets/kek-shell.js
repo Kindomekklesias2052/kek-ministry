@@ -528,22 +528,37 @@
         }, () => {});
         onSnapshot(doc(db, "altar_live", "status"), (snap) => {
           remoteLive = snap.exists() ? snap.data() : { is_live: false };
-          if (isLiveNow() && !audio.paused) {
-            audio.pause();
-            playBtn.textContent = "▶ Listen 24/7";
+          if (isLiveNow()) {
+            hardStopPlaylist();
           }
           tickClocks();
         }, () => {});
       }).catch(() => {});
     }
 
+    function hardStopPlaylist() {
+      if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
+      audio.onloadedmetadata = null;
+      audio.pause();
+      if (audio.getAttribute("src")) {
+        audio.removeAttribute("src");
+        try { audio.load(); } catch (_) {}
+      }
+      playBtn.textContent = "▶ Listen 24/7";
+    }
+
     function loadAndPlay(nextFromZero = false) {
       if (hasHubMaster()) {
-        audio.pause();
+        hardStopPlaylist();
         window.KEK_HUB_RADIO_CONTROL.play();
         return;
       }
       attachFirestoreRadioListeners();
+      if (isLiveNow()) {
+        hardStopPlaylist();
+        tickClocks();
+        return;
+      }
       if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
       const list = navPlaylist.length > 0 ? navPlaylist : DEFAULT_PLAYLIST;
       let target, startOffset = 0;
@@ -576,9 +591,11 @@
       else { audio.onloadedmetadata = seekAndBegin; audio.play().catch(() => {}); }
     }
 
-    audio.addEventListener("ended", () => { if (!hasHubMaster()) loadAndPlay(true); });
+    audio.addEventListener("ended", () => { if (!hasHubMaster() && !isLiveNow()) loadAndPlay(true); });
     audio.addEventListener("error", () => {
-      if (!hasHubMaster()) errorRetryTimer = setTimeout(() => loadAndPlay(true), 1500);
+      if (!hasHubMaster() && !isLiveNow() && audio.getAttribute("src")) {
+        errorRetryTimer = setTimeout(() => { if (!hasHubMaster() && !isLiveNow()) loadAndPlay(true); }, 1500);
+      }
     });
 
     playBtn.addEventListener("click", () => {
