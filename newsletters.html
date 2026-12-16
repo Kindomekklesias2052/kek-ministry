@@ -173,19 +173,22 @@
       const container = document.getElementById("newsletter-feed");
       const bySlug = new Map();
 
-      // 1. Load from Firebase Firestore (kek-ministry/newsletters)
+      // 1. Primary permanent source: Git-backed static JSON on kingdomekklesiaskoinonia.org
       try {
-        const q = query(collection(db, "newsletters"), where("status", "==", "published"));
-        const snap = await getDocs(q);
-        snap.forEach((docSnap) => {
-          const d = { id: docSnap.id, ...docSnap.data() };
-          bySlug.set(d.slug || d.id, d);
-        });
+        const res = await fetch(`./data/newsletters.json?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          for (const nl of data.newsletters || []) {
+            if (!nl.status || nl.status === "published") {
+              bySlug.set(nl.slug || String(nl.id), nl);
+            }
+          }
+        }
       } catch (err) {
-        console.warn("Firestore newsletters fallback:", err);
+        console.warn("Static newsletters.json load note:", err);
       }
 
-      // 2. Also load live feed from KEK Social Studio (CORS-enabled)
+      // 2. Optional live bonus feed from KEK Social Studio
       try {
         const res = await fetch("https://kek-social-studio.onrender.com/api/newsletters/public");
         if (res.ok) {
@@ -196,7 +199,7 @@
           }
         }
       } catch (err) {
-        console.warn("Studio newsletters feed fallback:", err);
+        console.warn("Studio live feed optional fallback:", err);
       }
 
       const items = Array.from(bySlug.values());
