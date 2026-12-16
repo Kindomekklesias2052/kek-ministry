@@ -162,6 +162,7 @@
       heading: "About & Goshen Ecosystem",
       items: [
         { icon: "📖", label: "Who We Are & Koinonia", href: `${ROOT}about/#about`, route: "about" },
+        { icon: "📰", label: "Daily KEK Newsletters", href: `${ROOT}newsletters.html`, route: "newsletters" },
         { icon: "👑", label: "Core Governance Mandates", href: `${ROOT}about/#mandates` },
         { icon: "🌾", label: "Goshen Pillars", href: `${ROOT}about/#goshen-pillars` },
         { icon: "⚙️", label: "Functional Pillars", href: `${ROOT}about/#services` },
@@ -215,6 +216,7 @@
         { key: "about", label: "About", href: `${ROOT}about/` },
         { key: "watches", label: "Watches", href: `${ROOT}watches/` },
         { key: "resources", label: "Resources", href: `${ROOT}resources/` },
+        { key: "newsletters", label: "Newsletters", href: `${ROOT}newsletters.html` },
         { key: "aaron-and-hur", label: "Aaron &amp; Hur Intercession", href: `${ROOT}aaron-and-hur/` },
         { key: "giving", label: "Giving", href: `${ROOT}giving/` },
         { key: "testimonies", label: "Testimonies", href: `${ROOT}testimonies/` },

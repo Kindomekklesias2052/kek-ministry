@@ -178,6 +178,10 @@
     if (/\b(aaron|hur|intercess|covering|daily cover|covenant partner|vanguard|shield)\b/.test(combined)) {
       addLink("🛡️ Explore Aaron &amp; Hur Intercession &rarr;", `${prefix}aaron-and-hur/`);
     }
+
+    if (/\b(newsletter|newsletters|daily update|publication|broadcast|latest teaching|article)\b/.test(combined)) {
+      addLink("📰 Read KEK Daily Newsletters &rarr;", `${prefix}newsletters.html`);
+    }
     if (/\b(give|giving|offering|love gift|paybill|mpesa|m-pesa|ncba|seed|tithe|co-partner|donate)\b/.test(combined)) {
       addLink("💛 Giving &amp; NCBA Paybill &rarr;", `${prefix}giving/`);
     }
@@ -273,7 +277,52 @@
     const url = `${prefix}${(window.KEK_AI_CONFIG && window.KEK_AI_CONFIG.knowledgeIndexUrl) || "assets/kek-knowledge.json"}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error("Unable to load KEK knowledge index.");
-    knowledgeCache = await res.json();
+    const kb = await res.json();
+    kb.chunks = Array.isArray(kb.chunks) ? kb.chunks.slice() : [];
+    kb.documents = Array.isArray(kb.documents) ? kb.documents.slice() : [];
+
+    // Also load published KEK Newsletters so KEK AI can read, cite, and answer from them
+    try {
+      let nlList = [];
+      const nlRes = await fetch(`${prefix}data/newsletters.json?t=${Date.now()}`);
+      if (nlRes.ok) {
+        const nlData = await nlRes.json();
+        nlList = Array.isArray(nlData.newsletters) ? nlData.newsletters : [];
+      }
+      if (!nlList.length) {
+        const liveRes = await fetch("https://kek-social-studio.onrender.com/api/newsletters/public");
+        if (liveRes.ok) {
+          const liveData = await liveRes.json();
+          nlList = Array.isArray(liveData.newsletters) ? liveData.newsletters : [];
+        }
+      }
+      nlList.forEach((nl, idx) => {
+        if (nl.status && nl.status !== "published") return;
+        const slug = nl.slug || `issue-${idx + 1}`;
+        const nlUrl = `newsletters.html#${encodeURIComponent(slug)}`;
+        const fullText = [
+          `KEK Daily Newsletter (${nl.batch_date || ""}): ${nl.title || ""}`,
+          nl.subtitle ? `Subtitle: ${nl.subtitle}` : "",
+          nl.scripture_anchor ? `Scripture Anchor: ${nl.scripture_anchor}` : "",
+          nl.body_markdown || "",
+          Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
+            ? `Key Takeaways: ${nl.key_takeaways.join("; ")}`
+            : "",
+          nl.prayer_declaration ? `Prayer Declaration: ${nl.prayer_declaration}` : ""
+        ]
+          .filter(Boolean)
+          .join("\n");
+        kb.chunks.push({
+          id: `newsletter-${slug}`,
+          docTitle: `KEK Newsletter: ${nl.title || "Daily Update"}`,
+          pdfUrl: nlUrl,
+          page: 1,
+          text: fullText.slice(0, 3500)
+        });
+      });
+    } catch (_) {}
+
+    knowledgeCache = kb;
     return knowledgeCache;
   }
 
