@@ -171,45 +171,65 @@
 
     async function loadPublishedNewsletters() {
       const container = document.getElementById("newsletter-feed");
+      const bySlug = new Map();
+
+      // 1. Load from Firebase Firestore (kek-ministry/newsletters)
       try {
         const q = query(collection(db, "newsletters"), where("status", "==", "published"));
         const snap = await getDocs(q);
-        const items = [];
-        snap.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
-        items.sort((a, b) => String(b.published_at || b.batch_date || "").localeCompare(String(a.published_at || a.batch_date || "")));
-
-        if (!items.length) {
-          container.innerHTML = '<div class="nl-empty">No newsletter issues have been published yet. Check back soon!</div>';
-          return;
-        }
-
-        container.innerHTML = items.map((nl) => {
-          const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
-          const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
-          const takeawaysHtml = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
-            ? `<div class="nl-takeaways"><h3>Key Takeaways</h3><ul>${nl.key_takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
-            : "";
-
-          return `
-            <article class="nl-card" id="${esc(nl.slug || nl.id)}">
-              <div class="nl-date">${esc(nl.batch_date || "")}</div>
-              <h2>${esc(nl.title || "KEK Publication")}</h2>
-              ${nl.subtitle ? `<p class="nl-subtitle">${esc(nl.subtitle)}</p>` : ""}
-              ${nl.scripture_anchor ? `<div class="nl-scripture"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
-              <div class="nl-body">${esc(nl.body_markdown || "")}</div>
-              ${takeawaysHtml}
-              ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
-              <div class="nl-actions">
-                <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Share on WhatsApp &#8599;</a>
-                <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
-              </div>
-            </article>
-          `;
-        }).join("");
+        snap.forEach((docSnap) => {
+          const d = { id: docSnap.id, ...docSnap.data() };
+          bySlug.set(d.slug || d.id, d);
+        });
       } catch (err) {
-        console.error("Failed to load newsletters:", err);
-        container.innerHTML = '<div class="nl-empty">Unable to load newsletters right now. Please refresh shortly.</div>';
+        console.warn("Firestore newsletters fallback:", err);
       }
+
+      // 2. Also load live feed from KEK Social Studio (CORS-enabled)
+      try {
+        const res = await fetch("https://kek-social-studio.onrender.com/api/newsletters/public");
+        if (res.ok) {
+          const data = await res.json();
+          for (const nl of data.newsletters || []) {
+            const key = nl.slug || String(nl.id);
+            if (!bySlug.has(key)) bySlug.set(key, nl);
+          }
+        }
+      } catch (err) {
+        console.warn("Studio newsletters feed fallback:", err);
+      }
+
+      const items = Array.from(bySlug.values());
+      items.sort((a, b) => String(b.published_at || b.batch_date || "").localeCompare(String(a.published_at || a.batch_date || "")));
+
+      if (!items.length) {
+        container.innerHTML = '<div class="nl-empty">No newsletter issues have been published yet. Check back soon!</div>';
+        return;
+      }
+
+      container.innerHTML = items.map((nl) => {
+        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+        const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
+        const takeawaysHtml = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
+          ? `<div class="nl-takeaways"><h3>Key Takeaways</h3><ul>${nl.key_takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+          : "";
+
+        return `
+          <article class="nl-card" id="${esc(nl.slug || nl.id)}">
+            <div class="nl-date">${esc(nl.batch_date || "")}</div>
+            <h2>${esc(nl.title || "KEK Publication")}</h2>
+            ${nl.subtitle ? `<p class="nl-subtitle">${esc(nl.subtitle)}</p>` : ""}
+            ${nl.scripture_anchor ? `<div class="nl-scripture"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
+            <div class="nl-body">${esc(nl.body_markdown || "")}</div>
+            ${takeawaysHtml}
+            ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
+            <div class="nl-actions">
+              <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Share on WhatsApp &#8599;</a>
+              <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     loadPublishedNewsletters();
