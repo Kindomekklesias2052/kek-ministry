@@ -244,6 +244,23 @@
         }
       };
 
+      window.__shareKekNewsletter = async function (key) {
+        const nl = window.__kekNewsletterMap[key];
+        if (!nl) return;
+        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: nl.title || "KEK Newsletter",
+              text: nl.subtitle || nl.title || "Kingdom Ekklesias Koinonia Newsletter",
+              url: shareUrl
+            });
+            return;
+          } catch (_) {}
+        }
+        await window.__copyKekNewsletter(key, null);
+      };
+
       container.innerHTML = items.map((nl) => {
         const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
         const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
@@ -262,7 +279,12 @@
             ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
             <div class="nl-actions">
               <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(nl.slug || nl.id)}', this)">📋 Copy Full Newsletter</button>
-              <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Share on WhatsApp &#8599;</a>
+              <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__shareKekNewsletter('${esc(nl.slug || nl.id)}')">🔗 Share</button>
+              <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 WhatsApp &#8599;</a>
+              <a class="nl-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">📘 Facebook &#8599;</a>
+              <a class="nl-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(nl.title || 'KEK Newsletter')}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">𝕏 X &#8599;</a>
+              <a class="nl-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">💼 LinkedIn &#8599;</a>
+              <a class="nl-btn" href="mailto:?subject=${encodeURIComponent(nl.title || 'KEK Daily Newsletter')}&body=${encodeURIComponent(waText)}">✉️ Email &#8599;</a>
               <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
             </div>
           </article>
