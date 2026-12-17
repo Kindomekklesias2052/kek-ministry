@@ -210,6 +210,40 @@
         return;
       }
 
+      window.__kekNewsletterMap = Object.fromEntries(items.map((nl) => [nl.slug || String(nl.id), nl]));
+      window.__copyKekNewsletter = async function (key, btn) {
+        const nl = window.__kekNewsletterMap[key];
+        if (!nl) return;
+        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+        const takeaways = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
+          ? `Key Takeaways:\n${nl.key_takeaways.map((t) => `• ${t}`).join("\n")}`
+          : "";
+        const fullText = [
+          nl.title ? `*${nl.title}*` : "",
+          nl.subtitle || "",
+          nl.scripture_anchor ? `Scripture Anchor: ${nl.scripture_anchor}` : "",
+          nl.body_markdown || "",
+          takeaways,
+          nl.prayer_declaration ? `Prayer Declaration:\n${nl.prayer_declaration}` : "",
+          `Read more at: ${shareUrl}`
+        ].filter(Boolean).join("\n\n");
+        try {
+          await navigator.clipboard.writeText(fullText);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = fullText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "✓ Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        }
+      };
+
       container.innerHTML = items.map((nl) => {
         const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
         const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
@@ -227,6 +261,7 @@
             ${takeawaysHtml}
             ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
             <div class="nl-actions">
+              <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(nl.slug || nl.id)}', this)">📋 Copy Full Newsletter</button>
               <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Share on WhatsApp &#8599;</a>
               <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
             </div>
