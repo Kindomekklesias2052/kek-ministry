@@ -228,6 +228,32 @@
               <div id="giving-card-notice" role="status" aria-live="polite" style="display:none;margin-top:12px;background:rgba(197,155,39,0.14);border:1px solid rgba(230,190,73,0.55);border-radius:10px;padding:12px 14px;font-size:0.86rem;line-height:1.6;color:#f8fafc;"></div>
             </div>
           </div>
+
+          <!-- CARD 3: CRYPTO GIVING — USDT (TRC-20 / TRON) WITH SCANNABLE QR CODE -->
+          <div class="giving-box" style="grid-column: 1 / -1;">
+            <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+              <div style="flex:1;min-width:260px;">
+                <h2>💎 Global Crypto Giving — USDT (TRC-20 / TRON)</h2>
+                <p>Instant borderless giving from anywhere in the world with <strong>0% gateway fees</strong> using <strong>USDT on the TRON (TRC-20) network</strong>. Scan the QR code or copy the official KEK USDT wallet address below:</p>
+
+                <div class="giving-highlight-panel">
+                  <div><strong>Asset &amp; Network:</strong> <span style="color:#86efac;font-weight:800;">USDT &bull; TRON (TRC-20) ONLY</span></div>
+                  <div style="word-break:break-all;"><strong>Wallet Address:</strong> <span class="giving-mono" style="font-size:0.95rem;">TC5M8Aaq2bevXFnciLiVG9V1Ve8kQi2CQq</span></div>
+                  <div style="font-size:0.8rem;color:#fde68a;margin-top:4px;">⚠️ Send <strong>ONLY USDT (TRC-20 / TRON)</strong> to this address. Sending on another network may result in permanent loss of funds.</div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+                  <button type="button" class="kek-btn-gold" data-copy-val="TC5M8Aaq2bevXFnciLiVG9V1Ve8kQi2CQq" data-copy-label="📋 Copy USDT (TRC-20) Address">📋 Copy USDT (TRC-20) Address</button>
+                  <a id="giving-usdt-wa-confirm" href="https://wa.me/254727953458?text=Shalom%20KEK%20Desk%2C%20I%20have%20sent%20my%20Love%20Offering%20via%20USDT%20(TRC-20)." target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Confirm USDT Seed on WhatsApp</a>
+                </div>
+              </div>
+
+              <div style="background:#ffffff;padding:14px;border-radius:14px;border:3px solid #c99a24;text-align:center;flex-shrink:0;margin:0 auto;">
+                <div id="kek-usdt-qr" aria-label="USDT TRC-20 Wallet QR Code" style="width:176px;height:176px;display:flex;align-items:center;justify-content:center;"></div>
+                <div style="color:#0a1a33;font-weight:800;font-size:0.78rem;margin-top:8px;letter-spacing:0.04em;">SCAN TO SEND USDT (TRC-20)</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- CONFIRM SEED & PRAYER RECEIPT + CROSS-LINK TO AARON & HUR -->
@@ -307,13 +333,16 @@
 <!-- KEK:PRERENDER:FOOTER:END -->
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="../assets/kek-ai-config.js"></script>
   <script src="../assets/kek-shell.js"></script>
   <script>
     (function () {
+      const USDT_TRC20_ADDR = "TC5M8Aaq2bevXFnciLiVG9V1Ve8kQi2CQq";
       let selectedPurpose = "Love Offering";
       const purposeLabel = document.getElementById("selected-purpose-label");
       const waConfirm = document.getElementById("giving-whatsapp-confirm");
+      const usdtWaConfirm = document.getElementById("giving-usdt-wa-confirm");
 
       function updateWaLink() {
         if (purposeLabel) purposeLabel.textContent = selectedPurpose;
@@ -321,7 +350,25 @@
           const msg = `Shalom KEK Desk, I have sent my ${selectedPurpose} via NCBA Paybill 880100 (Acc 879346) / NCBA Bank. Kindly receive and pray over this seed.`;
           waConfirm.href = `https://wa.me/254727953458?text=${encodeURIComponent(msg)}`;
         }
+        if (usdtWaConfirm) {
+          const msg = `Shalom KEK Desk, I have sent my ${selectedPurpose} via USDT (TRC-20) to ${USDT_TRC20_ADDR}. Kindly receive and pray over this seed.`;
+          usdtWaConfirm.href = `https://wa.me/254727953458?text=${encodeURIComponent(msg)}`;
+        }
       }
+
+      window.addEventListener("load", function () {
+        const qrEl = document.getElementById("kek-usdt-qr");
+        if (qrEl && typeof window.QRCode === "function") {
+          new window.QRCode(qrEl, {
+            text: USDT_TRC20_ADDR,
+            width: 176,
+            height: 176,
+            colorDark: "#0a1a33",
+            colorLight: "#ffffff",
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+        }
+      });
 
       document.querySelectorAll("[data-purpose]").forEach((btn) => {
         btn.addEventListener("click", () => {
