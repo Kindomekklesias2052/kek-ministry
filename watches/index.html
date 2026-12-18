@@ -1437,23 +1437,23 @@
                     </div>
 
                     <div class="gmeet-panel" id="gmeet-panel">
-                        <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.06em;color:#f0cf65;text-transform:uppercase;margin-bottom:4px;">📹 Google Meet Sanctuary Connection</div>
-                        <p style="font-size:0.84rem;color:#e2e8f0;margin:0 0 12px;line-height:1.55;">
-                            Join live interactive <strong>Google Meet</strong> prayer &amp; teaching fellowships in one click (Google Meet opens directly in the Meet app or a dedicated tab for full HD audio/video).
+                        <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.06em;color:#f0cf65;text-transform:uppercase;margin-bottom:4px;">🕊️ KEK Prayer Watches &bull; Official Google Meet Room (All Watches)</div>
+                        <p style="font-size:0.84rem;color:#e2e8f0;margin:0 0 10px;line-height:1.58;">
+                            One unified <strong>Google Meet</strong> sanctuary link for <strong>all 8 daily prayer watches</strong> — including our corporate gatherings: <strong>Afternoon Watch (Mon–Fri, 3:00 PM EAT)</strong> and <strong>Midnight Watch (Daily, 12:00 AM EAT)</strong>. Come ready to watch, legislate, and govern in your jurisdiction!
                         </p>
                         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                            <a id="gmeet-join-link" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                                📹 Open / Join Google Meet ↗
+                            <a id="gmeet-join-link" href="https://meet.google.com/efz-ntwv-ipt" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                                📹 Join KEK Google Meet (All Watches) ↗
                             </a>
                             <button type="button" id="gmeet-copy-btn" class="btn-navy" style="border-color: var(--gold);">
                                 📋 Copy Meet Link
                             </button>
                         </div>
                         <div class="gmeet-input-row">
-                            <input type="url" id="gmeet-url-input" placeholder="Host/Admin: Paste active Google Meet link (https://meet.google.com/xxx-xxxx-xxx)">
-                            <button type="button" id="gmeet-save-btn" class="stage-ctrl-btn" style="background:var(--gold);color:var(--navy);padding:8px 12px;">✓ Set Active Meet</button>
+                            <input type="url" id="gmeet-url-input" value="https://meet.google.com/efz-ntwv-ipt" placeholder="Host/Admin: Override Google Meet link if needed">
+                            <button type="button" id="gmeet-save-btn" class="stage-ctrl-btn" style="background:var(--gold);color:var(--navy);padding:8px 12px;">✓ Update Meet</button>
                         </div>
-                        <div id="gmeet-status-note" style="font-size:0.76rem;color:#86efac;margin-top:6px;"></div>
+                        <div id="gmeet-status-note" style="font-size:0.76rem;color:#86efac;margin-top:6px;">Active for all watches: https://meet.google.com/efz-ntwv-ipt</div>
                     </div>
 
                     <div class="custom-video-loader" id="custom-video-loader" style="display: none;">
@@ -1574,6 +1574,9 @@
                                         <button type="button" id="go-live-video-btn" class="btn-gold" style="padding: 9px 14px; font-size: 0.8rem;">
                                             📹 Go Live (Audio + Video)
                                         </button>
+                                        <button type="button" id="go-live-screen-btn" class="btn-navy" style="padding: 9px 14px; font-size: 0.8rem; border-color: #86efac; color: #86efac;">
+                                            🖥️ Share Screen (Capture Google Meet)
+                                        </button>
                                         <button type="button" id="end-live-btn" class="btn-navy" style="display: none; border-color: var(--gold);">
                                             ⏹ End Live Watch (Resume Playlist)
                                         </button>
@@ -1600,9 +1603,9 @@
                     <!-- LAYER 03: INTERACTIVE WAR-ROOM -->
                     <div class="media-layer-card">
                         <span class="layer-tag">Layer 03 &bull; Interactive War-Room</span>
-                        <h3>Corporate Watch Gates (Jerusalem Standard)</h3>
+                        <h3>Corporate &amp; All-Watch Gates (Google Meet + War-Room)</h3>
                         <p style="color: var(--slate); font-size: 0.84rem; margin: 0;">
-                            Join corporate territorial legislation daily at the <strong>3:00 PM Jerusalem Time (9th Hour)</strong> and <strong>Midnight Jerusalem Time (12:00 AM)</strong> gates.
+                            Gather in unity across <strong>all 8 daily watches</strong> using one unified Google Meet link (<strong>meet.google.com/efz-ntwv-ipt</strong>) — including our <strong>Afternoon Watch (Mon–Fri, 3:00 PM EAT)</strong> and <strong>Midnight Watch (Daily, 12:00 AM EAT)</strong>.
                         </p>
 
                         <div class="war-room-links">
@@ -1618,8 +1621,8 @@
                             <a href="../portal.html" class="btn-navy">
                                 📚 Academy Classrooms
                             </a>
-                            <a href="https://meet.google.com/" id="warroom-gmeet-btn" target="_blank" rel="noopener noreferrer" class="btn-gold" style="grid-column: 1 / -1;">
-                                📹 Join Live Google Meet Fellowship ↗
+                            <a href="https://meet.google.com/efz-ntwv-ipt" id="warroom-gmeet-btn" target="_blank" rel="noopener noreferrer" class="btn-gold" style="grid-column: 1 / -1;">
+                                📹 Join KEK Google Meet — All Watches (efz-ntwv-ipt) ↗
                             </a>
                         </div>
                     </div>
@@ -2620,8 +2623,9 @@
                 return "";
             }
 
+            const DEFAULT_GMEET_URL = "https://meet.google.com/efz-ntwv-ipt";
             const qsMeet = normalizeMeetUrl(new URLSearchParams(window.location.search).get("meet"));
-            const savedMeet = qsMeet || normalizeMeetUrl(localStorage.getItem("kek_active_gmeet_url")) || "https://meet.google.com/";
+            const savedMeet = qsMeet || normalizeMeetUrl(localStorage.getItem("kek_active_gmeet_url")) || DEFAULT_GMEET_URL;
             if (qsMeet) {
                 try { localStorage.setItem("kek_active_gmeet_url", qsMeet); } catch (_) {}
                 document.getElementById("vtab-meet")?.click();
@@ -2630,11 +2634,9 @@
             function applyMeetUrl(url) {
                 if (joinLink) joinLink.href = url;
                 if (warroomBtn) warroomBtn.href = url;
-                if (urlInput && url !== "https://meet.google.com/") urlInput.value = url;
+                if (urlInput) urlInput.value = url;
                 if (statusNote) {
-                    statusNote.textContent = url !== "https://meet.google.com/"
-                        ? `Active Google Meet room linked: ${url}`
-                        : "Paste any Google Meet room URL (or xxx-xxxx-xxx code) to link your live fellowship room.";
+                    statusNote.textContent = `Active Google Meet room for all watches: ${url}`;
                 }
             }
             applyMeetUrl(savedMeet);
@@ -2642,7 +2644,7 @@
             saveBtn?.addEventListener("click", () => {
                 const normalized = normalizeMeetUrl(urlInput?.value);
                 if (!normalized) {
-                    alert("Please enter a valid Google Meet link (e.g. https://meet.google.com/abc-defg-hij) or meeting code (abc-defg-hij).");
+                    alert("Please enter a valid Google Meet link (e.g. https://meet.google.com/efz-ntwv-ipt) or meeting code (efz-ntwv-ipt).");
                     return;
                 }
                 try { localStorage.setItem("kek_active_gmeet_url", normalized); } catch (_) {}
@@ -2650,16 +2652,13 @@
             });
 
             copyBtn?.addEventListener("click", async () => {
-                const current = joinLink?.href || "https://meet.google.com/";
-                const shareLink = current !== "https://meet.google.com/"
-                    ? `https://kingdomekklesiaskoinonia.org/watches/?meet=${encodeURIComponent(current)}`
-                    : current;
+                const current = joinLink?.href || DEFAULT_GMEET_URL;
                 try {
-                    await navigator.clipboard.writeText(shareLink);
+                    await navigator.clipboard.writeText(current);
                     copyBtn.textContent = "✓ Meet Link Copied!";
                     setTimeout(() => { copyBtn.textContent = "📋 Copy Meet Link"; }, 2200);
                 } catch (_) {
-                    alert("Google Meet link: " + shareLink);
+                    alert("Google Meet link: " + current);
                 }
             });
         })();
@@ -3263,6 +3262,7 @@
 
         const goLiveBtn = document.getElementById("go-live-btn");
         const goLiveVideoBtn = document.getElementById("go-live-video-btn");
+        const goLiveScreenBtn = document.getElementById("go-live-screen-btn");
         const endLiveBtn = document.getElementById("end-live-btn");
         const adminForceEndLiveBtn = document.getElementById("admin-force-end-live-btn");
         const micFrameBox = document.getElementById("broadcaster-mic-frame-box");
@@ -3270,24 +3270,28 @@
 
         async function startWatchBroadcast(mode = "audio") {
             if (!currentUser || !currentProfile) return;
-            // HARD-DISCONNECT 24/7 playlist immediately before opening mic/camera so zero audio bleeds into the live stream!
+            // HARD-DISCONNECT 24/7 playlist immediately before opening mic/camera/screen so zero audio bleeds into the live stream!
             isHostingLive = true;
             disconnectPlaylistAudio();
             if (listenerLiveIframe.src) listenerLiveIframe.src = "";
             listenerLiveBox.style.display = "none";
 
-            const isVideo = mode === "video";
+            const isVideo = mode === "video" || mode === "screen";
+            const isScreen = mode === "screen";
             const activeWatch = window.getActiveWatch();
             const joiningExisting = isAltarActivelyLive(remoteLiveState) && remoteLiveState.host_uid !== currentUser.uid;
 
             goLiveBtn.style.display = "none";
             if (goLiveVideoBtn) goLiveVideoBtn.style.display = "none";
+            if (goLiveScreenBtn) goLiveScreenBtn.style.display = "none";
             endLiveBtn.style.display = "inline-flex";
 
             const label = `${currentProfile.full_name} (${currentProfile.kek_id})`;
-            const mediaParams = isVideo
-                ? "quality=1&audiobitrate=64&videobitrate=800&autostart&easyexit"
-                : "novideo&audiobitrate=64&autostart&easyexit";
+            const mediaParams = isScreen
+                ? "screenshare&screensharebitrate=1200&audiobitrate=64&autostart&easyexit"
+                : (mode === "video"
+                    ? "quality=1&audiobitrate=64&videobitrate=800&autostart&easyexit"
+                    : "novideo&audiobitrate=64&autostart&easyexit");
             micIframe.src = `https://vdo.ninja/?room=${encodeURIComponent(ALTAR_ROOM_ID)}&${mediaParams}&label=${encodeURIComponent(label)}`;
             micFrameBox.classList.toggle("is-video", isVideo);
             micFrameBox.style.display = "block";
@@ -3318,7 +3322,7 @@
                 currentProfile.kek_id,
                 joiningExisting ? "WATCH_COINTERCESSOR_JOINED" : "WATCH_BROADCAST_STARTED",
                 activeWatch.id,
-                `${joiningExisting ? "Joined live watch room" : "Started live altar takeover"} (${isVideo ? "Audio+Video" : "Audio-Only"}) during ${activeWatch.name}`
+                `${joiningExisting ? "Joined live watch room" : "Started live altar takeover"} (${isScreen ? "Screen-Share / Google Meet Capture" : (isVideo ? "Audio+Video" : "Audio-Only")}) during ${activeWatch.name}`
             ).catch(() => {});
             syncAudioPlaybackState();
         }
@@ -3335,6 +3339,7 @@
             micFrameBox.style.display = "none";
             goLiveBtn.style.display = "inline-flex";
             if (goLiveVideoBtn) goLiveVideoBtn.style.display = "inline-flex";
+            if (goLiveScreenBtn) goLiveScreenBtn.style.display = "inline-flex";
             endLiveBtn.style.display = "none";
 
             if ((wasPrimaryHost || isAdmin) && currentUser) {
@@ -3349,6 +3354,7 @@
 
         goLiveBtn.addEventListener("click", () => startWatchBroadcast("audio"));
         goLiveVideoBtn?.addEventListener("click", () => startWatchBroadcast("video"));
+        goLiveScreenBtn?.addEventListener("click", () => startWatchBroadcast("screen"));
         endLiveBtn.addEventListener("click", stopWatchBroadcast);
         adminForceEndLiveBtn?.addEventListener("click", async () => {
             if (!isAdmin || !currentUser) return;
