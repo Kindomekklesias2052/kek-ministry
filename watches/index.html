@@ -1595,6 +1595,38 @@
                                         </div>
                                         <iframe id="broadcaster-mic-iframe" allow="camera; microphone; autoplay; encrypted-media; fullscreen; display-capture" allowfullscreen title="KEK Watchman Live Audio &amp; Video Studio"></iframe>
                                     </div>
+
+                                    <!-- 1-CLICK WATCH / GOOGLE MEET BROWSER RECORDER ($0/MONTH) -->
+                                    <div id="watch-recorder-box" style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(201,154,36,0.4);">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                                            <span style="font-size:0.77rem;font-weight:700;color:#e2e8f0;">⏺ Record Google Meet / Watch Session (Saves .webm)</span>
+                                            <span id="watch-rec-timer" style="display:none;background:#dc2626;color:#ffffff;font-family:monospace;font-size:0.74rem;font-weight:800;padding:3px 9px;border-radius:999px;">🔴 REC 00:00:00</span>
+                                        </div>
+                                        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                                            <button type="button" id="rec-start-video-btn" class="stage-ctrl-btn" style="background:rgba(220,38,38,0.22);border-color:#f87171;color:#fecaca;">
+                                                ⏺ Record Meet Tab (Video + Audio)
+                                            </button>
+                                            <button type="button" id="rec-start-audio-btn" class="stage-ctrl-btn" style="background:rgba(201,154,36,0.2);border-color:#e6be49;color:#fde68a;">
+                                                🎙️ Record Audio Only
+                                            </button>
+                                            <button type="button" id="rec-stop-btn" class="stage-ctrl-btn" style="display:none;background:#dc2626;border-color:#fca5a5;color:#ffffff;">
+                                                ⏹ Stop &amp; Save Recording
+                                            </button>
+                                            <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;color:#cbd5e1;cursor:pointer;">
+                                                <input type="checkbox" id="rec-include-mic" checked style="accent-color:#c99a24;"> Mix my mic
+                                            </label>
+                                        </div>
+                                        <div id="watch-rec-status" style="font-size:0.74rem;color:#94a3b8;margin-top:6px;">
+                                            Tip: Select your Google Meet tab &amp; check <strong>"Also share tab audio"</strong>. Save into your synced <em>Google Drive for Desktop</em> folder for automatic Drive backup.
+                                        </div>
+                                        <div id="watch-rec-output" style="display:none;margin-top:10px;background:rgba(6,14,28,0.75);border:1px solid rgba(134,239,172,0.45);border-radius:8px;padding:10px;">
+                                            <div id="watch-rec-preview"></div>
+                                            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                                                <a id="watch-rec-download" class="btn-gold" style="padding:7px 12px;font-size:0.78rem;" download>⬇ Download Recording</a>
+                                                <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn-navy" style="padding:7px 12px;font-size:0.78rem;border-color:var(--gold);">☁️ Open Google Drive ↗</a>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -3356,6 +3388,168 @@
         goLiveVideoBtn?.addEventListener("click", () => startWatchBroadcast("video"));
         goLiveScreenBtn?.addEventListener("click", () => startWatchBroadcast("screen"));
         endLiveBtn.addEventListener("click", stopWatchBroadcast);
+
+        // 1-Click Watch / Google Meet Browser Recorder (MediaRecorder + optional Mic Mix)
+        (function initWatchRecorder() {
+            const startVidBtn = document.getElementById("rec-start-video-btn");
+            const startAudBtn = document.getElementById("rec-start-audio-btn");
+            const stopBtn = document.getElementById("rec-stop-btn");
+            const micChk = document.getElementById("rec-include-mic");
+            const timerEl = document.getElementById("watch-rec-timer");
+            const statusEl = document.getElementById("watch-rec-status");
+            const outBox = document.getElementById("watch-rec-output");
+            const previewEl = document.getElementById("watch-rec-preview");
+            const dlLink = document.getElementById("watch-rec-download");
+
+            let recorder = null;
+            let recChunks = [];
+            let recStreams = [];
+            let recAudioCtx = null;
+            let recTimer = null;
+            let recStartMs = 0;
+            let lastObjectUrl = "";
+
+            function fmtDuration(ms) {
+                const s = Math.floor(ms / 1000);
+                const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+                const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+                const ss = String(s % 60).padStart(2, "0");
+                return `${hh}:${mm}:${ss}`;
+            }
+
+            function cleanupStreams() {
+                if (recTimer) { clearInterval(recTimer); recTimer = null; }
+                recStreams.forEach((st) => st.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} }));
+                recStreams = [];
+                if (recAudioCtx) { try { recAudioCtx.close(); } catch (_) {} recAudioCtx = null; }
+                if (timerEl) timerEl.style.display = "none";
+                if (startVidBtn) startVidBtn.style.display = "inline-flex";
+                if (startAudBtn) startAudBtn.style.display = "inline-flex";
+                if (stopBtn) stopBtn.style.display = "none";
+            }
+
+            async function startRecording(mode) {
+                if (!navigator.mediaDevices || typeof MediaRecorder === "undefined") {
+                    alert("Browser recording requires Chrome, Edge, or Firefox on desktop.");
+                    return;
+                }
+                try {
+                    recChunks = [];
+                    if (outBox) outBox.style.display = "none";
+
+                    const displayStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: mode === "video" ? { frameRate: 24 } : true,
+                        audio: true
+                    });
+                    recStreams.push(displayStream);
+
+                    let micStream = null;
+                    if (micChk && micChk.checked) {
+                        try {
+                            micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                            recStreams.push(micStream);
+                        } catch (_) {}
+                    }
+
+                    const finalTracks = [];
+                    if (mode === "video") {
+                        displayStream.getVideoTracks().forEach((t) => finalTracks.push(t));
+                    } else {
+                        displayStream.getVideoTracks().forEach((t) => t.stop());
+                    }
+
+                    const hasTabAudio = displayStream.getAudioTracks().length > 0;
+                    const hasMicAudio = micStream && micStream.getAudioTracks().length > 0;
+
+                    if (hasTabAudio && hasMicAudio) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        recAudioCtx = new AudioCtx();
+                        const dest = recAudioCtx.createMediaStreamDestination();
+                        recAudioCtx.createMediaStreamSource(new MediaStream(displayStream.getAudioTracks())).connect(dest);
+                        recAudioCtx.createMediaStreamSource(new MediaStream(micStream.getAudioTracks())).connect(dest);
+                        dest.stream.getAudioTracks().forEach((t) => finalTracks.push(t));
+                    } else if (hasTabAudio) {
+                        displayStream.getAudioTracks().forEach((t) => finalTracks.push(t));
+                    } else if (hasMicAudio) {
+                        micStream.getAudioTracks().forEach((t) => finalTracks.push(t));
+                    }
+
+                    if (finalTracks.length === 0) {
+                        cleanupStreams();
+                        alert("No audio or video track was shared. Please check 'Also share tab audio' when selecting your Google Meet tab.");
+                        return;
+                    }
+
+                    const combinedStream = new MediaStream(finalTracks);
+                    const mimeCandidates = mode === "video"
+                        ? ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+                        : ["audio/webm;codecs=opus", "audio/webm"];
+                    const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+
+                    recorder = mimeType ? new MediaRecorder(combinedStream, { mimeType }) : new MediaRecorder(combinedStream);
+                    recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+                    recorder.onstop = () => {
+                        const blob = new Blob(recChunks, { type: mimeType || (mode === "video" ? "video/webm" : "audio/webm") });
+                        if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+                        lastObjectUrl = URL.createObjectURL(blob);
+
+                        const activeWatch = window.getActiveWatch ? window.getActiveWatch() : { name: "Watch" };
+                        const safeWatch = String(activeWatch.name || "Watch").replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 32);
+                        const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+                        const filename = `KEK_${safeWatch}_${stamp}_${mode}.webm`;
+                        const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+
+                        if (dlLink) {
+                            dlLink.href = lastObjectUrl;
+                            dlLink.download = filename;
+                            dlLink.textContent = `⬇ Download ${filename} (${sizeMb} MB)`;
+                        }
+                        if (previewEl) {
+                            previewEl.innerHTML = mode === "video"
+                                ? `<video src="${lastObjectUrl}" controls style="width:100%;max-height:220px;border-radius:6px;background:#000;"></video>`
+                                : `<audio src="${lastObjectUrl}" controls style="width:100%;"></audio>`;
+                        }
+                        if (outBox) outBox.style.display = "block";
+                        if (statusEl) statusEl.innerHTML = `✓ Recording finished (${sizeMb} MB). Auto-downloading <strong>${filename}</strong> — save or upload to Google Drive.`;
+                        cleanupStreams();
+                        // Trigger automatic save prompt immediately
+                        dlLink?.click();
+                    };
+
+                    displayStream.getTracks().forEach((t) => {
+                        t.addEventListener("ended", () => {
+                            if (recorder && recorder.state !== "inactive") recorder.stop();
+                        });
+                    });
+
+                    recorder.start(1000);
+                    recStartMs = Date.now();
+                    if (timerEl) {
+                        timerEl.style.display = "inline-block";
+                        timerEl.textContent = "🔴 REC 00:00:00";
+                    }
+                    recTimer = setInterval(() => {
+                        if (timerEl) timerEl.textContent = `🔴 REC ${fmtDuration(Date.now() - recStartMs)}`;
+                    }, 1000);
+
+                    if (startVidBtn) startVidBtn.style.display = "none";
+                    if (startAudBtn) startAudBtn.style.display = "none";
+                    if (stopBtn) stopBtn.style.display = "inline-flex";
+                    if (statusEl) statusEl.textContent = `Recording ${mode === "video" ? "Video + Audio" : "Audio Only"} live... Click 'Stop & Save Recording' when finished.`;
+                } catch (err) {
+                    cleanupStreams();
+                    if (err && err.name !== "NotAllowedError") {
+                        alert("Recording could not start: " + err.message);
+                    }
+                }
+            }
+
+            startVidBtn?.addEventListener("click", () => startRecording("video"));
+            startAudBtn?.addEventListener("click", () => startRecording("audio"));
+            stopBtn?.addEventListener("click", () => {
+                if (recorder && recorder.state !== "inactive") recorder.stop();
+            });
+        })();
         adminForceEndLiveBtn?.addEventListener("click", async () => {
             if (!isAdmin || !currentUser) return;
             await setDoc(doc(db, "altar_live", "status"), {
