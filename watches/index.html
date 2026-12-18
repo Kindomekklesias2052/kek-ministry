@@ -1343,11 +1343,11 @@
                             <h4>KEK Live Video Sanctuary</h4>
                             <p>When a Zoom meeting goes <strong>Live on YouTube (@kingdomekklesiaskoinonia)</strong>, press below to watch or load the live stream right inside this screen.</p>
                             <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-                                <a href="https://www.youtube.com/@kingdomekklesiaskoinonia/live" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                                    ▶ Open Live YouTube Broadcast
-                                </a>
-                                <a href="https://www.facebook.com/share/1EV4z8Tq9G/" target="_blank" rel="noopener noreferrer" class="btn-navy" style="border-color: var(--gold);">
-                                    👍 Facebook Live
+                                <button type="button" id="load-sanctuary-stage-btn" class="btn-gold">
+                                    ▶ Load Live Stage Here
+                                </button>
+                                <a href="https://www.youtube.com/@kingdomekklesiaskoinonia/live" target="_blank" rel="noopener noreferrer" class="btn-navy" style="border-color: var(--gold);">
+                                    📺 Open on YouTube ↗
                                 </a>
                             </div>
                         </div>
@@ -2418,21 +2418,23 @@
             iframe.style.display = "block";
         }
 
-        function resetToChannelStage() {
+        function loadChannelLiveStage() {
             if (YOUTUBE_CHANNEL_ID) {
-                loadStageUrl(`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(YOUTUBE_CHANNEL_ID)}&autoplay=1&mute=1`);
+                loadStageUrl(`https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(YOUTUBE_CHANNEL_ID)}&autoplay=1`);
             } else {
                 loadStageUrl("");
             }
         }
 
-        resetToChannelStage();
+        // Keep lightweight standby cover on initial load (Kenya 3G/4G fast); load YouTube iframe on click
+        loadStageUrl("");
+        document.getElementById("load-sanctuary-stage-btn")?.addEventListener("click", loadChannelLiveStage);
 
         document.getElementById("vtab-sanctuary").addEventListener("click", () => {
             document.getElementById("vtab-sanctuary").classList.add("active");
             document.getElementById("vtab-custom").classList.remove("active");
             document.getElementById("custom-video-loader").style.display = "none";
-            resetToChannelStage();
+            loadChannelLiveStage();
         });
 
         document.getElementById("vtab-custom").addEventListener("click", () => {
@@ -2452,7 +2454,7 @@
         });
 
         document.getElementById("copy-radio-link-btn").addEventListener("click", () => {
-            const radioUrl = "https://kingdomekklesiaskoinonia.org/watch-hub.html#radio";
+            const radioUrl = "https://kingdomekklesiaskoinonia.org/watches/#radio";
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(radioUrl).then(() => {
                     alert("24/7 KEK Radio link copied: " + radioUrl);
@@ -2891,7 +2893,7 @@
                 disconnectPlaylistAudio();
                 const roomName = remoteLiveState.room_id || ALTAR_ROOM_ID;
                 const isVideoBroadcast = /\[VIDEO\]/i.test(String(remoteLiveState.watch_name || ""));
-                const receiverUrl = `https://vdo.ninja/?room=${encodeURIComponent(roomName)}&view&cleanoutput&noheader&autostart`;
+                const receiverUrl = `https://vdo.ninja/?scene&room=${encodeURIComponent(roomName)}&cleanoutput&noheader&autoplay`;
                 if (listenerLiveIframe.src !== receiverUrl) {
                     listenerLiveIframe.src = receiverUrl;
                 }
