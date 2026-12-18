@@ -45,9 +45,77 @@
       background: rgba(12, 23, 42, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       color: #f1f5f9;
+      overflow: hidden;
+    }
+    .nl-card[open] {
+      border-color: rgba(197, 155, 39, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .nl-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .nl-summary::-webkit-details-marker { display: none; }
+    .nl-summary:hover { background: rgba(197, 155, 39, 0.08); }
+    .nl-num {
+      flex-shrink: 0;
+      min-width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4a64a, #b9892f);
+      color: #0b162a;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+    .nl-head-meta { flex: 1; min-width: 0; }
+    .nl-head-title {
+      margin: 2px 0 0;
+      font-size: clamp(17px, 2.8vw, 22px);
+      line-height: 1.3;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .nl-latest-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      vertical-align: middle;
+    }
+    .nl-chevron {
+      flex-shrink: 0;
+      font-size: 14px;
+      color: #e3bc4b;
+      transition: transform 0.2s ease;
+    }
+    .nl-card[open] .nl-chevron { transform: rotate(90deg); }
+    .nl-content {
+      padding: 4px 24px 26px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .nl-archive-heading {
+      margin: 26px 0 12px;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #e3bc4b;
+      font-weight: 700;
     }
     .nl-date {
       font-size: 12px;
@@ -261,35 +329,58 @@
         await window.__copyKekNewsletter(key, null);
       };
 
-      container.innerHTML = items.map((nl) => {
-        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+      const targetHash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+      const hasHashMatch = targetHash && items.some((nl) => (nl.slug || String(nl.id)) === targetHash);
+
+      container.innerHTML = items.map((nl, idx) => {
+        const key = nl.slug || String(nl.id);
+        const issueNum = idx + 1;
+        const isOpen = hasHashMatch ? key === targetHash : idx === 0;
+        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(key)}`;
         const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
         const takeawaysHtml = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
           ? `<div class="nl-takeaways"><h3>Key Takeaways</h3><ul>${nl.key_takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
           : "";
+        const archiveLabel = idx === 1
+          ? `<div class="nl-archive-heading">Previous Newsletters (Tap Any Issue to Read)</div>`
+          : "";
 
         return `
-          <article class="nl-card" id="${esc(nl.slug || nl.id)}">
-            <div class="nl-date">${esc(nl.batch_date || "")}</div>
-            <h2>${esc(nl.title || "KEK Publication")}</h2>
-            ${nl.subtitle ? `<p class="nl-subtitle">${esc(nl.subtitle)}</p>` : ""}
-            ${nl.scripture_anchor ? `<div class="nl-scripture"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
-            <div class="nl-body">${esc(nl.body_markdown || "")}</div>
-            ${takeawaysHtml}
-            ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
-            <div class="nl-actions">
-              <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(nl.slug || nl.id)}', this)">📋 Copy Full Newsletter</button>
-              <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__shareKekNewsletter('${esc(nl.slug || nl.id)}')">🔗 Share</button>
-              <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 WhatsApp &#8599;</a>
-              <a class="nl-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">📘 Facebook &#8599;</a>
-              <a class="nl-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(nl.title || 'KEK Newsletter')}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">𝕏 X &#8599;</a>
-              <a class="nl-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">💼 LinkedIn &#8599;</a>
-              <a class="nl-btn" href="mailto:?subject=${encodeURIComponent(nl.title || 'KEK Daily Newsletter')}&body=${encodeURIComponent(waText)}">✉️ Email &#8599;</a>
-              <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
+          ${archiveLabel}
+          <details class="nl-card" id="${esc(key)}" ${isOpen ? "open" : ""}>
+            <summary class="nl-summary">
+              <span class="nl-num">#${issueNum}</span>
+              <div class="nl-head-meta">
+                <div class="nl-date">${esc(nl.batch_date || "")}${idx === 0 ? '<span class="nl-latest-badge">LATEST</span>' : ""}</div>
+                <div class="nl-head-title">${esc(nl.title || "KEK Publication")}</div>
+              </div>
+              <span class="nl-chevron" aria-hidden="true">&#9654;</span>
+            </summary>
+            <div class="nl-content">
+              ${nl.subtitle ? `<p class="nl-subtitle" style="margin-top:14px;">${esc(nl.subtitle)}</p>` : ""}
+              ${nl.scripture_anchor ? `<div class="nl-scripture" style="margin-top:14px;"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
+              <div class="nl-body" style="margin-top:14px;">${esc(nl.body_markdown || "")}</div>
+              ${takeawaysHtml}
+              ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
+              <div class="nl-actions">
+                <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(key)}', this)">📋 Copy Full Newsletter</button>
+                <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__shareKekNewsletter('${esc(key)}')">🔗 Share</button>
+                <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 WhatsApp &#8599;</a>
+                <a class="nl-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">📘 Facebook &#8599;</a>
+                <a class="nl-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(nl.title || 'KEK Newsletter')}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">𝕏 X &#8599;</a>
+                <a class="nl-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">💼 LinkedIn &#8599;</a>
+                <a class="nl-btn" href="mailto:?subject=${encodeURIComponent(nl.title || 'KEK Daily Newsletter')}&body=${encodeURIComponent(waText)}">✉️ Email &#8599;</a>
+                <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
+              </div>
             </div>
-          </article>
+          </details>
         `;
       }).join("");
+
+      if (hasHashMatch) {
+        const targetEl = document.getElementById(targetHash);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     loadPublishedNewsletters();
