@@ -135,6 +135,7 @@
       heading: "Main Sanctuary",
       items: [
         { icon: "🏛️", label: "Home", href: `${ROOT}`, route: "home" },
+        { icon: "📰", label: "Daily KEK Newsletters", href: `${ROOT}newsletters.html`, route: "newsletters" },
         { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
         { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
         { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" }
@@ -237,7 +238,8 @@
             </a>
 
             <div class="kek-nav-mobile-actions">
-              <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book Session</a>
+              <a href="${ROOT}newsletters.html" class="kek-nav-mobile-cta${activeRoute === "newsletters" ? " is-active" : ""}" style="background:linear-gradient(135deg,#d4a64a,#b9892f);color:#0b162a;border-color:#d4a64a;font-weight:800;">📰 Newsletters</a>
+              <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book</a>
               <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
                 ☰
               </button>
@@ -255,6 +257,17 @@
           </div>
         </header>
       `;
+    }
+
+    // Ensure prerendered subpages also show the prominent mobile Newsletters button
+    const mobileActions = headerMount.querySelector(".kek-nav-mobile-actions");
+    if (mobileActions && !mobileActions.querySelector('a[href*="newsletters.html"]')) {
+      const nlMobileBtn = document.createElement("a");
+      nlMobileBtn.href = `${ROOT}newsletters.html`;
+      nlMobileBtn.className = `kek-nav-mobile-cta${activeRoute === "newsletters" ? " is-active" : ""}`;
+      nlMobileBtn.style.cssText = "background:linear-gradient(135deg,#d4a64a,#b9892f);color:#0b162a;border-color:#d4a64a;font-weight:800;";
+      nlMobileBtn.textContent = "📰 Newsletters";
+      mobileActions.insertBefore(nlMobileBtn, mobileActions.firstChild);
     }
 
     const menuBtn = document.getElementById("kek-mobile-menu-btn");
