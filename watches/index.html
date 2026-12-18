@@ -730,6 +730,109 @@
             height: 390px;
         }
 
+        .stage-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            background: linear-gradient(90deg, #0a1a33 0%, #0a3d30 100%);
+            border-bottom: 1px solid rgba(201, 154, 36, 0.55);
+            color: #f8fafc;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .stage-toolbar-btns {
+            display: inline-flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .stage-ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(201, 154, 36, 0.55);
+            border-radius: 6px;
+            padding: 5px 10px;
+            min-height: 32px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .stage-ctrl-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .stage-collapsed > iframe,
+        .stage-collapsed > .video-standby-cover,
+        .stage-collapsed > .video-stage-inner {
+            display: none !important;
+        }
+
+        .stage-collapsed {
+            aspect-ratio: auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+
+        .stage-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            width: 100vw !important;
+            height: 100dvh !important;
+            max-width: none !important;
+            aspect-ratio: auto !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            background: #060e1c !important;
+        }
+
+        .stage-fullscreen iframe {
+            flex: 1 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+        }
+
+        .gmeet-panel {
+            display: none;
+            background: linear-gradient(145deg, #0a1a33 0%, #093d30 100%);
+            border: 1.5px solid rgba(201, 154, 36, 0.65);
+            border-radius: 10px;
+            padding: 16px;
+            color: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        .gmeet-panel.is-open {
+            display: block;
+        }
+
+        .gmeet-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .gmeet-input-row input {
+            flex: 1;
+            min-width: 210px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(201, 154, 36, 0.55);
+            background: rgba(6, 14, 28, 0.85);
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+
         .war-room-links {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1329,7 +1432,28 @@
 
                     <div class="video-switcher-bar">
                         <button type="button" class="v-tab active" id="vtab-sanctuary">🏛️ Sanctuary Live Stage</button>
+                        <button type="button" class="v-tab" id="vtab-meet">📹 Google Meet Room</button>
                         <button type="button" class="v-tab" id="vtab-custom">🔗 Load YouTube / Zoom Live Link</button>
+                    </div>
+
+                    <div class="gmeet-panel" id="gmeet-panel">
+                        <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.06em;color:#f0cf65;text-transform:uppercase;margin-bottom:4px;">📹 Google Meet Sanctuary Connection</div>
+                        <p style="font-size:0.84rem;color:#e2e8f0;margin:0 0 12px;line-height:1.55;">
+                            Join live interactive <strong>Google Meet</strong> prayer &amp; teaching fellowships in one click (Google Meet opens directly in the Meet app or a dedicated tab for full HD audio/video).
+                        </p>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                            <a id="gmeet-join-link" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                                📹 Open / Join Google Meet ↗
+                            </a>
+                            <button type="button" id="gmeet-copy-btn" class="btn-navy" style="border-color: var(--gold);">
+                                📋 Copy Meet Link
+                            </button>
+                        </div>
+                        <div class="gmeet-input-row">
+                            <input type="url" id="gmeet-url-input" placeholder="Host/Admin: Paste active Google Meet link (https://meet.google.com/xxx-xxxx-xxx)">
+                            <button type="button" id="gmeet-save-btn" class="stage-ctrl-btn" style="background:var(--gold);color:var(--navy);padding:8px 12px;">✓ Set Active Meet</button>
+                        </div>
+                        <div id="gmeet-status-note" style="font-size:0.76rem;color:#86efac;margin-top:6px;"></div>
                     </div>
 
                     <div class="custom-video-loader" id="custom-video-loader" style="display: none;">
@@ -1337,7 +1461,14 @@
                         <button type="button" id="load-youtube-btn" class="btn-gold" style="padding: 8px 14px;">▶ Play in Stage</button>
                     </div>
 
-                    <div class="video-stage">
+                    <div class="video-stage" id="kek-video-stage-box">
+                        <div class="stage-toolbar">
+                            <span>📺 Sanctuary Video Stage</span>
+                            <div class="stage-toolbar-btns">
+                                <button type="button" class="stage-ctrl-btn" data-stage-fs="kek-video-stage-box">⛶ Fullscreen</button>
+                                <button type="button" class="stage-ctrl-btn" data-stage-collapse="kek-video-stage-box">🗕 Collapse</button>
+                            </div>
+                        </div>
                         <div class="video-standby-cover" id="video-standby-cover">
                             <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="KEK Sanctuary Crest">
                             <h4>KEK Live Video Sanctuary</h4>
@@ -1417,6 +1548,13 @@
                             <audio id="altar-playlist-audio" preload="none"></audio>
 
                             <div class="webrtc-frame-box" id="listener-live-frame-box">
+                                <div class="stage-toolbar">
+                                    <span>🔴 Live Watch Broadcast</span>
+                                    <div class="stage-toolbar-btns">
+                                        <button type="button" class="stage-ctrl-btn" data-stage-fs="listener-live-frame-box">⛶ Fullscreen</button>
+                                        <button type="button" class="stage-ctrl-btn" data-stage-collapse="listener-live-frame-box">🗕 Collapse</button>
+                                    </div>
+                                </div>
                                 <iframe id="listener-live-iframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="KEK Live Watch Audio &amp; Video Receiver"></iframe>
                             </div>
 
@@ -1445,6 +1583,13 @@
                                     </div>
 
                                     <div class="webrtc-frame-box" id="broadcaster-mic-frame-box">
+                                        <div class="stage-toolbar">
+                                            <span>🎙️ Watchman Live Studio</span>
+                                            <div class="stage-toolbar-btns">
+                                                <button type="button" class="stage-ctrl-btn" data-stage-fs="broadcaster-mic-frame-box">⛶ Fullscreen</button>
+                                                <button type="button" class="stage-ctrl-btn" data-stage-collapse="broadcaster-mic-frame-box">🗕 Collapse</button>
+                                            </div>
+                                        </div>
                                         <iframe id="broadcaster-mic-iframe" allow="camera; microphone; autoplay; encrypted-media; fullscreen; display-capture" allowfullscreen title="KEK Watchman Live Audio &amp; Video Studio"></iframe>
                                     </div>
                                 </div>
@@ -1472,6 +1617,9 @@
                             </a>
                             <a href="../portal.html" class="btn-navy">
                                 📚 Academy Classrooms
+                            </a>
+                            <a href="https://meet.google.com/" id="warroom-gmeet-btn" target="_blank" rel="noopener noreferrer" class="btn-gold" style="grid-column: 1 / -1;">
+                                📹 Join Live Google Meet Fellowship ↗
                             </a>
                         </div>
                     </div>
@@ -2432,16 +2580,167 @@
 
         document.getElementById("vtab-sanctuary").addEventListener("click", () => {
             document.getElementById("vtab-sanctuary").classList.add("active");
+            document.getElementById("vtab-meet")?.classList.remove("active");
             document.getElementById("vtab-custom").classList.remove("active");
+            document.getElementById("gmeet-panel")?.classList.remove("is-open");
             document.getElementById("custom-video-loader").style.display = "none";
             loadChannelLiveStage();
+        });
+
+        document.getElementById("vtab-meet")?.addEventListener("click", () => {
+            document.getElementById("vtab-meet").classList.add("active");
+            document.getElementById("vtab-sanctuary").classList.remove("active");
+            document.getElementById("vtab-custom").classList.remove("active");
+            document.getElementById("custom-video-loader").style.display = "none";
+            document.getElementById("gmeet-panel")?.classList.add("is-open");
         });
 
         document.getElementById("vtab-custom").addEventListener("click", () => {
             document.getElementById("vtab-custom").classList.add("active");
             document.getElementById("vtab-sanctuary").classList.remove("active");
+            document.getElementById("vtab-meet")?.classList.remove("active");
+            document.getElementById("gmeet-panel")?.classList.remove("is-open");
             document.getElementById("custom-video-loader").style.display = "flex";
         });
+
+        // Google Meet Room Link Manager (supports ?meet=https://meet.google.com/... deep links + localStorage persistence)
+        (function initGoogleMeetConnector() {
+            const joinLink = document.getElementById("gmeet-join-link");
+            const warroomBtn = document.getElementById("warroom-gmeet-btn");
+            const urlInput = document.getElementById("gmeet-url-input");
+            const saveBtn = document.getElementById("gmeet-save-btn");
+            const copyBtn = document.getElementById("gmeet-copy-btn");
+            const statusNote = document.getElementById("gmeet-status-note");
+
+            function normalizeMeetUrl(raw) {
+                const s = String(raw || "").trim();
+                if (!s) return "";
+                if (/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(s)) return `https://meet.google.com/${s.toLowerCase()}`;
+                if (/^https:\/\/meet\.google\.com\//i.test(s)) return s;
+                return "";
+            }
+
+            const qsMeet = normalizeMeetUrl(new URLSearchParams(window.location.search).get("meet"));
+            const savedMeet = qsMeet || normalizeMeetUrl(localStorage.getItem("kek_active_gmeet_url")) || "https://meet.google.com/";
+            if (qsMeet) {
+                try { localStorage.setItem("kek_active_gmeet_url", qsMeet); } catch (_) {}
+                document.getElementById("vtab-meet")?.click();
+            }
+
+            function applyMeetUrl(url) {
+                if (joinLink) joinLink.href = url;
+                if (warroomBtn) warroomBtn.href = url;
+                if (urlInput && url !== "https://meet.google.com/") urlInput.value = url;
+                if (statusNote) {
+                    statusNote.textContent = url !== "https://meet.google.com/"
+                        ? `Active Google Meet room linked: ${url}`
+                        : "Paste any Google Meet room URL (or xxx-xxxx-xxx code) to link your live fellowship room.";
+                }
+            }
+            applyMeetUrl(savedMeet);
+
+            saveBtn?.addEventListener("click", () => {
+                const normalized = normalizeMeetUrl(urlInput?.value);
+                if (!normalized) {
+                    alert("Please enter a valid Google Meet link (e.g. https://meet.google.com/abc-defg-hij) or meeting code (abc-defg-hij).");
+                    return;
+                }
+                try { localStorage.setItem("kek_active_gmeet_url", normalized); } catch (_) {}
+                applyMeetUrl(normalized);
+            });
+
+            copyBtn?.addEventListener("click", async () => {
+                const current = joinLink?.href || "https://meet.google.com/";
+                const shareLink = current !== "https://meet.google.com/"
+                    ? `https://kingdomekklesiaskoinonia.org/watches/?meet=${encodeURIComponent(current)}`
+                    : current;
+                try {
+                    await navigator.clipboard.writeText(shareLink);
+                    copyBtn.textContent = "✓ Meet Link Copied!";
+                    setTimeout(() => { copyBtn.textContent = "📋 Copy Meet Link"; }, 2200);
+                } catch (_) {
+                    alert("Google Meet link: " + shareLink);
+                }
+            });
+        })();
+
+        // Unified Fullscreen & Collapse/Restore Controller for ALL Video & Live Video Stages
+        (function initStageControls() {
+            function toggleStageFullscreen(box, btn) {
+                const isNative = document.fullscreenElement === box || document.webkitFullscreenElement === box;
+                const isTheater = box.classList.contains("stage-fullscreen");
+                if (isNative) {
+                    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+                    btn.textContent = "⛶ Fullscreen";
+                    return;
+                }
+                if (isTheater) {
+                    box.classList.remove("stage-fullscreen");
+                    document.body.style.overflow = "";
+                    btn.textContent = "⛶ Fullscreen";
+                    return;
+                }
+                box.classList.remove("stage-collapsed");
+                const collapseBtn = box.querySelector("[data-stage-collapse]");
+                if (collapseBtn) collapseBtn.textContent = "🗕 Collapse";
+
+                const req = box.requestFullscreen || box.webkitRequestFullscreen;
+                if (req) {
+                    Promise.resolve(req.call(box)).then(() => {
+                        btn.textContent = "🗗 Exit Full";
+                    }).catch(() => {
+                        box.classList.add("stage-fullscreen");
+                        document.body.style.overflow = "hidden";
+                        btn.textContent = "🗗 Exit Full";
+                    });
+                } else {
+                    box.classList.add("stage-fullscreen");
+                    document.body.style.overflow = "hidden";
+                    btn.textContent = "🗗 Exit Full";
+                }
+            }
+
+            document.addEventListener("click", (e) => {
+                const fsBtn = e.target.closest("[data-stage-fs]");
+                if (fsBtn) {
+                    const box = document.getElementById(fsBtn.getAttribute("data-stage-fs"));
+                    if (box) toggleStageFullscreen(box, fsBtn);
+                    return;
+                }
+                const colBtn = e.target.closest("[data-stage-collapse]");
+                if (colBtn) {
+                    const box = document.getElementById(colBtn.getAttribute("data-stage-collapse"));
+                    if (!box) return;
+                    if (document.fullscreenElement === box) document.exitFullscreen?.().catch(() => {});
+                    box.classList.remove("stage-fullscreen");
+                    document.body.style.overflow = "";
+                    const collapsed = box.classList.toggle("stage-collapsed");
+                    colBtn.textContent = collapsed ? "🔼 Expand" : "🗕 Collapse";
+                    const fsSibling = box.querySelector("[data-stage-fs]");
+                    if (fsSibling) fsSibling.textContent = "⛶ Fullscreen";
+                }
+            });
+
+            document.addEventListener("fullscreenchange", () => {
+                document.querySelectorAll("[data-stage-fs]").forEach((btn) => {
+                    const box = document.getElementById(btn.getAttribute("data-stage-fs"));
+                    if (box && document.fullscreenElement !== box && !box.classList.contains("stage-fullscreen")) {
+                        btn.textContent = "⛶ Fullscreen";
+                    }
+                });
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    document.querySelectorAll(".stage-fullscreen").forEach((box) => {
+                        box.classList.remove("stage-fullscreen");
+                        document.body.style.overflow = "";
+                        const btn = box.querySelector("[data-stage-fs]");
+                        if (btn) btn.textContent = "⛶ Fullscreen";
+                    });
+                }
+            });
+        })();
 
         document.getElementById("load-youtube-btn").addEventListener("click", () => {
             const raw = document.getElementById("youtube-url-input").value;
