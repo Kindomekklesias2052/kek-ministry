@@ -3,8 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Newsletters &amp; Publications — Kingdom Ekklesias Koinonia (KEK)</title>
-  <meta name="description" content="Official apostolic-prophetic Kingdom governance newsletters, Courts of Heaven teachings, and Goshen Cities dispatches from Kingdom Ekklesias Koinonia." />
+  <title>Daily Newsletters &amp; Publications — Kingdom Ekklesias Koinonia (KEK)</title>
+  <meta name="description" content="Official daily apostolic-prophetic Kingdom governance newsletters, Courts of Heaven teachings, Wealth Blueprint insights, and Goshen Cities updates from Kingdom Ekklesias Koinonia (KEK)." />
+  <meta name="author" content="Apostle Elizaphan Kamau Mwangi" />
+  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/newsletters.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kingdom Ekklesias Koinonia (KEK)" />
+  <meta property="og:title" content="Daily KEK Newsletters &amp; Kingdom Publications — Kingdom Ekklesias Koinonia" />
+  <meta property="og:description" content="Shalom, Sons of God! Read and share daily apostolic-prophetic newsletters, Courts of Heaven teachings, and Goshen Cities updates from Kingdom Ekklesias Koinonia." />
+  <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/newsletters.html" />
+  <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daily KEK Newsletters — Kingdom Ekklesias Koinonia" />
+  <meta name="twitter:description" content="Daily apostolic-prophetic Kingdom governance newsletters, Courts of Heaven teachings, and Goshen Cities updates." />
+  <meta name="twitter:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png" />
+  <script type="application/ld+json" id="kek-newsletters-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Kingdom Ekklesias Koinonia Daily Newsletters",
+    "url": "https://kingdomekklesiaskoinonia.org/newsletters.html",
+    "description": "Official daily apostolic-prophetic newsletters, Courts of Heaven teachings, and Goshen Cities updates from Kingdom Ekklesias Koinonia.",
+    "publisher": {
+      "@type": "ReligiousOrganization",
+      "name": "Kingdom Ekklesias Koinonia (KEK)",
+      "url": "https://kingdomekklesiaskoinonia.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kingdomekklesiaskoinonia.org/kek-emblem.png"
+      }
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="kek-icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -381,6 +411,36 @@
         const targetEl = document.getElementById(targetHash);
         if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+
+      // Inject dynamic BlogPosting JSON-LD so Google & AI Search index every published newsletter
+      try {
+        const ldEl = document.getElementById("kek-newsletters-jsonld");
+        if (ldEl) {
+          const schema = {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "Kingdom Ekklesias Koinonia Daily Newsletters",
+            "url": "https://kingdomekklesiaskoinonia.org/newsletters.html",
+            "publisher": {
+              "@type": "ReligiousOrganization",
+              "name": "Kingdom Ekklesias Koinonia (KEK)",
+              "url": "https://kingdomekklesiaskoinonia.org/"
+            },
+            "blogPost": items.slice(0, 20).map((nl) => ({
+              "@type": "BlogPosting",
+              "headline": nl.title || "KEK Newsletter",
+              "description": nl.subtitle || (nl.body_markdown || "").slice(0, 180),
+              "datePublished": nl.published_at || nl.batch_date || "",
+              "url": `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`,
+              "author": {
+                "@type": "Person",
+                "name": "Apostle Elizaphan Kamau Mwangi"
+              }
+            }))
+          };
+          ldEl.textContent = JSON.stringify(schema);
+        }
+      } catch (_) {}
     }
 
     loadPublishedNewsletters();
