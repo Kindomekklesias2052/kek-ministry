@@ -33,7 +33,7 @@ export function renderHeaderHtml(root = "./", activeRoute = "home") {
     ``,
     `    <a href="${root}watches/" class="kek-watch-pill" id="kek-top-watch-pill" title="Live Nairobi EAT &amp; Jerusalem IST Altar Watch">`,
     `      <span class="kek-watch-dot" aria-hidden="true"></span>`,
-    `      <span id="kek-top-watch-text">Nairobi EAT &bull; Jerusalem IST Watch</span>`,
+    `      <span id="kek-top-watch-text">Live EAT / IST Watch</span>`,
     `    </a>`,
     ``,
     `    <div class="kek-nav-mobile-actions">`,

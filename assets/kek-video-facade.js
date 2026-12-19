@@ -113,7 +113,6 @@
       el.innerHTML = `
         <img src="${poster}" alt="${safeTitle}" loading="lazy" decoding="async" width="640" height="360">
         <button type="button" class="kek-video-play-btn" aria-label="Play ${safeTitle}">▶</button>
-        <div class="kek-video-caption">${title}</div>
       `;
     }
     const savedPosterHtml = el.innerHTML;
