@@ -676,9 +676,10 @@
         <button type="button" class="kek-concierge-close" id="kek-c-close" aria-label="Close Concierge">✕</button>
       </div>
       <div class="kek-concierge-quick">
-        <button type="button" class="kek-c-chip" id="kek-c-triage-btn">⚖️ 3-Q Docket Triage</button>
+        <button type="button" class="kek-c-chip" id="kek-c-book-agent-btn" style="background:rgba(197,155,39,0.28);border-color:#e6be49;color:#fef08a;">📅 Book &amp; Auto-Fill</button>
+        <button type="button" class="kek-c-chip" id="kek-c-triage-btn">⚖️ 3-Q Triage</button>
         <button type="button" class="kek-c-chip" id="kek-c-tz-btn">🌍 EAT / IST Times</button>
-        <button type="button" class="kek-c-chip" id="kek-c-pdf-btn">📚 Resources Overview</button>
+        <button type="button" class="kek-c-chip" id="kek-c-pdf-btn">📚 Resources</button>
       </div>
       <div class="kek-concierge-feed" id="kek-c-feed" aria-live="polite"></div>
       <form class="kek-concierge-form" id="kek-c-form">
@@ -802,10 +803,13 @@
                   const docketSlug = TRIAGE_SLUGS[recommendedKey] || "personal";
                   const prefix = resolveRootPrefix();
                   const bookHref = `${prefix}book-session/?docket=${encodeURIComponent(docketSlug)}`;
-                  appendMessage(
+                  const recMsg = appendMessage(
                     "bot",
-                    `<strong>Recommended Courts of Heaven Docket:</strong><br><span style="color:#e6be49;font-weight:800;">${escapeHtml(docketName)}</span><br><br>Sessions run <strong>Monday–Friday</strong> with a <strong>48-hour advance notice</strong>.<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"><a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${bookHref}">📅 Book This Docket &rarr;</a><a class="kek-c-cite-link" href="${prefix}aaron-and-hur/">🛡️ Need Daily Cover? Aaron &amp; Hur</a></div>`
+                    `<strong>Recommended Courts of Heaven Docket:</strong><br><span style="color:#e6be49;font-weight:800;">${escapeHtml(docketName)}</span><br><br>Sessions run <strong>Monday–Friday</strong> with a <strong>48-hour advance notice</strong>.<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;cursor:pointer;" data-start-agent-docket="${escapeHtml(docketSlug)}">✨ Check Soonest Dates &amp; Auto-Fill &rarr;</button><a class="kek-c-cite-link" href="${bookHref}">📅 Open Form Directly</a><a class="kek-c-cite-link" href="${prefix}aaron-and-hur/">🛡️ Aaron &amp; Hur</a></div>`
                   );
+                  recMsg.querySelector("[data-start-agent-docket]")?.addEventListener("click", () => {
+                    startBookingAgent(docketSlug);
+                  });
                   triageState = null;
                 });
               });
@@ -817,7 +821,330 @@
 
     panel.querySelector("#kek-c-triage-btn").addEventListener("click", startDocketTriage);
 
+    // =========================================================================
+    // INTERACTIVE LIVE-SLOT BOOKING AGENT + FORM AUTO-FILL
+    // =========================================================================
+    let bookingAgent = null;
+
+    const AGENT_DEFAULT_SLOTS = [
+      { id: "slot-1000", startH: 10, startM: 0, endH: 11, endM: 0, label: "10:00–11:00 EAT" },
+      { id: "slot-1100", startH: 11, startM: 0, endH: 12, endM: 0, label: "11:00–12:00 EAT" },
+      { id: "slot-1400", startH: 14, startM: 0, endH: 15, endM: 0, label: "14:00–15:00 EAT" },
+      { id: "slot-2230", startH: 22, startM: 30, endH: 23, endM: 30, label: "22:30–23:30 EAT" }
+    ];
+
+    async function fetchSoonestAvailableDates(maxDates = 4) {
+      const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Nairobi";
+      const minNoticeMs = 48 * 3600 * 1000;
+      const thresholdMs = Date.now() + minNoticeMs;
+      let recurring = AGENT_DEFAULT_SLOTS.map((s) => ({ ...s }));
+      const overrides = {};
+      const bookedKeys = new Set();
+
+      try {
+        const prefix = resolveRootPrefix();
+        const fbUrl = new URL(`${prefix}firebase-config.js`, window.location.href).href;
+        const [{ db }, fs] = await Promise.all([
+          import(fbUrl),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        if (db) {
+          const [cfgSnap, ovSnap, slotsSnap] = await Promise.all([
+            fs.getDoc(fs.doc(db, "courtroom_availability", "config")).catch(() => null),
+            fs.getDocs(fs.collection(db, "courtroom_availability_dates")).catch(() => null),
+            fs.getDocs(fs.collection(db, "courtroom_slots")).catch(() => null)
+          ]);
+          if (cfgSnap && cfgSnap.exists() && Array.isArray(cfgSnap.data().recurring_slots) && cfgSnap.data().recurring_slots.length > 0) {
+            recurring = cfgSnap.data().recurring_slots;
+          }
+          if (ovSnap) ovSnap.forEach((d) => { overrides[d.id] = d.data(); });
+          if (slotsSnap) {
+            slotsSnap.forEach((d) => {
+              const data = d.data();
+              if (data && (data.status === "booked" || data.status === "blocked")) {
+                if (data.date_str && data.slot_id) bookedKeys.add(`${data.date_str}__${data.slot_id}`);
+                if (d.id) bookedKeys.add(d.id);
+              }
+            });
+          }
+        }
+      } catch (_) {}
+
+      const eatProbe = new Date(thresholdMs + 3 * 3600 * 1000);
+      let cursor = eatProbe.toISOString().slice(0, 10);
+      const results = [];
+
+      for (let i = 0; i < 21 && results.length < maxDates; i++) {
+        const [y, m, d] = cursor.split("-").map(Number);
+        const weekday = new Date(Date.UTC(y, m - 1, d, 12, 0, 0)).getUTCDay();
+        const ov = overrides[cursor] || null;
+        const isWeekend = weekday === 0 || weekday === 6;
+
+        if ((!isWeekend || ov?.allow_weekend) && !ov?.block_whole_day) {
+          const blocked = new Set(Array.isArray(ov?.blocked_slot_ids) ? ov.blocked_slot_ids : []);
+          const merged = {};
+          recurring.forEach((s) => { if (s && s.id) merged[s.id] = s; });
+          if (ov && Array.isArray(ov.extra_slots)) {
+            ov.extra_slots.forEach((s) => { if (s && s.id) merged[s.id] = s; });
+          }
+          const openSlots = Object.values(merged)
+            .sort((a, b) => (a.startH * 60 + a.startM) - (b.startH * 60 + b.startM))
+            .filter((s) => {
+              const hh = String(s.startH).padStart(2, "0");
+              const mm = String(s.startM).padStart(2, "0");
+              const slotDt = new Date(`${cursor}T${hh}:${mm}:00+03:00`);
+              if (slotDt.getTime() < thresholdMs) return false;
+              if (blocked.has(s.id)) return false;
+              if (bookedKeys.has(`${cursor}__${s.id}`) || bookedKeys.has(`${cursor}_${s.id}`)) return false;
+              return true;
+            })
+            .map((s) => {
+              const hh = String(s.startH).padStart(2, "0");
+              const mm = String(s.startM).padStart(2, "0");
+              const slotDt = new Date(`${cursor}T${hh}:${mm}:00+03:00`);
+              const localStr = new Intl.DateTimeFormat("en-US", {
+                timeZone: localZone,
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true
+              }).format(slotDt);
+              return {
+                id: s.id,
+                eatLabel: s.label || `${hh}:${mm} EAT`,
+                localTime: localStr
+              };
+            });
+
+          if (openSlots.length > 0) {
+            const niceDate = new Intl.DateTimeFormat("en-US", {
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+              timeZone: "UTC"
+            }).format(new Date(`${cursor}T12:00:00Z`));
+            results.push({ dateStr: cursor, niceDate, openSlots, localZone });
+          }
+        }
+        const nextDay = new Date(`${cursor}T12:00:00Z`);
+        nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+        cursor = nextDay.toISOString().slice(0, 10);
+      }
+      return results;
+    }
+
+    function launchAutofillToBookingPage(draft) {
+      try {
+        sessionStorage.setItem("kek_ai_booking_autofill", JSON.stringify({ ...draft, savedAt: Date.now() }));
+      } catch (_) {}
+      const onBookingPage = Boolean(document.getElementById("kek-session-booking-form"));
+      if (onBookingPage) {
+        window.dispatchEvent(new CustomEvent("kek:ai-autofill-booking", { detail: draft }));
+        panel.style.display = "none";
+        return;
+      }
+      const prefix = resolveRootPrefix();
+      window.location.href = `${prefix}book-session/?autofill=1&docket=${encodeURIComponent(draft.docketSlug || "personal")}`;
+    }
+
+    async function promptAgentDateAndSlot() {
+      const loadingMsg = appendMessage(
+        "bot",
+        `<span class="kek-c-typing"><span></span><span></span><span></span></span> <em style="margin-left:6px;font-size:0.78rem;color:#cbd5e1;">Checking live soonest available dates &amp; open EAT slots...</em>`
+      );
+      const dates = await fetchSoonestAvailableDates(4);
+      if (dates.length === 0) {
+        loadingMsg.innerHTML = `I couldn't load live slots right now, but you can pick your preferred date directly on the <a href="${resolveRootPrefix()}book-session/" style="color:#f0cf65;font-weight:700;">Booking Page &rarr;</a>.`;
+        bookingAgent = null;
+        return;
+      }
+      const localZone = dates[0].localZone;
+      const soonest = dates[0];
+      const slotButtonsHtml = dates.map((d, idx) => {
+        const btns = d.openSlots.map(
+          (sl) => `<button type="button" class="kek-c-triage-btn" data-ag-date="${d.dateStr}" data-ag-nice="${escapeHtml(d.niceDate)}" data-ag-slot="${sl.id}" data-ag-eat="${escapeHtml(sl.eatLabel)}" data-ag-local="${escapeHtml(sl.localTime)}">⏰ ${escapeHtml(sl.eatLabel)} <span style="color:#86efac;">(${escapeHtml(sl.localTime)} your time)</span></button>`
+        ).join("");
+        return `<div style="margin-top:8px;"><div style="font-size:0.74rem;font-weight:800;color:#e6be49;margin-bottom:4px;">${idx === 0 ? "⭐ SOONEST: " : "📅 "}${escapeHtml(d.niceDate)} (${d.dateStr})</div><div class="kek-c-triage-opts" style="margin-top:3px;">${btns}</div></div>`;
+      }).join("");
+
+      loadingMsg.innerHTML =
+        `<strong>Step 2 of 5 &bull; Choose an Open Slot</strong><br>` +
+        `<span style="font-size:0.78rem;color:#cbd5e1;">Soonest opening is <strong>${escapeHtml(soonest.niceDate)}</strong> (${escapeHtml(localZone)} shown). Tap a slot to reserve it for autofill:</span>` +
+        slotButtonsHtml;
+
+      loadingMsg.querySelectorAll("[data-ag-slot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!bookingAgent) return;
+          bookingAgent.dateStr = btn.getAttribute("data-ag-date");
+          bookingAgent.niceDate = btn.getAttribute("data-ag-nice");
+          bookingAgent.slotId = btn.getAttribute("data-ag-slot");
+          bookingAgent.eatLabel = btn.getAttribute("data-ag-eat");
+          bookingAgent.localTime = btn.getAttribute("data-ag-local");
+          bookingAgent.step = "fullname";
+          appendMessage("user", `${escapeHtml(bookingAgent.niceDate)} • ${escapeHtml(bookingAgent.eatLabel)}`);
+          appendMessage("bot", `<strong>Step 3 of 5 &bull; Your Full Name</strong><br>Wonderful! What is your <strong>full name</strong> for the Courts of Heaven docket? <em>(Type below)</em>`);
+          input.placeholder = "Type your full name (e.g. Jane Wanjiku)...";
+          input.focus();
+        });
+      });
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function startBookingAgent(preselectedSlug = "") {
+      triageState = null;
+      const slugMap = {
+        personal: TRIAGE_DOCKETS.personal,
+        generational: TRIAGE_DOCKETS.family,
+        family: TRIAGE_DOCKETS.family,
+        financial: TRIAGE_DOCKETS.financial,
+        ministry: TRIAGE_DOCKETS.ministry,
+        territorial: TRIAGE_DOCKETS.territorial
+      };
+      bookingAgent = {
+        step: "docket",
+        docketSlug: "",
+        docket: "",
+        dateStr: "",
+        niceDate: "",
+        slotId: "",
+        eatLabel: "",
+        localTime: "",
+        fullName: "",
+        email: "",
+        whatsapp: "",
+        notes: ""
+      };
+
+      if (preselectedSlug && slugMap[preselectedSlug]) {
+        bookingAgent.docketSlug = preselectedSlug === "family" ? "generational" : preselectedSlug;
+        bookingAgent.docket = slugMap[preselectedSlug];
+        bookingAgent.step = "slot";
+        appendMessage("bot", `<strong>📅 Guided Booking Assistant</strong><br>Docket selected: <strong style="color:#e6be49;">${escapeHtml(bookingAgent.docket)}</strong>.`);
+        promptAgentDateAndSlot();
+        return;
+      }
+
+      const m1 = appendMessage(
+        "bot",
+        `<strong>📅 Guided Booking Assistant (Step 1 of 5)</strong><br>I'll check our <strong>live soonest available dates</strong> and auto-fill the booking form for you! First, which <strong>Courts of Heaven Docket</strong> fits your need?
+        <div class="kek-c-triage-opts">
+          <button type="button" class="kek-c-triage-btn" data-ag-docket="personal">1. Personal Battles &amp; Destiny Constraints</button>
+          <button type="button" class="kek-c-triage-btn" data-ag-docket="generational">2. Generational &amp; Family Altars</button>
+          <button type="button" class="kek-c-triage-btn" data-ag-docket="financial">3. Financial, Business, &amp; Career Shifting</button>
+          <button type="button" class="kek-c-triage-btn" data-ag-docket="ministry">4. Ministry Alignment &amp; Spiritual Authority</button>
+          <button type="button" class="kek-c-triage-btn" data-ag-docket="territorial">5. Territorial &amp; Jurisdictional Clearance</button>
+        </div>`
+      );
+      m1.querySelectorAll("[data-ag-docket]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sl = btn.getAttribute("data-ag-docket");
+          bookingAgent.docketSlug = sl;
+          bookingAgent.docket = slugMap[sl] || TRIAGE_DOCKETS.personal;
+          bookingAgent.step = "slot";
+          appendMessage("user", escapeHtml(bookingAgent.docket));
+          promptAgentDateAndSlot();
+        });
+      });
+    }
+
+    function finishBookingAgentSummary() {
+      const d = { ...bookingAgent };
+      bookingAgent = null;
+      input.placeholder = "Ask in English, Swahili, French, Spanish, Portuguese...";
+
+      const summaryMsg = appendMessage(
+        "bot",
+        `<div style="border:1px solid rgba(230,190,73,0.65);border-radius:10px;padding:10px;background:rgba(197,155,39,0.1);">` +
+        `<div style="font-weight:800;color:#e6be49;margin-bottom:6px;">✅ Ready to Auto-Fill Your Booking!</div>` +
+        `<div style="font-size:0.79rem;line-height:1.55;">` +
+        `<strong>Docket:</strong> ${escapeHtml(d.docket)}<br>` +
+        `<strong>Date &amp; Slot:</strong> ${escapeHtml(d.niceDate)} (${d.dateStr}) &bull; ${escapeHtml(d.eatLabel)} (${escapeHtml(d.localTime)} your time)<br>` +
+        `<strong>Name:</strong> ${escapeHtml(d.fullName)}<br>` +
+        `<strong>Email:</strong> ${escapeHtml(d.email)}<br>` +
+        `<strong>WhatsApp:</strong> ${escapeHtml(d.whatsapp)}` +
+        (d.notes ? `<br><strong>Prayer Focus:</strong> ${escapeHtml(d.notes)}` : "") +
+        `</div>` +
+        `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">` +
+        `<button type="button" class="kek-c-cite-link" id="kek-ag-autofill-go" style="background:#c59b27;color:#081326;padding:8px 14px;font-size:0.78rem;cursor:pointer;">✨ Auto-Fill &amp; Open Booking Form &rarr;</button>` +
+        `<button type="button" class="kek-c-cite-link" id="kek-ag-restart" style="cursor:pointer;">↺ Start Over</button>` +
+        `</div></div>`
+      );
+      summaryMsg.querySelector("#kek-ag-autofill-go")?.addEventListener("click", () => launchAutofillToBookingPage(d));
+      summaryMsg.querySelector("#kek-ag-restart")?.addEventListener("click", () => startBookingAgent(""));
+    }
+
+    function handleBookingAgentTextReply(text) {
+      if (!bookingAgent) return false;
+      if (/^(cancel|stop|exit|nevermind|quit)$/i.test(text.trim())) {
+        bookingAgent = null;
+        input.placeholder = "Ask in English, Swahili, French, Spanish, Portuguese...";
+        appendMessage("user", escapeHtml(text));
+        appendMessage("bot", "No problem! I've cancelled the guided booking assistant. Ask me anything else anytime.");
+        return true;
+      }
+
+      if (bookingAgent.step === "fullname") {
+        appendMessage("user", escapeHtml(text));
+        bookingAgent.fullName = text.trim();
+        bookingAgent.step = "email";
+        appendMessage("bot", `Nice to meet you, <strong>${escapeHtml(bookingAgent.fullName)}</strong>!<br><br><strong>Step 4 of 5 &bull; Email Address</strong><br>Which <strong>email address</strong> should receive your docket confirmation &amp; calendar invite?`);
+        input.placeholder = "Type your email (e.g. name@example.com)...";
+        return true;
+      }
+
+      if (bookingAgent.step === "email") {
+        appendMessage("user", escapeHtml(text));
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim())) {
+          appendMessage("bot", `That doesn't look like a valid email address. Please enter your email (e.g. <strong>name@example.com</strong>) or type <em>cancel</em>.`);
+          return true;
+        }
+        bookingAgent.email = text.trim();
+        bookingAgent.step = "whatsapp";
+        appendMessage("bot", `<strong>Step 5 of 5 &bull; WhatsApp / Phone Number</strong><br>What is your <strong>WhatsApp or phone number</strong> (with country code, e.g. <code>+254 7XX XXX XXX</code>)?`);
+        input.placeholder = "Type your WhatsApp number (+254...)...";
+        return true;
+      }
+
+      if (bookingAgent.step === "whatsapp") {
+        appendMessage("user", escapeHtml(text));
+        bookingAgent.whatsapp = text.trim();
+        bookingAgent.step = "notes";
+        const notesMsg = appendMessage(
+          "bot",
+          `<strong>Final Optional Step &bull; Brief Prayer Focus</strong><br>In 1–2 sentences, what would you like us to stand with you in prayer for? <em>(Or tap Skip below)</em>` +
+          `<div style="margin-top:8px;"><button type="button" class="kek-c-followup-pill" id="kek-ag-skip-notes">Skip &amp; Review Booking &rarr;</button></div>`
+        );
+        notesMsg.querySelector("#kek-ag-skip-notes")?.addEventListener("click", () => {
+          if (!bookingAgent || bookingAgent.step !== "notes") return;
+          bookingAgent.notes = "";
+          finishBookingAgentSummary();
+        });
+        input.placeholder = "Brief prayer focus (optional)...";
+        return true;
+      }
+
+      if (bookingAgent.step === "notes") {
+        appendMessage("user", escapeHtml(text));
+        bookingAgent.notes = /^skip$/i.test(text.trim()) ? "" : text.trim();
+        finishBookingAgentSummary();
+        return true;
+      }
+
+      return false;
+    }
+
+    panel.querySelector("#kek-c-book-agent-btn")?.addEventListener("click", () => startBookingAgent(""));
+
     async function handleUserQuestion(text) {
+      if (handleBookingAgentTextReply(text)) return;
+
+      // Auto-launch Guided Booking Agent if visitor asks for soonest available dates or guided booking/autofill
+      if (/\b(soonest|earliest|next available|available dates?|available slots?|open slots?|book for me|help me book|auto[- ]?fill|schedule a session|book a session)\b/i.test(text)) {
+        appendMessage("user", escapeHtml(text));
+        const inferred = inferDocketSlugFromText(text);
+        startBookingAgent(inferred ? inferred.slug : "");
+        return;
+      }
+
       appendMessage("user", escapeHtml(text));
       const langCode = detectVisitorLanguage(text);
       const lang = LANG_META[langCode] || LANG_META.en;

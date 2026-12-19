@@ -652,10 +652,71 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchBookedSlotsForDate(bkDate.value);
   }
 
-  // Deep-links (?docket=... or #feedback + ?ref=&name=&email=)
+  // Deep-links (?docket=... or ?autofill=1 from KEK AI Booking Agent or #feedback + ?ref=&name=&email=)
+  async function applyAiBookingAutofill(draft) {
+    if (!draft || typeof draft !== "object") return;
+    activatePageTab("pane-wizard");
+    if (draft.docket || draft.docketSlug) {
+      selectDocketCard(draft.docket || draft.docketSlug);
+    }
+    if (bkDate && draft.dateStr) {
+      bkDate.value = draft.dateStr;
+      enforceWeekdayDateInput(bkDate);
+      refreshBookingSlotPreviews();
+      await fetchBookedSlotsForDate(bkDate.value);
+    }
+    if (draft.slotId) {
+      const slotInput = document.getElementById("bk-slot");
+      const targetCard = document.querySelector(`[data-slot-key="${draft.slotId}"]`);
+      if (targetCard && !targetCard.disabled && !targetCard.classList.contains("slot-booked")) {
+        document.querySelectorAll("[data-slot-key]").forEach((c) => c.classList.remove("selected"));
+        targetCard.classList.add("selected");
+        if (slotInput) slotInput.value = draft.slotId;
+        refreshBookingSlotPreviews();
+      }
+    }
+    if (draft.fullName && document.getElementById("bk-fullname")) document.getElementById("bk-fullname").value = draft.fullName;
+    if (draft.email && document.getElementById("bk-email")) document.getElementById("bk-email").value = draft.email;
+    if (draft.whatsapp && document.getElementById("bk-whatsapp")) document.getElementById("bk-whatsapp").value = draft.whatsapp;
+    if (draft.notes && document.getElementById("bk-notes")) document.getElementById("bk-notes").value = draft.notes;
+
+    updateStep3Summary();
+    setWizardStep(3);
+
+    const summaryEl = document.getElementById("bk-step3-summary");
+    if (summaryEl && !summaryEl.querySelector(".kek-ai-autofill-badge")) {
+      const badge = document.createElement("div");
+      badge.className = "kek-ai-autofill-badge";
+      badge.style.cssText = "background:#166534;color:#dcfce7;font-size:0.8rem;font-weight:700;padding:6px 10px;border-radius:6px;margin-bottom:10px;";
+      badge.textContent = "✨ Auto-filled by KEK AI Booking Assistant — review your details below and click Confirm Booking & Lock Altar Slot.";
+      summaryEl.prepend(badge);
+    }
+    const wizardEl = document.getElementById("booking-wizard");
+    if (wizardEl) {
+      requestAnimationFrame(() => wizardEl.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }
+
+  window.addEventListener("kek:ai-autofill-booking", (e) => {
+    if (e.detail) applyAiBookingAutofill(e.detail);
+  });
+
   const params = new URLSearchParams(window.location.search);
   const urlDocket = params.get("docket");
-  if (urlDocket) {
+  if (params.get("autofill") === "1") {
+    try {
+      const rawDraft = sessionStorage.getItem("kek_ai_booking_autofill");
+      if (rawDraft) {
+        const draft = JSON.parse(rawDraft);
+        sessionStorage.removeItem("kek_ai_booking_autofill");
+        setTimeout(() => applyAiBookingAutofill(draft), 250);
+      } else if (urlDocket) {
+        activateDocketAndScroll(urlDocket, { advanceToStep2: false });
+      }
+    } catch (_) {
+      if (urlDocket) activateDocketAndScroll(urlDocket, { advanceToStep2: false });
+    }
+  } else if (urlDocket) {
     activateDocketAndScroll(urlDocket, { advanceToStep2: false });
   }
   if (window.location.hash === "#feedback" || params.get("feedback") === "1") {
