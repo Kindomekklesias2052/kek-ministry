@@ -427,6 +427,8 @@
     let activeTrackIndex = 0;
     let errorRetryTimer = null;
     let firestoreRadioAttached = false;
+    let wantPlaying = false;
+    let pendingSeekSec = null;
 
     const rStyle = document.createElement("style");
     rStyle.id = "kek-v2-radio-styles";
@@ -539,7 +541,7 @@
         }, () => {});
         onSnapshot(doc(db, "altar_live", "playlist_sync"), (snap) => {
           remoteSync = snap.exists() ? snap.data() : null;
-          if (!audio.paused) loadAndPlay(false);
+          if (wantPlaying && !isLiveNow()) loadAndPlay(false);
         }, () => {});
         onSnapshot(doc(db, "altar_live", "status"), (snap) => {
           remoteLive = snap.exists() ? snap.data() : { is_live: false };
@@ -552,14 +554,25 @@
     }
 
     function hardStopPlaylist() {
+      wantPlaying = false;
+      pendingSeekSec = null;
       if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
-      audio.onloadedmetadata = null;
       audio.pause();
       if (audio.getAttribute("src")) {
         audio.removeAttribute("src");
         try { audio.load(); } catch (_) {}
       }
       playBtn.textContent = "▶ Listen 24/7";
+    }
+
+    function applyPendingSeek() {
+      if (pendingSeekSec === null) return;
+      if (Number.isFinite(audio.duration) && audio.duration > 10) {
+        try {
+          audio.currentTime = Math.min(pendingSeekSec % audio.duration, Math.max(0, audio.duration - 2.5));
+        } catch (_) {}
+      }
+      pendingSeekSec = null;
     }
 
     function loadAndPlay(nextFromZero = false) {
@@ -574,6 +587,8 @@
         tickClocks();
         return;
       }
+      wantPlaying = true;
+      playBtn.textContent = "⏳ Connecting...";
       if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
       const list = navPlaylist.length > 0 ? navPlaylist : DEFAULT_PLAYLIST;
       let target, startOffset = 0;
@@ -587,36 +602,80 @@
         startOffset = s.offsetSec;
       }
       const safeUrl = String(target.url || "").replace(/^http:\/\//i, "https://");
-      if (audio.src !== safeUrl) audio.src = safeUrl;
+      pendingSeekSec = nextFromZero ? 0 : startOffset;
 
-      const seekAndBegin = () => {
-        if (!nextFromZero && Number.isFinite(audio.duration) && audio.duration > 10) {
-          audio.currentTime = Math.min(startOffset % audio.duration, Math.max(0, audio.duration - 2.5));
-        } else {
-          audio.currentTime = 0;
-        }
-        audio.play().then(() => {
+      if (audio.src !== safeUrl) {
+        audio.src = safeUrl;
+        audio.load();
+      } else if (audio.readyState >= 1) {
+        applyPendingSeek();
+      }
+
+      // Call play() ONCE synchronously inside the user gesture so desktop & mobile Safari/Chrome unlock audio cleanly
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          if (!wantPlaying) { audio.pause(); return; }
+          applyPendingSeek();
           playBtn.textContent = "⏸ Pause Radio";
           tickClocks();
-        }).catch(() => {
-          playBtn.textContent = "▶ Listen 24/7";
+        }).catch((err) => {
+          if (!wantPlaying) return;
+          if (err && err.name === "AbortError") return;
+          // Auto-advance once if the stream fails to start
+          errorRetryTimer = setTimeout(() => {
+            if (wantPlaying && !hasHubMaster() && !isLiveNow()) loadAndPlay(true);
+          }, 1200);
         });
-      };
-      if (audio.readyState >= 1) seekAndBegin();
-      else { audio.onloadedmetadata = seekAndBegin; audio.play().catch(() => {}); }
+      }
     }
 
-    audio.addEventListener("ended", () => { if (!hasHubMaster() && !isLiveNow()) loadAndPlay(true); });
+    audio.addEventListener("loadedmetadata", () => {
+      if (wantPlaying) applyPendingSeek();
+    });
+    audio.addEventListener("playing", () => {
+      if (wantPlaying) {
+        playBtn.textContent = "⏸ Pause Radio";
+        tickClocks();
+      }
+    });
+    audio.addEventListener("waiting", () => {
+      if (wantPlaying && !audio.paused) {
+        playBtn.textContent = "⏳ Buffering...";
+      }
+    });
+    audio.addEventListener("pause", () => {
+      if (!wantPlaying) {
+        playBtn.textContent = "▶ Listen 24/7";
+      }
+    });
+    audio.addEventListener("ended", () => {
+      if (wantPlaying && !hasHubMaster() && !isLiveNow()) loadAndPlay(true);
+    });
     audio.addEventListener("error", () => {
-      if (!hasHubMaster() && !isLiveNow() && audio.getAttribute("src")) {
-        errorRetryTimer = setTimeout(() => { if (!hasHubMaster() && !isLiveNow()) loadAndPlay(true); }, 1500);
+      if (wantPlaying && !hasHubMaster() && !isLiveNow() && audio.getAttribute("src")) {
+        playBtn.textContent = "⏳ Reconnecting...";
+        errorRetryTimer = setTimeout(() => {
+          if (wantPlaying && !hasHubMaster() && !isLiveNow()) loadAndPlay(true);
+        }, 1500);
       }
     });
 
     playBtn.addEventListener("click", () => {
-      if (hasHubMaster()) { audio.pause(); window.KEK_HUB_RADIO_CONTROL.toggle(); return; }
-      if (audio.paused) loadAndPlay(false);
-      else { audio.pause(); playBtn.textContent = "▶ Listen 24/7"; }
+      if (hasHubMaster()) {
+        wantPlaying = false;
+        audio.pause();
+        window.KEK_HUB_RADIO_CONTROL.toggle();
+        return;
+      }
+      if (wantPlaying) {
+        wantPlaying = false;
+        if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
+        audio.pause();
+        playBtn.textContent = "▶ Listen 24/7";
+      } else {
+        loadAndPlay(false);
+      }
     });
 
     muteBtn.addEventListener("click", () => {
