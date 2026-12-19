@@ -40,6 +40,16 @@ Disallow: /cms/
 Disallow: /playlist.html
 Disallow: /404.html
 
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
+Disallow: /cms/
+Disallow: /playlist.html
+Disallow: /404.html
+
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
@@ -51,6 +61,16 @@ Disallow: /playlist.html
 Disallow: /404.html
 
 User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /cms
+Disallow: /cms/
+Disallow: /playlist.html
+Disallow: /404.html
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /admin
 Disallow: /admin/
