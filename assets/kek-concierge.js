@@ -1134,6 +1134,169 @@
 
     panel.querySelector("#kek-c-book-agent-btn")?.addEventListener("click", () => startBookingAgent(""));
 
+    // =========================================================================
+    // INSTANT SITE NAVIGATOR + VERIFIED CONTACTS & GIVING DETAILS AGENT
+    // =========================================================================
+    const NAV_TARGETS = [
+      {
+        name: "Courtrooms of Heaven Booking Page",
+        path: "book-session/",
+        desc: "Schedule a private 1-on-1 prayer session (Mon–Fri, 48h notice) across all 5 legislative dockets.",
+        rx: /\b(book(?:ing)?\s*page|session\s*page|book-session|feedback\s*form)\b/i
+      },
+      {
+        name: "Giving — Love Offering, Love Gift & Co-partnership",
+        path: "giving/",
+        desc: "NCBA M-Pesa Paybill 880100 (Acc 879346), NCBA Bank 9535560015, M-Pesa Global, International Giving & USDT (TRC-20) QR Code.",
+        rx: /\b(giving\s*page|offering\s*page|paybill|mpesa|m-pesa|bank\s*account|usdt|crypto|donate|sow\s*a\s*seed|how\s*to\s*give|where\s*to\s*give)\b/i
+      },
+      {
+        name: "Aaron & Hur Intercession",
+        path: "aaron-and-hur/",
+        desc: "Dedicated Mon–Fri intercessory covering tiers (USD with GBP/EUR converter, 3m–36m terms) & Partner Intake Dossier.",
+        rx: /\b(aaron\s*(?:&|and)\s*hur|intercess(?:or|ory)\s*cover|partner\s*intake|covenant\s*partner|shield\s*partner|kingdom\s*vanguard)\b/i
+      },
+      {
+        name: "24/7 Watch Hub, Hebrew Calendar & Altar Radio",
+        path: "watches/",
+        desc: "Live 24/7 synchronized Altar Radio, 8 Biblical Watches, Google Meet (efz-ntwv-ipt), Hebrew Calendar & Altar Decree Ledger.",
+        rx: /\b(watch\s*hub|watches\s*page|24\/7\s*watch|radio\s*hub|altar\s*radio|hebrew\s*calendar|google\s*meet|prayer\s*watch(?:es)?)\b/i
+      },
+      {
+        name: "Resources, Handbooks & Decrees Library",
+        path: "resources/",
+        desc: "Searchable library of official KEK courtroom handbooks, Goshen blueprints, and legislative decrees.",
+        rx: /\b(resources?\s*(?:page|library)?|handbooks?|decrees?\s*library|blueprints?|pdfs?|downloads?)\b/i
+      },
+      {
+        name: "KEK Daily Newsletters",
+        path: "newsletters.html",
+        desc: "Read the latest Kingdom Ekklesias Koinonia newsletters, prophetic summons, and Goshen Ecosystems updates.",
+        rx: /\b(newsletters?|daily\s*updates?|articles?)\b/i
+      },
+      {
+        name: "Verified Breakthrough Testimonies",
+        path: "testimonies/",
+        desc: "Read verified Courts of Heaven breakthrough reports or share what the Lord has done.",
+        rx: /\b(testimon(?:y|ies)|praise\s*reports?|share\s*(?:my|a)\s*testimony)\b/i
+      },
+      {
+        name: "Member & Ekklesias Academy Portal",
+        path: "portal.html",
+        desc: "Sign in to access your KEK Digital Citizen ID, Member Dossier, and Ekklesias Academy classes.",
+        rx: /\b(member\s*portal|academy\s*portal|citizen\s*id|portal\s*page|sign\s*in|login\s*page|classes)\b/i
+      },
+      {
+        name: "About KEK, Mandates & Goshen Pillars",
+        path: "about/",
+        desc: "Who We Are, Core Governance Mandates, Goshen Pillars, Functional Pillars, Ministry Work Log & Regional Photo Gallery.",
+        rx: /\b(about\s*(?:kek|page|us)|goshen\s*pillars?|mandates?|functional\s*pillars?|photo\s*gallery|work\s*log)\b/i
+      },
+      {
+        name: "Privacy & Pastoral Confidentiality",
+        path: "privacy.html",
+        desc: "KEK's pastoral confidentiality and data protection commitments.",
+        rx: /\b(privacy\s*policy|confidentiality)\b/i
+      },
+      {
+        name: "KEK Home Page",
+        path: "",
+        desc: "Main sanctuary homepage, live EAT/IST watch status, 3-path funnel, and featured video teachings.",
+        rx: /\b(home\s*page|main\s*page|back\s*home|go\s*home)\b/i
+      }
+    ];
+
+    function tryHandleInstantInfoOrNavigation(text, langCode) {
+      const prefix = resolveRootPrefix();
+      const s = String(text || "").trim();
+
+      // 1. Instant Verified Contacts Card
+      if (/\b(contact|contacts|phone\s*number|whatsapp\s*number|email\s*address|how\s*(?:do\s*i|can\s*i|to)\s*(?:reach|contact)|where\s*are\s*you\s*located|location|address|social\s*media|namba\s*ya\s*simu|mawasiliano)\b/i.test(s)) {
+        appendMessage("user", escapeHtml(s));
+        appendMessage(
+          "bot",
+          `<div style="font-weight:800;color:#e6be49;margin-bottom:6px;">📞 Official KEK Contacts &amp; Sanctuary Channels</div>` +
+          `<div style="font-size:0.81rem;line-height:1.65;">` +
+          `• <strong>WhatsApp / Phone Desk:</strong> <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="color:#f0cf65;font-weight:700;">+254 727 953 458</a><br>` +
+          `• <strong>Apostolic &amp; Pastoral Office:</strong> <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org" style="color:#f0cf65;font-weight:700;">ekmwangi@kingdomekklesiaskoinonia.org</a><br>` +
+          `• <strong>Booking &amp; Admin Desk:</strong> <a href="mailto:kingdom.ekklesias.inv@gmail.com" style="color:#f0cf65;font-weight:700;">kingdom.ekklesias.inv@gmail.com</a><br>` +
+          `• <strong>Google Meet (All Watches):</strong> <a href="https://meet.google.com/efz-ntwv-ipt" target="_blank" rel="noopener noreferrer" style="color:#86efac;font-weight:700;">meet.google.com/efz-ntwv-ipt ↗</a><br>` +
+          `• <strong>Headquarters:</strong> Nairobi, Kenya (East Africa Time, EAT)` +
+          `</div>` +
+          `<div class="kek-c-cites">` +
+          `<a class="kek-c-cite-link" style="background:#16a34a;color:#ffffff;padding:6px 10px;" href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>` +
+          `<a class="kek-c-cite-link" href="${prefix}book-session/">⚖️ Book 1-on-1 Session</a>` +
+          `<a class="kek-c-cite-link" href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">▶ YouTube</a>` +
+          `<a class="kek-c-cite-link" href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">👍 Facebook</a>` +
+          `</div>` +
+          buildFollowUpPrompts(s, langCode)
+        );
+        return true;
+      }
+
+      // 2. Instant Verified Giving Details Card (Paybill, Bank, M-Pesa Global & USDT TRC-20)
+      if (/\b(paybill|account\s*number|mpesa\s*number|m-pesa|bank\s*details|giving\s*details|usdt|crypto\s*address|how\s*(?:do\s*i|can\s*i|to)\s*give|love\s*offering|love\s*gift|kutoa\s*sadaka)\b/i.test(s) && !/\b(open|go\s*to|take\s*me)\b/i.test(s)) {
+        appendMessage("user", escapeHtml(s));
+        const gMsg = appendMessage(
+          "bot",
+          `<div style="font-weight:800;color:#e6be49;margin-bottom:6px;">💛 Official KEK Giving &amp; Stewardship Details</div>` +
+          `<div style="font-size:0.8rem;line-height:1.65;">` +
+          `• <strong>Kenya M-Pesa Paybill (NCBA):</strong> <code>880100</code> &bull; <strong>Acc:</strong> <code>879346</code> (<em>Kingdom Ekklesias Investments</em>)<br>` +
+          `• <strong>NCBA Bank Direct Deposit:</strong> <code>9535560015</code><br>` +
+          `• <strong>M-Pesa Global (Diaspora):</strong> SendWave / WorldRemit / Remitly / Wise &rarr; <strong>+254 727 953 458</strong><br>` +
+          `• <strong>Crypto USDT (TRC-20 / TRON only):</strong> <code style="word-break:break-all;">TC5M8Aaq2bevXFnciLiVG9V1Ve8kQi2CQq</code>` +
+          `</div>` +
+          `<div class="kek-c-cites">` +
+          `<button type="button" class="kek-c-cite-link" data-ai-copy="880100" style="cursor:pointer;">📋 Copy Paybill (880100)</button>` +
+          `<button type="button" class="kek-c-cite-link" data-ai-copy="879346" style="cursor:pointer;">📋 Copy Acc (879346)</button>` +
+          `<button type="button" class="kek-c-cite-link" data-ai-copy="TC5M8Aaq2bevXFnciLiVG9V1Ve8kQi2CQq" style="cursor:pointer;">💎 Copy USDT (TRC-20)</button>` +
+          `<a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:6px 11px;" href="${prefix}giving/">💛 Open Giving Page &amp; QR Code &rarr;</a>` +
+          `</div>` +
+          buildFollowUpPrompts(s, langCode)
+        );
+        gMsg.querySelectorAll("[data-ai-copy]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const val = btn.getAttribute("data-ai-copy");
+            const orig = btn.textContent;
+            try { await navigator.clipboard.writeText(val); btn.textContent = "✓ Copied!"; setTimeout(() => { btn.textContent = orig; }, 2000); } catch (_) {}
+          });
+        });
+        return true;
+      }
+
+      // 3. Direct Page Navigator ("open ...", "take me to ...", "go to ...", "where is ...", "find ...")
+      const isNavIntent = /\b(open|take\s*me\s*to|go\s*to|navigate\s*to|show\s*me|where\s*(?:is|are|can\s*i\s*find)|find\s*(?:the)?|direct\s*me\s*to|link\s*to|fungua|nipeleke)\b/i.test(s);
+      if (isNavIntent) {
+        const matched = NAV_TARGETS.find((t) => t.rx.test(s));
+        if (matched) {
+          const targetHref = `${prefix}${matched.path}`;
+          const shouldAutoOpen = /^\s*(open|take\s*me\s*to|go\s*to|navigate\s*to|fungua|nipeleke)\b/i.test(s);
+          appendMessage("user", escapeHtml(s));
+          const navMsg = appendMessage(
+            "bot",
+            `<div style="font-weight:800;color:#e6be49;margin-bottom:4px;">🧭 ${escapeHtml(matched.name)}</div>` +
+            `<div style="font-size:0.81rem;line-height:1.55;margin-bottom:8px;">${escapeHtml(matched.desc)}</div>` +
+            (shouldAutoOpen ? `<div style="font-size:0.75rem;color:#86efac;margin-bottom:6px;" id="kek-nav-countdown">Opening page for you now...</div>` : "") +
+            `<div class="kek-c-cites">` +
+            `<a class="kek-c-cite-link" style="background:#c59b27;color:#081326;padding:7px 12px;" href="${targetHref}">🚀 Open ${escapeHtml(matched.name)} &rarr;</a>` +
+            (shouldAutoOpen ? `<button type="button" class="kek-c-cite-link" id="kek-nav-cancel" style="cursor:pointer;">✕ Stay Here</button>` : "") +
+            `</div>`
+          );
+          if (shouldAutoOpen) {
+            const navTimer = setTimeout(() => { window.location.href = targetHref; }, 1100);
+            navMsg.querySelector("#kek-nav-cancel")?.addEventListener("click", () => {
+              clearTimeout(navTimer);
+              const cd = navMsg.querySelector("#kek-nav-countdown");
+              if (cd) cd.textContent = "Stayed on this page — tap the button above whenever you're ready.";
+            });
+          }
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     async function handleUserQuestion(text) {
       if (handleBookingAgentTextReply(text)) return;
 
@@ -1151,6 +1314,9 @@
         startBookingAgent(inferred ? inferred.slug : "");
         return;
       }
+
+      // Instant Verified Contacts, Giving Details, or Direct Site Page Opener
+      if (tryHandleInstantInfoOrNavigation(text, detectVisitorLanguage(text))) return;
 
       appendMessage("user", escapeHtml(text));
       const langCode = detectVisitorLanguage(text);
