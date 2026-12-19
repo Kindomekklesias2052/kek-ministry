@@ -1137,6 +1137,13 @@
     async function handleUserQuestion(text) {
       if (handleBookingAgentTextReply(text)) return;
 
+      // Auto-launch 3-Question Docket Triage when visitor asks for help choosing a prayer docket
+      if (/\b(choose|pick|select|which|find)\b.*\b(docket|prayer docket)\b|\bdocket triage\b|\b(kuchagua docket|choisir un dossier|elegir un caso|escolher uma pauta)\b/i.test(text)) {
+        appendMessage("user", escapeHtml(text));
+        startDocketTriage();
+        return;
+      }
+
       // Auto-launch Guided Booking Agent if visitor asks for soonest available dates or guided booking/autofill
       if (/\b(soonest|earliest|next available|available dates?|available slots?|open slots?|book for me|help me book|auto[- ]?fill|schedule a session|book a session)\b/i.test(text)) {
         appendMessage("user", escapeHtml(text));
@@ -1188,7 +1195,8 @@
       recordHistory("user", text);
 
       try {
-        const kb = await loadKnowledgeIndex();
+        let kb = { chunks: [], documents: [] };
+        try { kb = await loadKnowledgeIndex(); } catch (_) {}
         const topPassages = retrieveTopPassages(text, kb, 4);
         const endpoint = await loadPublicEndpointFromFirestore();
         const tzInfo = buildTimezoneSummaryText(langCode);
@@ -1198,32 +1206,34 @@
 
         // 2. If $0 Serverless Endpoint (Path A Apps Script or Path B Worker) is configured, run full multilingual conversational Gemini RAG
         if (endpoint && endpoint.startsWith("https://")) {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "concierge",
-              message: text,
-              detectedLanguage: lang.name,
-              history: conversationHistory.slice(0, -1).slice(-6),
-              repoPassages: topPassages,
-              timezoneContext: tzInfo.contextLine
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.ok && data.reply) {
-              recordHistory("model", data.reply);
-              const recRes = data.recommendedResource || fallbackResource;
-              const inviteHtml = data.crisisFlag
-                ? ""
-                : buildContextualInvitations(text, data.reply, recRes, prefix) + buildFollowUpPrompts(text, langCode);
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "concierge",
+                message: text,
+                detectedLanguage: lang.name,
+                history: conversationHistory.slice(0, -1).slice(-6),
+                repoPassages: topPassages,
+                timezoneContext: tzInfo.contextLine
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.ok && data.reply) {
+                recordHistory("model", data.reply);
+                const recRes = data.recommendedResource || fallbackResource;
+                const inviteHtml = data.crisisFlag
+                  ? ""
+                  : buildContextualInvitations(text, data.reply, recRes, prefix) + buildFollowUpPrompts(text, langCode);
 
-              thinkingEl.className = `kek-c-msg ${data.crisisFlag ? "crisis" : "bot"}`;
-              thinkingEl.innerHTML = formatReplyHtml(data.reply) + inviteHtml;
-              return;
+                thinkingEl.className = `kek-c-msg ${data.crisisFlag ? "crisis" : "bot"}`;
+                thinkingEl.innerHTML = formatReplyHtml(data.reply) + inviteHtml;
+                return;
+              }
             }
-          }
+          } catch (_) {}
         }
 
         // 3. Offline / Fallback Warm Guided Response (never dumps raw PDF citation lists!)
