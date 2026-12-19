@@ -876,16 +876,28 @@ document.addEventListener("DOMContentLoaded", () => {
       `Shalom KEK Desk, I have booked a Courts of Heaven session.\nRef: ${docketRef}\nName: ${fullName}\nDocket: ${docket}\nDate: ${dateStr}\nEAT Slot: ${slot.label}\nMy Local Time (${localZone}): ${clientLocalSummary}`
     );
 
+    const bookingFormEl = document.getElementById("kek-session-booking-form");
+    const wizIndicatorEl = document.querySelector(".wiz-indicator");
+
+    // Reset form fields immediately behind the scenes & refresh live slots so it is clean for another booking
+    ["bk-fullname", "bk-email", "bk-whatsapp", "bk-notes"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    document.querySelector(".kek-ai-autofill-badge")?.remove();
+    if (bookingFormEl) bookingFormEl.style.display = "none";
+    if (wizIndicatorEl) wizIndicatorEl.style.display = "none";
+
     outBox.style.display = "block";
     outBox.innerHTML = `
-      <div class="booking-receipt-box">
+      <div class="booking-receipt-box" role="status" aria-live="polite" style="border:2px solid #16a34a;box-shadow:0 12px 28px rgba(22,163,74,0.18);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <span style="background:#dcfce7;color:#166534;font-weight:800;font-size:0.78rem;padding:5px 12px;border-radius:999px;">✓ SESSION BOOKED &amp; SLOT LOCKED</span>
+          <span style="background:#16a34a;color:#ffffff;font-weight:800;font-size:0.82rem;padding:6px 14px;border-radius:999px;">✅ BOOKING SUCCESSFUL &bull; SLOT LOCKED</span>
           <span style="font-family:monospace;font-weight:700;color:var(--navy);">${escHtml(docketRef)}</span>
         </div>
-        <h4 style="font-family:'Cinzel',Georgia,serif;color:var(--navy);margin:0 0 8px;font-size:1.18rem;">Official KEK Judicial Docket Confirmation</h4>
+        <h4 style="font-family:'Cinzel',Georgia,serif;color:var(--navy);margin:0 0 8px;font-size:1.22rem;">Shalom ${escHtml(fullName)} — Your Session Is Confirmed!</h4>
         <p style="font-size:0.92rem;color:#334155;margin:0 0 12px;">
-          Confirmation details have been dispatched to <strong>${escHtml(email)}</strong> and KEK Admin (<strong>${ADMIN_EMAIL}</strong>). This slot is now locked against double-booking.
+          Your Courtrooms of Heaven booking was <strong>successful</strong>. Confirmation details have been dispatched to <strong>${escHtml(email)}</strong> and KEK Admin (<strong>${ADMIN_EMAIL}</strong>). This slot is now locked against double-booking.
         </p>
         <div style="background:#f1f5f9;border-radius:8px;padding:12px;font-size:0.9rem;margin-bottom:16px;line-height:1.65;">
           <strong>Docket:</strong> ${escHtml(docket)}<br>
@@ -893,16 +905,40 @@ document.addEventListener("DOMContentLoaded", () => {
           <strong>Jerusalem Primary Altar (IST):</strong> ${escHtml(jerSummary)}<br>
           <strong>Your Local Time (${escHtml(localZone)}):</strong> ${escHtml(clientLocalSummary)}
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="kek-btn-gold">📅 Add to Google Calendar ↗</a>
           <button type="button" id="bk-download-ics-btn" class="kek-btn-navy">⬇ Download Invite (.ics)</button>
           <a href="https://wa.me/254727953458?text=${waText}" target="_blank" rel="noopener noreferrer" class="kek-btn-whatsapp">📲 Confirm on WhatsApp</a>
+        </div>
+        <div style="padding-top:12px;border-top:1px solid #cbd5e1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-size:0.84rem;color:#475569;">Need to schedule another session for yourself, a spouse, or another docket?</span>
+          <button type="button" id="bk-book-another-btn" class="kek-btn-gold" style="padding:10px 18px;">➕ Book Another Session</button>
         </div>
       </div>
     `;
     document.getElementById("bk-download-ics-btn")?.addEventListener("click", () => {
       downloadIcsFile(docketRef, calTitle, startDate, endDate, calDetails);
     });
+    document.getElementById("bk-book-another-btn")?.addEventListener("click", async () => {
+      outBox.style.display = "none";
+      outBox.innerHTML = "";
+      if (bookingFormEl) bookingFormEl.style.display = "";
+      if (wizIndicatorEl) wizIndicatorEl.style.display = "";
+      setWizardStep(1);
+      if (bkDate) {
+        const earliest = getEarliestAllowedWeekdayIso();
+        bkDate.min = earliest;
+        bkDate.value = earliest;
+        refreshBookingSlotPreviews();
+        await fetchBookedSlotsForDate(bkDate.value);
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      document.getElementById("booking-wizard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    outBox.scrollIntoView({ behavior: "smooth", block: "start" });
     submitBtn.disabled = false;
     submitBtn.textContent = "⚖️ Confirm Booking & Lock Altar Slot";
   });
