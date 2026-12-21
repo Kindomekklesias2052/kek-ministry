@@ -676,9 +676,10 @@
         <button type="button" class="kek-concierge-close" id="kek-c-close" aria-label="Close Concierge">✕</button>
       </div>
       <div class="kek-concierge-quick">
-        <button type="button" class="kek-c-chip" id="kek-c-book-agent-btn" style="background:rgba(197,155,39,0.28);border-color:#e6be49;color:#fef08a;">📅 Book &amp; Auto-Fill</button>
+        <button type="button" class="kek-c-chip" id="kek-c-book-agent-btn" style="background:rgba(197,155,39,0.28);border-color:#e6be49;color:#fef08a;">📅 Book Session</button>
+        <button type="button" class="kek-c-chip" id="kek-c-forms-btn" style="background:rgba(11,107,69,0.34);border-color:#86efac;color:#dcfce7;">✍️ Fill Any Form</button>
         <button type="button" class="kek-c-chip" id="kek-c-triage-btn">⚖️ 3-Q Triage</button>
-        <button type="button" class="kek-c-chip" id="kek-c-tz-btn">🌍 EAT / IST Times</button>
+        <button type="button" class="kek-c-chip" id="kek-c-tz-btn">🌍 EAT / IST</button>
         <button type="button" class="kek-c-chip" id="kek-c-pdf-btn">📚 Resources</button>
       </div>
       <div class="kek-concierge-feed" id="kek-c-feed" aria-live="polite"></div>
@@ -1135,6 +1136,521 @@
     panel.querySelector("#kek-c-book-agent-btn")?.addEventListener("click", () => startBookingAgent(""));
 
     // =========================================================================
+    // UNIVERSAL FORM Q&A ENGINE (ALL EXISTING FORMS + ANY FUTURE <FORM>)
+    // =========================================================================
+    let universalFormAgent = null;
+
+    const SANCTUARY_FORMS_CATALOG = [
+      {
+        key: "booking",
+        icon: "⚖️",
+        title: "Book 1-on-1 Courtrooms of Heaven Session",
+        isBookingSpecial: true
+      },
+      {
+        key: "aaron-hur",
+        icon: "🛡️",
+        title: "Aaron & Hur Partner Intake Dossier",
+        pagePath: "aaron-and-hur/#enroll-dossier",
+        formId: "kek-aaron-hur-form",
+        formSelector: 'form[action*="mppapvnl"]',
+        fields: [
+          { key: "fullName", label: "Full Legal Name", type: "text", required: true, placeholder: "e.g. John Kamau" },
+          { key: "email", label: "Primary Email Address", type: "email", required: true, placeholder: "you@example.com" },
+          { key: "phone", label: "Direct WhatsApp / Phone (with country code)", type: "tel", required: true, placeholder: "+254 7XX XXX XXX" },
+          { key: "location", label: "Current City & Country", type: "text", required: true, placeholder: "e.g. Nairobi, Kenya / London, UK" },
+          {
+            key: "tierSelect",
+            label: "Selected Covenant Partnership Tier",
+            type: "select",
+            required: true,
+            options: [
+              { value: "Covenant Partner ($200 - $299 / month)", label: "1. Covenant Partner ($200 – $299 / month)" },
+              { value: "Kingdom Vanguard ($300 - $449 / month)", label: "2. Kingdom Vanguard ($300 – $449 / month)" },
+              { value: "Shield Partner ($450 - $1,000 / month)", label: "3. Shield Partner ($450 – $1,000 / month)" },
+              { value: "Voluntary Seed / Custom Covenant Offering", label: "Love Offering / Custom Co-partnership" }
+            ]
+          },
+          {
+            key: "subscriptionTerm",
+            label: "Subscription Commitment Term",
+            type: "select",
+            required: true,
+            options: [
+              { value: "3 Months", label: "3 Months (Quarterly)" },
+              { value: "6 Months", label: "6 Months (Semi-Annual)" },
+              { value: "12 Months", label: "12 Months (1-Year Covenant)" },
+              { value: "18 Months", label: "18 Months" },
+              { value: "24 Months", label: "24 Months (2-Year)" },
+              { value: "36 Months", label: "36 Months (3-Year)" }
+            ]
+          },
+          {
+            key: "attendanceMode",
+            label: "Gathering Access Preference",
+            type: "select",
+            required: true,
+            options: [
+              { value: "Physical Attendee (Nairobi / Regional Venues)", label: "Physical Attendee (Nairobi / Regional)" },
+              { value: "Virtual / Remote Partner (Zoom / Google Meet Live Stream)", label: "Virtual / Remote Partner (Zoom / Google Meet)" }
+            ]
+          },
+          { key: "personalDossier", label: "Personal & Family Bloodline Prayer Focus", type: "textarea", required: true, placeholder: "Household goals, bloodline patterns, health, or marital alignment..." },
+          { key: "businessDossier", label: "Enterprise, Financial & Career Focus", type: "textarea", required: false, placeholder: "Business doors, investments, or career breakthroughs..." },
+          { key: "urgentPlea", label: "Most Urgent 90-Day Breakthrough Request", type: "textarea", required: false, placeholder: "Specific breakthrough you are trusting God for..." },
+          { key: "covenantCommitment", label: "Confirm Altar Covenant Accord Agreement?", type: "checkbox", required: true },
+          { key: "confidentialityAck", label: "Confirm Pastoral Confidentiality Policy Agreement?", type: "checkbox", required: true }
+        ]
+      },
+      {
+        key: "testimony",
+        icon: "🙌",
+        title: "Share Your Breakthrough Testimony",
+        pagePath: "testimonies/#share-testimony",
+        formId: "kek-testimony-form",
+        fields: [
+          { key: "t-name", label: "Your Name (as you prefer it shown)", type: "text", required: true, placeholder: "e.g. Grace M. / J.K. / Anonymous" },
+          {
+            key: "t-privacy",
+            label: "Public Display Preference",
+            type: "select",
+            required: true,
+            options: [
+              { value: "initials", label: "Initials Only (Recommended)" },
+              { value: "full_name", label: "Full Name" },
+              { value: "anonymous", label: "Anonymous ('A KEK Member')" }
+            ]
+          },
+          { key: "t-location", label: "City / Country", type: "text", required: false, placeholder: "e.g. Nairobi, Kenya" },
+          {
+            key: "t-category",
+            label: "Breakthrough Category",
+            type: "select",
+            required: true,
+            options: [
+              { value: "Courts of Heaven Breakthrough", label: "Courts of Heaven Breakthrough" },
+              { value: "Bloodline & Family Restoration", label: "Bloodline & Family Restoration" },
+              { value: "Healing & Wellness", label: "Healing & Wellness" },
+              { value: "Goshen & Financial Provision", label: "Goshen & Financial Provision" },
+              { value: "Aaron & Hur Covering", label: "Aaron & Hur Covering" }
+            ]
+          },
+          { key: "t-title", label: "Short Testimony Headline", type: "text", required: true, placeholder: "e.g. Business Delay Broken After Courtroom Docket" },
+          { key: "t-ref", label: "Session Docket Reference", type: "text", required: false, placeholder: "e.g. KEK-BK-..." },
+          { key: "t-body", label: "Your Breakthrough Testimony Story", type: "textarea", required: true, placeholder: "Share what you faced and how the Lord moved..." },
+          { key: "t-email", label: "Private Email (never shown publicly)", type: "email", required: false, placeholder: "Optional for pastoral follow-up" }
+        ]
+      },
+      {
+        key: "feedback",
+        icon: "📝",
+        title: "Post-Session Verification, Feedback & Seed",
+        pagePath: "book-session/#feedback",
+        formId: "kek-feedback-form",
+        activateSelector: '[data-page-tab="pane-feedback"]',
+        fields: [
+          { key: "fb-ref", label: "Docket Reference (if available)", type: "text", required: false, placeholder: "e.g. KEK-BK-..." },
+          { key: "fb-name", label: "Your Full Name", type: "text", required: true, placeholder: "Your Full Name" },
+          { key: "fb-email", label: "Your Email Address", type: "email", required: true, placeholder: "you@example.com" },
+          {
+            key: "fb-carried-out",
+            label: "Was Your Scheduled Session Carried Out?",
+            type: "select",
+            required: true,
+            options: [
+              { value: "Yes — Session Completed", label: "Yes — Session Completed" },
+              { value: "Partially — Follow-Up Session Needed", label: "Partially — Follow-Up Needed" },
+              { value: "No — Needs Rescheduling", label: "No — Needs Rescheduling" }
+            ]
+          },
+          {
+            key: "fb-rating",
+            label: "Spiritual Impact & Clarity Rating",
+            type: "select",
+            required: true,
+            options: [
+              { value: "5", label: "5 / 5 — Transformational & Clear" },
+              { value: "4", label: "4 / 5 — Very Helpful" },
+              { value: "3", label: "3 / 5 — Good" },
+              { value: "2", label: "2 / 5 — Needs Follow-Up" },
+              { value: "1", label: "1 / 5 — Missed / Reschedule" }
+            ]
+          },
+          { key: "fb-notes", label: "Session Feedback, Testimony, or Reschedule Note", type: "textarea", required: true, placeholder: "Share your feedback or reschedule note..." },
+          { key: "fb-giving-note", label: "Love Offering / Seed Note", type: "text", required: false, placeholder: "e.g. Sent Love Gift via NCBA Paybill 880100" }
+        ]
+      },
+      {
+        key: "dossier",
+        icon: "🪪",
+        title: "Update Member Portal Dossier",
+        pagePath: "portal.html",
+        formId: "dossier-form",
+        activateSelector: '[data-tab="dossier"]',
+        fields: [
+          { key: "prof-name", label: "Full Legal / Ministry Name", type: "text", required: true, placeholder: "Your Full Name" },
+          { key: "prof-whatsapp", label: "WhatsApp Number (with country code)", type: "tel", required: false, placeholder: "+254 7XX XXX XXX" },
+          { key: "prof-location", label: "City / County / Nation", type: "text", required: false, placeholder: "e.g. Nairobi, Kenya" },
+          {
+            key: "prof-docket",
+            label: "Primary Kingdom Mandate / Docket",
+            type: "select",
+            required: true,
+            options: [
+              { value: "Ekklesias Citizen & Watchman", label: "Ekklesias Citizen & Watchman" },
+              { value: "Courts of Heaven Intercessor", label: "Courts of Heaven Intercessor" },
+              { value: "Goshen Marketplace & Wealth Builder", label: "Goshen Marketplace & Wealth Builder" },
+              { value: "Territorial Gatekeeper & Governance", label: "Territorial Gatekeeper & Governance" },
+              { value: "Apostolic Teaching & Media", label: "Apostolic Teaching & Media" }
+            ]
+          }
+        ]
+      },
+      {
+        key: "decree",
+        icon: "🕯️",
+        title: "Publish Watchman Altar Decree",
+        pagePath: "watches/",
+        formId: "decree-form",
+        fields: [
+          { key: "decree-input", label: "Prophetic / Legislative Decree Text", type: "textarea", required: true, placeholder: "Write the scripture-anchored decree for the active watch..." }
+        ]
+      }
+    ];
+
+    // Universal dynamic inspector: turns ANY existing or future HTML <form> into an AI autofill schema!
+    function buildSchemaFromDomForm(formEl) {
+      if (!formEl) return null;
+      const known = SANCTUARY_FORMS_CATALOG.find(
+        (c) => (c.formId && formEl.id === c.formId) || (c.formSelector && formEl.matches(c.formSelector))
+      );
+      if (known && !known.isBookingSpecial) {
+        return { ...known, liveDomForm: formEl };
+      }
+
+      const headingEl =
+        formEl.closest("section, .intake-card, .submit-shell, .panel-card, .booking-shell")?.querySelector("h1, h2, h3") ||
+        formEl.previousElementSibling;
+      const title =
+        formEl.getAttribute("data-form-title") ||
+        formEl.getAttribute("aria-label") ||
+        (headingEl && headingEl.textContent.trim().slice(0, 80)) ||
+        formEl.id ||
+        "Website Form";
+
+      const seenRadioGroups = new Set();
+      const fields = [];
+
+      Array.from(formEl.querySelectorAll("input, select, textarea")).forEach((el, idx) => {
+        const tag = el.tagName.toLowerCase();
+        const type = (el.type || (tag === "textarea" ? "textarea" : tag === "select" ? "select" : "text")).toLowerCase();
+        if (["hidden", "submit", "button", "reset", "image", "file", "password"].includes(type)) return;
+        if (el.name === "_gotcha" || el.disabled) return;
+        if (el.style && el.style.display === "none") return;
+
+        const key = el.id || el.name || `kek_dyn_field_${idx}`;
+        if (!el.id && !el.name) el.id = key;
+
+        if (type === "radio") {
+          if (!el.name || seenRadioGroups.has(el.name)) return;
+          seenRadioGroups.add(el.name);
+          const radios = Array.from(formEl.querySelectorAll(`input[type="radio"][name="${CSS.escape(el.name)}"]`));
+          const options = radios.map((r) => {
+            const lbl = (r.id && formEl.querySelector(`label[for="${CSS.escape(r.id)}"]`)) || r.closest("label");
+            return { value: r.value, label: (lbl ? lbl.textContent.trim() : r.value) || r.value };
+          });
+          fields.push({ key: el.name, label: el.getAttribute("aria-label") || el.name, type: "select", required: el.required, options });
+          return;
+        }
+
+        let labelEl = (el.id && formEl.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest("label");
+        let labelText = labelEl ? labelEl.textContent.replace(/\s+/g, " ").replace(/\*$/, "").trim() : "";
+        if (!labelText) labelText = el.getAttribute("aria-label") || el.placeholder || el.name || key;
+        if (labelText.length > 110) labelText = labelText.slice(0, 107) + "...";
+
+        if (tag === "select") {
+          const options = Array.from(el.options)
+            .filter((o) => !o.disabled && o.value !== "")
+            .map((o) => ({ value: o.value, label: o.textContent.trim() || o.value }));
+          fields.push({ key, label: labelText, type: "select", required: el.required, options });
+        } else {
+          fields.push({
+            key,
+            label: labelText,
+            type,
+            required: el.required,
+            placeholder: el.placeholder || ""
+          });
+        }
+      });
+
+      if (fields.length === 0) return null;
+      return {
+        key: formEl.id || "custom-dom-form",
+        icon: "✍️",
+        title,
+        formId: formEl.id || "",
+        liveDomForm: formEl,
+        fields
+      };
+    }
+
+    function applyUniversalAutofillAndNavigate(schema, values) {
+      const liveForm =
+        schema.liveDomForm ||
+        (schema.formId && document.getElementById(schema.formId)) ||
+        (schema.formSelector && document.querySelector(schema.formSelector));
+
+      if (liveForm && window.KEKFormAutofill && typeof window.KEKFormAutofill.applyToForm === "function") {
+        if (schema.activateSelector) {
+          document.querySelector(schema.activateSelector)?.click();
+        }
+        window.KEKFormAutofill.applyToForm(liveForm, values);
+        panel.style.display = "none";
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(
+          "kek_ai_universal_autofill",
+          JSON.stringify({
+            formId: schema.formId || "",
+            formSelector: schema.formSelector || "",
+            activateSelector: schema.activateSelector || "",
+            values,
+            savedAt: Date.now()
+          })
+        );
+      } catch (_) {}
+
+      const prefix = resolveRootPrefix();
+      const target = schema.pagePath || "";
+      const [basePath, hashPart] = target.split("#");
+      const sep = basePath.includes("?") ? "&" : "?";
+      window.location.href = `${prefix}${basePath}${sep}ai_form=1${hashPart ? "#" + hashPart : ""}`;
+    }
+
+    function promptCurrentUniversalField() {
+      if (!universalFormAgent) return;
+      const { schema, index, values } = universalFormAgent;
+      if (index >= schema.fields.length) {
+        finishUniversalFormSummary();
+        return;
+      }
+      const f = schema.fields[index];
+      const stepLabel = `Step ${index + 1} of ${schema.fields.length}`;
+
+      if (f.type === "select" && Array.isArray(f.options) && f.options.length > 0) {
+        const optsHtml = f.options
+          .map((o) => `<button type="button" class="kek-c-triage-btn" data-uf-opt="${escapeHtml(o.value)}">${escapeHtml(o.label)}</button>`)
+          .join("");
+        const skipHtml = !f.required
+          ? `<div style="margin-top:6px;"><button type="button" class="kek-c-followup-pill" data-uf-skip="1">Skip (Optional) &rarr;</button></div>`
+          : "";
+        const msg = appendMessage(
+          "bot",
+          `<strong>${stepLabel} &bull; ${escapeHtml(f.label)}</strong><div class="kek-c-triage-opts">${optsHtml}</div>${skipHtml}`
+        );
+        msg.querySelectorAll("[data-uf-opt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!universalFormAgent) return;
+            const val = btn.getAttribute("data-uf-opt");
+            values[f.key] = val;
+            appendMessage("user", escapeHtml(btn.textContent));
+            universalFormAgent.index++;
+            promptCurrentUniversalField();
+          });
+        });
+        msg.querySelector("[data-uf-skip]")?.addEventListener("click", () => {
+          if (!universalFormAgent) return;
+          universalFormAgent.index++;
+          promptCurrentUniversalField();
+        });
+        return;
+      }
+
+      if (f.type === "checkbox") {
+        const msg = appendMessage(
+          "bot",
+          `<strong>${stepLabel} &bull; Agreement</strong><br>${escapeHtml(f.label)}` +
+          `<div class="kek-c-triage-opts">` +
+          `<button type="button" class="kek-c-triage-btn" data-uf-chk="true">✓ Yes — Check This Box for Me</button>` +
+          (!f.required ? `<button type="button" class="kek-c-triage-btn" data-uf-chk="false">Leave Unchecked</button>` : "") +
+          `</div>`
+        );
+        msg.querySelectorAll("[data-uf-chk]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!universalFormAgent) return;
+            const checked = btn.getAttribute("data-uf-chk") === "true";
+            values[f.key] = checked;
+            appendMessage("user", checked ? "✓ Agreed" : "Unchecked");
+            universalFormAgent.index++;
+            promptCurrentUniversalField();
+          });
+        });
+        return;
+      }
+
+      const skipPill = !f.required
+        ? `<div style="margin-top:8px;"><button type="button" class="kek-c-followup-pill" data-uf-skip="1">Skip (Optional) &rarr;</button></div>`
+        : "";
+      const msg = appendMessage(
+        "bot",
+        `<strong>${stepLabel} &bull; ${escapeHtml(f.label)}${f.required ? " *" : " (Optional)"}</strong><br>` +
+        `<span style="font-size:0.78rem;color:#cbd5e1;">Type your answer below${!f.required ? " or tap Skip" : ""}:</span>` +
+        skipPill
+      );
+      msg.querySelector("[data-uf-skip]")?.addEventListener("click", () => {
+        if (!universalFormAgent) return;
+        universalFormAgent.index++;
+        promptCurrentUniversalField();
+      });
+      input.placeholder = f.placeholder || `Enter ${f.label}...`;
+      input.focus();
+    }
+
+    function finishUniversalFormSummary() {
+      if (!universalFormAgent) return;
+      const { schema, values } = universalFormAgent;
+      universalFormAgent = null;
+      input.placeholder = "Ask in English, Swahili, French, Spanish, Portuguese...";
+
+      const lines = schema.fields
+        .filter((f) => values[f.key] !== undefined && values[f.key] !== "")
+        .map((f) => {
+          const disp = f.type === "checkbox" ? (values[f.key] ? "✓ Agreed" : "No") : String(values[f.key]);
+          const shortDisp = disp.length > 90 ? disp.slice(0, 87) + "..." : disp;
+          return `<strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(shortDisp)}`;
+        })
+        .join("<br>");
+
+      const sumMsg = appendMessage(
+        "bot",
+        `<div style="border:1px solid rgba(134,239,172,0.6);border-radius:10px;padding:10px;background:rgba(11,107,69,0.18);">` +
+        `<div style="font-weight:800;color:#86efac;margin-bottom:6px;">✅ Ready to Auto-Fill: ${escapeHtml(schema.title)}</div>` +
+        `<div style="font-size:0.78rem;line-height:1.55;">${lines}</div>` +
+        `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">` +
+        `<button type="button" class="kek-c-cite-link" id="kek-uf-apply-btn" style="background:#c59b27;color:#081326;padding:8px 14px;font-size:0.78rem;cursor:pointer;">✨ Auto-Fill Form Now &rarr;</button>` +
+        `<button type="button" class="kek-c-cite-link" id="kek-uf-restart-btn" style="cursor:pointer;">↺ Edit / Restart</button>` +
+        `</div></div>`
+      );
+      sumMsg.querySelector("#kek-uf-apply-btn")?.addEventListener("click", () => applyUniversalAutofillAndNavigate(schema, values));
+      sumMsg.querySelector("#kek-uf-restart-btn")?.addEventListener("click", () => startUniversalFormAgent(schema));
+    }
+
+    function startUniversalFormAgent(schema) {
+      if (!schema) return;
+      if (schema.isBookingSpecial || schema.formId === "kek-session-booking-form") {
+        startBookingAgent("");
+        return;
+      }
+      bookingAgent = null;
+      triageState = null;
+      universalFormAgent = {
+        schema,
+        index: 0,
+        values: {}
+      };
+      appendMessage(
+        "bot",
+        `<strong>${schema.icon || "✍️"} Guided Form Assistant: ${escapeHtml(schema.title)}</strong><br>` +
+        `<span style="font-size:0.78rem;color:#cbd5e1;">I'll walk you through ${schema.fields.length} quick field(s) and auto-fill the form for you! (Type <em>cancel</em> anytime to stop.)</span>`
+      );
+      promptCurrentUniversalField();
+    }
+
+    function handleUniversalFormTextReply(text) {
+      if (!universalFormAgent) return false;
+      const trimmed = text.trim();
+      if (/^(cancel|stop|exit|quit)$/i.test(trimmed)) {
+        universalFormAgent = null;
+        input.placeholder = "Ask in English, Swahili, French, Spanish, Portuguese...";
+        appendMessage("user", escapeHtml(trimmed));
+        appendMessage("bot", "Cancelled form assistant. Let me know how else I can help!");
+        return true;
+      }
+      const f = universalFormAgent.schema.fields[universalFormAgent.index];
+      if (!f) return false;
+
+      appendMessage("user", escapeHtml(trimmed));
+      if (!f.required && /^skip$/i.test(trimmed)) {
+        universalFormAgent.index++;
+        promptCurrentUniversalField();
+        return true;
+      }
+      if (f.type === "email" && trimmed && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        appendMessage("bot", `Please enter a valid email address (e.g. <strong>name@example.com</strong>)${!f.required ? " or tap Skip" : ""}.`);
+        return true;
+      }
+      if (f.type === "checkbox") {
+        universalFormAgent.values[f.key] = /^(y|yes|true|agree|ok|1)$/i.test(trimmed);
+      } else {
+        universalFormAgent.values[f.key] = trimmed;
+      }
+      universalFormAgent.index++;
+      promptCurrentUniversalField();
+      return true;
+    }
+
+    function openFormsHub() {
+      bookingAgent = null;
+      universalFormAgent = null;
+
+      // Also discover any brand-new / custom <form> on the current page not yet in SANCTUARY_FORMS_CATALOG!
+      const extraDomSchemas = [];
+      document.querySelectorAll("form").forEach((fEl) => {
+        if (fEl.hasAttribute("data-no-ai-assist")) return;
+        const id = (fEl.id || "").toLowerCase();
+        if (id === "kek-c-form" || id === "auth-form" || id.startsWith("admin-")) return;
+        if (fEl.querySelector('input[type="password"]')) return;
+        const alreadyKnown = SANCTUARY_FORMS_CATALOG.some(
+          (c) => (c.formId && fEl.id === c.formId) || (c.formSelector && fEl.matches(c.formSelector)) || fEl.id === "kek-session-booking-form"
+        );
+        if (!alreadyKnown) {
+          const dyn = buildSchemaFromDomForm(fEl);
+          if (dyn) extraDomSchemas.push(dyn);
+        }
+      });
+
+      const allButtons = [
+        ...extraDomSchemas.map(
+          (s, i) => `<button type="button" class="kek-c-triage-btn" data-dyn-form-idx="${i}">✨ On This Page: ${escapeHtml(s.title)}</button>`
+        ),
+        ...SANCTUARY_FORMS_CATALOG.map(
+          (c) => `<button type="button" class="kek-c-triage-btn" data-cat-form="${escapeHtml(c.key)}">${c.icon} ${escapeHtml(c.title)}</button>`
+        )
+      ].join("");
+
+      const hubMsg = appendMessage(
+        "bot",
+        `<strong>✍️ KEK Guided Form Auto-Fill Hub</strong><br>Choose any form below — I'll ask you simple step-by-step questions and auto-fill the form for you:<div class="kek-c-triage-opts">${allButtons}</div>`
+      );
+      hubMsg.querySelectorAll("[data-cat-form]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = SANCTUARY_FORMS_CATALOG.find((c) => c.key === btn.getAttribute("data-cat-form"));
+          if (found) startUniversalFormAgent(found);
+        });
+      });
+      hubMsg.querySelectorAll("[data-dyn-form-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dyn = extraDomSchemas[Number(btn.getAttribute("data-dyn-form-idx"))];
+          if (dyn) startUniversalFormAgent(dyn);
+        });
+      });
+    }
+
+    panel.querySelector("#kek-c-forms-btn")?.addEventListener("click", openFormsHub);
+
+    panel._api = {
+      startBookingAgent,
+      openFormsHub,
+      assistDomForm: (formEl) => {
+        const schema = buildSchemaFromDomForm(formEl);
+        if (schema) startUniversalFormAgent(schema);
+      }
+    };
+
+    // =========================================================================
     // INSTANT SITE NAVIGATOR + VERIFIED CONTACTS & GIVING DETAILS AGENT
     // =========================================================================
     const NAV_TARGETS = [
@@ -1299,6 +1815,29 @@
 
     async function handleUserQuestion(text) {
       if (handleBookingAgentTextReply(text)) return;
+      if (handleUniversalFormTextReply(text)) return;
+
+      // Auto-launch Universal Form Auto-Fill Assistant when visitor asks to fill a specific form or any form
+      if (/\b(fill|auto[- ]?fill|complete|help\s*me\s*fill|assist\s*with)\b.*\b(form|dossier|testimony|feedback|aaron|partner|decree)\b|\b(enroll\s*in\s*aaron|submit\s*(?:a\s*)?testimony|submit\s*feedback)\b/i.test(text)) {
+        appendMessage("user", escapeHtml(text));
+        const low = text.toLowerCase();
+        if (/\b(aaron|hur|partner|intake)\b/.test(low)) {
+          startUniversalFormAgent(SANCTUARY_FORMS_CATALOG.find((c) => c.key === "aaron-hur"));
+        } else if (/\b(testimon|praise)\b/.test(low)) {
+          startUniversalFormAgent(SANCTUARY_FORMS_CATALOG.find((c) => c.key === "testimony"));
+        } else if (/\b(feedback|seed\s*note|post[- ]?session)\b/.test(low)) {
+          startUniversalFormAgent(SANCTUARY_FORMS_CATALOG.find((c) => c.key === "feedback"));
+        } else if (/\b(member|profile|portal\s*dossier)\b/.test(low)) {
+          startUniversalFormAgent(SANCTUARY_FORMS_CATALOG.find((c) => c.key === "dossier"));
+        } else if (/\b(decree)\b/.test(low)) {
+          startUniversalFormAgent(SANCTUARY_FORMS_CATALOG.find((c) => c.key === "decree"));
+        } else if (/\b(book|session|appointment)\b/.test(low)) {
+          startBookingAgent("");
+        } else {
+          openFormsHub();
+        }
+        return;
+      }
 
       // Auto-launch 3-Question Docket Triage when visitor asks for help choosing a prayer docket
       if (/\b(choose|pick|select|which|find)\b.*\b(docket|prayer docket)\b|\bdocket triage\b|\b(kuchagua docket|choisir un dossier|elegir un caso|escolher uma pauta)\b/i.test(text)) {
@@ -1448,7 +1987,19 @@
   window.KEKConcierge = {
     open: mountPanel,
     retrieveTopPassages,
-    loadKnowledgeIndex
+    loadKnowledgeIndex,
+    startBookingAgent: (slug = "") => {
+      const p = mountPanel();
+      p._api?.startBookingAgent(slug);
+    },
+    openFormsHub: () => {
+      const p = mountPanel();
+      p._api?.openFormsHub();
+    },
+    assistDomForm: (formEl) => {
+      const p = mountPanel();
+      p._api?.assistDomForm(formEl);
+    }
   };
 
   mountPanel();

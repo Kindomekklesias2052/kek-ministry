@@ -1011,6 +1011,188 @@
     bindJumpFilter(jumpDrawer, jumpDrawer.querySelector("#kek-jump-filter"));
   }
 
+  // =========================================================================
+  // 8. UNIVERSAL FORM AI AUTO-FILL DISCOVERY & CROSS-PAGE AUTOFILL APPLIER
+  //    Automatically accompanies EVERY eligible existing & future <form>!
+  // =========================================================================
+  if (activeRoute !== "admin") {
+    const fStyle = document.createElement("style");
+    fStyle.id = "kek-universal-form-assist-styles";
+    fStyle.textContent = `
+      .kek-form-ai-bar {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        margin: 0 0 14px; padding: 9px 13px; border-radius: 10px;
+        background: linear-gradient(135deg, rgba(10, 26, 51, 0.94) 0%, rgba(11, 107, 69, 0.9) 100%);
+        border: 1px solid rgba(201, 154, 36, 0.65); color: #f8fafc; font-family: 'Montserrat', sans-serif;
+      }
+      .kek-form-ai-bar-text { font-size: 0.8rem; color: #e2e8f0; font-weight: 600; }
+      .kek-form-ai-bar-btn {
+        background: linear-gradient(135deg, #e0b742 0%, #c59b27 100%); color: #081326;
+        border: none; border-radius: 999px; padding: 6px 13px; min-height: 34px;
+        font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      }
+      .kek-form-ai-bar-btn:hover { filter: brightness(1.07); }
+      .kek-form-autofilled-banner {
+        background: #166534; color: #dcfce7; border: 1px solid #86efac; border-radius: 8px;
+        padding: 9px 13px; margin: 0 0 14px; font-size: 0.83rem; font-weight: 700;
+      }
+    `;
+    document.head.appendChild(fStyle);
+
+    function isEligibleFormForAi(formEl) {
+      if (!formEl || formEl.nodeName !== "FORM") return false;
+      if (formEl.hasAttribute("data-no-ai-assist")) return false;
+      const id = (formEl.id || "").toLowerCase();
+      if (id === "kek-c-form" || id === "auth-form" || id.startsWith("admin-")) return false;
+      if (formEl.closest("#kek-concierge-panel") || formEl.closest("#kek-share-modal")) return false;
+      if (formEl.querySelector('input[type="password"]')) return false;
+      const fields = Array.from(formEl.querySelectorAll("input, select, textarea")).filter((el) => {
+        const t = (el.type || "").toLowerCase();
+        if (["hidden", "submit", "button", "reset", "image", "file"].includes(t)) return false;
+        if (el.name === "_gotcha") return false;
+        return true;
+      });
+      return fields.length >= 1;
+    }
+
+    function openConciergeAndRun(cb) {
+      if (window.KEKConcierge && typeof cb === "function") {
+        cb(window.KEKConcierge);
+        return;
+      }
+      const launcher = document.getElementById("kek-concierge-launcher");
+      if (launcher) launcher.textContent = "⏳ Loading...";
+      const s = document.createElement("script");
+      s.src = `${ROOT}assets/kek-concierge.js`;
+      s.onload = () => {
+        if (launcher) launcher.textContent = "✨ Ask KEK AI";
+        if (window.KEKConcierge && typeof cb === "function") cb(window.KEKConcierge);
+      };
+      s.onerror = () => { if (launcher) launcher.textContent = "✨ Ask KEK AI"; };
+      document.body.appendChild(s);
+    }
+
+    function attachAiBarToForm(formEl) {
+      if (!isEligibleFormForAi(formEl) || formEl.dataset.kekAiAttached === "1") return;
+      formEl.dataset.kekAiAttached = "1";
+      const bar = document.createElement("div");
+      bar.className = "kek-form-ai-bar";
+      bar.innerHTML = `
+        <span class="kek-form-ai-bar-text">✨ Want step-by-step help filling this form?</span>
+        <button type="button" class="kek-form-ai-bar-btn">✍️ Auto-Fill with KEK AI</button>
+      `;
+      bar.querySelector("button").addEventListener("click", () => {
+        openConciergeAndRun((concierge) => {
+          concierge.open();
+          if (formEl.id === "kek-session-booking-form" && typeof concierge.startBookingAgent === "function") {
+            concierge.startBookingAgent("");
+          } else if (typeof concierge.assistDomForm === "function") {
+            concierge.assistDomForm(formEl);
+          }
+        });
+      });
+      formEl.prepend(bar);
+    }
+
+    function scanAllFormsForAi() {
+      document.querySelectorAll("form").forEach(attachAiBarToForm);
+    }
+
+    function applyFormFieldValues(formEl, valuesMap) {
+      if (!formEl || !valuesMap || typeof valuesMap !== "object") return false;
+      let filledCount = 0;
+      Object.entries(valuesMap).forEach(([selectorOrKey, val]) => {
+        if (val === undefined || val === null || val === "") return;
+        let el =
+          formEl.querySelector(`#${CSS.escape(selectorOrKey)}`) ||
+          formEl.querySelector(`[name="${CSS.escape(selectorOrKey)}"]`);
+        if (!el) return;
+        const tag = el.tagName.toLowerCase();
+        const type = (el.type || "").toLowerCase();
+        if (type === "checkbox") {
+          el.checked = Boolean(val === true || val === "true" || val === "yes" || val === "on" || val === "1");
+        } else if (type === "radio") {
+          const rad = formEl.querySelector(`input[type="radio"][name="${CSS.escape(el.name)}"][value="${CSS.escape(String(val))}"]`);
+          if (rad) { rad.checked = true; el = rad; }
+        } else if (tag === "select") {
+          const strVal = String(val);
+          const matchOpt = Array.from(el.options).find(
+            (o) => o.value === strVal || o.value.toLowerCase() === strVal.toLowerCase() || o.textContent.toLowerCase().includes(strVal.toLowerCase())
+          );
+          if (matchOpt) el.value = matchOpt.value;
+        } else {
+          el.value = String(val);
+        }
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        filledCount++;
+      });
+
+      if (filledCount > 0) {
+        formEl.querySelector(".kek-form-autofilled-banner")?.remove();
+        const banner = document.createElement("div");
+        banner.className = "kek-form-autofilled-banner";
+        banner.setAttribute("role", "status");
+        banner.textContent = "✨ Auto-filled by KEK AI Assistant — please review your details below and click Submit.";
+        const afterBar = formEl.querySelector(".kek-form-ai-bar");
+        if (afterBar && afterBar.nextSibling) formEl.insertBefore(banner, afterBar.nextSibling);
+        else formEl.prepend(banner);
+        requestAnimationFrame(() => formEl.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
+      return filledCount > 0;
+    }
+
+    window.KEKFormAutofill = {
+      applyToForm: applyFormFieldValues,
+      scanForms: scanAllFormsForAi
+    };
+
+    function checkStoredCrossPageFormAutofill() {
+      try {
+        const raw = sessionStorage.getItem("kek_ai_universal_autofill");
+        if (!raw) return;
+        const payload = JSON.parse(raw);
+        if (!payload || Date.now() - (payload.savedAt || 0) > 10 * 60 * 1000) {
+          sessionStorage.removeItem("kek_ai_universal_autofill");
+          return;
+        }
+        // Reveal hidden tab/pane if needed before locating the target form
+        if (payload.activateSelector) {
+          document.querySelector(payload.activateSelector)?.click();
+        }
+        const formEl =
+          (payload.formId && document.getElementById(payload.formId)) ||
+          (payload.formSelector && document.querySelector(payload.formSelector));
+        if (!formEl) return;
+        sessionStorage.removeItem("kek_ai_universal_autofill");
+        setTimeout(() => applyFormFieldValues(formEl, payload.values || {}), 220);
+      } catch (_) {}
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        scanAllFormsForAi();
+        checkStoredCrossPageFormAutofill();
+      });
+    } else {
+      scanAllFormsForAi();
+      checkStoredCrossPageFormAutofill();
+    }
+
+    // Automatically attach AI Auto-Fill bar to any future/dynamically rendered <form>
+    if (typeof MutationObserver === "function") {
+      const obs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.addedNodes && m.addedNodes.length > 0) {
+            scanAllFormsForAi();
+            break;
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   // Register PWA Service Worker cleanly across all routes
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
