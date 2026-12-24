@@ -24,6 +24,8 @@ const PUBLIC_PAGES = [
   { file: "resources/index.html", root: "../", route: "resources" },
   { file: "watches/index.html", root: "../", route: "watches" },
   { file: "testimonies/index.html", root: "../", route: "testimonies" },
+  { file: "newsletters.html", root: "./", route: "newsletters" },
+  { file: "portal.html", root: "./", route: "portal" },
   { file: "privacy.html", root: "./", route: "privacy" }
 ];
 

@@ -1,10 +1,11 @@
 # Project Status: Kingdom Ekklesias Koinonia (KEK) Website
-**Last Updated:** 2026-12-21
+**Last Updated:** 2026-12-24
 
 ## Current Objective
-- Maintain SEO health, Google Search Console indexing, dynamic newsletter display, universal AI form autofill assistance across all existing and future forms, and seamless navigation across `https://kingdomekklesiaskoinonia.org/`.
+- Maintain SEO health, Google Search Console indexing, dynamic newsletter display, universal AI form autofill assistance across all existing and future forms, and seamless Android app & web navigation across `https://kingdomekklesiaskoinonia.org/`.
 
 ## Recently Completed
+- `assets/kek-theme.css`, `assets/kek-shell.js`, `scripts/shell-template.mjs` & `newsletters.html`: Fixed mobile/Android-app top navbar overflow on 320px–390px phone screens so the crisp 3-line toggle (`#kek-mobile-menu-btn` with animated 3-bar-to-`✕` icon) stays pinned on the top-right corner, raised `.kek-navbar` (`z-index: 2550`) + tap-outside backdrop (`2540`) above `✨ Ask KEK AI` and the bottom radio bar, added Android safe-area-inset support, and migrated `newsletters.html` from legacy `kek-nav.js` to the unified `kek-shell.js` navigator (`kek-portal-v37`).
 - `downloads/KEK-Portal.apk`, `.well-known/assetlinks.json` & `manifest.json`: Built and cryptographically signed the official fullscreen **KEK Portal Android App (`org.kingdomekklesiaskoinonia.app`, 414.8 KB, Android 6.0+ / Target SDK 35)** with Digital Asset Links (`SHA-256` verified), 4 long-press home-screen shortcuts, and download links across the homepage install modal, footer, mobile navigator, and Ask KEK AI (`kek-portal-v36`).
 - `assets/kek-shell.js`, `assets/kek-concierge.js` & `.agent/rules/form-autofill.md`: Added **Universal Form AI Auto-Fill Engine** across all website forms (Booking, Post-Session Feedback, Aaron & Hur Partner Dossier, Breakthrough Testimony, Member Dossier, Watchman Decree) + automatic `MutationObserver` discovery & `buildSchemaFromDomForm()` so **every future `<form>`** automatically gets a **`✍️ Auto-Fill with KEK AI`** assistant (`kek-portal-v35`).
 - `assets/kek-booking.js` (`c984266`): Added prominent green **Booking Successful & Slot Locked** receipt, automatic form reset, and **➕ Book Another Session** refresh button.

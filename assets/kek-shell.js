@@ -239,10 +239,10 @@
             </a>
 
             <div class="kek-nav-mobile-actions">
-              <a href="${ROOT}newsletters.html" class="kek-nav-mobile-cta${activeRoute === "newsletters" ? " is-active" : ""}" style="background:linear-gradient(135deg,#d4a64a,#b9892f);color:#0b162a;border-color:#d4a64a;font-weight:800;">📰 Newsletters</a>
-              <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ Book</a>
-              <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Toggle Navigation Menu">
-                ☰
+              <a href="${ROOT}newsletters.html" class="kek-nav-mobile-cta kek-nav-mobile-cta-alt${activeRoute === "newsletters" ? " is-active" : ""}">📰 <span class="kek-mobile-cta-label">News</span></a>
+              <a href="${ROOT}book-session/" class="kek-nav-mobile-cta${activeRoute === "book-session" ? " is-active" : ""}">⚖️ <span class="kek-mobile-cta-label">Book</span></a>
+              <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Open Navigation Menu">
+                <span class="kek-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
               </button>
             </div>
 
@@ -260,19 +260,35 @@
       `;
     }
 
-    // Ensure prerendered subpages also show the prominent mobile Newsletters button
+    // Ensure mobile actions stay compact so the 3-line toggle never clips offscreen on 320px-390px phones
     const mobileActions = headerMount.querySelector(".kek-nav-mobile-actions");
-    if (mobileActions && !mobileActions.querySelector('a[href*="newsletters.html"]')) {
-      const nlMobileBtn = document.createElement("a");
-      nlMobileBtn.href = `${ROOT}newsletters.html`;
-      nlMobileBtn.className = `kek-nav-mobile-cta${activeRoute === "newsletters" ? " is-active" : ""}`;
-      nlMobileBtn.style.cssText = "background:linear-gradient(135deg,#d4a64a,#b9892f);color:#0b162a;border-color:#d4a64a;font-weight:800;";
-      nlMobileBtn.textContent = "📰 Newsletters";
-      mobileActions.insertBefore(nlMobileBtn, mobileActions.firstChild);
+    if (mobileActions) {
+      let nlMobileBtn = mobileActions.querySelector('a[href*="newsletters.html"]');
+      if (!nlMobileBtn) {
+        nlMobileBtn = document.createElement("a");
+        nlMobileBtn.href = `${ROOT}newsletters.html`;
+        nlMobileBtn.className = `kek-nav-mobile-cta kek-nav-mobile-cta-alt${activeRoute === "newsletters" ? " is-active" : ""}`;
+        nlMobileBtn.innerHTML = `📰 <span class="kek-mobile-cta-label">News</span>`;
+        mobileActions.insertBefore(nlMobileBtn, mobileActions.firstChild);
+      }
+      const bookMobileBtn = mobileActions.querySelector('a[href*="book-session"]');
+      if (bookMobileBtn && /book\s+session/i.test(bookMobileBtn.textContent || "")) {
+        bookMobileBtn.innerHTML = `⚖️ <span class="kek-mobile-cta-label">Book</span>`;
+      }
     }
 
     const menuBtn = document.getElementById("kek-mobile-menu-btn");
+    if (menuBtn && !menuBtn.querySelector(".kek-hamburger")) {
+      menuBtn.innerHTML = `<span class="kek-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>`;
+    }
     const mainNav = document.getElementById("kek-main-nav");
+    let mobileBackdrop = document.getElementById("kek-mobile-nav-backdrop");
+    if (!mobileBackdrop) {
+      mobileBackdrop = document.createElement("div");
+      mobileBackdrop.id = "kek-mobile-nav-backdrop";
+      mobileBackdrop.className = "kek-mobile-nav-backdrop";
+      document.body.appendChild(mobileBackdrop);
+    }
     if (mainNav && !mainNav.querySelector("#kek-mobile-nav-rich")) {
       const richMobile = document.createElement("div");
       richMobile.id = "kek-mobile-nav-rich";
@@ -304,16 +320,25 @@
     const setMobileNavOpen = (open) => {
       if (!mainNav || !menuBtn) return;
       mainNav.classList.toggle("is-open", open);
+      menuBtn.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "✕" : "☰";
+      menuBtn.setAttribute("aria-label", open ? "Close Navigation Menu" : "Open Navigation Menu");
+      mobileBackdrop?.classList.toggle("is-open", open);
+      document.body.classList.toggle("kek-mobile-nav-locked", open);
     };
 
     menuBtn?.addEventListener("click", () => {
       setMobileNavOpen(!mainNav.classList.contains("is-open"));
     });
+    mobileBackdrop?.addEventListener("click", () => setMobileNavOpen(false));
     mainNav?.querySelector("#kek-mobile-nav-close")?.addEventListener("click", () => setMobileNavOpen(false));
     mainNav?.addEventListener("click", (e) => {
       if (e.target.closest("[data-jump-link]") || e.target.closest("[data-kek-share]")) {
+        setMobileNavOpen(false);
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1180 && mainNav?.classList.contains("is-open")) {
         setMobileNavOpen(false);
       }
     });
@@ -439,7 +464,7 @@
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600;
         background: linear-gradient(90deg, #061124 0%, #0a1a33 40%, #0a4235 76%, #061124 100%);
         border-top: 2.5px solid #c99a24; box-shadow: inset 0 1px 0 rgba(230, 236, 242, 0.45);
-        color: #f8fafc; padding: 8px 14px; font-family: 'Montserrat', sans-serif;
+        color: #f8fafc; padding: 8px 14px max(8px, env(safe-area-inset-bottom, 8px)); font-family: 'Montserrat', sans-serif;
       }
       .kek-radio-inner {
         max-width: 1240px; margin: 0 auto; display: flex; align-items: center;
