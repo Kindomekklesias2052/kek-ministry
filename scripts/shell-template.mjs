@@ -75,6 +75,7 @@ export function renderFooterHtml(root = "./") {
     `        <li><a href="${root}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>`,
     `        <li><a href="${root}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>`,
     `        <li><a href="${root}resources/">Resources, Handbooks &amp; Decrees</a></li>`,
+    `        <li><a href="${root}newsletters.html">Daily KEK Newsletters &amp; Publications</a></li>`,
     `        <li><a href="${root}aaron-and-hur/">Aaron &amp; Hur Intercession</a></li>`,
     `        <li><a href="${root}giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>`,
     `        <li><a href="${root}testimonies/">Verified Breakthrough Testimonies</a></li>`,

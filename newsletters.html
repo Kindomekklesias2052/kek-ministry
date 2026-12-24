@@ -191,6 +191,19 @@
       color: #e2e8f0;
       margin-bottom: 18px;
     }
+    .nl-body h3, .nl-body h4 {
+      color: #f0cf65;
+      margin: 14px 0 4px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    .nl-body strong {
+      color: #ffffff;
+    }
+    .nl-body a {
+      color: #f0cf65;
+      text-decoration: underline;
+    }
     .nl-takeaways {
       background: rgba(5, 13, 26, 0.65);
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -322,6 +335,7 @@
         <li><a href="./book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
         <li><a href="./watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
         <li><a href="./resources/">Resources, Handbooks &amp; Decrees</a></li>
+        <li><a href="./newsletters.html">Daily KEK Newsletters &amp; Publications</a></li>
         <li><a href="./aaron-and-hur/">Aaron &amp; Hur Intercession</a></li>
         <li><a href="./giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>
         <li><a href="./testimonies/">Verified Breakthrough Testimonies</a></li>
@@ -353,194 +367,233 @@
 </div>
   <script src="assets/kek-ai-config.js"></script>
   <script src="assets/kek-shell.js"></script>
-  <script type="module">
-    import { db, collection, query, where, getDocs } from "./firebase-config.js";
-
-    function esc(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function loadPublishedNewsletters() {
-      const container = document.getElementById("newsletter-feed");
-      const bySlug = new Map();
-
-      // 1. Primary permanent source: Git-backed static JSON on kingdomekklesiaskoinonia.org
-      try {
-        const res = await fetch(`./data/newsletters.json?t=${Date.now()}`);
-        if (res.ok) {
-          const data = await res.json();
-          for (const nl of data.newsletters || []) {
-            if (!nl.status || nl.status === "published") {
-              bySlug.set(nl.slug || String(nl.id), nl);
-            }
-          }
-        }
-      } catch (err) {
-        console.warn("Static newsletters.json load note:", err);
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
-      // 2. Optional live bonus feed from KEK Social Studio
-      try {
-        const res = await fetch("https://kek-social-studio.onrender.com/api/newsletters/public");
-        if (res.ok) {
-          const data = await res.json();
-          for (const nl of data.newsletters || []) {
-            const key = nl.slug || String(nl.id);
-            if (!bySlug.has(key)) bySlug.set(key, nl);
-          }
-        }
-      } catch (err) {
-        console.warn("Studio live feed optional fallback:", err);
+      function formatNewsletterMarkdown(raw) {
+        let html = esc(raw || "");
+        html = html.replace(/^####\s+(.+)$/gm, "<h4>$1</h4>");
+        html = html.replace(/^###\s+(.+)$/gm, "<h3>$1</h3>");
+        html = html.replace(/^##\s+(.+)$/gm, "<h3>$1</h3>");
+        html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+        html = html.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+        html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        html = html.replace(/(<\/h[34]>)\n+/g, "$1");
+        return html;
       }
 
-      const items = Array.from(bySlug.values());
-      items.sort((a, b) => String(b.published_at || b.batch_date || "").localeCompare(String(a.published_at || a.batch_date || "")));
+      function renderNewsletterItems(bySlug, scrollOnHash) {
+        const container = document.getElementById("newsletter-feed");
+        if (!container) return;
+        const items = Array.from(bySlug.values());
+        items.sort((a, b) => String(b.published_at || b.batch_date || "").localeCompare(String(a.published_at || a.batch_date || "")));
 
-      if (!items.length) {
-        container.innerHTML = '<div class="nl-empty">No newsletter issues have been published yet. Check back soon!</div>';
-        return;
-      }
-
-      window.__kekNewsletterMap = Object.fromEntries(items.map((nl) => [nl.slug || String(nl.id), nl]));
-      window.__copyKekNewsletter = async function (key, btn) {
-        const nl = window.__kekNewsletterMap[key];
-        if (!nl) return;
-        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
-        const takeaways = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
-          ? `Key Takeaways:\n${nl.key_takeaways.map((t) => `• ${t}`).join("\n")}`
-          : "";
-        const fullText = [
-          nl.title ? `*${nl.title}*` : "",
-          nl.subtitle || "",
-          nl.scripture_anchor ? `Scripture Anchor: ${nl.scripture_anchor}` : "",
-          nl.body_markdown || "",
-          takeaways,
-          nl.prayer_declaration ? `Prayer Declaration:\n${nl.prayer_declaration}` : "",
-          `Read more at: ${shareUrl}`
-        ].filter(Boolean).join("\n\n");
-        try {
-          await navigator.clipboard.writeText(fullText);
-        } catch (_) {
-          const ta = document.createElement("textarea");
-          ta.value = fullText;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
+        if (!items.length) {
+          container.innerHTML = '<div class="nl-empty">No newsletter issues have been published yet. Check back soon!</div>';
+          return;
         }
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = "✓ Copied!";
-          setTimeout(() => { btn.textContent = orig; }, 2200);
-        }
-      };
 
-      window.__shareKekNewsletter = async function (key) {
-        const nl = window.__kekNewsletterMap[key];
-        if (!nl) return;
-        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
-        if (navigator.share) {
+        window.__kekNewsletterMap = Object.fromEntries(items.map((nl) => [nl.slug || String(nl.id), nl]));
+        window.__copyKekNewsletter = async function (key, btn) {
+          const nl = window.__kekNewsletterMap[key];
+          if (!nl) return;
+          const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+          const takeaways = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
+            ? `Key Takeaways:\n${nl.key_takeaways.map((t) => `• ${t}`).join("\n")}`
+            : "";
+          const fullText = [
+            nl.title ? `*${nl.title}*` : "",
+            nl.subtitle || "",
+            nl.scripture_anchor ? `Scripture Anchor: ${nl.scripture_anchor}` : "",
+            nl.body_markdown || "",
+            takeaways,
+            nl.prayer_declaration ? `Prayer Declaration:\n${nl.prayer_declaration}` : "",
+            `Read more at: ${shareUrl}`
+          ].filter(Boolean).join("\n\n");
           try {
-            await navigator.share({
-              title: nl.title || "KEK Newsletter",
-              text: nl.subtitle || nl.title || "Kingdom Ekklesias Koinonia Newsletter",
-              url: shareUrl
+            await navigator.clipboard.writeText(fullText);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = fullText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          if (btn) {
+            const orig = btn.textContent;
+            btn.textContent = "✓ Copied!";
+            setTimeout(() => { btn.textContent = orig; }, 2200);
+          }
+        };
+
+        window.__shareKekNewsletter = async function (key, btn) {
+          const nl = window.__kekNewsletterMap[key];
+          if (!nl) return;
+          const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`;
+          const shareTitle = nl.title || "KEK Daily Newsletter";
+          const shareText = nl.subtitle ? `Shalom! ${nl.title} — ${nl.subtitle}` : `Shalom! Read "${shareTitle}" from Kingdom Ekklesias Koinonia:`;
+          if (window.KEKShare && typeof window.KEKShare.open === "function") {
+            window.KEKShare.open({
+              path: shareUrl,
+              title: shareTitle,
+              text: shareText,
+              activeKey: "newsletters"
             });
             return;
-          } catch (_) {}
+          }
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+              return;
+            } catch (_) {}
+          }
+          await window.__copyKekNewsletter(key, btn || null);
+        };
+
+        const targetHash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+        const hasHashMatch = targetHash && items.some((nl) => (nl.slug || String(nl.id)) === targetHash);
+
+        container.innerHTML = items.map((nl, idx) => {
+          const key = nl.slug || String(nl.id);
+          const issueNum = idx + 1;
+          const isOpen = hasHashMatch ? key === targetHash : idx === 0;
+          const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(key)}`;
+          const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
+          const takeawaysHtml = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
+            ? `<div class="nl-takeaways"><h3>Key Takeaways</h3><ul>${nl.key_takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+            : "";
+          const archiveLabel = idx === 1
+            ? `<div class="nl-archive-heading">Previous Newsletters (Tap Any Issue to Read)</div>`
+            : "";
+
+          return `
+            ${archiveLabel}
+            <details class="nl-card" id="${esc(key)}" ${isOpen ? "open" : ""}>
+              <summary class="nl-summary">
+                <span class="nl-num">#${issueNum}</span>
+                <div class="nl-head-meta">
+                  <div class="nl-date">${esc(nl.batch_date || "")}${idx === 0 ? '<span class="nl-latest-badge">LATEST</span>' : ""}</div>
+                  <div class="nl-head-title">${esc(nl.title || "KEK Publication")}</div>
+                </div>
+                <span class="nl-chevron" aria-hidden="true">&#9654;</span>
+              </summary>
+              <div class="nl-content">
+                ${nl.subtitle ? `<p class="nl-subtitle" style="margin-top:14px;">${esc(nl.subtitle)}</p>` : ""}
+                ${nl.scripture_anchor ? `<div class="nl-scripture" style="margin-top:14px;"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
+                <div class="nl-body" style="margin-top:14px;">${formatNewsletterMarkdown(nl.body_markdown || "")}</div>
+                ${takeawaysHtml}
+                ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
+                <div class="nl-actions">
+                  <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(key)}', this)">📋 Copy Full Newsletter</button>
+                  <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__shareKekNewsletter('${esc(key)}', this)">🔗 Share</button>
+                  <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 WhatsApp &#8599;</a>
+                  <a class="nl-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">📘 Facebook &#8599;</a>
+                  <a class="nl-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(nl.title || 'KEK Newsletter')}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">𝕏 X &#8599;</a>
+                  <a class="nl-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">💼 LinkedIn &#8599;</a>
+                  <a class="nl-btn" href="mailto:?subject=${encodeURIComponent(nl.title || 'KEK Daily Newsletter')}&body=${encodeURIComponent(waText)}">✉️ Email &#8599;</a>
+                  <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
+                </div>
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        if (scrollOnHash && hasHashMatch) {
+          const targetEl = document.getElementById(targetHash);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        await window.__copyKekNewsletter(key, null);
-      };
 
-      const targetHash = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-      const hasHashMatch = targetHash && items.some((nl) => (nl.slug || String(nl.id)) === targetHash);
-
-      container.innerHTML = items.map((nl, idx) => {
-        const key = nl.slug || String(nl.id);
-        const issueNum = idx + 1;
-        const isOpen = hasHashMatch ? key === targetHash : idx === 0;
-        const shareUrl = `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(key)}`;
-        const waText = `*${nl.title}*\n\n${nl.subtitle || ""}\n\nRead full KEK Newsletter: ${shareUrl}`;
-        const takeawaysHtml = Array.isArray(nl.key_takeaways) && nl.key_takeaways.length
-          ? `<div class="nl-takeaways"><h3>Key Takeaways</h3><ul>${nl.key_takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
-          : "";
-        const archiveLabel = idx === 1
-          ? `<div class="nl-archive-heading">Previous Newsletters (Tap Any Issue to Read)</div>`
-          : "";
-
-        return `
-          ${archiveLabel}
-          <details class="nl-card" id="${esc(key)}" ${isOpen ? "open" : ""}>
-            <summary class="nl-summary">
-              <span class="nl-num">#${issueNum}</span>
-              <div class="nl-head-meta">
-                <div class="nl-date">${esc(nl.batch_date || "")}${idx === 0 ? '<span class="nl-latest-badge">LATEST</span>' : ""}</div>
-                <div class="nl-head-title">${esc(nl.title || "KEK Publication")}</div>
-              </div>
-              <span class="nl-chevron" aria-hidden="true">&#9654;</span>
-            </summary>
-            <div class="nl-content">
-              ${nl.subtitle ? `<p class="nl-subtitle" style="margin-top:14px;">${esc(nl.subtitle)}</p>` : ""}
-              ${nl.scripture_anchor ? `<div class="nl-scripture" style="margin-top:14px;"><strong>Scripture Anchor:</strong> ${esc(nl.scripture_anchor)}</div>` : ""}
-              <div class="nl-body" style="margin-top:14px;">${esc(nl.body_markdown || "")}</div>
-              ${takeawaysHtml}
-              ${nl.prayer_declaration ? `<div class="nl-prayer"><strong>Prayer Declaration:</strong> ${esc(nl.prayer_declaration)}</div>` : ""}
-              <div class="nl-actions">
-                <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__copyKekNewsletter('${esc(key)}', this)">📋 Copy Full Newsletter</button>
-                <button type="button" class="nl-btn" style="cursor:pointer;" onclick="window.__shareKekNewsletter('${esc(key)}')">🔗 Share</button>
-                <a class="nl-btn" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 WhatsApp &#8599;</a>
-                <a class="nl-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">📘 Facebook &#8599;</a>
-                <a class="nl-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(nl.title || 'KEK Newsletter')}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">𝕏 X &#8599;</a>
-                <a class="nl-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">💼 LinkedIn &#8599;</a>
-                <a class="nl-btn" href="mailto:?subject=${encodeURIComponent(nl.title || 'KEK Daily Newsletter')}&body=${encodeURIComponent(waText)}">✉️ Email &#8599;</a>
-                <a class="nl-btn" href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener">Join KEK WhatsApp Community &#8599;</a>
-              </div>
-            </div>
-          </details>
-        `;
-      }).join("");
-
-      if (hasHashMatch) {
-        const targetEl = document.getElementById(targetHash);
-        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+          const ldEl = document.getElementById("kek-newsletters-jsonld");
+          if (ldEl) {
+            const schema = {
+              "@context": "https://schema.org",
+              "@type": "Blog",
+              "name": "Kingdom Ekklesias Koinonia Daily Newsletters",
+              "url": "https://kingdomekklesiaskoinonia.org/newsletters.html",
+              "publisher": {
+                "@type": "ReligiousOrganization",
+                "name": "Kingdom Ekklesias Koinonia (KEK)",
+                "url": "https://kingdomekklesiaskoinonia.org/"
+              },
+              "blogPost": items.slice(0, 20).map((nl) => ({
+                "@type": "BlogPosting",
+                "headline": nl.title || "KEK Newsletter",
+                "description": nl.subtitle || (nl.body_markdown || "").slice(0, 180),
+                "datePublished": nl.published_at || nl.batch_date || "",
+                "url": `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`,
+                "author": {
+                  "@type": "Person",
+                  "name": "Apostle Elizaphan Kamau Mwangi"
+                }
+              }))
+            };
+            ldEl.textContent = JSON.stringify(schema);
+          }
+        } catch (_) {}
       }
 
-      // Inject dynamic BlogPosting JSON-LD so Google & AI Search index every published newsletter
-      try {
-        const ldEl = document.getElementById("kek-newsletters-jsonld");
-        if (ldEl) {
-          const schema = {
-            "@context": "https://schema.org",
-            "@type": "Blog",
-            "name": "Kingdom Ekklesias Koinonia Daily Newsletters",
-            "url": "https://kingdomekklesiaskoinonia.org/newsletters.html",
-            "publisher": {
-              "@type": "ReligiousOrganization",
-              "name": "Kingdom Ekklesias Koinonia (KEK)",
-              "url": "https://kingdomekklesiaskoinonia.org/"
-            },
-            "blogPost": items.slice(0, 20).map((nl) => ({
-              "@type": "BlogPosting",
-              "headline": nl.title || "KEK Newsletter",
-              "description": nl.subtitle || (nl.body_markdown || "").slice(0, 180),
-              "datePublished": nl.published_at || nl.batch_date || "",
-              "url": `https://kingdomekklesiaskoinonia.org/newsletters.html#${encodeURIComponent(nl.slug || nl.id)}`,
-              "author": {
-                "@type": "Person",
-                "name": "Apostle Elizaphan Kamau Mwangi"
-              }
-            }))
-          };
-          ldEl.textContent = JSON.stringify(schema);
-        }
-      } catch (_) {}
-    }
+      async function loadPublishedNewsletters() {
+        const bySlug = new Map();
+        let renderedStatic = false;
 
-    loadPublishedNewsletters();
+        // 1. Primary permanent source: Git-backed static JSON on kingdomekklesiaskoinonia.org (render immediately!)
+        try {
+          const res = await fetch("./data/newsletters.json", { cache: "no-cache" });
+          if (res.ok) {
+            const data = await res.json();
+            for (const nl of data.newsletters || []) {
+              if (!nl.status || nl.status === "published") {
+                bySlug.set(nl.slug || String(nl.id), nl);
+              }
+            }
+            if (bySlug.size > 0) {
+              renderNewsletterItems(bySlug, true);
+              renderedStatic = true;
+            }
+          }
+        } catch (err) {
+          console.warn("Static newsletters.json load note:", err);
+        }
+
+        // 2. Non-blocking background check for live bonus issues from KEK Social Studio (4.5s timeout so cold starts never hang UI)
+        try {
+          const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+          const res = await fetch("https://kek-social-studio.onrender.com/api/newsletters/public", ctrl ? { signal: ctrl.signal } : {});
+          if (timer) clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            let addedLive = 0;
+            for (const nl of data.newsletters || []) {
+              const key = nl.slug || String(nl.id);
+              if (!bySlug.has(key)) {
+                bySlug.set(key, nl);
+                addedLive++;
+              }
+            }
+            if (!renderedStatic || addedLive > 0) {
+              renderNewsletterItems(bySlug, !renderedStatic);
+              renderedStatic = true;
+            }
+          }
+        } catch (_) {}
+
+        if (!renderedStatic) {
+          renderNewsletterItems(bySlug, false);
+        }
+      }
+
+      loadPublishedNewsletters();
+    })();
   </script>
 </body>
 </html>

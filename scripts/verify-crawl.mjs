@@ -96,6 +96,7 @@ const PUBLIC_ROUTES = [
   { path: "/book-session/", canonical: "https://kingdomekklesiaskoinonia.org/book-session/", minLinks: 6, requireJsonLd: true },
   { path: "/watches/", canonical: "https://kingdomekklesiaskoinonia.org/watches/", minLinks: 6, requireJsonLd: true },
   { path: "/resources/", canonical: "https://kingdomekklesiaskoinonia.org/resources/", minLinks: 6, requireJsonLd: true },
+  { path: "/newsletters.html", canonical: "https://kingdomekklesiaskoinonia.org/newsletters.html", minLinks: 6, requireJsonLd: true },
   { path: "/aaron-and-hur/", canonical: "https://kingdomekklesiaskoinonia.org/aaron-and-hur/", minLinks: 6, requireJsonLd: true },
   { path: "/giving/", canonical: "https://kingdomekklesiaskoinonia.org/giving/", minLinks: 6, requireJsonLd: true },
   { path: "/testimonies/", canonical: "https://kingdomekklesiaskoinonia.org/testimonies/", minLinks: 6, requireJsonLd: true },
@@ -103,12 +104,14 @@ const PUBLIC_ROUTES = [
   { path: "/privacy.html", canonical: "https://kingdomekklesiaskoinonia.org/privacy.html", minLinks: 6, requireJsonLd: false }
 ];
 
-const SLASHLESS_ROUTES = ["/about", "/book-session", "/watches", "/resources", "/aaron-and-hur", "/giving", "/testimonies"];
+const SLASHLESS_ROUTES = ["/about", "/book-session", "/watches", "/resources", "/aaron-and-hur", "/giving", "/testimonies", "/newsletter", "/newsletters"];
 
 const REDIRECT_STUBS = [
   { path: "/partners/", expectTarget: "aaron-and-hur/" },
   { path: "/intake.html", expectTarget: "aaron-and-hur/" },
-  { path: "/portal/", expectTarget: "portal.html" }
+  { path: "/portal/", expectTarget: "portal.html" },
+  { path: "/newsletter/", expectTarget: "newsletters.html" },
+  { path: "/newsletters/", expectTarget: "newsletters.html" }
 ];
 
 const { server, baseUrl } = await startStaticServer();
@@ -154,7 +157,7 @@ try {
     const anchorCount = (res.body.match(/<a\s+[^>]*href=/gi) || []).length;
     check(anchorCount >= r.minLinks, `${r.path} has ${anchorCount} raw HTML <a> links (>=${r.minLinks}, no JS)`);
 
-    const ldMatches = [...res.body.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    const ldMatches = [...res.body.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
     if (r.requireJsonLd) {
       check(ldMatches.length >= 1, `${r.path} has JSON-LD structured data`);
     }

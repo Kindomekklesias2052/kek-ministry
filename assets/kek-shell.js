@@ -372,6 +372,7 @@
               <li><a href="${ROOT}book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
               <li><a href="${ROOT}watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
               <li><a href="${ROOT}resources/">Resources, Handbooks &amp; Decrees</a></li>
+              <li><a href="${ROOT}newsletters.html">Daily KEK Newsletters &amp; Publications</a></li>
               <li><a href="${ROOT}aaron-and-hur/">Aaron &amp; Hur Intercession</a></li>
               <li><a href="${ROOT}giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>
               <li><a href="${ROOT}testimonies/">Verified Breakthrough Testimonies</a></li>
@@ -801,6 +802,7 @@
       { key: "giving", label: "💛 Love Offering, Love Gift & Co-partnership", path: "/giving/", title: "Love Offering, Love Gift & Co-partnership | Kingdom Ekklesias Koinonia", text: "Shalom! Sow a Love Offering, Love Gift, or Co-partnership seed into Kingdom Ekklesias Koinonia (NCBA M-Pesa Paybill 880100, Acc: 879346 or International Giving):" },
       { key: "aaron-and-hur", label: "🛡️ Aaron & Hur Intercession", path: "/aaron-and-hur/", title: "Aaron & Hur Intercession Covering | KEK", text: "Shalom! Enroll in The Aaron & Hur Altar Initiative for dedicated Mon–Fri intercessory covering:" },
       { key: "watches", label: "🕯️ 24/7 Watch & Radio Hub", path: "/watches/", title: "24/7 Tabernacle of David Watch & Altar Radio | KEK", text: "Shalom! Join the 24/7 Tabernacle of David Watch Grid, Hebrew Calendar & synchronized Altar Radio:" },
+      { key: "newsletters", label: "📰 Daily KEK Newsletters", path: "/newsletters.html", title: "Daily Newsletters & Publications | Kingdom Ekklesias Koinonia (KEK)", text: "Shalom! Read the latest daily Kingdom Ekklesias Koinonia newsletters, Courts of Heaven dispatches & Goshen updates:" },
       { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
       { key: "testimonies", label: "🙌 Breakthrough Testimonies", path: "/testimonies/?request=1", title: "Verified Breakthrough Testimonies | KEK", text: "Shalom! Read verified Courts of Heaven breakthrough testimonies or share what the Lord has done:" },
       { key: "portal", label: "🎓 Member & Academy Portal", path: "/portal.html", title: "KEK Member & Ekklesias Academy Portal", text: "Shalom! Access your KEK Digital Citizen ID, Member Dossier, and Ekklesias Academy classes:" },

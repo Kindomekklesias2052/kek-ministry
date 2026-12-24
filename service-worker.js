@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kek-portal-v37';
+const CACHE_NAME = 'kek-portal-v38';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './watches/',
   './testimonies/',
   './newsletters.html',
+  './data/newsletters.json',
   './portal.html',
   './privacy.html',
   './assets/kek-theme.css',
