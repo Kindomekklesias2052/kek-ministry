@@ -515,6 +515,7 @@
       <h4>Community &amp; Portals</h4>
       <ul>
         <li><a href="./portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+        <li><a href="./downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
         <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
         <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>
         <li><a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer">KEK WhatsApp Community ↗</a></li>
@@ -535,18 +536,30 @@
 <!-- KEK:PRERENDER:FOOTER:END -->
 </div>
 
-  <!-- INSTALL KEK APP MODAL -->
+  <!-- INSTALL / DOWNLOAD KEK ANDROID APP MODAL -->
   <div id="pwa-install-modal" class="kek-pwa-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
     <div class="kek-pwa-modal">
       <button type="button" id="pwa-close-btn" aria-label="Close modal" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.6rem;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
-      <h3 id="pwa-modal-title" style="font-family:'Cinzel',Georgia,serif;color:var(--navy);margin:0 0 10px;">📲 Install KEK Portal App</h3>
-      <p style="color:var(--slate);font-size:0.92rem;margin:0 0 14px;">
-        Install <strong>Kingdom Ekklesias Koinonia</strong> directly onto your phone or desktop for instant one-click access even on slower connections:
+      <h3 id="pwa-modal-title" style="font-family:'Cinzel',Georgia,serif;color:var(--navy);margin:0 0 8px;">📲 Download &amp; Install KEK App</h3>
+      <p style="color:var(--slate);font-size:0.9rem;margin:0 0 14px;">
+        Install <strong>Kingdom Ekklesias Koinonia</strong> on your Android phone (fullscreen native `.apk`) or add the web app on iPhone &amp; Desktop:
       </p>
-      <div class="kek-pwa-step"><strong>🤖 Android (Chrome):</strong> Tap the menu (<strong>⋮</strong>) &rarr; <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div>
+      <div style="background:#f8fafc;border:1.5px solid #c99a24;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:6px;">🤖 Official KEK Android App (.apk)</div>
+        <p style="font-size:0.83rem;color:var(--slate);margin:0 0 10px;line-height:1.5;">
+          Lightweight fullscreen Android app (~2 MB, Android 6.0+) with home-screen shortcuts for 1-on-1 Booking, 24/7 Altar Radio, Newsletters &amp; Giving.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="downloads/KEK-Portal.apk" download="KEK-Portal.apk" class="kek-btn-gold" style="flex:1;min-width:210px;text-align:center;">⬇ Download Android App (.apk)</a>
+          <button type="button" id="pwa-native-prompt-btn" class="kek-btn-navy" style="display:none;">⚡ 1-Tap Chrome Install</button>
+        </div>
+        <div style="font-size:0.76rem;color:#475569;margin-top:8px;">
+          Tip: After downloading, tap <strong>KEK-Portal.apk</strong> &rarr; allow <em>Install from browser</em> if prompted &rarr; tap <strong>Install</strong>.
+        </div>
+      </div>
       <div class="kek-pwa-step"><strong>🍎 iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div>
-      <div class="kek-pwa-step"><strong>💻 Windows (Edge / Chrome):</strong> Click the <strong>Install icon</strong> in the address bar or menu &rarr; <strong>Apps</strong> &rarr; <strong>Install this site as an app</strong>.</div>
-      <button type="button" id="pwa-done-btn" class="kek-btn-gold" style="width:100%;margin-top:8px;">Got It</button>
+      <div class="kek-pwa-step"><strong>💻 Windows / Mac (Chrome / Edge):</strong> Click the <strong>Install icon</strong> in the address bar.</div>
+      <button type="button" id="pwa-done-btn" class="kek-btn-outline" style="width:100%;margin-top:8px;color:var(--navy)!important;border-color:var(--navy);">Close</button>
     </div>
   </div>
 
@@ -557,19 +570,22 @@
   <script>
     (function () {
       let deferredPrompt = null;
+      const modal = document.getElementById("pwa-install-modal");
+      const nativePromptBtn = document.getElementById("pwa-native-prompt-btn");
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferredPrompt = e;
+        if (nativePromptBtn) nativePromptBtn.style.display = "inline-flex";
       });
-      const modal = document.getElementById("pwa-install-modal");
-      document.getElementById("home-install-btn")?.addEventListener("click", async function () {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-        } else {
-          modal?.classList.add("open");
-        }
+      document.getElementById("home-install-btn")?.addEventListener("click", function () {
+        modal?.classList.add("open");
+      });
+      nativePromptBtn?.addEventListener("click", async function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        nativePromptBtn.style.display = "none";
       });
       const closeModal = () => modal?.classList.remove("open");
       document.getElementById("pwa-close-btn")?.addEventListener("click", closeModal);

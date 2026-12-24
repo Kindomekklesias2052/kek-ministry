@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.kingdomekklesiaskoinonia.app",
+      "sha256_cert_fingerprints": [
+        "BA:06:38:25:C8:C4:07:9E:40:86:D6:43:9E:C9:26:FA:6F:5B:27:11:37:A0:AE:F7:E4:B9:9B:3D:B7:8E:B5:D0"
+      ]
+    }
+  }
+]

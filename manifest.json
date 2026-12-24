@@ -2,8 +2,8 @@
   "id": "/",
   "name": "Kingdom Ekklesias Koinonia (KEK)",
   "short_name": "KEK Portal",
-  "description": "Manifesting the Sons of Yahweh | Seated in Heavenly Places, Building on Earth. Apostolic-Prophetic Governance Assembly & Goshen Cities Ecosystem.",
-  "start_url": "/index.html",
+  "description": "Manifesting the Sons of God • Seated in Heavenly Places, Building on Earth. Courts of Heaven 1-on-1 Sessions, 24/7 Watch & Radio Hub, and Goshen Cities Ecosystem.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a1a33",
@@ -14,13 +14,55 @@
       "src": "kek-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "kek-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "kek-emblem.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "kek-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book 1-on-1 Session",
+      "short_name": "Book Session",
+      "description": "Schedule a Courtrooms of Heaven 1-on-1 prayer session",
+      "url": "/book-session/",
+      "icons": [{ "src": "/kek-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "24/7 Watch & Radio",
+      "short_name": "24/7 Watch",
+      "description": "Join the live 24/7 Altar Radio & Biblical Watch Hub",
+      "url": "/watches/",
+      "icons": [{ "src": "/kek-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Daily Newsletters",
+      "short_name": "Newsletters",
+      "description": "Read the latest KEK prophetic newsletters",
+      "url": "/newsletters.html",
+      "icons": [{ "src": "/kek-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Giving & Paybill",
+      "short_name": "Giving",
+      "description": "Love Offering, NCBA Paybill & USDT Giving",
+      "url": "/giving/",
+      "icons": [{ "src": "/kek-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

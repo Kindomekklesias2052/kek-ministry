@@ -1715,6 +1715,12 @@
         rx: /\b(privacy\s*policy|confidentiality)\b/i
       },
       {
+        name: "Official KEK Android App (.apk Download)",
+        path: "downloads/KEK-Portal.apk",
+        desc: "Download the lightweight fullscreen KEK Portal Android app (.apk) directly onto your Android phone.",
+        rx: /\b(android\s*app|mobile\s*app|apk|download\s*(?:the\s*)?app|install\s*(?:the\s*)?app|phone\s*app)\b/i
+      },
+      {
         name: "KEK Home Page",
         path: "",
         desc: "Main sanctuary homepage, live EAT/IST watch status, 3-path funnel, and featured video teachings.",

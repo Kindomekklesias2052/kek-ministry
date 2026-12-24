@@ -135,6 +135,7 @@
       heading: "Main Sanctuary",
       items: [
         { icon: "🏛️", label: "Home", href: `${ROOT}`, route: "home" },
+        { icon: "🤖", label: "Download Android App (.apk)", href: `${ROOT}downloads/KEK-Portal.apk` },
         { icon: "📰", label: "Daily KEK Newsletters", href: `${ROOT}newsletters.html`, route: "newsletters" },
         { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
         { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
@@ -355,6 +356,7 @@
             <h4>Community &amp; Portals</h4>
             <ul>
               <li><a href="${ROOT}portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+              <li><a href="${ROOT}downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
               <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
               <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>
               <li><a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer">KEK WhatsApp Community ↗</a></li>

@@ -5,6 +5,7 @@
 - Maintain SEO health, Google Search Console indexing, dynamic newsletter display, universal AI form autofill assistance across all existing and future forms, and seamless navigation across `https://kingdomekklesiaskoinonia.org/`.
 
 ## Recently Completed
+- `downloads/KEK-Portal.apk`, `.well-known/assetlinks.json` & `manifest.json`: Built and cryptographically signed the official fullscreen **KEK Portal Android App (`org.kingdomekklesiaskoinonia.app`, 414.8 KB, Android 6.0+ / Target SDK 35)** with Digital Asset Links (`SHA-256` verified), 4 long-press home-screen shortcuts, and download links across the homepage install modal, footer, mobile navigator, and Ask KEK AI (`kek-portal-v36`).
 - `assets/kek-shell.js`, `assets/kek-concierge.js` & `.agent/rules/form-autofill.md`: Added **Universal Form AI Auto-Fill Engine** across all website forms (Booking, Post-Session Feedback, Aaron & Hur Partner Dossier, Breakthrough Testimony, Member Dossier, Watchman Decree) + automatic `MutationObserver` discovery & `buildSchemaFromDomForm()` so **every future `<form>`** automatically gets a **`✍️ Auto-Fill with KEK AI`** assistant (`kek-portal-v35`).
 - `assets/kek-booking.js` (`c984266`): Added prominent green **Booking Successful & Slot Locked** receipt, automatic form reset, and **➕ Book Another Session** refresh button.
 - `assets/kek-concierge.js` (`809c4a0`, `14ab912`, `d8f131a`): Added live-slot **Guided Booking Agent** (soonest open Firestore dates + auto-fill), instant verified Contacts & Giving/Paybill/USDT cards, and direct command-based page navigation.
