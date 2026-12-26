@@ -1161,9 +1161,10 @@
             type: "select",
             required: true,
             options: [
-              { value: "KEK-101", label: "KEK-101 — Courts of Heaven 101: Foundational Protocol" },
-              { value: "KEK-201", label: "KEK-201 — Goshen Pillars: Kingdom Economics & Covenant Governance" },
-              { value: "KEK-301", label: "KEK-301 — Tabernacle of David: 24/7 Watchman Legislation" }
+              { value: "KEK-Q1", label: "KEK-Q1 — Quarter 1 (Weeks 1–13): Personal Judicial Clearance & Foundations" },
+              { value: "KEK-Q2", label: "KEK-Q2 — Quarter 2 (Weeks 14–26): Counter-Espionage, Altars & Family Legacy" },
+              { value: "KEK-Q3", label: "KEK-Q3 — Quarter 3 (Weeks 27–39): Archangelic Benches, 4 Winds & Cosmic Clocks" },
+              { value: "KEK-Q4", label: "KEK-Q4 — Quarter 4 (Weeks 40–52): Ekklesia National Governance, Goshen & Youth Mandates" }
             ]
           },
           { key: "acad-app-name", label: "Full Name (as it should appear on your KEK Certificate)", type: "text", required: true, placeholder: "e.g. Jane Wanjiku Kamau" },

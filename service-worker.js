@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kek-portal-v39';
+const CACHE_NAME = 'kek-portal-v40';
 const CORE_ASSETS = [
   './',
   './index.html',

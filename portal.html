@@ -774,6 +774,9 @@
         <div id="panel-academy" class="dash-panel active">
             <h3 class="scroll-section-heading">📚 Ekklesias Academy &amp; Verified Certificates</h3>
 
+            <!-- 52-WEEK PROGRESSIVE QUARTERLY MILESTONE ARCHITECTURE BANNER -->
+            <div id="master-program-overview" style="margin-bottom:22px;"></div>
+
             <!-- ISSUED CERTIFICATES BANNER (AUTO-SHOWN WHEN STUDENT EARNS 1+ CERTIFICATES) -->
             <div id="my-certificates-strip" style="display:none;margin-bottom:22px;"></div>
 
@@ -1256,13 +1259,14 @@
             const certId = enrollment.cert_id || window.KEKAcademy.generateCertificateId(course.class_id);
             const nowIso = new Date().toISOString();
             const holderName = (enrollment.full_name || currentProfile?.full_name || "KEK Citizen").trim();
+            const certAwardTitle = String(course.certificate_award || course.title || course.class_id).slice(0, 195);
             const baseRecord = {
                 cert_id: certId,
                 enrollment_id: enrollment.id,
                 kek_id: currentProfile.kek_id,
                 holder_name: holderName,
                 class_id: course.class_id,
-                class_title: course.title,
+                class_title: certAwardTitle,
                 track: String(course.track || "Apostolic Governance").slice(0, 120),
                 instructor: String(course.instructor || "Apostle Elizaphan Kamau Mwangi").slice(0, 150),
                 score_pct: quizAvg,
@@ -1493,6 +1497,18 @@
             const cert = myCertificatesByClassId.get(classId);
             const quizItems = Array.isArray(mod?.quiz) ? mod.quiz : [];
 
+            // Group weekly lessons by module_group (Module 1..12 + Milestone Week)
+            const groupedModules = [];
+            modules.forEach((m, idx) => {
+                const gName = m.module_group || "Course Sessions";
+                let lastGrp = groupedModules[groupedModules.length - 1];
+                if (!lastGrp || lastGrp.groupName !== gName) {
+                    lastGrp = { groupName: gName, items: [] };
+                    groupedModules.push(lastGrp);
+                }
+                lastGrp.items.push({ mod: m, idx });
+            });
+
             box.style.display = "block";
             box.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:14px;margin-bottom:16px;">
@@ -1510,8 +1526,8 @@
                 <!-- LIVE PROGRESS BAR -->
                 <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 15px;margin-bottom:16px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.83rem;font-weight:700;color:var(--navy);margin-bottom:6px;">
-                        <span>Overall Course Progress: ${pct}% (${doneSet.size} of ${modules.length} Modules Completed)</span>
-                        <span>Mastery Quiz Average: ${avg}% (Pass Threshold: ${passMin}%)</span>
+                        <span>Quarter Progress: ${pct}% (${doneSet.size} of ${modules.length} Weekly Sessions Completed)</span>
+                        <span>Mastery Average: ${avg}% (Pass Threshold: ${passMin}%)</span>
                     </div>
                     <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
                         <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#0b6b45 0%,#c99a24 100%);transition:width 0.25s ease;"></div>
@@ -1521,8 +1537,8 @@
                 ${cert && cert.status !== "revoked" ? `
                     <div style="background:#ecfdf5;border:1.5px solid #16a34a;border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                         <div>
-                            <strong style="color:#166534;">🎓 Congratulations! Official KEK Certificate Issued: <code>${escHtml(cert.cert_id)}</code></strong>
-                            <div style="font-size:0.8rem;color:#15803d;">Sealed with SHA-256 &amp; AES-GCM encryption and searchable on the public registry.</div>
+                            <strong style="color:#166534;">🎓 Congratulations! Official KEK Milestone Certificate Issued: <code>${escHtml(cert.cert_id)}</code></strong>
+                            <div style="font-size:0.8rem;color:#15803d;">${escHtml(cert.class_title)} &bull; Sealed with SHA-256 &amp; AES-GCM encryption.</div>
                         </div>
                         <div style="display:flex;flex-wrap:wrap;gap:8px;">
                             <button type="button" id="cls-dl-cert-png" class="btn-gold" style="font-size:0.8rem;">⬇️ Download PNG</button>
@@ -1532,33 +1548,84 @@
                     </div>
                 ` : ""}
 
-                <!-- MODULE SELECTOR PILLS -->
-                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
-                    ${modules.map((m, idx) => {
-                        const isCur = idx === activeModuleIndex;
-                        const isDone = doneSet.has(m.id);
-                        return `<button type="button" class="cls-mod-tab" data-mod-idx="${idx}" style="padding:8px 13px;border-radius:8px;border:1.5px solid ${isCur ? "var(--navy)" : (isDone ? "#16a34a" : "#cbd5e1")};background:${isCur ? "var(--navy)" : (isDone ? "#f0fdf4" : "#ffffff")};color:${isCur ? "var(--gold-bright)" : "var(--navy)"};font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">
-                            ${isDone ? "✅" : `📖`} ${idx + 1}. ${escHtml(m.title.replace(/^Module\s+\d+:\s*/i, ""))}
-                        </button>`;
-                    }).join("")}
+                <!-- GROUPED WEEKLY SELECTOR PILLS (MODULES 1-3 + MILESTONE WEEK) -->
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:18px;">
+                    ${groupedModules.map(grp => `
+                        <div style="margin-bottom:10px;">
+                            <div style="font-size:0.73rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">${escHtml(grp.groupName)}</div>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                ${grp.items.map(({ mod: m, idx }) => {
+                                    const isCur = idx === activeModuleIndex;
+                                    const isDone = doneSet.has(m.id);
+                                    const shortLbl = m.week_num ? `Wk ${m.week_num}${m.is_milestone ? " 🏆 Milestone" : ""}` : `${idx + 1}. ${m.title.replace(/^Module\s+\d+:\s*/i, "").slice(0, 26)}`;
+                                    return `<button type="button" class="cls-mod-tab" data-mod-idx="${idx}" title="${escHtml(m.title)}" style="padding:7px 11px;border-radius:7px;border:1.5px solid ${isCur ? "var(--navy)" : (isDone ? "#16a34a" : (m.is_milestone ? "#c99a24" : "#cbd5e1"))};background:${isCur ? "var(--navy)" : (isDone ? "#f0fdf4" : (m.is_milestone ? "#fef9c3" : "#ffffff"))};color:${isCur ? "var(--gold-bright)" : "var(--navy)"};font-family:'Montserrat',sans-serif;font-size:0.77rem;font-weight:700;cursor:pointer;">
+                                        ${isDone ? "✅" : (m.is_milestone ? "🏆" : "📖")} ${escHtml(shortLbl)}
+                                    </button>`;
+                                }).join("")}
+                            </div>
+                        </div>
+                    `).join("")}
                 </div>
 
                 ${mod ? `
-                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--gold);border-radius:10px;padding:18px;margin-bottom:18px;">
-                        <div style="font-size:0.76rem;font-weight:800;color:#8a6508;text-transform:uppercase;">${doneSet.has(mod.id) ? `✅ Completed (Score: ${Math.round(Number(scores[mod.id] || 100))}%)` : "Active Lesson Module"}</div>
-                        <h4 style="font-family:'Cinzel',serif;color:var(--navy);font-size:1.15rem;margin:4px 0 8px;">${escHtml(mod.title)}</h4>
-                        ${mod.scripture ? `<div style="font-size:0.83rem;color:#0b6b45;font-weight:700;margin-bottom:10px;">📖 Scripture Anchors: ${escHtml(mod.scripture)}</div>` : ""}
-                        <p style="font-size:0.92rem;color:#1e293b;line-height:1.68;white-space:pre-line;margin:0 0 14px;">${escHtml(mod.lesson_notes || mod.summary || "")}</p>
+                    <div style="background:${mod.is_milestone ? "linear-gradient(145deg,#071a30 0%,#0b3b2e 100%)" : "#f8fafc"};color:${mod.is_milestone ? "#f8fafc" : "#1e293b"};border:1.5px solid ${mod.is_milestone ? "#c99a24" : "#e2e8f0"};border-left:5px solid var(--gold);border-radius:12px;padding:18px;margin-bottom:18px;">
+                        <div style="font-size:0.75rem;font-weight:800;color:${mod.is_milestone ? "#f0cf65" : "#8a6508"};text-transform:uppercase;">
+                            ${escHtml(mod.module_group || "90-Minute Operational Session")} &bull; ${doneSet.has(mod.id) ? `✅ Completed (Score: ${Math.round(Number(scores[mod.id] || 100))}%)` : "Active Weekly Session"}
+                        </div>
+                        <h4 style="font-family:'Cinzel',serif;color:${mod.is_milestone ? "#ffffff" : "var(--navy)"};font-size:1.18rem;margin:6px 0 8px;">${escHtml(mod.title)}</h4>
+                        ${mod.scripture ? `<div style="font-size:0.83rem;color:${mod.is_milestone ? "#86efac" : "#0b6b45"};font-weight:700;margin-bottom:12px;">📖 Scripture Exhibits: ${escHtml(mod.scripture)}</div>` : ""}
+
+                        ${mod.instruction || mod.workshop || mod.session_decree ? `
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:14px;">
+                                ${!mod.is_milestone ? `
+                                    <div style="background:rgba(255,255,255,0.92);color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:11px 13px;">
+                                        <div style="font-size:0.72rem;font-weight:800;color:#8a6508;text-transform:uppercase;">🕯️ Part I • Opening &amp; Altar Alignment (15 Mins)</div>
+                                        <div style="font-size:0.84rem;margin-top:4px;line-height:1.5;">Silent reverence, Blood of Yeshua covering, and Holy Spirit (Paracletos) counsel engagement.</div>
+                                    </div>
+                                ` : ""}
+                                ${mod.instruction ? `
+                                    <div style="background:${mod.is_milestone ? "rgba(6,17,36,0.65)" : "#ffffff"};border:1px solid ${mod.is_milestone ? "rgba(240,207,101,0.35)" : "#cbd5e1"};border-radius:8px;padding:11px 13px;">
+                                        <div style="font-size:0.72rem;font-weight:800;color:${mod.is_milestone ? "#f0cf65" : "#0b6b45"};text-transform:uppercase;">${mod.is_milestone ? "⚖️ Practicum Format" : "⚖️ Part II • Core Judicial Instruction (45 Mins)"}</div>
+                                        <div style="font-size:0.85rem;margin-top:4px;line-height:1.55;">${escHtml(mod.instruction)}</div>
+                                    </div>
+                                ` : ""}
+                                ${mod.workshop ? `
+                                    <div style="background:${mod.is_milestone ? "rgba(6,17,36,0.65)" : "#ffffff"};border:1px solid ${mod.is_milestone ? "rgba(240,207,101,0.35)" : "#cbd5e1"};border-radius:8px;padding:11px 13px;">
+                                        <div style="font-size:0.72rem;font-weight:800;color:${mod.is_milestone ? "#f0cf65" : "#0a1a33"};text-transform:uppercase;">${mod.is_milestone ? "🗂️ Operational Execution" : "🗂️ Part III • Case File Workshop (20 Mins)"}</div>
+                                        <div style="font-size:0.85rem;margin-top:4px;line-height:1.55;">${escHtml(mod.workshop)}</div>
+                                    </div>
+                                ` : ""}
+                                ${mod.session_decree ? `
+                                    <div style="background:${mod.is_milestone ? "rgba(6,17,36,0.65)" : "#fdf8ea"};border:1px solid #c99a24;border-radius:8px;padding:11px 13px;">
+                                        <div style="font-size:0.72rem;font-weight:800;color:${mod.is_milestone ? "#f0cf65" : "#8a6508"};text-transform:uppercase;">📜 ${mod.is_milestone ? "Milestone Seal" : "Part IV • Session Decree &amp; Seal (10 Mins)"}</div>
+                                        <div style="font-size:0.85rem;font-weight:700;margin-top:4px;line-height:1.55;">${escHtml(mod.session_decree)}</div>
+                                    </div>
+                                ` : ""}
+                            </div>
+                        ` : `
+                            <p style="font-size:0.92rem;line-height:1.68;white-space:pre-line;margin:0 0 14px;">${escHtml(mod.lesson_notes || mod.summary || "")}</p>
+                        `}
+
+                        ${mod.master_decree_text ? `
+                            <div style="background:rgba(6,17,36,0.85);border:1.5px solid #f0cf65;border-radius:10px;padding:15px 17px;margin-bottom:14px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                                    <strong style="color:#f0cf65;font-family:'Cinzel',serif;font-size:0.96rem;">📜 ${escHtml(mod.master_decree_title || "Quarterly Master Decree")}</strong>
+                                    <button type="button" id="cls-copy-master-decree" class="btn-gold" style="padding:5px 11px;font-size:0.75rem;">📋 Copy Verbatim Decree</button>
+                                </div>
+                                <div style="font-size:0.9rem;color:#fef3c7;line-height:1.72;font-style:italic;">"${escHtml(mod.master_decree_text)}"</div>
+                            </div>
+                        ` : ""}
+
                         <div style="display:flex;flex-wrap:wrap;gap:10px;">
                             ${mod.video_url ? `<a href="${escHtml(mod.video_url)}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="text-decoration:none;font-size:0.82rem;">▶️ Watch Video Teaching ↗</a>` : ""}
-                            ${mod.pdf_url ? `<a href="${escHtml(mod.pdf_url)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">📄 Open Study PDF / Handbook ↗</a>` : ""}
-                            ${course.meet_link ? `<a href="${escHtml(course.meet_link)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">🎥 Join Live Class Room ↗</a>` : ""}
+                            ${mod.pdf_url ? `<a href="${escHtml(mod.pdf_url)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">📄 Open Source Manuscript / PDF ↗</a>` : ""}
+                            ${course.meet_link ? `<a href="${escHtml(course.meet_link)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">🎥 Join Weekly 1.5-Hr Live Session ↗</a>` : ""}
                         </div>
                     </div>
 
                     <form id="cls-module-mastery-form" data-no-ai-assist="1" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;">
-                        <h4 style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 6px;">📝 Module Mastery Check &amp; Alignment Note</h4>
-                        <p style="font-size:0.83rem;color:var(--slate);margin:0 0 14px;">Score at least <strong>${passMin}%</strong> to mark this module complete (unlimited retries). Completing all modules automatically issues your encrypted KEK Certificate.</p>
+                        <h4 style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 6px;">📝 Session Mastery Check &amp; Case File Log</h4>
+                        <p style="font-size:0.83rem;color:var(--slate);margin:0 0 14px;">Score at least <strong>${passMin}%</strong> to seal this weekly session (unlimited retries). Completing all ${modules.length} sessions in this quarter automatically confers your encrypted KEK Certificate.</p>
 
                         ${quizItems.map((qz, qi) => `
                             <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;">
@@ -1573,15 +1640,23 @@
                         `).join("")}
 
                         <div class="form-group">
-                            <label for="cls-mod-reflection">Your Personal Key Takeaway or Courtroom Decree (Saved to Progress Report)</label>
-                            <input type="text" id="cls-mod-reflection" maxlength="500" value="${escHtml(reflections[mod.id] || "")}" placeholder="e.g. Applying Colossians 2:14 & the Blood of Jesus over our household scroll">
+                            <label for="cls-mod-reflection">Your Case File Workshop Finding or Spoken Session Decree (Saved to Progress Transcript)</label>
+                            <input type="text" id="cls-mod-reflection" maxlength="500" value="${escHtml(reflections[mod.id] || "")}" placeholder="e.g. Executed ${escHtml(mod.session_decree || "Session Decree")} & audited household ledger">
                         </div>
 
-                        <button type="submit" id="cls-submit-quiz-btn" class="btn-gold">✅ Submit Mastery Check &amp; Save Progress</button>
+                        <button type="submit" id="cls-submit-quiz-btn" class="btn-gold">✅ Complete Session &amp; Save Progress</button>
                         <div id="cls-quiz-feedback" class="status-banner"></div>
                     </form>
                 ` : "<p>Lesson modules will appear here as soon as published.</p>"}
             `;
+
+            box.querySelector("#cls-copy-master-decree")?.addEventListener("click", async (e) => {
+                if (!mod?.master_decree_text) return;
+                const b = e.currentTarget;
+                try { await navigator.clipboard.writeText(mod.master_decree_text); } catch (_) {}
+                b.textContent = "✓ Copied Decree!";
+                setTimeout(() => { b.textContent = "📋 Copy Verbatim Decree"; }, 2200);
+            });
 
             box.querySelector("#cls-close-btn")?.addEventListener("click", () => {
                 box.style.display = "none";
@@ -1717,6 +1792,85 @@
 
             renderMyCertificatesStrip();
 
+            // Render 52-Week Master Curriculum Architecture & Master Decrees Suite
+            const overviewEl = document.getElementById("master-program-overview");
+            if (overviewEl && window.KEKAcademy) {
+                const meta = window.KEKAcademy.getProgramMeta ? window.KEKAcademy.getProgramMeta() : {};
+                let completedWeeksTotal = 0;
+                let totalWeeksProgram = 0;
+                academyCoursesCache.forEach(c => {
+                    const modsLen = Array.isArray(c.modules) ? c.modules.length : 0;
+                    totalWeeksProgram += modsLen;
+                    const enr = enrollmentsByClassId.get(c.class_id);
+                    if (enr && Array.isArray(enr.completed_modules)) {
+                        completedWeeksTotal += enr.completed_modules.length;
+                    }
+                });
+                const masterPct = totalWeeksProgram > 0 ? Math.round((completedWeeksTotal / totalWeeksProgram) * 100) : 0;
+                const decrees = Array.isArray(meta.master_decrees) ? meta.master_decrees : [];
+                const tmpl = Array.isArray(meta.session_template) ? meta.session_template : [];
+                window.__masterDecreesMap = Object.fromEntries(decrees.map(d => [d.id, d.text]));
+
+                overviewEl.innerHTML = `
+                    <div style="background:linear-gradient(145deg,#061325 0%,#0a2342 58%,#08382a 100%);color:#f8fafc;border:1.5px solid rgba(201,154,36,0.65);border-top:5px solid var(--gold);border-radius:14px;padding:20px 22px;">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+                            <div>
+                                <div style="font-size:0.73rem;font-weight:800;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.08em;">🏛️ 52-Week Progressive Quarterly Milestone Architecture</div>
+                                <h3 style="font-family:'Cinzel',serif;color:#ffffff;font-size:1.22rem;margin:4px 0 4px;">${escHtml(meta.program_title || "Combined 1-Year Master Curriculum")}</h3>
+                                <p style="font-size:0.84rem;color:#cbd5e1;margin:0;max-width:74ch;">${escHtml(meta.program_subtitle || "")}</p>
+                            </div>
+                            <div style="background:rgba(6,17,36,0.72);border:1px solid rgba(240,207,101,0.45);border-radius:10px;padding:10px 14px;min-width:205px;">
+                                <div style="font-size:0.72rem;color:var(--gold-bright);font-weight:700;text-transform:uppercase;">1-Year Master Progress</div>
+                                <div style="font-size:1.1rem;font-weight:800;color:#ffffff;margin:2px 0;">${completedWeeksTotal} / ${totalWeeksProgram || 52} Weeks (${masterPct}%)</div>
+                                <div style="height:6px;background:rgba(255,255,255,0.16);border-radius:999px;overflow:hidden;margin-top:4px;">
+                                    <div style="height:100%;width:${masterPct}%;background:linear-gradient(90deg,#22c55e,#f0cf65);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${tmpl.length ? `
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin-top:14px;">
+                                ${tmpl.map(p => `
+                                    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:9px 11px;">
+                                        <div style="font-size:0.71rem;font-weight:800;color:var(--gold-bright);">${escHtml(p.part)} (${escHtml(p.duration)})</div>
+                                        <div style="font-size:0.8rem;font-weight:700;color:#ffffff;">${escHtml(p.title)}</div>
+                                        <div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">${escHtml(p.detail)}</div>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        ` : ""}
+
+                        ${decrees.length ? `
+                            <details style="margin-top:14px;background:rgba(6,17,36,0.58);border:1px solid rgba(240,207,101,0.38);border-radius:10px;padding:10px 14px;">
+                                <summary style="cursor:pointer;font-weight:800;font-size:0.84rem;color:var(--gold-bright);">📜 Open Master Decrees I–IV Reference Suite (Executed Weeks 13, 26, 39 &amp; 52)</summary>
+                                <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;">
+                                    ${decrees.map(d => `
+                                        <div style="background:rgba(255,255,255,0.05);border-left:3px solid var(--gold);border-radius:6px;padding:10px 12px;">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+                                                <strong style="font-size:0.83rem;color:#ffffff;">${escHtml(d.title)} <span style="color:var(--gold-bright);font-weight:600;">(${escHtml(d.quarter)})</span></strong>
+                                                <button type="button" class="btn-gold copy-md-suite-btn" data-md="${escHtml(d.id)}" style="padding:4px 10px;font-size:0.73rem;">📋 Copy Decree</button>
+                                            </div>
+                                            <div style="font-size:0.81rem;color:#fef3c7;line-height:1.62;font-style:italic;">"${escHtml(d.text)}"</div>
+                                        </div>
+                                    `).join("")}
+                                </div>
+                            </details>
+                        ` : ""}
+                    </div>
+                `;
+
+                overviewEl.querySelectorAll(".copy-md-suite-btn").forEach(b => {
+                    b.addEventListener("click", async () => {
+                        const txt = window.__masterDecreesMap?.[b.getAttribute("data-md")] || "";
+                        if (!txt) return;
+                        try { await navigator.clipboard.writeText(txt); } catch (_) {}
+                        const orig = b.textContent;
+                        b.textContent = "✓ Copied!";
+                        setTimeout(() => { b.textContent = orig; }, 2000);
+                    });
+                });
+            }
+
             grid.innerHTML = academyCoursesCache.map(c => {
                 const enr = enrollmentsByClassId.get(c.class_id);
                 const cert = myCertificatesByClassId.get(c.class_id);
@@ -1732,7 +1886,7 @@
                                     ${escHtml(c.class_id)} &bull; ${escHtml(c.track)}
                                 </span>
                                 <span style="font-size:0.71rem;font-weight:700;background:#f1f5f9;color:var(--navy);padding:2px 8px;border-radius:999px;">
-                                    ${modCount} Module${modCount === 1 ? "" : "s"}
+                                    ${modCount} Week${modCount === 1 ? "" : "s"}
                                 </span>
                             </div>
                             <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:8px 0;font-size:1.08rem;">${escHtml(c.title)}</h3>
@@ -1758,7 +1912,7 @@
                                 ` : `
                                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
                                         <button type="button" class="btn-gold open-classroom-btn" data-id="${escHtml(c.class_id)}" style="flex:1;">
-                                            ${pct >= 100 ? "📖 Review Class" : (pct > 0 ? "▶ Continue Learning" : "▶ Start Module 1")}
+                                            ${pct >= 100 ? "📖 Review Quarter" : (pct > 0 ? "▶ Continue Weeks" : "▶ Start First Session")}
                                         </button>
                                         <button type="button" class="btn-navy open-progress-btn" data-id="${escHtml(c.class_id)}" title="View Printable Progress Report">📄 Report</button>
                                     </div>

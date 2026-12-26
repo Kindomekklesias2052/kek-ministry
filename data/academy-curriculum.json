@@ -1,209 +1,1337 @@
 {
-  "schema_version": "1.0",
-  "note": "Data-driven curriculum for KEK Ekklesias Academy. Course titles, lesson plans, modules, and quizzes can be updated here or published live from /admin/ -> Academy.",
+  "schema_version": "2.0",
+  "program_title": "Combined 1-Year Master Curriculum: Quarterly Milestone & Master Decree Edition",
+  "program_subtitle": "A 52-Week Academic Syllabus & Operational Blueprint for Kingdom Governance • Weekly 1.5-Hour Live Sessions across Four 13-Week Academic Quarters (Integrating All 32 Source Manuscripts)",
+  "session_template": [
+    {
+      "part": "Part I",
+      "title": "Opening & Altar Alignment",
+      "duration": "15 Mins",
+      "detail": "Silent reverence, Blood of Yeshua covering, Holy Spirit engagement."
+    },
+    {
+      "part": "Part II",
+      "title": "Core Judicial Instruction",
+      "duration": "45 Mins",
+      "detail": "Exegesis of scriptures, legal mechanics, and source manuscripts."
+    },
+    {
+      "part": "Part III",
+      "title": "Case File Workshop",
+      "duration": "20 Mins",
+      "detail": "Diagnostic auditing, identifying legal footholds (topon), and mapping evidence."
+    },
+    {
+      "part": "Part IV",
+      "title": "Session Decree & Seal",
+      "duration": "10 Mins",
+      "detail": "Immediate verbal execution of session petitions and releasing angelic enforcers."
+    }
+  ],
+  "master_decrees": [
+    {
+      "id": "MD-1",
+      "quarter": "Quarter 1 • Week 13 Milestone",
+      "title": "Master Decree I: Personal & Bloodline Judicial Alignment",
+      "text": "Supreme Judge of Heaven and Earth, Ancient of Days, I enter Your Third Heaven Courtroom through the Blood of Yeshua Hamashiach. I submit my life, my family tree, and my ancestral lineage to Your absolute jurisdiction. I confess and repent for every ancestral covenant, idolatrous altar, occult oath, and secret society pledge across four generations. I plead the Blood of Jesus over every handwritten ordinance. I subpoena every illegal verdict issued from the Courts of Hell or Courtrooms of Men. By divine decree, I declare those dark courts redundant, null, and void. I cancel every self-bewitchment, retract every ungodly word, and sever every unrighteous soul tie. I motion for my unsealed Destiny Scroll to be released, and I command Angelic Bailiffs to serve Supreme Eviction Notices against every demonic squatter. My acquittal is absolute, my DNA is recalibrated, and my identity as a Son of God is established. In Jesus' Name, Amen."
+    },
+    {
+      "id": "MD-2",
+      "quarter": "Quarter 2 • Week 26 Milestone",
+      "title": "Master Decree II: Virtue Recovery & Household Legacy Alignment",
+      "text": "Righteous Father, I convene before the Court Martial of Heaven under the advocacy of High Priest Yeshua. I file a formal indictment against every false brother, spiritual spy, and demonic entity that illegally audited, stripped, or stole my divine virtues, spiritual armor, access credentials, or prophetic allocations. I invoke the Hezekiah Precedent and demand a full sevenfold restitution of all stolen spiritual assets. I command my virtues to be re-encrypted with Holy Spirit DNA and consecrated to the High Priesthood of Melchizedek. Furthermore, I bring my household, land, real estate, and physical title deeds before the Bench. I execute Frequency Cleansing over my property, dissolve every shadow-lien, and erase every ancestral footprint of defilement. I establish the Altar of the Lamb over my home and place the Mark of the Righteous Principality over my family legacy. No weapon formed against our lineage shall prosper. In Jesus' Name, Amen."
+    },
+    {
+      "id": "MD-3",
+      "quarter": "Quarter 3 • Week 39 Milestone",
+      "title": "Master Decree III: Archangelic Bench & Cosmic Administrative Alignment",
+      "text": "Executive Council of Heaven, I step into the Celestial Oval Office under the order of Melchizedek. I petition the Bench to seat the Seven Archangelic Hosts over my legislative jurisdiction. I dispatch Archangel Suriel and the heavenly worship bench to release divine blueprints over my assignment. I command the Four Winds of Heaven—Kadim, South, Zephyrus, and Tzaphon—along with their 1.0008 Billion celestial hosts, to blow across my territory, sweeping away spiritual pollution and gathering my pre-ordained inheritance from the four corners of the earth. I execute forensic dechartering decrees against the 72 Goetic Shadow Kings, breaking their 3x Depth Take on souls and annulling all reverse-mortgages of the soul. I declare my time synchronized with Heaven's Mazzaroth clocks, breaking Chronos delay loops and stepping into full Kairos acceleration. In Jesus' Name, Amen."
+    },
+    {
+      "id": "MD-4",
+      "quarter": "Quarter 4 • Week 52 Annual Grand Capstone",
+      "title": "Master Decree IV: Territorial Ekklesia Governance & National Edenic Decree",
+      "text": "Ancient of Days, as the legislative Ekklesia seated with Christ in heavenly places, we raise the Scepter of Kingdom Governance over our city, our nation, and the continent of Africa. We execute a Zechariah 5 Flying Scroll Lawsuit against every corrupt governance gate, occult altar, and institutional soul-hunting structure. We activate the Kenya 0–144 Legislative Protocol, aligning our territorial gates from Tier 0 Scroll Genesis through Tier 144 New Jerusalem Gates. We legally annul all foreign economic exploitation, stopping the illegal siphoning of continental resources and reclaiming our wealth for Kingdom stewardship. We activate the Priesthood of Children and Innocence to heal our traumatized land, and we commission Gen Z and Alpha youth hubs to execute Edenic legislation. We proclaim the Goshen Ecosystem established—an unshakeable hub of physical, medical, and financial immunity. Heaven has ruled, the scepter is extended, and the Kingdom of God governs this territory forever. Amen!"
+    }
+  ],
   "courses": [
     {
-      "class_id": "KEK-101",
-      "track": "Judicial Governance",
-      "title": "Courts of Heaven 101: Foundational Protocol",
+      "class_id": "KEK-Q1",
+      "track": "Quarter 1 (Weeks 1–13) • Modules 1–3 + Master Decree I",
+      "title": "Quarter 1: Personal Judicial Clearance & Foundations",
+      "certificate_award": "Certificate of Personal & Bloodline Judicial Acquittal (Quarter 1 • Weeks 1–13)",
       "instructor": "Apostle Elizaphan Kamau Mwangi",
-      "schedule": "Self-Paced Modules + Thursdays • 8:00 PM EAT Live Lab",
-      "level": "Foundation",
-      "duration_weeks": 4,
+      "schedule": "13 Weekly 1.5-Hour Live Sessions + Self-Paced Case File Workshops",
+      "level": "Quarter 1 Foundation",
+      "duration_weeks": 13,
       "auto_approve": true,
       "pass_score_pct": 80,
       "certificate_enabled": true,
       "meet_link": "https://meet.google.com/efz-ntwv-ipt",
-      "drive_url": "resources/",
-      "description": "Master biblical courtroom protocol, silencing bloodline accusations, revoking adversarial legal grounds, and presenting petitions before the Righteous Judge.",
+      "drive_url": "courtroom-petition-handbook.pdf",
+      "description": "Weeks 1–13: Celestial Jurisprudence & Courtroom Mapping (Module 1), Legal Footholds, DNA Cleansing & Soul Freedom (Module 2), Comprehensive 48-Area Life Clearance Protocols (Module 3), culminating in Week 13 Milestone Practicum: Master Decree I — Personal & Bloodline Judicial Alignment.",
       "modules": [
         {
-          "id": "m1",
-          "title": "Module 1: Approaching God as the Righteous Judge",
-          "summary": "Understanding the distinction between the Battlefield, the Father's House, and the Courtroom of Heaven.",
-          "scripture": "Genesis 18:25 • Luke 18:1–8 • Hebrews 12:22–24",
-          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "id": "w01",
+          "week_num": 1,
+          "module_group": "Module 1: Celestial Jurisprudence & Courtroom Mapping (Weeks 1–4)",
+          "title": "Week 1: The Paradigm Shift — From Battlefield to Courtroom",
+          "scripture": "Isaiah 43:26 • Isaiah 28:10 • Luke 18:1–8",
+          "instruction": "Transitioning from emotional shouting to legal litigation (rîb lawsuit, Isaiah 43:26).",
+          "workshop": "Mapping personal prayer patterns to identify legal exhaustion points.",
+          "session_decree": "Formal Renunciation of Carnal Warfare & Motion to Enter Heaven's Bench.",
           "pdf_url": "courtroom-petition-handbook.pdf",
-          "lesson_notes": "Spiritual delay is frequently an unresolved legal matter rather than a lack of effort. Before executing warfare on the battlefield, Sons of God enter the Courts of Heaven to silence legal accusations through the Blood of Jesus (Revelation 12:10–11) and secure a righteous verdict.",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
           "quiz": [
             {
-              "q": "In Luke 18:1–8, what posture and setting does Jesus use to teach persistent prayer for justice?",
+              "q": "What is the foundational shift taught in Week 1 regarding Isaiah 43:26 (rîb lawsuit)?",
               "options": [
-                "A petitioner presenting a legal case before a judge until a verdict is granted",
-                "Merely repeating emotional complaints without legal basis",
-                "Ignoring adversarial accusations altogether"
+                "Transitioning from emotional battlefield shouting to structured legal litigation before Heaven's Bench",
+                "Increasing volume without addressing legal grounds",
+                "Abandoning scriptural petitions"
               ],
               "answer_index": 0
-            },
-            {
-              "q": "Who stands as our Advocate in the Courts of Heaven under the New Covenant (1 John 2:1)?",
-              "options": [
-                "Human merit and personal works",
-                "Jesus Christ the Righteous, pleading His Blood",
-                "Earthly traditions"
-              ],
-              "answer_index": 1
             }
           ]
         },
         {
-          "id": "m2",
-          "title": "Module 2: Revoking Legal Grounds & Generational Covenants",
-          "summary": "Identifying and renouncing bloodline covenants, iniquities, and spiritual liens through repentance and the Cross.",
-          "scripture": "Leviticus 26:40 • Colossians 2:14 • 1 John 1:9",
-          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "id": "w02",
+          "week_num": 2,
+          "module_group": "Module 1: Celestial Jurisprudence & Courtroom Mapping (Weeks 1–4)",
+          "title": "Week 2: Mapping the Four Spiritual Jurisdictions",
+          "scripture": "Daniel 7:9–10 • Psalm 82:1 • Hebrews 12:22–24",
+          "instruction": "Examining the Supreme Court of Heaven, Courts of Hell, Courtrooms of Men, and Court Martial.",
+          "workshop": "Analyzing active blockades to determine which spiritual court holds jurisdiction.",
+          "session_decree": "Motion to Transfer Venue from Demonic Altars to the Supreme Bench.",
           "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
-          "lesson_notes": "Colossians 2:14 declares that Christ wiped out the handwriting of requirements that was against us, nailing it to His cross. Through specific repentance for personal and generational iniquity, every legal foothold of the accuser is annulled.",
-          "quiz": [
-            {
-              "q": "According to Colossians 2:14, how were the legal ordinances written against us removed?",
-              "options": [
-                "Through time passing automatically",
-                "Wiped out and nailed to the Cross of Christ",
-                "By ignoring family history"
-              ],
-              "answer_index": 1
-            },
-            {
-              "q": "What role does the Holy Spirit (Paracletos) play during courtroom alignment?",
-              "options": [
-                "Divine Co-Counsel who reveals specific areas needing repentance and scripture alignment",
-                "A passive observer",
-                "An accuser of the brethren"
-              ],
-              "answer_index": 0
-            }
-          ]
-        },
-        {
-          "id": "m3",
-          "title": "Module 3: Securing Verdicts, Scrolls & Sevenfold Restitution",
-          "summary": "Petitioning from your divine scroll (Psalm 139:16) and enforcing judicial orders of restitution.",
-          "scripture": "Psalm 139:16 • Isaiah 43:26 • Proverbs 6:31 • Job 22:28",
-          "video_url": "https://youtu.be/xFaAPr7XNHo",
-          "pdf_url": "Courts_of_Heaven_Financial_Decree.pdf",
-          "lesson_notes": "Once accusations are silenced and dismissed, we put the Lord in remembrance of His Word (Isaiah 43:26), align with our pre-ordained Kingdom scroll, and decree verdicts and sevenfold restitution on earth (Job 22:28).",
-          "quiz": [
-            {
-              "q": "After a courtroom verdict is granted in heaven, how is it enforced in our jurisdiction (Job 22:28)?",
-              "options": [
-                "By decreeing a thing in alignment with the verdict so it is established",
-                "By waiting passively without faith or obedience",
-                "By returning to old covenants"
-              ],
-              "answer_index": 0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "class_id": "KEK-201",
-      "track": "Territorial Stewardship",
-      "title": "Goshen Pillars: Kingdom Economics & Covenant Governance",
-      "instructor": "Apostle Elizaphan Kamau Mwangi",
-      "schedule": "Self-Paced Modules + Saturdays • 10:00 AM EAT Live Lab",
-      "level": "Intermediate",
-      "duration_weeks": 4,
-      "auto_approve": true,
-      "pass_score_pct": 80,
-      "certificate_enabled": true,
-      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
-      "drive_url": "resources/",
-      "description": "Transition out of extractive Babylonian systems into the Melchizedek & Goshen covenantal economy—building resilient households, trusts, and Kingdom enterprises.",
-      "modules": [
-        {
-          "id": "m1",
-          "title": "Module 1: Babylon vs. New Jerusalem & Melchizedek Order",
-          "summary": "Discerning extractive Babylonian economics versus the life-giving Melchizedek priesthood.",
-          "scripture": "Genesis 14:18–20 • Hebrews 11:10 • Revelation 18:4",
           "video_url": "https://youtu.be/DNvJuzzAXJ0",
-          "pdf_url": "heavenly_governance_legislation.pdf",
-          "lesson_notes": "Babylon operates through self-exaltation, debt bondage, and extraction. New Jerusalem and the Melchizedek priesthood operate as life-givers, atmospheric architects, and servant-hearted stewards building according to heavenly patterns.",
           "quiz": [
             {
-              "q": "What distinguishes the Melchizedek priesthood (Genesis 14:18–20) from the Babylonian system?",
+              "q": "Which Session Decree is executed in Week 2 after analyzing spiritual jurisdictions?",
               "options": [
-                "Releasing divine life, blessing, and covenant stewardship rather than extracting from others",
-                "Building monuments to self-exaltation",
-                "Operating through debt and bondage"
+                "Motion to Transfer Venue from Demonic Altars to the Supreme Bench",
+                "Accepting lower-court demonic verdicts",
+                "Remaining under human court accusations"
               ],
               "answer_index": 0
             }
           ]
         },
         {
-          "id": "m2",
-          "title": "Module 2: The Goshen Ecosystem & Heavenly Wealth Blueprints",
-          "summary": "Establishing insulated covenant households, agricultural sanctuaries, and generational stewardship.",
-          "scripture": "Exodus 8:22 • Exodus 25:40 • Deuteronomy 8:18",
+          "id": "w03",
+          "week_num": 3,
+          "module_group": "Module 1: Celestial Jurisprudence & Courtroom Mapping (Weeks 1–4)",
+          "title": "Week 3: Key Personnel & Hierarchy of Heaven's Bench",
+          "scripture": "Daniel 7:9 • 1 John 2:1 • John 14:26 • Hebrews 1:14",
+          "instruction": "Operational roles of Ancient of Days (Judge), Yeshua (Advocate), Holy Spirit (Counsel), and Angelic Hosts.",
+          "workshop": "Drafting a formal legal petition addressing specific heavenly officers.",
+          "session_decree": "Petition of Entrance & Invocation of Divine Advocate Covering.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
           "video_url": "https://youtu.be/9LS2HtYcJHg",
-          "pdf_url": "Legislative_Blueprint_Debt_Discharge.pdf",
-          "lesson_notes": "Goshen represents a functioning divine economy insulated from worldly plagues where God's people steward land, enterprise, liquidity, and generational inheritance strictly according to the pattern shown on the mountain (Exodus 25:40).",
           "quiz": [
             {
-              "q": "According to Deuteronomy 8:18, why does the Lord give power to get wealth?",
+              "q": "In the hierarchy of Heaven's Bench, what are the distinct roles of the Ancient of Days, Yeshua, and the Holy Spirit?",
               "options": [
-                "For personal pride alone",
-                "That He may establish His covenant which He swore to our fathers",
-                "To imitate Babylonian systems"
+                "Ancient of Days (Judge), Yeshua (Advocate), and Holy Spirit (Counsel), with Angelic Hosts enforcing verdicts",
+                "All serving only as passive witnesses",
+                "Human merit acting as both judge and advocate"
               ],
-              "answer_index": 1
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w04",
+          "week_num": 4,
+          "module_group": "Module 1: Celestial Jurisprudence & Courtroom Mapping (Weeks 1–4)",
+          "title": "Week 4: The Law of Evidence — Blood, Scrolls & Heart Posture",
+          "scripture": "Colossians 2:14 • Psalm 139:16 • Psalm 51:17 • Revelation 12:11",
+          "instruction": "Submitting the Blood of Yeshua (cheirographon erasure), Destiny Scrolls, and a Repentant Heart.",
+          "workshop": "Auditing personal motives and gathering biblical promises as legal exhibits.",
+          "session_decree": "Presentation of Superior Evidence & Motion for Dismissal of Demonic Charges.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What three core forms of superior evidence are submitted before Heaven's Bench in Week 4?",
+              "options": [
+                "The Blood of Yeshua (cheirographon erasure), Destiny Scrolls, and a Repentant Heart",
+                "Human pride, arguments, and emotional frustration",
+                "Personal opinions without Scripture exhibits"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w05",
+          "week_num": 5,
+          "module_group": "Module 2: Legal Footholds, DNA Cleansing & Soul Freedom (Weeks 5–8)",
+          "title": "Week 5: Accusation Architecture & The Law of the Foothold (Topon)",
+          "scripture": "Ephesians 4:27 • Revelation 12:10 • 1 John 1:9",
+          "instruction": "How the adversary legalizes entry through topon (Ephesians 4:27) and unconfessed sin.",
+          "workshop": "Conducting a Holy Spirit diagnostic audit of open spiritual doors.",
+          "session_decree": "Legal Closure of Demonic Footholds & Annulment of Adversarial Ingress.",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What does 'topon' in Ephesians 4:27 represent in courtroom jurisprudence?",
+              "options": [
+                "A legal foothold or jurisdiction granted to the adversary through unconfessed sin or open doors",
+                "Random bad luck with no legal root",
+                "An unbreakable fate"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w06",
+          "week_num": 6,
+          "module_group": "Module 2: Legal Footholds, DNA Cleansing & Soul Freedom (Weeks 5–8)",
+          "title": "Week 6: Generational Curses, Bloodline Ledgers & DNA Recalibration",
+          "scripture": "Exodus 20:5 • Leviticus 26:40 • Hebrews 7:9–10",
+          "instruction": "Tracing iniquity ledgers in genetics across 4 generations; Melchizedek bloodline redemption.",
+          "workshop": "Constructing a 4-generation family tree diagnostic to flag recurring sickness and poverty patterns.",
+          "session_decree": "Repentance for Ancestral Iniquity & Application of Blood for DNA Recalibration.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "How are 4-generation iniquity ledgers legally resolved in Week 6?",
+              "options": [
+                "Through identificational repentance for ancestral iniquity and applying the Blood of Yeshua for Melchizedek DNA recalibration",
+                "By denying generational patterns exist",
+                "Through human willpower alone"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w07",
+          "week_num": 7,
+          "module_group": "Module 2: Legal Footholds, DNA Cleansing & Soul Freedom (Weeks 5–8)",
+          "title": "Week 7: Disarming the Prosecutor — Unforgiveness & Soul Ties",
+          "scripture": "Matthew 18:21–35 • Mark 11:25 • 1 Samuel 18:1",
+          "instruction": "The legal mechanism of tormentors (Matthew 18); severing ungodly soul ties and debts.",
+          "workshop": "Identifying personal debt ledgers and individuals requiring total unconditional forgiveness.",
+          "session_decree": "Judicial Discharge of Personal Offenses & Severing Unrighteous Soul Ties.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "According to Matthew 18, what happens legally when a believer holds onto unforgiveness?",
+              "options": [
+                "It grants legal right to tormentors until offenses and debt ledgers are judicially discharged through forgiveness",
+                "It strengthens courtroom petitions",
+                "It has no spiritual consequence"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w08",
+          "week_num": 8,
+          "module_group": "Module 2: Legal Footholds, DNA Cleansing & Soul Freedom (Weeks 5–8)",
+          "title": "Week 8: The Gavel of the Tongue — Self-Bewitchments & Inner Vows",
+          "scripture": "Proverbs 18:21 • Proverbs 6:2 • Matthew 12:36–37",
+          "instruction": "How spoken self-curses and inner vows grant second-heaven courts legal jurisdiction.",
+          "workshop": "Inventorying negative self-talk, spoken fear decrees, and ungodly oaths.",
+          "session_decree": "Judicial Revocation of Self-Bewitchment & Retraction of Unrighteous Words.",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "Why must negative self-curses, fear decrees, and inner vows be formally retracted in Court?",
+              "options": [
+                "Because spoken words act as a gavel that can grant second-heaven courts legal jurisdiction (Proverbs 6:2)",
+                "Words never carry spiritual weight",
+                "Inner vows dissolve automatically without repentance"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w09",
+          "week_num": 9,
+          "module_group": "Module 3: Comprehensive Life Clearance Protocols (Weeks 9–12)",
+          "title": "Week 9: The 5-Step Judicial Courtroom Protocol",
+          "scripture": "James 4:7 • Isaiah 43:26 • Job 22:28",
+          "instruction": "Master framework: Submit -> Repent -> Render Redundant -> Subpoena -> Forgive & Enforce.",
+          "workshop": "Applying the 5-step framework to a stubborn personal issue.",
+          "session_decree": "Execution of the 5-Step Universal Courtroom Petition.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What is the exact sequence of the 5-Step Judicial Courtroom Protocol?",
+              "options": [
+                "Submit -> Repent -> Render Redundant -> Subpoena -> Forgive & Enforce",
+                "Enforce -> Complain -> Argue -> Wait -> Retreat",
+                "Subpoena without submitting to God"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w10",
+          "week_num": 10,
+          "module_group": "Module 3: Comprehensive Life Clearance Protocols (Weeks 9–12)",
+          "title": "Week 10: The 48-Area Life Clearance Audit (Part I: Cultural & Occult Altars)",
+          "scripture": "Judges 6:25–26 • Leviticus 19:28 • Deuteronomy 18:10–12",
+          "instruction": "Renouncing traditional blood covenants, tribal incision rites, and necro-appeasement.",
+          "workshop": "Auditing family heritage for idolatrous altars and secret society pledges.",
+          "session_decree": "Formal Severance from Ancestral & Occult Covenant Altars.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "Which areas are audited and severed in Part I of the 48-Area Life Clearance Audit?",
+              "options": [
+                "Traditional blood covenants, tribal incision rites, necro-appeasement, idolatrous altars, and secret society pledges",
+                "Only modern financial budgets",
+                "Daily scheduling habits only"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w11",
+          "week_num": 11,
+          "module_group": "Module 3: Comprehensive Life Clearance Protocols (Weeks 9–12)",
+          "title": "Week 11: The 48-Area Life Clearance Audit (Part II: Sexual & Spirit Spouse Covenants)",
+          "scripture": "1 Corinthians 6:15–20 • Isaiah 28:18 • Romans 12:1",
+          "instruction": "Legal dissolution of marine covenants, incubus/succubus ties, and defiled altars.",
+          "workshop": "Mapping sexual history to identify demonic liens on body and soul.",
+          "session_decree": "Writ of Divine Divorce from Spirit Spouses & Cleansing of the Physical Temple.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What legal instrument is executed in Week 11 to dissolve spirit spouse and marine liens?",
+              "options": [
+                "A Writ of Divine Divorce from Spirit Spouses and Cleansing of the Physical Temple by the Blood of Yeshua",
+                "Ignoring defiled covenants",
+                "Merely changing physical location"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w12",
+          "week_num": 12,
+          "module_group": "Module 3: Comprehensive Life Clearance Protocols (Weeks 9–12)",
+          "title": "Week 12: Judicial Recusals & Preventing Contempt of Court",
+          "scripture": "Hebrews 11:6 • Numbers 14:27–28 • James 1:6–8",
+          "instruction": "Causes of God stepping back (doubt, complaining); demonic non-compliance vs. believer inaction.",
+          "workshop": "Drafting non-compliance motions against stubborn demonic squatters.",
+          "session_decree": "Motion against Demonic Contempt & Release of Angelic Bailiffs.",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "How does a petitioner respond to demonic non-compliance after a righteous verdict has been issued?",
+              "options": [
+                "Maintain faith without complaining and file a Motion against Demonic Contempt releasing Angelic Bailiffs",
+                "Doubt and complain against the Court",
+                "Abandon the granted verdict"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w13",
+          "week_num": 13,
+          "is_milestone": true,
+          "module_group": "🏆 WEEK 13 MILESTONE: QUARTER 1 MASTER DECREE PRACTICUM",
+          "title": "Week 13 Milestone: Master Decree I — Personal & Bloodline Judicial Alignment",
+          "scripture": "Colossians 2:14 • Hebrews 12:22–24 • Psalm 139:16 • Revelation 12:11",
+          "instruction": "1.5-Hour Comprehensive Practicum & Corporate Adjudication integrating Modules 1–3.",
+          "workshop": "Present individual and bloodline case files before the Bench, execute the 5-stage repentance suite, dissolve ancestral altars, annul Goetic contracts, and unseal personal scrolls.",
+          "session_decree": "Master Decree I: Personal & Bloodline Judicial Alignment (Full Verbatim Execution).",
+          "master_decree_id": "MD-1",
+          "master_decree_title": "Master Decree I: Personal & Bloodline Judicial Alignment",
+          "master_decree_text": "Supreme Judge of Heaven and Earth, Ancient of Days, I enter Your Third Heaven Courtroom through the Blood of Yeshua Hamashiach. I submit my life, my family tree, and my ancestral lineage to Your absolute jurisdiction. I confess and repent for every ancestral covenant, idolatrous altar, occult oath, and secret society pledge across four generations. I plead the Blood of Jesus over every handwritten ordinance. I subpoena every illegal verdict issued from the Courts of Hell or Courtrooms of Men. By divine decree, I declare those dark courts redundant, null, and void. I cancel every self-bewitchment, retract every ungodly word, and sever every unrighteous soul tie. I motion for my unsealed Destiny Scroll to be released, and I command Angelic Bailiffs to serve Supreme Eviction Notices against every demonic squatter. My acquittal is absolute, my DNA is recalibrated, and my identity as a Son of God is established. In Jesus' Name, Amen.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "In Week 13 Milestone (Master Decree I), what is established upon presenting your bloodline case file and pleading the Blood of Yeshua?",
+              "options": [
+                "Absolute personal acquittal, DNA recalibration, unsealing of your Destiny Scroll, and Supreme Eviction Notices served by Angelic Bailiffs",
+                "Partial delay of ancestral covenants",
+                "Deferring all decrees to the end of the year"
+              ],
+              "answer_index": 0
             }
           ]
         }
       ]
     },
     {
-      "class_id": "KEK-301",
-      "track": "Altar & Watchman Order",
-      "title": "Tabernacle of David: 24/7 Watchman Legislation",
-      "instructor": "KEK Apostolic Council",
-      "schedule": "Self-Paced Modules + Daily 3:00 PM & Midnight EAT Watches",
-      "level": "Commissioning",
-      "duration_weeks": 3,
+      "class_id": "KEK-Q2",
+      "track": "Quarter 2 (Weeks 14–26) • Modules 4–6 + Master Decree II",
+      "title": "Quarter 2: Counter-Espionage, Altars & Family Legacy",
+      "certificate_award": "Certificate of Virtue Recovery, Altar Governance & Household Legacy (Quarter 2 • Weeks 14–26)",
+      "instructor": "Apostle Elizaphan Kamau Mwangi",
+      "schedule": "13 Weekly 1.5-Hour Live Sessions + Household & Property Audits",
+      "level": "Quarter 2 Intermediate",
+      "duration_weeks": 13,
       "auto_approve": true,
       "pass_score_pct": 80,
       "certificate_enabled": true,
       "meet_link": "https://meet.google.com/efz-ntwv-ipt",
-      "drive_url": "watches/",
-      "description": "Stand your 3-hour territorial watch across the 8 biblical watches anchored to Jerusalem (IST) and Nairobi (EAT), governing gates in corporate unity.",
+      "drive_url": "heavenly_governance_legislation.pdf",
+      "description": "Weeks 14–26: Spiritual Espionage & Counter-Intelligence (Module 4), Altars, Property Submissions & Land Redemption (Module 5), Governing Family Altars & Legacy Restoration (Module 6), culminating in Week 26 Milestone Practicum: Master Decree II — Virtue Recovery & Household Legacy Alignment.",
       "modules": [
         {
-          "id": "m1",
-          "title": "Module 1: The 8 Biblical Watches & Jerusalem-Nairobi Alignment",
-          "summary": "Operating the continuous 24-hour Tabernacle of David altar starting at 18:00 IST (1st Evening Watch).",
-          "scripture": "Isaiah 62:6–7 • Amos 9:11 • Acts 15:16 • Psalm 134",
-          "video_url": "https://youtu.be/xFaAPr7XNHo",
-          "pdf_url": "national_legislative_protocols_brief.pdf",
-          "lesson_notes": "Biblical days begin at evening (18:00 Jerusalem Standard Time) and divide into eight 3-hour watches. Watchmen stand in triads (Primary, Aaron, and Hur) to maintain unbroken worship, intercession, and territorial legislation.",
+          "id": "w14",
+          "week_num": 14,
+          "module_group": "Module 4: Spiritual Espionage & Counter-Intelligence (Weeks 14–17)",
+          "title": "Week 14: Covert Intelligence Operations & False Brethren",
+          "scripture": "Galatians 2:4 • Jude 1:4 • Nehemiah 6:1–9",
+          "instruction": "Identifying spiritual espionage tactics, Galatians 2:4 infiltrators, and prophetic spying.",
+          "workshop": "Auditing spiritual circles for unaligned exposure and intelligence leaks.",
+          "session_decree": "Sealing Destiny Intelligence & Nullifying Covert Surveillance.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
           "quiz": [
             {
-              "q": "In the Tabernacle of David watch grid, how are watchmen structured for covering?",
+              "q": "What does Galatians 2:4 warn the Ekklesia to discern and seal against?",
               "options": [
-                "Isolated individuals without accountability",
-                "United watch triads (Primary, Aaron, and Hur) across eight 3-hour watches anchored to Jerusalem IST",
-                "Once a year only"
+                "False brethren covertly brought in to spy out our liberty and leak destiny intelligence",
+                "Legitimate covenant fellowship",
+                "Corporate prayer watches"
               ],
-              "answer_index": 1
+              "answer_index": 0
             }
           ]
         },
         {
-          "id": "m2",
-          "title": "Module 2: Legislating at Territorial Gates & Decrees",
-          "summary": "Issuing scriptural decrees at the gates and aligning regional territories with heaven's calendar.",
-          "scripture": "Psalm 24:7–10 • Matthew 16:18–19 • Isaiah 22:22",
-          "video_url": "https://youtu.be/DNvJuzzAXJ0",
-          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
-          "lesson_notes": "Jesus promised that the gates of Hades shall not prevail against His Ekklesia, entrusting us with the keys of the Kingdom to bind what is unlawful in heaven and loose what is decreed in heaven.",
+          "id": "w15",
+          "week_num": 15,
+          "module_group": "Module 4: Spiritual Espionage & Counter-Intelligence (Weeks 14–17)",
+          "title": "Week 15: The Hezekiah Precedent & Virtue Inventory Audits",
+          "scripture": "2 Kings 20:12–18 • Isaiah 39:1–7 • Matthew 7:6",
+          "instruction": "How exposing sacred treasures creates legal inventory for enemy theft (2 Kings 20).",
+          "workshop": "Auditing divine endowments (Assignment, Preservation, Access, Identity) for virtue leaks.",
+          "session_decree": "Restraining Adversarial Audits & Encrypting Divine Endowment Access.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
           "quiz": [
             {
-              "q": "In Matthew 16:18–19, what authority did Jesus confer upon the Ekklesia?",
+              "q": "What is the warning of the Hezekiah Precedent in 2 Kings 20?",
               "options": [
-                "The keys of the Kingdom of Heaven to bind and loose in alignment with Heaven",
-                "Passive retreat from territorial gates",
-                "Ceremonial titles without spiritual responsibility"
+                "Carelessly exposing sacred inner treasures to Babylonian envoys creates an inventory for future adversarial plunder",
+                "Showing every secret scroll to unvetted visitors",
+                "Hiding from God's presence"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w16",
+          "week_num": 16,
+          "module_group": "Module 4: Spiritual Espionage & Counter-Intelligence (Weeks 14–17)",
+          "title": "Week 16: The Court Martial & Adjudication of Ministry Offenses",
+          "scripture": "2 Timothy 2:3–4 • Ezekiel 34:1–10 • Psalm 55:12–14",
+          "instruction": "Divine military justice for spiritual abuse, pastoral exploitation, and betrayal within Ekklesia.",
+          "workshop": "Preparing a Court Martial petition for church hurt and spiritual betrayal.",
+          "session_decree": "Court Martial Filing for Virtue Theft Recovery & Clerical Indemnity.",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "Which heavenly court handles spiritual abuse, pastoral exploitation, and betrayal within the ranks of ministry?",
+              "options": [
+                "The Court Martial of Heaven",
+                "Earthly rumor mills",
+                "Bitterness and retaliation"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w17",
+          "week_num": 17,
+          "module_group": "Module 4: Spiritual Espionage & Counter-Intelligence (Weeks 14–17)",
+          "title": "Week 17: The 7-Step Virtue Recovery & DNA Encryption Protocol",
+          "scripture": "Proverbs 6:31 • Luke 8:46 • Joel 2:25",
+          "instruction": "Repentance, filing, encrypting virtues with spiritual DNA, demanding 7-fold restitution.",
+          "workshop": "Executing the 7-step recovery process for stolen spiritual graces.",
+          "session_decree": "Sevenfold Restitution Decree & Re-encryption of Divine Endowments.",
+          "pdf_url": "Courts_of_Heaven_Financial_Decree.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "After recovering stolen virtues through Proverbs 6:31 sevenfold restitution, how are they protected?",
+              "options": [
+                "Re-encrypted with Holy Spirit DNA and consecrated under the High Priesthood of Melchizedek",
+                "Left unguarded against future audits",
+                "Stored in human pride"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w18",
+          "week_num": 18,
+          "module_group": "Module 5: Altars, Property Submissions & Land Redemption (Weeks 18–21)",
+          "title": "Week 18: Foundational Altar Blueprints — Abel vs. Bethel",
+          "scripture": "Genesis 4:4–10 • Genesis 28:16–22 • Hebrews 12:24",
+          "instruction": "Comparing the Altar of Judgment (Abel) and Altar of Multiplication (Bethel).",
+          "workshop": "Mapping personal and territorial altars against biblical blueprints.",
+          "session_decree": "Consecration of the Personal Bethel Altar & Invocation of Covenant Blood.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "How does the Bethel Altar blueprint contrast with Abel's blood cry (Hebrews 12:24)?",
+              "options": [
+                "Bethel establishes an open heavenly portal of covenant multiplication under the Blood of Jesus that speaks better things than Abel",
+                "Bethel closes off heaven's ladder",
+                "Altars have no effect on households"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w19",
+          "week_num": 19,
+          "module_group": "Module 5: Altars, Property Submissions & Land Redemption (Weeks 18–21)",
+          "title": "Week 19: Frequency Cleansing & Household Lien Removal",
+          "scripture": "Leviticus 14:34–53 • Jeremiah 22:29 • Joshua 24:15",
+          "instruction": "Removing demonic shadows, dark covenants, and spiritual pollution from homes and land.",
+          "workshop": "Conducting a spatial spiritual audit of physical residences and properties.",
+          "session_decree": "Frequency Cleansing Decree over Physical Dwellings & Property Title Deeds.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What is targeted during a Week 19 spatial spiritual audit of residences and land?",
+              "options": [
+                "Demonic shadows, dark covenants, shadow-liens, and spiritual pollution attached to physical dwellings and title deeds",
+                "Interior paint colors only",
+                "Ignoring prior land defilement"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w20",
+          "week_num": 20,
+          "module_group": "Module 5: Altars, Property Submissions & Land Redemption (Weeks 18–21)",
+          "title": "Week 20: Property Jurisdiction Transfer to Melchizedek Order",
+          "scripture": "Genesis 14:18–20 • Psalm 24:1 • Hebrews 7:1–3",
+          "instruction": "Transferring physical assets, real estate, and businesses under Melchizedek High Priesthood.",
+          "workshop": "Preparing legal consecration documents for land and business assets.",
+          "session_decree": "Deed of Consecration & Jurisdiction Transfer to Melchizedek Bench.",
+          "pdf_url": "Legislative_Blueprint_Debt_Discharge.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What legal action protects real estate, land, and businesses in Week 20?",
+              "options": [
+                "Executing a Deed of Consecration & Jurisdiction Transfer placing assets under the Melchizedek Bench",
+                "Leaving assets under Babylonian jurisdiction",
+                "Separating business from Kingdom stewardship"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w21",
+          "week_num": 21,
+          "module_group": "Module 5: Altars, Property Submissions & Land Redemption (Weeks 18–21)",
+          "title": "Week 21: Serving Divine Eviction Notices to Territorial Squatters",
+          "scripture": "Numbers 33:51–53 • Luke 11:21–22 • Matthew 12:29",
+          "instruction": "Legal mechanics of issuing Writs of Assistance and Eviction Notices against territorial spirits.",
+          "workshop": "Drafting eviction orders targeting specific territorial blockades.",
+          "session_decree": "Execution of Supreme Judicial Eviction Notice over Households & Assets.",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "Once jurisdiction is transferred to the Melchizedek Bench, what instrument removes illegal spiritual occupants?",
+              "options": [
+                "Writs of Assistance and Supreme Judicial Eviction Notices enforced over households and assets",
+                "Negotiating compromises with squatters",
+                "Leaving territorial blockades unchallenged"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w22",
+          "week_num": 22,
+          "module_group": "Module 6: Governing Family Altars & Legacy Restoration (Weeks 22–25)",
+          "title": "Week 22: The Five Legacy Destroyers & Internal Breaches",
+          "scripture": "Ecclesiastes 10:8 • Mark 3:25 • Malachi 2:14–16",
+          "instruction": "Exposing Dishonor, Spiritual Illegality, Internal Strife, Ungodly Altars, and Covenant Defilement.",
+          "workshop": "Identifying which of the 5 legacy destroyers is active in the family lineage.",
+          "session_decree": "Neutralizing Legacy Destroyers & Repairing Family Breaches.",
+          "pdf_url": "Aaron_and_Hur_Partner_Coverage.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "Which five legacy destroyers are audited and neutralized in Week 22?",
+              "options": [
+                "Dishonor, Spiritual Illegality, Internal Strife, Ungodly Altars, and Covenant Defilement",
+                "Prayer, fasting, giving, honor, and unity",
+                "Geography and climate"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w23",
+          "week_num": 23,
+          "module_group": "Module 6: Governing Family Altars & Legacy Restoration (Weeks 22–25)",
+          "title": "Week 23: The 4-Step Courtroom Protocol for Family Restoration",
+          "scripture": "Isaiah 58:12 • Job 1:5 • Acts 16:31",
+          "instruction": "Executing Access, Honor, Nullification, and Judgment before Heaven's Bench.",
+          "workshop": "Drafting a formal family petition using the 4-step protocol.",
+          "session_decree": "Family Legacy Restoration Decree & Re-establishment of the Family Altar.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What are the 4 steps of the Courtroom Protocol for Family Restoration?",
+              "options": [
+                "Access, Honor, Nullification, and Judgment before Heaven's Bench",
+                "Blame, argument, separation, and silence",
+                "Skipping honor in family petitions"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w24",
+          "week_num": 24,
+          "module_group": "Module 6: Governing Family Altars & Legacy Restoration (Weeks 22–25)",
+          "title": "Week 24: Marriage Covenants & Resolving the 'Seeds-Weeds Paradox'",
+          "scripture": "Genesis 2:24 • Matthew 13:24–30 • Ecclesiastes 4:12",
+          "instruction": "Resolving clashes between conflicting ancestral programming and in-law interference.",
+          "workshop": "Mapping bloodline clashes within marriage to establish unified Kingdom governance.",
+          "session_decree": "Alignment of Marriage Covenant & Annulment of Ancestral In-Law Interference.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What does Week 24 resolve within marriage covenants?",
+              "options": [
+                "Conflicting ancestral bloodline programming and in-law interference ('Seeds-Weeds Paradox') to establish unified Kingdom governance",
+                "Surface disagreements without addressing bloodline roots",
+                "Isolating spouses from covenant agreement"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w25",
+          "week_num": 25,
+          "module_group": "Module 6: Governing Family Altars & Legacy Restoration (Weeks 22–25)",
+          "title": "Week 25: The Malachi 4:6 Mandate — Generational Reconciliation",
+          "scripture": "Malachi 4:5–6 • Psalm 78:4–7 • Proverbs 13:22",
+          "instruction": "Turning the hearts of fathers to children to protect the family unit from territorial curses.",
+          "workshop": "Developing generational discipleship plans for children and heirs.",
+          "session_decree": "Activation of the Malachi 4:6 Covenant over Lineage & Posterity.",
+          "pdf_url": "Aaron_and_Hur_Partner_Coverage.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "According to Malachi 4:6, why does God turn the hearts of fathers to children and children to fathers?",
+              "options": [
+                "To reconcile generations and shield the land and family lineage from being struck with a curse",
+                "Merely as a cultural tradition",
+                "To separate elders from youth"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w26",
+          "week_num": 26,
+          "is_milestone": true,
+          "module_group": "🏆 WEEK 26 MILESTONE: QUARTER 2 MASTER DECREE PRACTICUM",
+          "title": "Week 26 Milestone: Master Decree II — Virtue Recovery & Household Legacy Alignment",
+          "scripture": "2 Kings 20 • Proverbs 6:31 • Hebrews 7:1–3 • Malachi 4:6",
+          "instruction": "1.5-Hour Comprehensive Practicum & Corporate Adjudication integrating Modules 4–6.",
+          "workshop": "Corporate invocation of the Court Martial, executing virtue recovery decrees, enforcing frequency cleansing over family title deeds, severing ancestral legacy destroyers, and placing the Mark of the Righteous Principality over households.",
+          "session_decree": "Master Decree II: Virtue Recovery & Household Legacy Alignment (Full Verbatim Execution).",
+          "master_decree_id": "MD-2",
+          "master_decree_title": "Master Decree II: Virtue Recovery & Household Legacy Alignment",
+          "master_decree_text": "Righteous Father, I convene before the Court Martial of Heaven under the advocacy of High Priest Yeshua. I file a formal indictment against every false brother, spiritual spy, and demonic entity that illegally audited, stripped, or stole my divine virtues, spiritual armor, access credentials, or prophetic allocations. I invoke the Hezekiah Precedent and demand a full sevenfold restitution of all stolen spiritual assets. I command my virtues to be re-encrypted with Holy Spirit DNA and consecrated to the High Priesthood of Melchizedek. Furthermore, I bring my household, land, real estate, and physical title deeds before the Bench. I execute Frequency Cleansing over my property, dissolve every shadow-lien, and erase every ancestral footprint of defilement. I establish the Altar of the Lamb over my home and place the Mark of the Righteous Principality over my family legacy. No weapon formed against our lineage shall prosper. In Jesus' Name, Amen.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "Which four actions are sealed corporately in Week 26 Milestone (Master Decree II)?",
+              "options": [
+                "Court Martial indictment & 7-fold virtue restitution, Holy Spirit DNA re-encryption, Frequency Cleansing of property title deeds, and placing the Mark of the Righteous Principality over family legacy",
+                "Leaving virtues unrecovered and title deeds unconsecrated",
+                "Bypassing the Melchizedek priesthood"
+              ],
+              "answer_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": "KEK-Q3",
+      "track": "Quarter 3 (Weeks 27–39) • Modules 7–9 + Master Decree III",
+      "title": "Quarter 3: Archangelic Benches, 4 Winds & Cosmic Clocks",
+      "certificate_award": "Certificate of Executive Celestial Governance & Cosmic Alignment (Quarter 3 • Weeks 27–39)",
+      "instructor": "Apostle Elizaphan Kamau Mwangi",
+      "schedule": "13 Weekly 1.5-Hour Live Sessions + Executive Bench & Scroll Workshops",
+      "level": "Quarter 3 Advanced",
+      "duration_weeks": 13,
+      "auto_approve": true,
+      "pass_score_pct": 80,
+      "certificate_enabled": true,
+      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
+      "drive_url": "Legislative_Decree_Alignment_Four_Winds_&_Elements.pdf",
+      "description": "Weeks 27–39: Executive Celestial Governance & Solomonic Dechartering (Module 7), Governing the Four Winds, Creation & Cosmic Clocks (Module 8), Destiny Scrolls, Timeline Repair & Kingdom Wealth (Module 9), culminating in Week 39 Milestone Practicum: Master Decree III — Archangelic Bench & Cosmic Administrative Alignment.",
+      "modules": [
+        {
+          "id": "w27",
+          "week_num": 27,
+          "module_group": "Module 7: Executive Celestial Governance & Solomonic Dechartering (Weeks 27–30)",
+          "title": "Week 27: Accessing the Celestial Oval Office",
+          "scripture": "Zechariah 3:7 • Ephesians 2:6 • Psalm 110:4",
+          "instruction": "Operating in the executive hub of heavenly governance under the Melchizedek Order.",
+          "workshop": "Mapping executive petitions requiring direct Celestial Oval Office legislation.",
+          "session_decree": "Motion of Access to the Celestial Oval Office & Executive Mandate Request.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "Under which priesthood order do Sons of God operate in the executive Celestial Oval Office?",
+              "options": [
+                "The eternal Order of Melchizedek, seated with Christ in heavenly places",
+                "Earthly political lobbying",
+                "Levitical animal sacrifices"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w28",
+          "week_num": 28,
+          "module_group": "Module 7: Executive Celestial Governance & Solomonic Dechartering (Weeks 27–30)",
+          "title": "Week 28: Engaging the Seven Archangelic Benches",
+          "scripture": "Revelation 8:2 • Psalm 103:20–21 • Hebrews 1:14",
+          "instruction": "Protocols for engaging Archangelic hosts (e.g., Archangel Suriel over Worship Blueprints).",
+          "workshop": "Aligning personal and ministry assignments with specific Archangelic administrative benches.",
+          "session_decree": "Subpoenaing Archangelic Host Benches for Legislative Enforcement.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "According to Psalm 103:20, what do Heaven's angelic hosts hearken unto?",
+              "options": [
+                "The voice of the Lord's Word spoken and legislated in alignment with Heaven's administrative benches",
+                "Unscriptural human opinions",
+                "Fearful complaints"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w29",
+          "week_num": 29,
+          "module_group": "Module 7: Executive Celestial Governance & Solomonic Dechartering (Weeks 27–30)",
+          "title": "Week 29: Forensic Audit of Solomonic Counterfeits & Goetic Peerages",
+          "scripture": "1 Kings 11:4–8 • Revelation 18:13 • Isaiah 28:18",
+          "instruction": "Dechartering the 72 Goetic Shadow Kings (Purson, Gaap, Aim, Foras) and unmasking soul exploitation.",
+          "workshop": "Identifying shadow governance networks operating in local governance and economy.",
+          "session_decree": "Dechartering Decree against Goetic Shadow Cabinets & Reverse-Mortgage Annulment.",
+          "pdf_url": "Legislative_Blueprint_Debt_Discharge.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What legal action does Week 29 execute against Goetic shadow cabinets and soul reverse-mortgages?",
+              "options": [
+                "Forensic Dechartering Decrees annulling illegal occult peerages and soul-trading contracts",
+                "Co-existing with shadow cabinets",
+                "Ignoring economic bondage"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w30",
+          "week_num": 30,
+          "module_group": "Module 7: Executive Celestial Governance & Solomonic Dechartering (Weeks 27–30)",
+          "title": "Week 30: The Throne of Solomon vs. The Throne of David",
+          "scripture": "Isaiah 9:7 • Amos 9:11 • 1 Kings 10:14–11:6",
+          "instruction": "Distinguishing wisdom-driven corporate governance from occult Solomonic trade traps.",
+          "workshop": "Auditing business and ministry structures for Solomonic trade compromises.",
+          "session_decree": "Dethroning Solomonic Compromise & Establishing Davidic Throne Alignment.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What separates Davidic Throne governance from late-Solomonic compromise?",
+              "options": [
+                "Wholehearted covenant devotion and worship alignment rather than syncretistic trade alliances and foreign altars",
+                "Rejecting wisdom in enterprise",
+                "Operating through heavy taxation and extraction"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w31",
+          "week_num": 31,
+          "module_group": "Module 8: Governing the Four Winds, Creation & Cosmic Clocks (Weeks 31–34)",
+          "title": "Week 31: Commanding the Four Winds of Heaven",
+          "scripture": "Ezekiel 37:9 • Zechariah 6:1–5 • Jeremiah 49:36",
+          "instruction": "Deploying Kadim (East), South, Zephyrus (West), and Tzaphon (North) with 1.0008 Billion hosts.",
+          "workshop": "Mapping regional wind dynamics and aligning prophetic decrees with atmospheric currents.",
+          "session_decree": "Activation of the Four Winds of Heaven for Territorial Cleansing & Supply.",
+          "pdf_url": "Legislative_Decree_Alignment_Four_Winds_&_Elements.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "Which four directional winds of Heaven are aligned for territorial cleansing and inheritance gathering in Week 31?",
+              "options": [
+                "Kadim (East), South, Zephyrus (West), and Tzaphon (North)",
+                "Random weather patterns without prophetic purpose",
+                "Only one local wind"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w32",
+          "week_num": 32,
+          "module_group": "Module 8: Governing the Four Winds, Creation & Cosmic Clocks (Weeks 31–34)",
+          "title": "Week 32: Cosmic Clocks, Spring Equinox & Mazzaroth Signals",
+          "scripture": "Genesis 1:14 • Job 38:31–33 • 1 Chronicles 12:32",
+          "instruction": "Aligning with seasonal zero-points, celestial clocks, and heavenly appointments (Kairos).",
+          "workshop": "Auditing personal and ministry calendars against heavenly Kairos reset windows.",
+          "session_decree": "Alignment with Heavenly Cosmic Clocks & Synchronization with Kairos Momentum.",
+          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "In Genesis 1:14 and Job 38:32, why did the Creator establish celestial lights and Mazzaroth ordinances?",
+              "options": [
+                "As divine clocks marking appointed seasons (Moedim) and Kairos governance windows, never for occult astrology",
+                "For Babylonian horoscopes",
+                "With no relation to God's appointed times"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w33",
+          "week_num": 33,
+          "module_group": "Module 8: Governing the Four Winds, Creation & Cosmic Clocks (Weeks 31–34)",
+          "title": "Week 33: Shifting from Chronos Friction to Kairos Acceleration",
+          "scripture": "Daniel 7:25 • Amos 9:13 • Ephesians 5:16",
+          "instruction": "Breaking time-binding curses, delay loops, and chronological friction.",
+          "workshop": "Identifying historical delay cycles and petitioning for time redemption.",
+          "session_decree": "Retraction of Chronos Delay Loops & Release of Divine Kairos Acceleration.",
+          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What transition is legislated in Week 33 against adversarial time-weariness (Daniel 7:25)?",
+              "options": [
+                "Breaking Chronos delay loops and stepping into redeemed Kairos acceleration",
+                "Accepting perpetual delay cycles",
+                "Forcing outcomes outside God's timing"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w34",
+          "week_num": 34,
+          "module_group": "Module 8: Governing the Four Winds, Creation & Cosmic Clocks (Weeks 31–34)",
+          "title": "Week 34: Commanding Creation Elements — Earth, Air, Fire & Water",
+          "scripture": "Romans 8:19–21 • Hosea 2:21–22 • Psalm 104:4",
+          "instruction": "Legislative authority over creation elementals to release resources to Kingdom heirs.",
+          "workshop": "Formulating creation decrees over soil, atmosphere, water bodies, and agricultural assets.",
+          "session_decree": "Creation Elementals Release Decree & Territorial Alignment with Sonship.",
+          "pdf_url": "Legislative_Decree_Alignment_Four_Winds_&_Elements.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "According to Romans 8:19, what is creation earnestly waiting for?",
+              "options": [
+                "The manifestation of the mature Sons of God legislating righteous stewardship over earth, air, fire, and water",
+                "Continued bondage to corruption",
+                "Exploitation without covenant care"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w35",
+          "week_num": 35,
+          "module_group": "Module 9: Destiny Scrolls, Timeline Repair & Kingdom Wealth (Weeks 35–38)",
+          "title": "Week 35: The Court of Scribes & Genesis Audits",
+          "scripture": "Psalm 139:16 • Psalm 40:7 • Jeremiah 1:5",
+          "instruction": "Accessing Heaven's primary library of records; auditing birth records to correct historical trauma.",
+          "workshop": "Conducting a Genesis audit to locate pre-ordained scroll blueprints.",
+          "session_decree": "Motion of Access to the Court of Scribes & Unsealing of Identity Scrolls.",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What is the purpose of a Genesis Audit in the Court of Scribes (Psalm 139:16)?",
+              "options": [
+                "Unsealing pre-ordained identity scrolls written before birth and healing trauma at conception/birth gates",
+                "Rewriting Scripture",
+                "Dwelling on past trauma without redemption"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w36",
+          "week_num": 36,
+          "module_group": "Module 9: Destiny Scrolls, Timeline Repair & Kingdom Wealth (Weeks 35–38)",
+          "title": "Week 36: Timeline Resets & Exit/Entry Decrees",
+          "scripture": "Joshua 5:9 • Isaiah 43:18–19 • Deuteronomy 1:6–8",
+          "instruction": "Petitioning the Court to repair interrupted timelines; executing Gilgal exit/entry decrees.",
+          "workshop": "Drafting exit decrees for dead seasons and entry decrees for new assignments.",
+          "session_decree": "Execution of Timeline Repair Decree & Formal Entry into New Destiny Scroll.",
+          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What does a Gilgal Exit/Entry Decree accomplish in Week 36?",
+              "options": [
+                "Rolls away the reproach of expired seasons and legally transitions the believer into their new Destiny Scroll assignment",
+                "Keeps believers circling the same mountain indefinitely",
+                "Enters a new season while carrying old Egyptian covenants"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w37",
+          "week_num": 37,
+          "module_group": "Module 9: Destiny Scrolls, Timeline Repair & Kingdom Wealth (Weeks 35–38)",
+          "title": "Week 37: Overturning Poverty Decrees on Heaven's Trading Floors",
+          "scripture": "Matthew 6:24 • Ezekiel 28:16–18 • Colossians 2:14",
+          "instruction": "Spiritual economics of Mammon vs. Melchizedek trading; discharging debt ledgers.",
+          "workshop": "Auditing financial history for ancestral debt traps and Mammon trading covenants.",
+          "session_decree": "Financial Clearance Petition & Discharge of Ancestral Debt Ledgers.",
+          "pdf_url": "Legislative_Blueprint_Debt_Discharge.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "How are ancestral poverty decrees and debt ledgers overturned in Week 37?",
+              "options": [
+                "Renouncing Mammon trading floors, discharging ancestral debt ledgers by the Blood of Jesus, and aligning with Melchizedek stewardship",
+                "Borrowing deeper into Babylonian debt",
+                "Serving both God and Mammon"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w38",
+          "week_num": 38,
+          "module_group": "Module 9: Destiny Scrolls, Timeline Repair & Kingdom Wealth (Weeks 35–38)",
+          "title": "Week 38: Currency Scroll Legislation & Kingdom Asset Transfer",
+          "scripture": "Genesis 41:39–49 • Proverbs 13:22 • Deuteronomy 8:18",
+          "instruction": "Releasing wealth mandates under the Joseph Mantle; legally transferring wealth to Kingdom stewards.",
+          "workshop": "Preparing a Kingdom Wealth Blueprint for enterprise and community funding.",
+          "session_decree": "Wealth Transfer Petition & Consecration of Financial Trading Seats.",
+          "pdf_url": "Courts_of_Heaven_Financial_Decree.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "Why are wealth mandates and currency scrolls released under the Joseph Mantle?",
+              "options": [
+                "To fund covenant preservation, Goshen enterprise hubs, and Kingdom governance across generations (Deuteronomy 8:18)",
+                "For selfish luxury detached from God's covenant",
+                "To speculate without stewardship structures"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w39",
+          "week_num": 39,
+          "is_milestone": true,
+          "module_group": "🏆 WEEK 39 MILESTONE: QUARTER 3 MASTER DECREE PRACTICUM",
+          "title": "Week 39 Milestone: Master Decree III — Archangelic Bench & Cosmic Administrative Alignment",
+          "scripture": "Zechariah 3:7 • Ezekiel 37:9 • Job 38:32 • Psalm 139:16",
+          "instruction": "1.5-Hour Comprehensive Practicum & Corporate Adjudication integrating Modules 7–9.",
+          "workshop": "Executive invocation of the Celestial Oval Office, seating the Seven Archangelic Benches, releasing the 1.0008 Billion Host of the Four Winds, executing Solomonic dechartering decrees, unsealing economic scrolls, and releasing Kairos acceleration.",
+          "session_decree": "Master Decree III: Archangelic Bench & Cosmic Administrative Alignment (Full Verbatim Execution).",
+          "master_decree_id": "MD-3",
+          "master_decree_title": "Master Decree III: Archangelic Bench & Cosmic Administrative Alignment",
+          "master_decree_text": "Executive Council of Heaven, I step into the Celestial Oval Office under the order of Melchizedek. I petition the Bench to seat the Seven Archangelic Hosts over my legislative jurisdiction. I dispatch Archangel Suriel and the heavenly worship bench to release divine blueprints over my assignment. I command the Four Winds of Heaven—Kadim, South, Zephyrus, and Tzaphon—along with their 1.0008 Billion celestial hosts, to blow across my territory, sweeping away spiritual pollution and gathering my pre-ordained inheritance from the four corners of the earth. I execute forensic dechartering decrees against the 72 Goetic Shadow Kings, breaking their 3x Depth Take on souls and annulling all reverse-mortgages of the soul. I declare my time synchronized with Heaven's Mazzaroth clocks, breaking Chronos delay loops and stepping into full Kairos acceleration. In Jesus' Name, Amen.",
+          "pdf_url": "Legislative_Decree_Alignment_Four_Winds_&_Elements.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What cosmic and executive alignments are sealed in Week 39 Milestone (Master Decree III)?",
+              "options": [
+                "Celestial Oval Office access, seating the Seven Archangelic Benches, deploying the Four Winds, dechartering the 72 Goetic Shadow Kings, and synchronizing with Kairos acceleration",
+                "Remaining trapped in Chronos delay loops",
+                "Leaving shadow peerages intact"
+              ],
+              "answer_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": "KEK-Q4",
+      "track": "Quarter 4 (Weeks 40–52) • Modules 10–12 + Master Decree IV Capstone",
+      "title": "Quarter 4: Ekklesia National Governance, Goshen & Youth Mandates",
+      "certificate_award": "Annual Grand Capstone Diploma: Commissioned Kingdom Legislator (Weeks 1–52 Master Curriculum)",
+      "instructor": "Apostle Elizaphan Kamau Mwangi & KEK Apostolic Council",
+      "schedule": "13 Weekly 1.5-Hour Live Sessions + 2-Hour Week 52 Grand Capstone Convocation",
+      "level": "Quarter 4 Capstone & Commissioning",
+      "duration_weeks": 13,
+      "auto_approve": true,
+      "pass_score_pct": 80,
+      "certificate_enabled": true,
+      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
+      "drive_url": "national_legislative_protocols_brief.pdf",
+      "description": "Weeks 40–52: Ekklesia Authority & The Goshen Ecosystem (Module 10), National Governance & The Kenya 0–144 Protocol (Module 11), Youth Mandates, Gen Z/Alpha & Edenic Legislation (Module 12), culminating in Week 52 Annual Grand Capstone: Master Decree IV — Territorial Ekklesia Governance & National Edenic Decree.",
+      "modules": [
+        {
+          "id": "w40",
+          "week_num": 40,
+          "module_group": "Module 10: Ekklesia Authority & The Goshen Ecosystem (Weeks 40–43)",
+          "title": "Week 40: The Legislative Ekklesia — Scepter vs. Sword",
+          "scripture": "Matthew 16:18–19 • Psalm 110:2 • Esther 8:4–8",
+          "instruction": "Shifting Ekklesia operations from defensive intercession to legislative governance.",
+          "workshop": "Drafting municipal and national legislative decrees as an Ekklesia council.",
+          "session_decree": "Activation of Ekklesia Legislative Scepter over Regional Gates.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What does shifting from Sword alone to Scepter signify for the Ekklesia in Week 40?",
+              "options": [
+                "Operating as Christ's legislative ruling assembly extending the Scepter of Kingdom Governance over regional and national gates",
+                "Retreating from civic and territorial responsibility",
+                "Fighting purely defensive battles forever"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w41",
+          "week_num": 41,
+          "module_group": "Module 10: Ekklesia Authority & The Goshen Ecosystem (Weeks 40–43)",
+          "title": "Week 41: Building the Goshen Ecosystem — 8 Pillars of Immunity",
+          "scripture": "Exodus 8:22–23 • Genesis 45:10 • Genesis 47:27",
+          "instruction": "Constructing physical, medical, educational, and financial immunity hubs under Joseph Mantle.",
+          "workshop": "Mapping local resource networks to lay foundations for a Goshen Hub.",
+          "session_decree": "Goshen Ecosystem Consecration Decree & Invocation of Divine Immunity.",
+          "pdf_url": "kek_organizational_profile.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What does the Goshen Ecosystem construct under the Joseph Mantle?",
+              "options": [
+                "Integrated hubs of physical, agricultural, medical, educational, and financial covenant immunity",
+                "Dependence on failing Babylonian supply chains",
+                "Isolated retreats with no community impact"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w42",
+          "week_num": 42,
+          "module_group": "Module 10: Ekklesia Authority & The Goshen Ecosystem (Weeks 40–43)",
+          "title": "Week 42: Dechartering Institutional Soul Hunting & Secular Systems",
+          "scripture": "Ezekiel 13:18–21 • Romans 12:2 • Colossians 2:8",
+          "instruction": "Dismantling predictive algorithms, institutional soul hunting, and humanistic covenants.",
+          "workshop": "Auditing societal sectors (education, media, governance) for soul-hunting structures.",
+          "session_decree": "Dechartering Decree against Institutional Soul Hunting Networks.",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "Which Ezekiel 13 spiritual phenomenon is dechartered across education, media, and governance in Week 42?",
+              "options": [
+                "Institutional soul-hunting networks, predictive captivity systems, and humanistic covenants",
+                "Kingdom discipleship hubs",
+                "Biblical literacy"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w43",
+          "week_num": 43,
+          "module_group": "Module 10: Ekklesia Authority & The Goshen Ecosystem (Weeks 40–43)",
+          "title": "Week 43: Chronometric Custody — The 24/7 Watch System",
+          "scripture": "1 Chronicles 25:1–8 • Isaiah 62:6–7 • Amos 9:11",
+          "instruction": "Establishing the 8-Watch System (4 Night / 4 Day) based on 1 Chronicles 25 Davidic courses.",
+          "workshop": "Organizing a 24/7 Ekklesia watch schedule across 8 strategic time windows.",
+          "session_decree": "Consecration of 24/7 Chronometric Watches & Sealing of Time Gates.",
+          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "How does Chronometric Custody seal territorial time gates?",
+              "options": [
+                "Through continuous 24/7 Tabernacle of David coverage across 8 three-hour watches (4 Night / 4 Day)",
+                "Praying sporadically only during emergencies",
+                "Leaving midnight and dawn gates unmanned"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w44",
+          "week_num": 44,
+          "module_group": "Module 11: National Governance & The Kenya 0–144 Protocol (Weeks 44–47)",
+          "title": "Week 44: Territorial Destiny Scrolls & Flying Scroll Lawsuits",
+          "scripture": "Zechariah 5:1–4 • Acts 17:26 • Psalm 2:8",
+          "instruction": "Executing Zechariah 5 flying scroll lawsuits over corrupt national governance gates.",
+          "workshop": "Gathering legal evidence of national land defilement and institutional corruption.",
+          "session_decree": "Issuance of Territorial Flying Scroll Lawsuit against Corruption Gates.",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "In Zechariah 5:1–4, what does the Flying Scroll judge and consume?",
+              "options": [
+                "Entrenched theft, perjury, false oaths, and institutional corruption defiling the land",
+                "Righteous stewards and watchmen",
+                "Covenant altars of worship"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w45",
+          "week_num": 45,
+          "module_group": "Module 11: National Governance & The Kenya 0–144 Protocol (Weeks 44–47)",
+          "title": "Week 45: The Kenya 0–144 Protocol (Part I: Tiers 0–4 Scroll Genesis to Foundations)",
+          "scripture": "Psalm 11:3 • Isaiah 58:12 • Job 38:4–6",
+          "instruction": "Applying Fibonacci creation sequences (1, 1, 2, 3, 5, 8, 13...) from Scroll Genesis to Land Altars.",
+          "workshop": "Mapping local regional gates against Fibonacci creation tiers.",
+          "session_decree": "Alignment of Territorial Gates with Tiers 0–4 Fibonacci Creation Sequence.",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What does Part I of the Kenya 0–144 Protocol align across Tiers 0–4?",
+              "options": [
+                "Regional foundations from Tier 0 Scroll Genesis through foundational Land Altars using creation order",
+                "Political partisanship",
+                "Foreign debt treaties"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w46",
+          "week_num": 46,
+          "module_group": "Module 11: National Governance & The Kenya 0–144 Protocol (Weeks 44–47)",
+          "title": "Week 46: The Kenya 0–144 Protocol (Part II: Tiers 5–9 Ekklesia Scepter to New Jerusalem)",
+          "scripture": "Revelation 21:12–17 • Isaiah 60:11–18 • Psalm 24:7–10",
+          "instruction": "Aligning Ekklesia Scepter (Tier 34), National Gate (Tier 55), and New Jerusalem Gates (Tier 144).",
+          "workshop": "Formulating national alignment decrees for continental resource protection.",
+          "session_decree": "Execution of Tier 144 New Jerusalem Gate Alignment over Nation & Continent.",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What is the culmination of Tier 144 in Part II of the Kenya 0–144 Protocol?",
+              "options": [
+                "Aligning the Ekklesia Scepter (Tier 34) and National Gate (Tier 55) with the 12-gated New Jerusalem Governance Blueprint (Tier 144)",
+                "Stopping at local parish boundaries",
+                "Submitting national gates to Babylon"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w47",
+          "week_num": 47,
+          "module_group": "Module 11: National Governance & The Kenya 0–144 Protocol (Weeks 44–47)",
+          "title": "Week 47: Redeeming Continental Resource Transfers & Stopping Exploitation",
+          "scripture": "Isaiah 60:5–9 • Haggai 2:8 • Nehemiah 5:1–12",
+          "instruction": "Legal litigation against foreign exploitation, illegal mineral siphoning, and economic piracy.",
+          "workshop": "Mapping natural resource gates for legal protection and Kingdom stewardship.",
+          "session_decree": "Judicial Injunction against Resource Exploitation & Reclamation of National Wealth.",
+          "pdf_url": "Courts_of_Heaven_Financial_Decree.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What court remedy is filed in Week 47 to protect national and continental resources?",
+              "options": [
+                "A Judicial Injunction against foreign exploitation and illegal resource siphoning, reclaiming wealth for righteous Kingdom stewardship",
+                "Passive resignation to economic piracy",
+                "Selling generational birthrights"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w48",
+          "week_num": 48,
+          "module_group": "Module 12: Youth Mandates, Gen Z/Alpha & Edenic Legislation (Weeks 48–51)",
+          "title": "Week 48: Decoding Youth Agitation — Gen Z & Alpha Prophetic Signals",
+          "scripture": "Joel 2:28 • Lamentations 2:19 • 1 John 2:14",
+          "instruction": "Interpreting youth unrest, protests, and school fires as spiritual cries for scroll identity.",
+          "workshop": "Analyzing youth culture to identify underlying spiritual identity vacuums.",
+          "session_decree": "Neutralizing Youth Rebellion & Realigning Generation Z/Alpha with Divine Scrolls.",
+          "pdf_url": "kek_organizational_profile.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "How does apostolic discernment decode Gen Z and Alpha unrest in Week 48?",
+              "options": [
+                "As spiritual cries from an identity vacuum needing urgent realignment with their pre-ordained divine scrolls",
+                "Dismissing the next generation as hopeless",
+                "Ignoring youth mentorship"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w49",
+          "week_num": 49,
+          "module_group": "Module 12: Youth Mandates, Gen Z/Alpha & Edenic Legislation (Weeks 48–51)",
+          "title": "Week 49: Activating the Priesthood of Children & Innocence",
+          "scripture": "Psalm 8:2 • Matthew 21:16 • Joel 2:16",
+          "instruction": "Using the innocence of children to heal traumatized land and silence the avenger (Psalm 8:2).",
+          "workshop": "Designing children's intercession and worship frameworks for territorial cleansing.",
+          "session_decree": "Activation of the Priesthood of Children & Innocence for Territorial Healing.",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "According to Psalm 8:2, why has God ordained strength out of the mouth of babes and nursing infants?",
+              "options": [
+                "To silence the enemy and the avenger and release pure praise that heals traumatized land",
+                "Merely as background music",
+                "To exclude children from the assembly"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w50",
+          "week_num": 50,
+          "module_group": "Module 12: Youth Mandates, Gen Z/Alpha & Edenic Legislation (Weeks 48–51)",
+          "title": "Week 50: Establishing Regional Youth Scroll Activation Hubs",
+          "scripture": "Daniel 1:4–20 • Psalm 144:12 • 1 Timothy 4:12",
+          "instruction": "Building physical and spiritual hubs to equip Gen Z/Alpha as legislative stewards.",
+          "workshop": "Drafting operational plans for regional youth training hubs.",
+          "session_decree": "Commissioning Decree for Regional Youth Scroll Hubs & Edenic Training.",
+          "pdf_url": "kek_organizational_profile.pdf",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "quiz": [
+            {
+              "q": "What is the operational objective of Regional Youth Scroll Activation Hubs in Week 50?",
+              "options": [
+                "Equipping Gen Z and Alpha like Daniel's company as disciplined legislative stewards, builders, and gatekeepers",
+                "Entertainment without spiritual authority",
+                "Waiting decades before training youth"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w51",
+          "week_num": 51,
+          "module_group": "Module 12: Youth Mandates, Gen Z/Alpha & Edenic Legislation (Weeks 48–51)",
+          "title": "Week 51: Edenic Legislation & Releasing Paradise Blueprints",
+          "scripture": "Genesis 1:28 • Genesis 2:15 • Ezekiel 36:35 • Revelation 22:1–2",
+          "instruction": "Legislating original Edenic blueprints over agriculture, atmosphere, and human society.",
+          "workshop": "Synthesizing all 12 modules into a comprehensive territorial Edenic decree.",
+          "session_decree": "Proclamation of Edenic Legislation & Release of Paradise Restoration.",
+          "pdf_url": "Legislative_Decree_Alignment_Four_Winds_&_Elements.pdf",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "quiz": [
+            {
+              "q": "What does Ezekiel 36:35 testify when Edenic Legislation is established over desolate land?",
+              "options": [
+                "'This land that was desolate has become like the garden of Eden' through restored covenant governance",
+                "Desolation remains permanent",
+                "Agriculture is separate from spiritual alignment"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "w52",
+          "week_num": 52,
+          "is_milestone": true,
+          "module_group": "🏆 WEEK 52 MILESTONE: ANNUAL CAPSTONE MASTER DECREE & COMMENCEMENT",
+          "title": "Week 52 Grand Capstone: Master Decree IV — Territorial Ekklesia Governance & National Edenic Decree",
+          "scripture": "Zechariah 5:1–4 • Psalm 8:2 • Revelation 21:12 • Ephesians 2:6",
+          "instruction": "2-Hour Annual Grand Capstone & Graduation Convocation integrating Modules 1–12 across all 52 Weeks.",
+          "workshop": "Corporate assembly of the trained Ekklesia, execution of Master Decree IV, legal dechartering of shadow networks, commissioning of regional youth hubs, unsealing of national scrolls, and formal commissioning as Kingdom Legislators.",
+          "session_decree": "Master Decree IV: Territorial Ekklesia Governance & National Edenic Decree (Full Verbatim Execution).",
+          "master_decree_id": "MD-4",
+          "master_decree_title": "Master Decree IV: Territorial Ekklesia Governance & National Edenic Decree",
+          "master_decree_text": "Ancient of Days, as the legislative Ekklesia seated with Christ in heavenly places, we raise the Scepter of Kingdom Governance over our city, our nation, and the continent of Africa. We execute a Zechariah 5 Flying Scroll Lawsuit against every corrupt governance gate, occult altar, and institutional soul-hunting structure. We activate the Kenya 0–144 Legislative Protocol, aligning our territorial gates from Tier 0 Scroll Genesis through Tier 144 New Jerusalem Gates. We legally annul all foreign economic exploitation, stopping the illegal siphoning of continental resources and reclaiming our wealth for Kingdom stewardship. We activate the Priesthood of Children and Innocence to heal our traumatized land, and we commission Gen Z and Alpha youth hubs to execute Edenic legislation. We proclaim the Goshen Ecosystem established—an unshakeable hub of physical, medical, and financial immunity. Heaven has ruled, the scepter is extended, and the Kingdom of God governs this territory forever. Amen!",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "quiz": [
+            {
+              "q": "What is the crowning commissioning conferred at the Week 52 Annual Grand Capstone Convocation?",
+              "options": [
+                "Formal commissioning as Kingdom Legislators executing Master Decree IV, activating the Kenya 0–144 Protocol, Youth Hubs, and the Goshen Ecosystem",
+                "Ending intercession permanently",
+                "Separating personal acquittal from national governance"
               ],
               "answer_index": 0
             }

@@ -166,6 +166,13 @@
     };
   }
 
+  let cachedProgramMeta = {
+    program_title: "Combined 1-Year Master Curriculum: Quarterly Milestone & Master Decree Edition",
+    program_subtitle: "A 52-Week Academic Syllabus & Operational Blueprint for Kingdom Governance • Four 13-Week Academic Quarters",
+    session_template: [],
+    master_decrees: []
+  };
+
   async function loadMergedCurriculum(rootPrefix = "./", firestoreCourses = []) {
     let baseCourses = [];
     try {
@@ -173,6 +180,12 @@
       if (res.ok) {
         const data = await res.json();
         baseCourses = Array.isArray(data.courses) ? data.courses : [];
+        cachedProgramMeta = {
+          program_title: data.program_title || cachedProgramMeta.program_title,
+          program_subtitle: data.program_subtitle || cachedProgramMeta.program_subtitle,
+          session_template: Array.isArray(data.session_template) ? data.session_template : [],
+          master_decrees: Array.isArray(data.master_decrees) ? data.master_decrees : []
+        };
       }
     } catch (_) {}
 
@@ -540,12 +553,13 @@
        <strong>Mastery Quiz Average:</strong> ${avg}%
        ${enrollment.cert_id ? `<br><strong>Issued Certificate ID:</strong> ${escHtml(enrollment.cert_id)} (Verify at https://kingdomekklesiaskoinonia.org/verify/?cert=${encodeURIComponent(enrollment.cert_id)})` : ""}
     </p>
-    <table>
-      <thead><tr><th>Module</th><th>Status</th><th>Mastery Score</th><th>Student Reflection / Decree Note</th></tr></thead>
+        <table>
+      <thead><tr><th>Week &amp; Session</th><th>Module Block</th><th>Status</th><th>Mastery Score</th><th>Case File / Session Decree Note</th></tr></thead>
       <tbody>
         ${mods.map((m, i) => `
           <tr>
-            <td><strong>${i + 1}. ${escHtml(m.title)}</strong><br><small>${escHtml(m.scripture || "")}</small></td>
+            <td><strong>${escHtml(m.title)}</strong>${m.session_decree ? `<br><small><em>Decree:</em> ${escHtml(m.session_decree)}</small>` : ""}</td>
+            <td><small>${escHtml(m.module_group || course.track || "—")}</small></td>
             <td>${doneSet.has(m.id) ? "✅ Completed" : "⏳ Pending"}</td>
             <td>${scores[m.id] !== undefined ? `${Math.round(Number(scores[m.id]))}%` : "—"}</td>
             <td>${escHtml(refl[m.id] || "—")}</td>
@@ -561,6 +575,7 @@
 
   window.KEKAcademy = {
     CERT_VERIFY_BASE,
+    getProgramMeta: () => cachedProgramMeta,
     buildCanonicalCertString,
     computeSha256Seal,
     encryptCertPayload,
