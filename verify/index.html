@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="theme-color" content="#0a1a33">
+  <title>Verify KEK Certificate | Official Registry — Kingdom Ekklesias Koinonia</title>
+  <meta name="description" content="Search and cryptographically verify official Ekklesias Academy Certificates issued by Kingdom Ekklesias Koinonia (KEK) using a Certificate ID (KEK-CERT-...) or KEK Citizen ID.">
+  <link rel="canonical" href="https://kingdomekklesiaskoinonia.org/verify/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verify Official KEK Certificate | Kingdom Ekklesias Koinonia">
+  <meta property="og:description" content="Instant cryptographic SHA-256 & AES-GCM verification registry for Ekklesias Academy certificates issued by Kingdom Ekklesias Koinonia (KEK).">
+  <meta property="og:url" content="https://kingdomekklesiaskoinonia.org/verify/">
+  <meta property="og:image" content="https://kingdomekklesiaskoinonia.org/kek-emblem.png">
+  <link rel="icon" type="image/png" href="../kek-icon-192.png">
+  <link rel="manifest" href="../manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/kek-theme.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Official KEK Certificate Verification Registry",
+    "url": "https://kingdomekklesiaskoinonia.org/verify/",
+    "description": "Public cryptographic verification portal for Ekklesias Academy certificates issued by Kingdom Ekklesias Koinonia (KEK).",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://kingdomekklesiaskoinonia.org/#website",
+      "url": "https://kingdomekklesiaskoinonia.org/"
+    },
+    "publisher": {
+      "@type": "ReligiousOrganization",
+      "@id": "https://kingdomekklesiaskoinonia.org/#organization",
+      "name": "Kingdom Ekklesias Koinonia (KEK)"
+    }
+  }
+  </script>
+  <style>
+    .verify-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-top: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(10, 26, 51, 0.08);
+    }
+    .verify-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .verify-input {
+      flex: 1 1 260px;
+      padding: 13px 15px;
+      min-height: 48px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+    .verify-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 154, 36, 0.2);
+    }
+    .verify-result-box {
+      margin-top: 24px;
+    }
+    .cert-verified-card {
+      background: linear-gradient(145deg, #06182c 0%, #0a2540 52%, #083c2c 100%);
+      color: #f8fafc;
+      border: 2px solid #22c55e;
+      border-top: 6px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(6, 17, 36, 0.24);
+    }
+    .cert-revoked-card {
+      background: #fef2f2;
+      color: #7f1d1d;
+      border: 2px solid #dc2626;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .cert-badge-valid {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1.5px solid #4ade80;
+      color: #86efac;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .cert-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+      background: rgba(6, 17, 36, 0.55);
+      border: 1px solid rgba(201, 154, 36, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .cert-meta-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .cert-meta-val {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .cert-seal-mono {
+      font-family: monospace;
+      font-size: 0.76rem;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #cbd5e1;
+      word-break: break-all;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body data-kek-route="verify">
+  <div id="kek-header-mount">
+<!-- KEK:PRERENDER:HEADER:START -->
+<header class="kek-navbar">
+  <div class="kek-navbar-inner">
+    <a href="../" class="kek-nav-brand">
+      <img src="../assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='../kek-emblem.png';" alt="Kingdom Ekklesias Koinonia Emblem" width="38" height="38">
+      <span>KEK</span>
+    </a>
+
+    <a href="../watches/" class="kek-watch-pill" id="kek-top-watch-pill" title="Live Nairobi EAT &amp; Jerusalem IST Altar Watch">
+      <span class="kek-watch-dot" aria-hidden="true"></span>
+      <span id="kek-top-watch-text">Live EAT / IST Watch</span>
+    </a>
+
+    <div class="kek-nav-mobile-actions">
+      <a href="../newsletters.html" class="kek-nav-mobile-cta kek-nav-mobile-cta-alt">📰 <span class="kek-mobile-cta-label">News</span></a>
+      <a href="../book-session/" class="kek-nav-mobile-cta">⚖️ <span class="kek-mobile-cta-label">Book</span></a>
+      <button type="button" class="kek-menu-toggle" id="kek-mobile-menu-btn" aria-expanded="false" aria-controls="kek-main-nav" aria-label="Open Navigation Menu">
+        <span class="kek-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+
+    <nav class="kek-nav-links" id="kek-main-nav" aria-label="Primary Navigation">
+        <a href="../" class="kek-nav-link">Home</a>
+        <a href="../about/" class="kek-nav-link">About</a>
+        <a href="../watches/" class="kek-nav-link">Watches</a>
+        <a href="../resources/" class="kek-nav-link">Resources</a>
+        <a href="../newsletters.html" class="kek-nav-link">Newsletters</a>
+        <a href="../aaron-and-hur/" class="kek-nav-link">Aaron &amp; Hur Intercession</a>
+        <a href="../giving/" class="kek-nav-link">Giving</a>
+        <a href="../testimonies/" class="kek-nav-link">Testimonies</a>
+        <a href="../portal.html" class="kek-nav-link">Portal</a>
+        <a href="../book-session/" class="kek-nav-cta">⚖️ Book Session</a>
+    </nav>
+  </div>
+</header>
+<!-- KEK:PRERENDER:HEADER:END -->
+</div>
+
+  <main>
+    <section class="kek-hero" style="padding:46px 20px 42px;">
+      <div class="kek-container">
+        <div class="kek-hero-kicker">🔐 Cryptographic Academic Registry &bull; SHA-256 + AES-GCM Seal</div>
+        <h1>Verify an Official KEK Certificate</h1>
+        <p>
+          Instantly confirm the authenticity of any Ekklesias Academy Certificate issued by <strong>Kingdom Ekklesias Koinonia (KEK)</strong>. Enter a Certificate Number (<code>KEK-CERT-...</code>), a KEK Citizen ID (<code>KEK-2026-...</code>), or scan the QR code printed on the certificate.
+        </p>
+      </div>
+    </section>
+
+    <section class="kek-section">
+      <div class="kek-container">
+        <div class="verify-card">
+          <h2 style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 6px;font-size:1.35rem;">Search KEK Certificate Ledger</h2>
+          <p style="margin:0;color:var(--slate);font-size:0.9rem;">
+            Every genuine KEK certificate carries an immutable ledger entry and a 256-bit cryptographic SHA-256 &amp; AES-GCM seal.
+          </p>
+
+          <form id="kek-cert-verify-form" data-no-ai-assist="1">
+            <label for="verify-query-input" style="display:block;font-size:0.82rem;font-weight:700;color:var(--navy);margin-top:14px;">
+              Certificate ID or KEK Citizen ID
+            </label>
+            <div class="verify-search-row">
+              <input
+                type="text"
+                id="verify-query-input"
+                class="verify-input"
+                required
+                placeholder="e.g. KEK-CERT-2026-101-8F4A2C or KEK-2026-4829"
+                autocomplete="off"
+              >
+              <button type="submit" id="verify-submit-btn" class="kek-btn-gold" style="min-height:48px;">
+                🔍 Verify Certificate
+              </button>
+            </div>
+          </form>
+
+          <div id="verify-results" class="verify-result-box" aria-live="polite"></div>
+
+          <div style="margin-top:22px;padding-top:16px;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:0.85rem;color:var(--slate);">
+            <span>Want to enroll in Ekklesias Academy &amp; earn a verified KEK Certificate?</span>
+            <a href="../portal.html" class="kek-btn-navy" style="padding:9px 16px;min-height:40px;font-size:0.83rem;">🎓 Open Academy &amp; Member Portal &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kek-footer-mount">
+<!-- KEK:PRERENDER:FOOTER:START -->
+<footer class="kek-footer">
+  <div class="kek-footer-grid">
+    <div>
+      <h4>Kingdom Ekklesias Koinonia (KEK)</h4>
+      <p style="font-size:0.88rem;line-height:1.65;margin:0 0 10px;">
+        An Apostolic-Prophetic Governance Assembly led by <strong>Apostle Elizaphan Kamau Mwangi</strong> (Nairobi, Kenya). Manifesting the Sons of God &bull; Seated in Heavenly Places, Building on Earth.
+      </p>
+      <p style="font-size:0.84rem;margin:0;">
+        WhatsApp Desk: <a href="https://wa.me/254727953458" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:auto;color:#e6be49;">+254 727 953 458</a><br>
+        Email: <a href="mailto:ekmwangi@kingdomekklesiaskoinonia.org" style="display:inline;min-height:auto;color:#e6be49;">ekmwangi@kingdomekklesiaskoinonia.org</a>
+      </p>
+    </div>
+    <div>
+      <h4>Sanctuary Routes</h4>
+      <ul>
+        <li><a href="../about/">Who We Are, Mandates &amp; Goshen Pillars</a></li>
+        <li><a href="../book-session/">Courtrooms of Heaven Sessions (1-on-1 Prayer)</a></li>
+        <li><a href="../watches/">24/7 Tabernacle of David Watch &amp; Radio</a></li>
+        <li><a href="../resources/">Resources, Handbooks &amp; Decrees</a></li>
+        <li><a href="../newsletters.html">Daily KEK Newsletters &amp; Publications</a></li>
+        <li><a href="../aaron-and-hur/">Aaron &amp; Hur Intercession</a></li>
+        <li><a href="../giving/">Love Offering, Love Gift &amp; Co-partnership</a></li>
+        <li><a href="../testimonies/">Verified Breakthrough Testimonies</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community &amp; Portals</h4>
+      <ul>
+        <li><a href="../portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+        <li><a href="../verify/">🔐 Verify Official KEK Certificate</a></li>
+        <li><a href="../downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
+        <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
+        <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>
+        <li><a href="https://chat.whatsapp.com/KicB3kPctrrHHZpieyfPfA" target="_blank" rel="noopener noreferrer">KEK WhatsApp Community ↗</a></li>
+        <li><a href="https://t.me/+_ehoRz2YkgA3M2Nk" target="_blank" rel="noopener noreferrer">Telegram Ekklesia Channel ↗</a></li>
+        <li><a href="../privacy.html">Privacy &amp; Pastoral Confidentiality</a></li>
+        <li><button type="button" data-kek-share="" style="background:none;border:none;color:#e6be49;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;padding:0;min-height:44px;display:inline-flex;align-items:center;">🔗 Share KEK Portal Links</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="kek-footer-bottom">
+    <span>&copy; 2026 Kingdom Ekklesias Koinonia (KEK). All Rights Reserved.</span>
+    <span style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:14px;">
+      <span>Nairobi (EAT) &bull; Jerusalem (IST) &bull; Global Ekklesia Circuit</span>
+      <a href="../admin/" rel="nofollow" class="kek-footer-staff-link">Staff Desk</a>
+    </span>
+  </div>
+</footer>
+<!-- KEK:PRERENDER:FOOTER:END -->
+</div>
+  <script src="../assets/kek-ai-config.js"></script>
+  <script src="../assets/kek-shell.js"></script>
+  <script src="../assets/kek-academy.js"></script>
+  <script type="module">
+    import { db, doc, getDoc, collection, query, where, getDocs } from "../firebase-config.js";
+
+    const form = document.getElementById("kek-cert-verify-form");
+    const input = document.getElementById("verify-query-input");
+    const btn = document.getElementById("verify-submit-btn");
+    const resultsBox = document.getElementById("verify-results");
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function runVerification(rawQuery, sealPrefix = "") {
+      const qVal = String(rawQuery || "").trim().toUpperCase();
+      if (!qVal) return;
+      input.value = qVal;
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifying Seal...";
+      resultsBox.innerHTML = `<div style="padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;color:#334155;font-weight:600;">Checking official KEK cryptographic certificate ledger for <code>${esc(qVal)}</code>...</div>`;
+
+      try {
+        const records = [];
+        if (qVal.startsWith("KEK-CERT-")) {
+          const snap = await getDoc(doc(db, "kek_certificates", qVal));
+          if (snap.exists()) records.push(snap.data());
+        } else {
+          // Try direct cert_id first, then lookup all certificates belonging to a KEK Citizen ID (KEK-YYYY-XXXX)
+          const directSnap = await getDoc(doc(db, "kek_certificates", qVal));
+          if (directSnap.exists()) {
+            records.push(directSnap.data());
+          } else {
+            const qRef = query(collection(db, "kek_certificates"), where("kek_id", "==", qVal));
+            const listSnap = await getDocs(qRef);
+            listSnap.forEach((d) => records.push(d.data()));
+            records.sort((a, b) => String(b.issued_at_iso || "").localeCompare(String(a.issued_at_iso || "")));
+          }
+        }
+
+        if (records.length === 0) {
+          resultsBox.innerHTML = `
+            <div class="cert-revoked-card">
+              <strong style="font-size:1.05rem;">❌ NO MATCHING KEK CERTIFICATE FOUND</strong>
+              <p style="margin:8px 0 0;font-size:0.9rem;line-height:1.6;">
+                No official certificate matching <code>${esc(qVal)}</code> exists in the Kingdom Ekklesias Koinonia registry. Please double-check the Certificate ID (e.g. <code>KEK-CERT-2026-...</code>) or KEK Citizen ID (<code>KEK-2026-...</code>).
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const cardsHtml = [];
+        window.__verifiedCertMap = {};
+
+        for (const rec of records) {
+          const check = await window.KEKAcademy.verifyCertificateRecord(rec, records.length === 1 ? sealPrefix : "");
+          window.__verifiedCertMap[rec.cert_id] = rec;
+
+          if (!check.valid) {
+            cardsHtml.push(`
+              <div class="cert-revoked-card">
+                <strong style="font-size:1.05rem;">${check.revoked ? "⚠️ CERTIFICATE REVOKED" : "❌ CRYPTOGRAPHIC SEAL INVALID"} — ${esc(rec.cert_id)}</strong>
+                <p style="margin:8px 0 0;font-size:0.9rem;">${esc(check.reason)}</p>
+              </div>
+            `);
+            continue;
+          }
+
+          const issuedDate = String(rec.issued_at_iso || "").slice(0, 10);
+          cardsHtml.push(`
+            <article class="cert-verified-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <span class="cert-badge-valid">✅ Verified Authentic KEK Certificate</span>
+                <span style="font-family:monospace;font-size:0.84rem;color:var(--gold-bright);font-weight:700;">${esc(rec.cert_id)}</span>
+              </div>
+
+              <h3 style="font-family:'Cinzel',serif;color:#ffffff;font-size:1.45rem;margin:14px 0 4px;">
+                ${esc(rec.holder_name)}
+              </h3>
+              <div style="color:var(--gold-bright);font-weight:700;font-size:0.95rem;">
+                ${esc(rec.class_id)} &mdash; ${esc(rec.class_title)}
+              </div>
+
+              <div class="cert-meta-grid">
+                <div>
+                  <div class="cert-meta-lbl">KEK Citizen ID</div>
+                  <div class="cert-meta-val">${esc(rec.kek_id)}</div>
+                </div>
+                <div>
+                  <div class="cert-meta-lbl">Governance Track</div>
+                  <div class="cert-meta-val">${esc(rec.track || "Apostolic Governance")}</div>
+                </div>
+                <div>
+                  <div class="cert-meta-lbl">Mastery Score &amp; Date</div>
+                  <div class="cert-meta-val">${Math.round(Number(rec.score_pct) || 100)}% &bull; ${esc(issuedDate)}</div>
+                </div>
+                <div>
+                  <div class="cert-meta-lbl">Issuing Authority</div>
+                  <div class="cert-meta-val">${esc(rec.instructor || "Apostle Elizaphan Kamau Mwangi")}</div>
+                </div>
+              </div>
+
+              <div class="cert-seal-mono">
+                <strong style="color:#86efac;">✓ SHA-256 Cryptographic Seal Verified:</strong> ${esc(check.sha256_seal)}<br>
+                <strong style="color:#86efac;">✓ AES-GCM Encrypted Cipher Authenticated:</strong> ${rec.encrypted_payload ? "256-Bit Validated" : "Ledger Sealed"}${check.serverSigned ? " &bull; Server HMAC-SHA256 Signed" : ""}
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+                <button type="button" class="kek-btn-gold" style="padding:9px 15px;min-height:42px;font-size:0.82rem;" onclick="window.KEKAcademy.downloadCertificatePng(window.__verifiedCertMap['${esc(rec.cert_id)}'], '../')">
+                  ⬇️ Download Official PNG
+                </button>
+                <button type="button" class="kek-btn-outline" style="padding:9px 15px;min-height:42px;font-size:0.82rem;" onclick="window.KEKAcademy.openPrintableCertificate(window.__verifiedCertMap['${esc(rec.cert_id)}'])">
+                  🖨️ Print / Save PDF
+                </button>
+                <button type="button" class="kek-btn-outline" style="padding:9px 15px;min-height:42px;font-size:0.82rem;" data-kek-copy="/verify/?cert=${encodeURIComponent(rec.cert_id)}">
+                  📋 Copy Verification Link
+                </button>
+              </div>
+            </article>
+          `);
+        }
+
+        resultsBox.innerHTML = cardsHtml.join("");
+      } catch (err) {
+        resultsBox.innerHTML = `
+          <div class="cert-revoked-card">
+            <strong>Verification Service Note:</strong> ${esc(err.message)}
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 Verify Certificate";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runVerification(input.value, "");
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const autoCert = params.get("cert") || params.get("id") || params.get("kek_id") || "";
+    const autoSeal = params.get("seal") || "";
+    if (autoCert) {
+      runVerification(autoCert, autoSeal);
+    }
+  </script>
+</body>
+</html>

@@ -26,6 +26,7 @@ const PUBLIC_PAGES = [
   { file: "testimonies/index.html", root: "../", route: "testimonies" },
   { file: "newsletters.html", root: "./", route: "newsletters" },
   { file: "portal.html", root: "./", route: "portal" },
+  { file: "verify/index.html", root: "../", route: "verify" },
   { file: "privacy.html", root: "./", route: "privacy" }
 ];
 

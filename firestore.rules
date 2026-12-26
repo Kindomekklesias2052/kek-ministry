@@ -89,7 +89,7 @@ rules_version = '2';
 //
 // 7. Collection: classes_catalog (Public catalog; Admin write)
 //    Document ID: {classId}
-//    Fields:
+//    Fields (max 25 keys):
 //      - class_id: string (required, 1..60)
 //      - title: string (required, 1..200)
 //      - track: string (optional, 0..120)
@@ -98,19 +98,48 @@ rules_version = '2';
 //      - meet_link: string (optional, 0..1024)
 //      - drive_url: string (optional, 0..1024)
 //      - description: string (optional, 0..2000)
+//      - auto_approve: bool (optional)
+//      - requires_approval: bool (optional)
+//      - pass_score_pct: number (optional, 0..100)
+//      - certificate_enabled: bool (optional)
+//      - duration_weeks: number (0..60) or string (0..60) (optional)
+//      - level: string (optional, 0..80)
+//      - status: string (optional, 'active' | 'draft' | 'archived')
+//      - modules: list (optional, 0..30 module maps)
 //      - created_at: timestamp (optional)
 //      - updated_at: timestamp (optional)
+//      - created_at_iso: string (optional, 0..64)
+//      - updated_at_iso: string (optional, 0..64)
 //
 // 8. Collection: class_enrollments (CONTAINS PII â€” owner or Admin read only)
 //    Document ID: {enrollmentId}
-//    Fields:
-//      - uid: string (required, 1..128, must match auth uid on create)
-//      - kek_id: string (required, 1..40)
+//    Fields (max 28 keys):
+//      - uid: string (required, 1..128, must match auth uid on non-admin create, immutable for non-admin)
+//      - kek_id: string (required, 1..40, immutable for non-admin)
 //      - full_name: string (required, 1..120)
 //      - email: string (optional, 0..160)
-//      - class_id: string (required, 1..60)
+//      - whatsapp: string (optional, 0..40)
+//      - location: string (optional, 0..140)
+//      - learning_goal: string (optional, 0..1500)
+//      - track: string (optional, 0..120)
+//      - class_id: string (required, 1..60, immutable for non-admin)
 //      - class_title: string (required, 1..200)
-//      - status: string (required, 'Enrolled' | 'Completed' | 'Withdrawn' | 'Pending'; non-admin create must be 'Enrolled')
+//      - status: string (required, 'Enrolled' | 'Completed' | 'Withdrawn' | 'Pending' | 'Rejected';
+//                non-admin create: 'Enrolled' | 'Pending';
+//                non-admin owner update: 'Enrolled' <-> 'Completed' only when already 'Enrolled' or 'Completed')
+//      - progress_pct: number (optional, 0..100)
+//      - completed_modules: list (optional, 0..40 module ID strings)
+//      - module_scores: map (optional, <= 40 entries)
+//      - module_reflections: map (optional, <= 40 entries)
+//      - quiz_score_pct: number (optional, 0..100)
+//      - total_modules: number (optional, 0..40)
+//      - cert_id: string (optional, 0..80)
+//      - cert_issued_at_iso: string (optional, 0..64)
+//      - last_activity_iso: string (optional, 0..64)
+//      - enrolled_at_iso: string (optional, 0..64)
+//      - completed_at_iso: string (optional, 0..64)
+//      - updated_at_iso: string (optional, 0..64)
+//      - admin_notes: string (optional, 0..1000, admin-only)
 //      - enrolled_at: timestamp (optional)
 //      - updated_at: timestamp (optional)
 //
@@ -252,6 +281,34 @@ rules_version = '2';
 //       - status: string (required, 'draft' | 'published')
 //       - published_at: string (optional, 0..64)
 //       - updated_at: string (optional, 0..64)
+//
+// 18. Collection: kek_certificates (Publicly Searchable & Verifiable Official KEK Certificates â€” ZERO PII)
+//     Document ID: {certId} (must match cert_id, format ^KEK-CERT-[0-9]{4}-[A-Za-z0-9_-]{3,50}$)
+//     Access: Public read (get, list) for /verify/ cryptographic & ledger verification;
+//             Create by Admin OR authenticated graduating student owning a qualifying class_enrollments doc
+//             (status in ['Enrolled', 'Completed'], progress_pct == 100, quiz_score_pct >= 80);
+//             Admin-only update and delete.
+//     Strict PII Prohibition: email, whatsapp, phone, and uid MUST NEVER appear on kek_certificates.
+//     Fields (max 20 keys):
+//       - cert_id: string (required, 8..80, must equal certId, ^KEK-CERT-[0-9]{4}-[A-Za-z0-9_-]{3,50}$)
+//       - enrollment_id: string (required, 3..160)
+//       - kek_id: string (required, 4..40)
+//       - holder_name: string (required, 2..120)
+//       - class_id: string (required, 2..60)
+//       - class_title: string (required, 2..200)
+//       - status: string (required, 'valid' | 'revoked')
+//       - sha256_seal: string (required, 64 hex chars ^[a-fA-F0-9]{64}$)
+//       - issued_at_iso: string (required, 10..64)
+//       - track: string (optional, 0..120)
+//       - instructor: string (optional, 0..150)
+//       - score_pct: number (optional, 0..100)
+//       - encrypted_payload: string (optional, 0..1500)
+//       - server_signature: string (optional, 0..256)
+//       - issued_by: string (optional, 0..160)
+//       - revoked_reason: string (optional, 0..300, admin-only)
+//       - created_at: timestamp (optional)
+//       - updated_at: timestamp (optional)
+//       - updated_at_iso: string (optional, 0..64)
 //
 // ===============================================================
 
@@ -455,10 +512,14 @@ service cloud.firestore {
     }
 
     function isValidCourse(data) {
-      return hasRequiredFields(data, ['class_id', 'title']) &&
+      return data.keys().size() <= 25 &&
+        hasRequiredFields(data, ['class_id', 'title']) &&
         hasOnlyAllowedFields(data, [
           'class_id', 'track', 'title', 'instructor', 'schedule',
-          'meet_link', 'drive_url', 'description', 'created_at', 'updated_at'
+          'meet_link', 'drive_url', 'description', 'created_at', 'updated_at',
+          'auto_approve', 'requires_approval', 'pass_score_pct',
+          'certificate_enabled', 'duration_weeks', 'level', 'status',
+          'modules', 'updated_at_iso', 'created_at_iso'
         ]) &&
         isBoundedString(data.class_id, 1, 60) &&
         isBoundedString(data.title, 1, 200) &&
@@ -468,27 +529,168 @@ service cloud.firestore {
         isOptionalBoundedString(data, 'meet_link', 0, 1024) &&
         isOptionalBoundedString(data, 'drive_url', 0, 1024) &&
         isOptionalBoundedString(data, 'description', 0, 2000) &&
+        isOptionalBool(data, 'auto_approve') &&
+        isOptionalBool(data, 'requires_approval') &&
+        (!('pass_score_pct' in data) ||
+         ((data.pass_score_pct is int || data.pass_score_pct is float) &&
+          data.pass_score_pct >= 0 &&
+          data.pass_score_pct <= 100)) &&
+        isOptionalBool(data, 'certificate_enabled') &&
+        (!('duration_weeks' in data) ||
+         (((data.duration_weeks is int || data.duration_weeks is float) &&
+           data.duration_weeks >= 0 &&
+           data.duration_weeks <= 60) ||
+          isBoundedString(data.duration_weeks, 0, 60))) &&
+        isOptionalBoundedString(data, 'level', 0, 80) &&
+        (!('status' in data) ||
+         (data.status is string &&
+          data.status in ['active', 'draft', 'archived'])) &&
+        (!('modules' in data) ||
+         (data.modules is list &&
+          data.modules.size() <= 30 &&
+          (data.modules.size() == 0 ||
+           (data.modules[0] is map && data.modules[0].keys().size() <= 25)))) &&
+        isOptionalBoundedString(data, 'created_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
         isOptionalTimestamp(data, 'created_at') &&
         isOptionalTimestamp(data, 'updated_at');
     }
 
     function isValidEnrollment(data) {
-      return hasRequiredFields(data, [
+      return data.keys().size() <= 28 &&
+        hasRequiredFields(data, [
           'uid', 'kek_id', 'full_name', 'class_id', 'class_title', 'status'
         ]) &&
         hasOnlyAllowedFields(data, [
           'uid', 'kek_id', 'full_name', 'email', 'class_id',
-          'class_title', 'status', 'enrolled_at', 'updated_at'
+          'class_title', 'status', 'enrolled_at', 'updated_at',
+          'whatsapp', 'location', 'learning_goal', 'track',
+          'progress_pct', 'completed_modules', 'module_scores',
+          'module_reflections', 'quiz_score_pct', 'total_modules',
+          'cert_id', 'cert_issued_at_iso', 'last_activity_iso',
+          'enrolled_at_iso', 'completed_at_iso', 'updated_at_iso',
+          'admin_notes'
         ]) &&
         isBoundedString(data.uid, 1, 128) &&
         isBoundedString(data.kek_id, 1, 40) &&
         isBoundedString(data.full_name, 1, 120) &&
         isOptionalBoundedString(data, 'email', 0, 160) &&
+        isOptionalBoundedString(data, 'whatsapp', 0, 40) &&
+        isOptionalBoundedString(data, 'location', 0, 140) &&
+        isOptionalBoundedString(data, 'learning_goal', 0, 1500) &&
+        isOptionalBoundedString(data, 'track', 0, 120) &&
         isBoundedString(data.class_id, 1, 60) &&
         isBoundedString(data.class_title, 1, 200) &&
-        data.status in ['Enrolled', 'Completed', 'Withdrawn', 'Pending'] &&
+        data.status is string &&
+        data.status in ['Enrolled', 'Completed', 'Withdrawn', 'Pending', 'Rejected'] &&
+        (!('progress_pct' in data) ||
+         ((data.progress_pct is int || data.progress_pct is float) &&
+          data.progress_pct >= 0 &&
+          data.progress_pct <= 100)) &&
+        (!('completed_modules' in data) ||
+         (data.completed_modules is list &&
+          data.completed_modules.size() <= 40 &&
+          (data.completed_modules.size() == 0 ||
+           isBoundedString(data.completed_modules[0], 1, 120)))) &&
+        (!('module_scores' in data) ||
+         (data.module_scores is map &&
+          data.module_scores.keys().size() <= 40)) &&
+        (!('module_reflections' in data) ||
+         (data.module_reflections is map &&
+          data.module_reflections.keys().size() <= 40)) &&
+        (!('quiz_score_pct' in data) ||
+         ((data.quiz_score_pct is int || data.quiz_score_pct is float) &&
+          data.quiz_score_pct >= 0 &&
+          data.quiz_score_pct <= 100)) &&
+        (!('total_modules' in data) ||
+         ((data.total_modules is int || data.total_modules is float) &&
+          data.total_modules >= 0 &&
+          data.total_modules <= 40)) &&
+        isOptionalBoundedString(data, 'cert_id', 0, 80) &&
+        isOptionalBoundedString(data, 'cert_issued_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'last_activity_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'enrolled_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'completed_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64) &&
+        isOptionalBoundedString(data, 'admin_notes', 0, 1000) &&
         isOptionalTimestamp(data, 'enrolled_at') &&
         isOptionalTimestamp(data, 'updated_at');
+    }
+
+    function isValidCertificate(data, certId) {
+      return data.keys().size() <= 20 &&
+        !('email' in data) &&
+        !('whatsapp' in data) &&
+        !('phone' in data) &&
+        !('uid' in data) &&
+        hasRequiredFields(data, [
+          'cert_id', 'enrollment_id', 'kek_id', 'holder_name',
+          'class_id', 'class_title', 'status', 'sha256_seal', 'issued_at_iso'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'cert_id', 'enrollment_id', 'kek_id', 'holder_name',
+          'class_id', 'class_title', 'status', 'sha256_seal', 'issued_at_iso',
+          'track', 'instructor', 'score_pct', 'encrypted_payload',
+          'server_signature', 'issued_by', 'revoked_reason',
+          'created_at', 'updated_at', 'updated_at_iso'
+        ]) &&
+        isBoundedString(data.cert_id, 8, 80) &&
+        data.cert_id == certId &&
+        data.cert_id.matches('^KEK-CERT-[0-9]{4}-[A-Za-z0-9_-]{3,50}$') &&
+        isBoundedString(data.enrollment_id, 3, 160) &&
+        isBoundedString(data.kek_id, 4, 40) &&
+        isBoundedString(data.holder_name, 2, 120) &&
+        isBoundedString(data.class_id, 2, 60) &&
+        isBoundedString(data.class_title, 2, 200) &&
+        data.status is string &&
+        data.status in ['valid', 'revoked'] &&
+        isBoundedString(data.sha256_seal, 64, 64) &&
+        data.sha256_seal.matches('^[a-fA-F0-9]{64}$') &&
+        isBoundedString(data.issued_at_iso, 10, 64) &&
+        isOptionalBoundedString(data, 'track', 0, 120) &&
+        isOptionalBoundedString(data, 'instructor', 0, 150) &&
+        (!('score_pct' in data) ||
+         ((data.score_pct is int || data.score_pct is float) &&
+          data.score_pct >= 0 &&
+          data.score_pct <= 100)) &&
+        isOptionalBoundedString(data, 'encrypted_payload', 0, 1500) &&
+        isOptionalBoundedString(data, 'server_signature', 0, 256) &&
+        isOptionalBoundedString(data, 'issued_by', 0, 160) &&
+        isOptionalBoundedString(data, 'revoked_reason', 0, 300) &&
+        isOptionalTimestamp(data, 'created_at') &&
+        isOptionalTimestamp(data, 'updated_at') &&
+        isOptionalBoundedString(data, 'updated_at_iso', 0, 64);
+    }
+
+    function isEligibleEnrollmentForCertificate(enr, data) {
+      return enr.uid == request.auth.uid &&
+        enr.kek_id == data.kek_id &&
+        enr.class_id == data.class_id &&
+        enr.status in ['Enrolled', 'Completed'] &&
+        ('progress_pct' in enr) &&
+        (enr.progress_pct is int || enr.progress_pct is float) &&
+        enr.progress_pct == 100 &&
+        ('quiz_score_pct' in enr) &&
+        (enr.quiz_score_pct is int || enr.quiz_score_pct is float) &&
+        enr.quiz_score_pct >= 80;
+    }
+
+    function isValidStudentCertificateCreate(data) {
+      return isSignedIn() &&
+        data.status == 'valid' &&
+        !('revoked_reason' in data) &&
+        (
+          (exists(/databases/$(database)/documents/class_enrollments/$(data.enrollment_id)) &&
+           isEligibleEnrollmentForCertificate(
+             get(/databases/$(database)/documents/class_enrollments/$(data.enrollment_id)).data,
+             data
+           )) ||
+          (existsAfter(/databases/$(database)/documents/class_enrollments/$(data.enrollment_id)) &&
+           isEligibleEnrollmentForCertificate(
+             getAfter(/databases/$(database)/documents/class_enrollments/$(data.enrollment_id)).data,
+             data
+           ))
+        );
     }
 
     function isValidAuditLog(data) {
@@ -863,14 +1065,47 @@ service cloud.firestore {
     }
 
     match /class_enrollments/{enrollmentId} {
-      // Contains member email â€” strictly owner or admin read only
+      // Contains member PII (email, whatsapp, location) â€” strictly owner or admin read only
       allow read: if isAdmin() || isDocOwner();
-      allow create: if isSignedIn() &&
-        isValidEnrollment(request.resource.data) &&
-        request.resource.data.uid == request.auth.uid &&
-        uidUnchanged() &&
-        request.resource.data.status == 'Enrolled';
-      allow update: if isAdmin() && isValidEnrollment(request.resource.data);
+      allow create: if isValidEnrollment(request.resource.data) && (
+        isAdmin() ||
+        (isSignedIn() &&
+         request.resource.data.uid == request.auth.uid &&
+         uidUnchanged() &&
+         request.resource.data.status in ['Enrolled', 'Pending'] &&
+         !('admin_notes' in request.resource.data))
+      );
+      allow update: if isValidEnrollment(request.resource.data) && (
+        isAdmin() ||
+        (isDocOwner() &&
+         uidNotModified() &&
+         resource.data.status in ['Enrolled', 'Completed'] &&
+         request.resource.data.status in ['Enrolled', 'Completed'] &&
+         areImmutableFieldsUnchanged([
+           'uid', 'kek_id', 'class_id', 'admin_notes',
+           'enrolled_at', 'enrolled_at_iso'
+         ]) &&
+         request.resource.data.uid == resource.data.uid &&
+         request.resource.data.kek_id == resource.data.kek_id &&
+         request.resource.data.class_id == resource.data.class_id &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'progress_pct', 'completed_modules', 'module_scores',
+           'module_reflections', 'quiz_score_pct', 'total_modules',
+           'last_activity_iso', 'completed_at_iso', 'updated_at',
+           'updated_at_iso', 'cert_id', 'cert_issued_at_iso', 'status'
+         ]))
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /kek_certificates/{certId} {
+      // Publicly searchable & cryptographically verifiable KEK Certificate ledger (strictly ZERO PII)
+      allow get, list: if true;
+      allow create: if isValidCertificate(request.resource.data, certId) && (
+        isAdmin() ||
+        isValidStudentCertificateCreate(request.resource.data)
+      );
+      allow update: if isAdmin() && isValidCertificate(request.resource.data, certId);
       allow delete: if isAdmin();
     }
 

@@ -1148,6 +1148,31 @@
         isBookingSpecial: true
       },
       {
+        key: "academy-application",
+        icon: "🎓",
+        title: "Ekklesias Academy Class Application",
+        pagePath: "portal.html",
+        formId: "kek-academy-application-form",
+        activateSelector: ".apply-course-btn",
+        fields: [
+          {
+            key: "acad-app-course",
+            label: "Selected Ekklesias Academy Course",
+            type: "select",
+            required: true,
+            options: [
+              { value: "KEK-101", label: "KEK-101 — Courts of Heaven 101: Foundational Protocol" },
+              { value: "KEK-201", label: "KEK-201 — Goshen Pillars: Kingdom Economics & Covenant Governance" },
+              { value: "KEK-301", label: "KEK-301 — Tabernacle of David: 24/7 Watchman Legislation" }
+            ]
+          },
+          { key: "acad-app-name", label: "Full Name (as it should appear on your KEK Certificate)", type: "text", required: true, placeholder: "e.g. Jane Wanjiku Kamau" },
+          { key: "acad-app-whatsapp", label: "WhatsApp Number (with country code)", type: "tel", required: false, placeholder: "+254 7XX XXX XXX" },
+          { key: "acad-app-location", label: "City & Country", type: "text", required: false, placeholder: "e.g. Nairobi, Kenya" },
+          { key: "acad-app-goal", label: "Your Learning & Kingdom Stewardship Goal", type: "textarea", required: true, placeholder: "What you hope to master and apply in this track..." }
+        ]
+      },
+      {
         key: "aaron-hur",
         icon: "🛡️",
         title: "Aaron & Hur Partner Intake Dossier",
@@ -1699,8 +1724,14 @@
       {
         name: "Member & Ekklesias Academy Portal",
         path: "portal.html",
-        desc: "Sign in to access your KEK Digital Citizen ID, Member Dossier, and Ekklesias Academy classes.",
-        rx: /\b(member\s*portal|academy\s*portal|citizen\s*id|portal\s*page|sign\s*in|login\s*page|classes)\b/i
+        desc: "Sign in to access your KEK Digital Citizen ID, Member Dossier, Ekklesias Academy classes, progress reports & certificates.",
+        rx: /\b(member\s*portal|academy\s*portal|citizen\s*id|portal\s*page|sign\s*in|login\s*page|classes|enroll\s*in\s*class)\b/i
+      },
+      {
+        name: "Verify Official KEK Certificate",
+        path: "verify/",
+        desc: "Search and cryptographically verify any official Ekklesias Academy Certificate by Certificate ID (KEK-CERT-...) or KEK Citizen ID.",
+        rx: /\b(verify\s*(?:a\s*)?certificate|certificate\s*verification|check\s*certificate|kek-cert|search\s*certificate)\b/i
       },
       {
         name: "About KEK, Mandates & Goshen Pillars",

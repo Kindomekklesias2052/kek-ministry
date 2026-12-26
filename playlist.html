@@ -9,6 +9,7 @@
     <title>24/7 Altar Master Playlist &amp; Archive (500+ Broadcasts) | Kingdom Ekklesias Koinonia</title>
     <link rel="icon" type="image/png" href="kek-icon-192.png">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/kek-theme.css">
     <style>
         :root {
             --navy: #0c1b33;
@@ -259,17 +260,17 @@
         }
     </style>
 </head>
-<body>
+<body data-kek-route="admin">
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="kek-emblem.png" alt="KEK Emblem">
+            <a href="./" class="logo">
+                <img src="assets/img/kek-emblem.webp" onerror="this.onerror=null;this.src='kek-emblem.png';" alt="KEK Emblem">
                 KINGDOM EKKLESIAS <span>KOINONIA</span>
             </a>
             <div class="nav-links">
-                <a href="watch-hub.html">← Back to Watch &amp; Radio Hub</a>
-                <a href="admin.html">Executive Desk</a>
+                <a href="watches/">← Back to 24/7 Watch &amp; Radio Hub</a>
+                <a href="admin/">Executive Desk</a>
                 <a href="portal.html" style="color: var(--gold-bright);">Member Portal</a>
             </div>
         </div>
@@ -604,6 +605,6 @@
             await loadMasterTracks();
         });
     </script>
-    <script src="kek-nav.js" defer></script>
+    <script src="assets/kek-shell.js" defer></script>
 </body>
 </html>

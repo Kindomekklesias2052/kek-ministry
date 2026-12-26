@@ -9,6 +9,8 @@
   <title>Apostolic Executive Command Desk | Kingdom Ekklesias Koinonia</title>
   <link rel="icon" type="image/png" href="../kek-icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../assets/kek-academy.js"></script>
 
   <style>
     :root {
@@ -688,30 +690,72 @@
       </div>
     </div>
 
-    <!-- TAB 5: ACADEMY & ENROLLMENTS -->
+    <!-- TAB 5: ACADEMY, LESSON PLANS, PROGRESS & ENCRYPTED CERTIFICATES -->
     <div id="tab-academy" class="tab-panel">
       <div class="panel-box">
-        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Publish New Ekklesias Academy Course</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;">📚 Publish or Edit Ekklesias Academy Course &amp; Lesson Modules</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="adm-load-course-select" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:0.82rem;">
+              <option value="">-- + Create New Course or Pick Existing to Edit --</option>
+            </select>
+            <a href="../verify/" target="_blank" rel="noopener noreferrer" class="btn-navy" style="font-size:0.8rem;">🔐 Open Public /verify/ ↗</a>
+          </div>
+        </div>
         <form id="new-course-form">
           <div class="course-form-grid">
-            <div class="form-group"><label for="c-id">Course Code *</label><input type="text" id="c-id" required placeholder="e.g., KEK-501"></div>
-            <div class="form-group"><label for="c-track">Governance Track *</label><input type="text" id="c-track" required placeholder="e.g., Territorial Legislation"></div>
-            <div class="form-group"><label for="c-title">Course Title *</label><input type="text" id="c-title" required placeholder="e.g., Advanced Bloodline &amp; Altar Audits"></div>
+            <div class="form-group"><label for="c-id">Course Code *</label><input type="text" id="c-id" required placeholder="e.g., KEK-101"></div>
+            <div class="form-group"><label for="c-track">Governance Track *</label><input type="text" id="c-track" required placeholder="e.g., Judicial Governance"></div>
+            <div class="form-group"><label for="c-title">Course Title *</label><input type="text" id="c-title" required placeholder="e.g., Courts of Heaven 101"></div>
             <div class="form-group"><label for="c-instructor">Instructor *</label><input type="text" id="c-instructor" required value="Apostle Elizaphan Kamau Mwangi"></div>
-            <div class="form-group"><label for="c-schedule">Schedule (EAT) *</label><input type="text" id="c-schedule" required placeholder="Fridays • 8:00 PM EAT"></div>
-            <div class="form-group"><label for="c-meet">Live Classroom / Booking URL *</label><input type="url" id="c-meet" required value="https://kingdomekklesiaskoinonia.org/book-session/"></div>
-            <div class="form-group"><label for="c-drive">Study Guide / PDF URL *</label><input type="url" id="c-drive" required value="https://kingdomekklesiaskoinonia.org/resources/"></div>
+            <div class="form-group"><label for="c-schedule">Schedule (EAT) *</label><input type="text" id="c-schedule" required placeholder="Self-Paced + Thursdays 8:00 PM EAT"></div>
+            <div class="form-group">
+              <label for="c-approval-mode">Enrollment Mode *</label>
+              <select id="c-approval-mode">
+                <option value="auto">Instant Auto-Enrollment (Start Module 1 Immediately)</option>
+                <option value="manual">Require Admin Approval (Cohort Gated)</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="c-pass-score">Passing Mastery % *</label><input type="number" id="c-pass-score" min="50" max="100" value="80" required></div>
+            <div class="form-group"><label for="c-meet">Live Classroom / Google Meet URL *</label><input type="url" id="c-meet" required value="https://meet.google.com/efz-ntwv-ipt"></div>
+            <div class="form-group"><label for="c-drive">Study Guide / PDF Resource URL *</label><input type="text" id="c-drive" required value="resources/"></div>
           </div>
           <div class="form-group"><label for="c-desc">Course Syllabus Overview *</label><textarea id="c-desc" rows="2" required></textarea></div>
-          <button type="submit" class="btn-gold">Publish Course to Student Portal</button>
+
+          <!-- DYNAMIC LESSON PLAN MODULES BUILDER -->
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <strong style="color:var(--navy);font-size:0.9rem;">📖 Course Lesson Modules &amp; Mastery Questions</strong>
+                <div style="font-size:0.78rem;color:var(--slate);">Add each lesson module below. Students complete modules in order to reach 100% and unlock their encrypted KEK Certificate.</div>
+              </div>
+              <button type="button" id="adm-add-module-btn" class="btn-navy" style="padding:7px 12px;min-height:36px;font-size:0.78rem;">➕ Add Lesson Module</button>
+            </div>
+            <div id="adm-modules-builder-list"></div>
+          </div>
+
+          <button type="submit" class="btn-gold">💾 Save &amp; Publish Course + Lesson Plan Live</button>
           <div id="course-form-status" class="status-msg"></div>
         </form>
       </div>
+
       <div class="panel-box">
-        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">Student Course Enrollments</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;">📈 Student Applications, Progress Reports &amp; Certificate Issuance</h3>
+          <button type="button" id="adm-refresh-academy-btn" class="btn-navy" style="font-size:0.8rem;">🔄 Refresh Academy</button>
+        </div>
+        <div id="adm-academy-action-status" class="status-msg"></div>
         <table class="data-table">
-          <thead><tr><th>KEK ID</th><th>Student Name</th><th>Email</th><th>Course</th><th>Status</th></tr></thead>
+          <thead><tr><th>Citizen</th><th>Course</th><th>Progress &amp; Quiz</th><th>Status / Cert ID</th><th>Admin Actions</th></tr></thead>
           <tbody id="enrollments-tbody"><tr><td colspan="5">Loading enrollments...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin-top:0;">🔐 Official KEK Certificate Registry (Encrypted &amp; Searchable on /verify/)</h3>
+        <table class="data-table">
+          <thead><tr><th>Certificate ID</th><th>Graduate &amp; KEK ID</th><th>Course &amp; Score</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="certificates-tbody"><tr><td colspan="5">Loading issued certificates...</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -1813,12 +1857,8 @@
       document.getElementById("kpi-members").textContent = members.length;
       document.getElementById("members-tbody").innerHTML = members.map(m => `<tr><td><strong>${esc(m.kek_id || "—")}</strong></td><td>${esc(m.full_name || "—")}</td><td>${esc(m.email || "—")}</td><td>${esc(m.whatsapp || "—")}</td><td>${esc(m.office_role || "—")}</td><td><strong>${esc(m.role || "member")}</strong></td></tr>`).join("") || '<tr><td colspan="6">No members found.</td></tr>';
 
-      // Enrollments
-      const enrSnap = await getDocs(collection(db, "class_enrollments"));
-      const enrolls = [];
-      enrSnap.forEach(d => enrolls.push(d.data()));
-      document.getElementById("kpi-enrollments").textContent = enrolls.length;
-      document.getElementById("enrollments-tbody").innerHTML = enrolls.map(e => `<tr><td><strong>${esc(e.kek_id || "—")}</strong></td><td>${esc(e.full_name)}</td><td>${esc(e.email)}</td><td>${esc(e.class_id)} — ${esc(e.class_title)}</td><td>${esc(e.status || "Enrolled")}</td></tr>`).join("") || '<tr><td colspan="5">No enrollments yet.</td></tr>';
+      // Academy Courses, Enrollments & Certificates
+      await loadAdminAcademySection();
 
       // Decrees
       const decSnap = await getDocs(collection(db, "watch_decrees"));
@@ -1865,21 +1905,381 @@
       await loadAllAdminData();
     });
 
+    // =========================================================================
+    // ACADEMY LESSON-PLAN BUILDER, PROGRESS TRACKER & CERTIFICATE MANAGEMENT
+    // =========================================================================
+    let adminCoursesCache = [];
+    let adminEnrollmentsCache = [];
+    let adminCertsCache = [];
+    let draftCourseModules = [];
+
+    function makeDefaultModule(num) {
+      return {
+        id: `m${num}`,
+        title: `Module ${num}: Lesson Title`,
+        scripture: "Hebrews 12:22–24 • Job 22:28",
+        video_url: "https://youtu.be/DNvJuzzAXJ0",
+        pdf_url: "courtroom-petition-handbook.pdf",
+        lesson_notes: "",
+        q_text: "What is the key Kingdom principle taught in this lesson?",
+        opt_correct: "Correct answer option",
+        opt_wrong1: "Distractor option A",
+        opt_wrong2: "Distractor option B"
+      };
+    }
+
+    function renderDraftModulesBuilder() {
+      const wrap = document.getElementById("adm-modules-builder-list");
+      if (!wrap) return;
+      if (draftCourseModules.length === 0) draftCourseModules = [makeDefaultModule(1)];
+      wrap.innerHTML = draftCourseModules.map((m, idx) => `
+        <div class="adm-mod-card" data-midx="${idx}" style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.83rem;color:var(--navy);">Module #${idx + 1} (${esc(m.id || `m${idx + 1}`)})</strong>
+            ${draftCourseModules.length > 1 ? `<button type="button" class="btn-danger adm-del-mod-btn" data-midx="${idx}" style="padding:4px 9px;min-height:30px;font-size:0.74rem;">Remove</button>` : ""}
+          </div>
+          <div class="course-form-grid">
+            <div class="form-group" style="margin-bottom:8px;"><label>Module Title *</label><input type="text" class="am-title" value="${esc(m.title)}" required></div>
+            <div class="form-group" style="margin-bottom:8px;"><label>Scripture Anchors</label><input type="text" class="am-scripture" value="${esc(m.scripture || "")}"></div>
+            <div class="form-group" style="margin-bottom:8px;"><label>YouTube / Video URL</label><input type="text" class="am-video" value="${esc(m.video_url || "")}"></div>
+            <div class="form-group" style="margin-bottom:8px;"><label>PDF / Study Link</label><input type="text" class="am-pdf" value="${esc(m.pdf_url || "")}"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;"><label>Lesson Notes &amp; Teaching Summary *</label><textarea class="am-notes" rows="2" required>${esc(m.lesson_notes || m.summary || "")}</textarea></div>
+          <div class="course-form-grid">
+            <div class="form-group" style="margin-bottom:4px;"><label>Mastery Check Question *</label><input type="text" class="am-q" value="${esc(m.q_text)}" required></div>
+            <div class="form-group" style="margin-bottom:4px;"><label>✅ Correct Answer Option *</label><input type="text" class="am-opt0" value="${esc(m.opt_correct)}" required></div>
+            <div class="form-group" style="margin-bottom:4px;"><label>Wrong Option 1 *</label><input type="text" class="am-opt1" value="${esc(m.opt_wrong1)}" required></div>
+            <div class="form-group" style="margin-bottom:4px;"><label>Wrong Option 2</label><input type="text" class="am-opt2" value="${esc(m.opt_wrong2 || "")}"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function syncDraftModulesFromDom() {
+      const cards = document.querySelectorAll("#adm-modules-builder-list .adm-mod-card");
+      if (!cards.length) return;
+      draftCourseModules = Array.from(cards).map((card, idx) => ({
+        id: draftCourseModules[idx]?.id || `m${idx + 1}`,
+        title: card.querySelector(".am-title")?.value.trim() || `Module ${idx + 1}`,
+        scripture: card.querySelector(".am-scripture")?.value.trim() || "",
+        video_url: card.querySelector(".am-video")?.value.trim() || "",
+        pdf_url: card.querySelector(".am-pdf")?.value.trim() || "",
+        lesson_notes: card.querySelector(".am-notes")?.value.trim() || "",
+        q_text: card.querySelector(".am-q")?.value.trim() || "",
+        opt_correct: card.querySelector(".am-opt0")?.value.trim() || "",
+        opt_wrong1: card.querySelector(".am-opt1")?.value.trim() || "",
+        opt_wrong2: card.querySelector(".am-opt2")?.value.trim() || "",
+        extra_quiz: draftCourseModules[idx]?.extra_quiz || []
+      }));
+    }
+
+    document.getElementById("adm-add-module-btn")?.addEventListener("click", () => {
+      syncDraftModulesFromDom();
+      draftCourseModules.push(makeDefaultModule(draftCourseModules.length + 1));
+      renderDraftModulesBuilder();
+    });
+
+    document.getElementById("adm-modules-builder-list")?.addEventListener("click", (e) => {
+      const del = e.target.closest(".adm-del-mod-btn");
+      if (!del) return;
+      syncDraftModulesFromDom();
+      draftCourseModules.splice(Number(del.getAttribute("data-midx")), 1);
+      renderDraftModulesBuilder();
+    });
+
+    document.getElementById("adm-load-course-select")?.addEventListener("change", (e) => {
+      const cid = e.target.value;
+      if (!cid) {
+        document.getElementById("new-course-form")?.reset();
+        draftCourseModules = [makeDefaultModule(1)];
+        renderDraftModulesBuilder();
+        return;
+      }
+      const c = adminCoursesCache.find(x => x.class_id === cid);
+      if (!c) return;
+      document.getElementById("c-id").value = c.class_id || "";
+      document.getElementById("c-track").value = c.track || "";
+      document.getElementById("c-title").value = c.title || "";
+      document.getElementById("c-instructor").value = c.instructor || "Apostle Elizaphan Kamau Mwangi";
+      document.getElementById("c-schedule").value = c.schedule || "";
+      document.getElementById("c-approval-mode").value = c.auto_approve === false ? "manual" : "auto";
+      document.getElementById("c-pass-score").value = Number(c.pass_score_pct || 80);
+      document.getElementById("c-meet").value = c.meet_link || "https://meet.google.com/efz-ntwv-ipt";
+      document.getElementById("c-drive").value = c.drive_url || "resources/";
+      document.getElementById("c-desc").value = c.description || "";
+      draftCourseModules = (Array.isArray(c.modules) && c.modules.length ? c.modules : [makeDefaultModule(1)]).map((m, idx) => {
+        const q0 = (Array.isArray(m.quiz) && m.quiz[0]) || { q: "Mastery question", options: ["Yes", "No"], answer_index: 0 };
+        const ansIdx = Number(q0.answer_index || 0);
+        const opts = Array.isArray(q0.options) ? q0.options : ["Yes", "No"];
+        const correctOpt = opts[ansIdx] || opts[0] || "Correct answer";
+        const wrongOpts = opts.filter((_, oi) => oi !== ansIdx);
+        return {
+          id: m.id || `m${idx + 1}`,
+          title: m.title || `Module ${idx + 1}`,
+          scripture: m.scripture || "",
+          video_url: m.video_url || "",
+          pdf_url: m.pdf_url || "",
+          lesson_notes: m.lesson_notes || m.summary || "",
+          q_text: q0.q || "What is the key Kingdom principle taught in this lesson?",
+          opt_correct: correctOpt,
+          opt_wrong1: wrongOpts[0] || "Alternative option A",
+          opt_wrong2: wrongOpts[1] || "",
+          extra_quiz: Array.isArray(m.quiz) ? m.quiz.slice(1) : []
+        };
+      });
+      renderDraftModulesBuilder();
+    });
+
+    async function loadAdminAcademySection() {
+      renderDraftModulesBuilder();
+      const fsCourses = [];
+      try {
+        const cSnap = await getDocs(collection(db, "classes_catalog"));
+        cSnap.forEach(d => fsCourses.push(d.data()));
+      } catch (_) {}
+      adminCoursesCache = window.KEKAcademy
+        ? await window.KEKAcademy.loadMergedCurriculum("../", fsCourses)
+        : fsCourses;
+
+      const loadSel = document.getElementById("adm-load-course-select");
+      if (loadSel) {
+        const cur = loadSel.value;
+        loadSel.innerHTML = '<option value="">-- + Create New Course or Pick Existing to Edit --</option>' +
+          adminCoursesCache.map(c => `<option value="${esc(c.class_id)}">${esc(c.class_id)} — ${esc(c.title)} (${(c.modules || []).length} modules)</option>`).join("");
+        loadSel.value = cur;
+      }
+
+      const enrSnap = await getDocs(collection(db, "class_enrollments"));
+      adminEnrollmentsCache = [];
+      enrSnap.forEach(d => adminEnrollmentsCache.push({ id: d.id, ...d.data() }));
+      adminEnrollmentsCache.sort((a, b) => String(b.enrolled_at_iso || "").localeCompare(String(a.enrolled_at_iso || "")));
+      document.getElementById("kpi-enrollments").textContent = adminEnrollmentsCache.length;
+
+      document.getElementById("enrollments-tbody").innerHTML = adminEnrollmentsCache.map((e, idx) => {
+        const pct = Math.round(Number(e.progress_pct) || 0);
+        const qz = Math.round(Number(e.quiz_score_pct) || 0);
+        const st = e.status || "Enrolled";
+        return `
+          <tr>
+            <td><strong>${esc(e.full_name)}</strong><br><small>${esc(e.kek_id || "—")} &bull; ${esc(e.email || "")}</small>${e.whatsapp ? `<br><small>${esc(e.whatsapp)}</small>` : ""}${e.learning_goal ? `<br><small style="color:#475569;">Goal: ${esc(e.learning_goal.slice(0, 90))}</small>` : ""}</td>
+            <td><strong>${esc(e.class_id)}</strong><br><small>${esc(e.class_title)}</small></td>
+            <td><strong>${pct}%</strong> complete<br><small>Quiz Avg: ${qz}%</small></td>
+            <td><span class="scope-badge ${st === "Completed" ? "approved" : (st === "Pending" ? "pending" : "public")}">${esc(st)}</span>${e.cert_id ? `<br><code style="font-size:0.74rem;color:#0b6b45;font-weight:700;">${esc(e.cert_id)}</code>` : ""}</td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${st === "Pending" ? `<button type="button" class="btn-gold adm-enr-approve" data-idx="${idx}" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">✓ Approve</button>` : ""}
+                ${!e.cert_id ? `<button type="button" class="btn-navy adm-enr-issue-cert" data-idx="${idx}" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">🎓 Issue Cert</button>` : `<a href="../verify/?cert=${encodeURIComponent(e.cert_id)}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">🔍 Verify ↗</a>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") || '<tr><td colspan="5">No enrollments yet.</td></tr>';
+
+      const certTbody = document.getElementById("certificates-tbody");
+      if (certTbody) {
+        try {
+          const certSnap = await getDocs(collection(db, "kek_certificates"));
+          adminCertsCache = [];
+          certSnap.forEach(d => adminCertsCache.push(d.data()));
+          adminCertsCache.sort((a, b) => String(b.issued_at_iso || "").localeCompare(String(a.issued_at_iso || "")));
+          certTbody.innerHTML = adminCertsCache.map((c, idx) => `
+            <tr>
+              <td><code style="font-weight:700;color:var(--navy);">${esc(c.cert_id)}</code><br><small>${esc(String(c.issued_at_iso || "").slice(0, 10))}</small></td>
+              <td><strong>${esc(c.holder_name)}</strong><br><small>${esc(c.kek_id)}</small></td>
+              <td><strong>${esc(c.class_id)}</strong> — ${esc(c.class_title)}<br><small>Score: ${Math.round(Number(c.score_pct) || 100)}%</small></td>
+              <td><span class="scope-badge ${c.status === "revoked" ? "hidden" : "approved"}">${esc(c.status || "valid")}</span></td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn-gold adm-cert-png" data-idx="${idx}" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">⬇️ PNG</button>
+                  <a href="../verify/?cert=${encodeURIComponent(c.cert_id)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">🔍 Verify</a>
+                  ${c.status === "revoked"
+                    ? `<button type="button" class="btn-navy adm-cert-restore" data-idx="${idx}" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">✓ Restore</button>`
+                    : `<button type="button" class="btn-danger adm-cert-revoke" data-idx="${idx}" style="padding:5px 10px;min-height:34px;font-size:0.75rem;">🚫 Revoke</button>`}
+                </div>
+              </td>
+            </tr>
+          `).join("") || '<tr><td colspan="5">No certificates issued yet.</td></tr>';
+        } catch (err) {
+          certTbody.innerHTML = `<tr><td colspan="5">Certificate registry note: ${esc(err.message)}</td></tr>`;
+        }
+      }
+    }
+
+    document.getElementById("adm-refresh-academy-btn")?.addEventListener("click", loadAdminAcademySection);
+
+    document.getElementById("enrollments-tbody")?.addEventListener("click", async (e) => {
+      const appBtn = e.target.closest(".adm-enr-approve");
+      if (appBtn) {
+        const enr = adminEnrollmentsCache[Number(appBtn.getAttribute("data-idx"))];
+        if (!enr) return;
+        await updateDoc(doc(db, "class_enrollments", enr.id), {
+          status: "Enrolled",
+          updated_at_iso: new Date().toISOString(),
+          updated_at: serverTimestamp()
+        });
+        showMsg("adm-academy-action-status", `Approved ${enr.full_name} for ${enr.class_id}!`, "success");
+        await loadAdminAcademySection();
+        return;
+      }
+
+      const issBtn = e.target.closest(".adm-enr-issue-cert");
+      if (issBtn) {
+        const enr = adminEnrollmentsCache[Number(issBtn.getAttribute("data-idx"))];
+        if (!enr || !window.KEKAcademy) return;
+        if (!confirm(`Issue an official encrypted KEK Certificate to ${enr.full_name} (${enr.kek_id}) for ${enr.class_id}?`)) return;
+        issBtn.disabled = true;
+        try {
+          const course = adminCoursesCache.find(c => c.class_id === enr.class_id) || { class_id: enr.class_id, title: enr.class_title, track: enr.track || "Apostolic Governance", instructor: "Apostle Elizaphan Kamau Mwangi" };
+          const certId = window.KEKAcademy.generateCertificateId(enr.class_id);
+          const nowIso = new Date().toISOString();
+          const finalScore = Math.max(80, Math.round(Number(enr.quiz_score_pct) || 100));
+          const baseRec = {
+            cert_id: certId,
+            enrollment_id: enr.id,
+            kek_id: enr.kek_id || "KEK-CITIZEN",
+            holder_name: enr.full_name,
+            class_id: enr.class_id,
+            class_title: enr.class_title || course.title,
+            track: String(course.track || enr.track || "Apostolic Governance").slice(0, 120),
+            instructor: String(course.instructor || "Apostle Elizaphan Kamau Mwangi").slice(0, 150),
+            score_pct: finalScore,
+            status: "valid",
+            issued_by: adminProfile?.full_name || "Apostle Elizaphan Kamau Mwangi",
+            issued_at_iso: nowIso
+          };
+          const sha256Seal = await window.KEKAcademy.computeSha256Seal(baseRec);
+          const encryptedPayload = await window.KEKAcademy.encryptCertPayload(baseRec);
+          let serverSig = "";
+          try {
+            const bRes = await callPhase4Backend({
+              action: "academyNotification",
+              milestone: "graduated",
+              cert_id: certId,
+              kek_id: baseRec.kek_id,
+              holder_name: baseRec.holder_name,
+              to_email: enr.email || "",
+              class_id: baseRec.class_id,
+              class_title: baseRec.class_title,
+              track: baseRec.track,
+              score_pct: finalScore,
+              issued_at_iso: nowIso,
+              sha256_seal: sha256Seal
+            });
+            if (bRes && bRes.server_signature) serverSig = String(bRes.server_signature).slice(0, 250);
+          } catch (_) {}
+
+          await setDoc(doc(db, "kek_certificates", certId), {
+            ...baseRec,
+            sha256_seal: sha256Seal,
+            encrypted_payload: encryptedPayload,
+            ...(serverSig ? { server_signature: serverSig } : {}),
+            created_at: serverTimestamp()
+          });
+          await updateDoc(doc(db, "class_enrollments", enr.id), {
+            status: "Completed",
+            progress_pct: 100,
+            quiz_score_pct: finalScore,
+            cert_id: certId,
+            cert_issued_at_iso: nowIso,
+            completed_at_iso: nowIso,
+            updated_at_iso: nowIso,
+            updated_at: serverTimestamp()
+          });
+          await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "ADMIN_CERTIFICATE_ISSUED", certId, `Issued ${certId} to ${enr.full_name}`).catch(() => {});
+          showMsg("adm-academy-action-status", `Issued encrypted KEK Certificate ${certId} to ${enr.full_name}!`, "success");
+          await loadAdminAcademySection();
+        } catch (err) {
+          showMsg("adm-academy-action-status", err.message, "error");
+          issBtn.disabled = false;
+        }
+      }
+    });
+
+    document.getElementById("certificates-tbody")?.addEventListener("click", async (e) => {
+      const pngBtn = e.target.closest(".adm-cert-png");
+      if (pngBtn) {
+        const c = adminCertsCache[Number(pngBtn.getAttribute("data-idx"))];
+        if (c && window.KEKAcademy) window.KEKAcademy.downloadCertificatePng(c, "../");
+        return;
+      }
+      const revBtn = e.target.closest(".adm-cert-revoke");
+      if (revBtn) {
+        const c = adminCertsCache[Number(revBtn.getAttribute("data-idx"))];
+        if (!c) return;
+        const reason = prompt(`Enter reason for revoking ${c.cert_id}:`, "Revoked by KEK Executive Desk");
+        if (reason === null) return;
+        await updateDoc(doc(db, "kek_certificates", c.cert_id), {
+          status: "revoked",
+          revoked_reason: String(reason).slice(0, 280),
+          updated_at_iso: new Date().toISOString(),
+          updated_at: serverTimestamp()
+        });
+        await writeAuditLog(adminUser.uid, adminProfile?.kek_id || "ADMIN", "CERTIFICATE_REVOKED", c.cert_id, reason).catch(() => {});
+        await loadAdminAcademySection();
+        return;
+      }
+      const resBtn = e.target.closest(".adm-cert-restore");
+      if (resBtn) {
+        const c = adminCertsCache[Number(resBtn.getAttribute("data-idx"))];
+        if (!c) return;
+        await updateDoc(doc(db, "kek_certificates", c.cert_id), {
+          status: "valid",
+          revoked_reason: "",
+          updated_at_iso: new Date().toISOString(),
+          updated_at: serverTimestamp()
+        });
+        await loadAdminAcademySection();
+      }
+    });
+
     document.getElementById("new-course-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      syncDraftModulesFromDom();
       const classId = document.getElementById("c-id").value.trim().toUpperCase();
+      const approvalMode = document.getElementById("c-approval-mode").value;
+      const passScore = Math.max(50, Math.min(100, Number(document.getElementById("c-pass-score").value) || 80));
+      const modules = draftCourseModules.map((m, idx) => {
+        const opts = [m.opt_correct, m.opt_wrong1, m.opt_wrong2].map(x => String(x || "").trim()).filter(Boolean);
+        return {
+          id: m.id || `m${idx + 1}`,
+          title: m.title || `Module ${idx + 1}`,
+          summary: (m.lesson_notes || "").slice(0, 220),
+          scripture: m.scripture || "",
+          video_url: m.video_url || "",
+          pdf_url: m.pdf_url || "",
+          lesson_notes: m.lesson_notes || "",
+          quiz: [
+            {
+              q: m.q_text || "Have you completed and understood this lesson?",
+              options: opts.length >= 2 ? opts : ["Yes — Completed", "Not yet"],
+              answer_index: 0
+            },
+            ...(Array.isArray(m.extra_quiz) ? m.extra_quiz : [])
+          ]
+        };
+      });
+
+      const nowIso = new Date().toISOString();
       await setDoc(doc(db, "classes_catalog", classId), {
         class_id: classId,
         track: document.getElementById("c-track").value.trim(),
         title: document.getElementById("c-title").value.trim(),
         instructor: document.getElementById("c-instructor").value.trim(),
         schedule: document.getElementById("c-schedule").value.trim(),
+        auto_approve: approvalMode !== "manual",
+        requires_approval: approvalMode === "manual",
+        pass_score_pct: passScore,
+        certificate_enabled: true,
+        status: "active",
         meet_link: document.getElementById("c-meet").value.trim(),
         drive_url: document.getElementById("c-drive").value.trim(),
-        description: document.getElementById("c-desc").value.trim()
+        description: document.getElementById("c-desc").value.trim(),
+        modules,
+        updated_at_iso: nowIso,
+        updated_at: serverTimestamp()
       });
-      showMsg("course-form-status", `Course ${classId} published to portal.html.`, "success");
-      e.target.reset();
+      showMsg("course-form-status", `Course ${classId} (${modules.length} module(s)) saved & live on portal.html!`, "success");
+      await loadAdminAcademySection();
     });
 
     // Phase 4 button bindings

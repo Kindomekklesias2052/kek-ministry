@@ -749,6 +749,7 @@
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <a href="book-session/" class="btn-gold">📅 Book Judicial Session</a>
+                <a href="verify/" class="btn-outline-gold">🎓 Verify Certificates</a>
                 <a href="book-session/#feedback" class="btn-outline-gold">📝 Session Feedback &amp; Blessing</a>
                 <a href="watches/" class="btn-outline-gold">🛡️ 24/7 Watch Hub</a>
                 <button type="button" id="dash-download-qr-btn" class="btn-navy" style="border-color: var(--gold);">
@@ -764,14 +765,58 @@
         <div id="login-timezone-strip" aria-live="polite"></div>
 
         <div class="dash-tabs">
-            <button type="button" class="dash-tab-btn active" data-tab="academy">📚 Ekklesias Academy Classes</button>
+            <button type="button" class="dash-tab-btn active" data-tab="academy">📚 Ekklesias Academy &amp; Certificates</button>
             <button type="button" class="dash-tab-btn" data-tab="dossier">🪪 My KEK Dossier &amp; Profile</button>
             <button type="button" class="dash-tab-btn" data-tab="audit">📜 Immutable Activity Log</button>
         </div>
 
-        <!-- TAB 1: EKKLESIAS ACADEMY -->
+        <!-- TAB 1: EKKLESIAS ACADEMY, INTERACTIVE CLASSROOM, PROGRESS & CERTIFICATES -->
         <div id="panel-academy" class="dash-panel active">
-            <h3 class="scroll-section-heading">📚 Ekklesias Academy Classes</h3>
+            <h3 class="scroll-section-heading">📚 Ekklesias Academy &amp; Verified Certificates</h3>
+
+            <!-- ISSUED CERTIFICATES BANNER (AUTO-SHOWN WHEN STUDENT EARNS 1+ CERTIFICATES) -->
+            <div id="my-certificates-strip" style="display:none;margin-bottom:22px;"></div>
+
+            <!-- INTERACTIVE CLASSROOM DRAWER / WORKSPACE -->
+            <div id="academy-classroom-box" class="panel-card" style="display:none;margin-bottom:24px;border-top:5px solid #0b6b45;"></div>
+
+            <!-- AUTOMATED CLASS APPLICATION FORM (ACCOMPANIED BY UNIVERSAL KEK AI AUTO-FILL) -->
+            <div id="academy-apply-box" class="panel-card" style="display:none;margin-bottom:24px;max-width:680px;border-top:5px solid var(--gold);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                    <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:0;" id="acad-apply-heading">Apply &amp; Enroll in Ekklesias Academy</h3>
+                    <button type="button" id="acad-apply-close-btn" class="btn-navy" style="padding:6px 12px;min-height:36px;">✕ Close</button>
+                </div>
+                <p style="font-size:0.86rem;color:var(--slate);margin:0 0 14px;" id="acad-apply-sub">
+                    Complete your enrollment application below. Foundational tracks grant immediate classroom access so you can begin Module 1 right away.
+                </p>
+                <form id="kek-academy-application-form" data-form-title="Ekklesias Academy Class Application">
+                    <div class="form-group">
+                        <label for="acad-app-course">Selected Academy Course</label>
+                        <select id="acad-app-course" name="class_id" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="acad-app-name">Full Name (As It Should Appear on Your KEK Certificate)</label>
+                        <input type="text" id="acad-app-name" name="full_name" required maxlength="120" placeholder="e.g. Jane Wanjiku Kamau">
+                    </div>
+                    <div class="form-group">
+                        <label for="acad-app-whatsapp">WhatsApp Number (With Country Code)</label>
+                        <input type="tel" id="acad-app-whatsapp" name="whatsapp" maxlength="40" placeholder="e.g. +254 7XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="acad-app-location">City &amp; Nation</label>
+                        <input type="text" id="acad-app-location" name="location" maxlength="120" placeholder="e.g. Nairobi, Kenya">
+                    </div>
+                    <div class="form-group">
+                        <label for="acad-app-goal">Your Learning &amp; Kingdom Stewardship Goal</label>
+                        <textarea id="acad-app-goal" name="learning_goal" rows="3" maxlength="1200" required placeholder="Share briefly what you hope to master and apply in this track..." style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-family:'Montserrat',sans-serif;font-size:0.9rem;"></textarea>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                        <button type="submit" id="acad-app-submit-btn" class="btn-gold">✅ Confirm Application &amp; Enter Class</button>
+                    </div>
+                    <div id="acad-app-status" class="status-banner"></div>
+                </form>
+            </div>
+
             <div id="courses-grid" class="courses-grid">
                 <p>Loading Ekklesias Academy curriculum...</p>
             </div>
@@ -864,6 +909,7 @@
             signInWithRedirect,
             getRedirectResult
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const QR_AUTOLOGIN_URL = "https://kingdomekklesiaskoinonia.org/portal.html?autogoogle=1";
 
@@ -1157,87 +1203,569 @@
             return newProfile;
         }
 
-        // 7. EKKLESIAS ACADEMY COURSES & ENROLLMENT (Wired to KEK In-Page Booking Engine)
-        const CORE_COURSES = [
-            {
-                class_id: "KEK-101",
-                track: "Judicial Governance",
-                title: "Courts of Heaven 101: Foundational Protocol",
-                instructor: "Apostle Elizaphan Kamau Mwangi",
-                schedule: "Thursdays • 8:00 PM – 9:30 PM EAT",
-                meet_link: "index.html?chamber=courtroom-101&book=1",
-                drive_url: "index.html?chamber=resources",
-                description: "Master biblical courtroom protocol, silencing bloodline accusations, and presenting petitions before the Righteous Judge."
-            },
-            {
-                class_id: "KEK-201",
-                track: "Territorial Stewardship",
-                title: "Goshen 8 Pillars: Kingdom Economics & Dominion",
-                instructor: "Apostle Elizaphan Kamau Mwangi",
-                schedule: "Saturdays • 10:00 AM – 11:30 AM EAT",
-                meet_link: "index.html?chamber=courtroom-101&book=1",
-                drive_url: "index.html?chamber=goshen-pillars",
-                description: "Build resilient family-enterprise structures, covenant wealth architecture, and territorial transformation models."
-            },
-            {
-                class_id: "KEK-301",
-                track: "Altar & Watchman Order",
-                title: "Tabernacle of David: 24/7 Watchman Legislation",
-                instructor: "KEK Apostolic Council",
-                schedule: "Daily Gates • 3:00 PM & 12:00 AM EAT",
-                meet_link: "watch-hub.html",
-                drive_url: "watch-hub.html",
-                description: "Stand your 3-hour territorial watch across the 8 biblical watches of the day and night."
+        // 7. AUTOMATED EKKLESIAS ACADEMY: APPLICATION -> MODULAR LEARNING -> PROGRESS REPORTS -> ENCRYPTED VERIFIABLE CERTIFICATE
+        let academyCoursesCache = [];
+        let enrollmentsByClassId = new Map();
+        let myCertificatesByClassId = new Map();
+        let activeClassroomCourseId = "";
+        let activeModuleIndex = 0;
+
+        function escHtml(s) {
+            return String(s || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function notifyAcademyMilestoneEmail(payload) {
+            const ep = (window.KEK_AI_CONFIG && window.KEK_AI_CONFIG.endpointUrl) || localStorage.getItem("kek_ai_endpoint_url") || "";
+            if (!ep || !ep.startsWith("https://") || !currentUser) return null;
+            try {
+                const idToken = await currentUser.getIdToken();
+                const res = await fetch(ep, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "academyNotification", idToken, ...payload })
+                });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (_) {
+                return null;
             }
-        ];
+        }
+
+        async function ensureCertificateIssued(course, enrollment) {
+            if (!course || !enrollment || course.certificate_enabled === false) return null;
+            const passMin = Number(course.pass_score_pct || 80);
+            const prog = Math.round(Number(enrollment.progress_pct) || 0);
+            const quizAvg = Math.round(Number(enrollment.quiz_score_pct) || 0);
+            if (prog < 100 || quizAvg < passMin) return null;
+
+            if (enrollment.cert_id) {
+                try {
+                    const existingSnap = await getDoc(doc(db, "kek_certificates", enrollment.cert_id));
+                    if (existingSnap.exists()) {
+                        const cData = existingSnap.data();
+                        myCertificatesByClassId.set(course.class_id, cData);
+                        return cData;
+                    }
+                } catch (_) {}
+            }
+
+            const certId = enrollment.cert_id || window.KEKAcademy.generateCertificateId(course.class_id);
+            const nowIso = new Date().toISOString();
+            const holderName = (enrollment.full_name || currentProfile?.full_name || "KEK Citizen").trim();
+            const baseRecord = {
+                cert_id: certId,
+                enrollment_id: enrollment.id,
+                kek_id: currentProfile.kek_id,
+                holder_name: holderName,
+                class_id: course.class_id,
+                class_title: course.title,
+                track: String(course.track || "Apostolic Governance").slice(0, 120),
+                instructor: String(course.instructor || "Apostle Elizaphan Kamau Mwangi").slice(0, 150),
+                score_pct: quizAvg,
+                status: "valid",
+                issued_by: "Apostle Elizaphan Kamau Mwangi — Kingdom Ekklesias Koinonia",
+                issued_at_iso: nowIso
+            };
+
+            const sha256Seal = await window.KEKAcademy.computeSha256Seal(baseRecord);
+            const encryptedPayload = await window.KEKAcademy.encryptCertPayload(baseRecord);
+
+            let serverSignature = "";
+            const backendRes = await notifyAcademyMilestoneEmail({
+                milestone: "graduated",
+                cert_id: certId,
+                kek_id: currentProfile.kek_id,
+                holder_name: holderName,
+                to_email: currentProfile.email || currentUser.email || "",
+                class_id: course.class_id,
+                class_title: course.title,
+                track: baseRecord.track,
+                score_pct: quizAvg,
+                issued_at_iso: nowIso,
+                sha256_seal: sha256Seal
+            });
+            if (backendRes && backendRes.server_signature) {
+                serverSignature = String(backendRes.server_signature).slice(0, 250);
+            }
+
+            const certDoc = {
+                ...baseRecord,
+                sha256_seal: sha256Seal,
+                encrypted_payload: encryptedPayload,
+                ...(serverSignature ? { server_signature: serverSignature } : {}),
+                created_at: serverTimestamp()
+            };
+
+            await setDoc(doc(db, "kek_certificates", certId), certDoc);
+            await updateDoc(doc(db, "class_enrollments", enrollment.id), {
+                status: "Completed",
+                cert_id: certId,
+                cert_issued_at_iso: nowIso,
+                completed_at_iso: enrollment.completed_at_iso || nowIso,
+                updated_at_iso: nowIso,
+                updated_at: serverTimestamp()
+            });
+            enrollment.status = "Completed";
+            enrollment.cert_id = certId;
+            enrollment.cert_issued_at_iso = nowIso;
+            myCertificatesByClassId.set(course.class_id, certDoc);
+
+            await writeAuditLog(
+                currentUser.uid,
+                currentProfile.kek_id,
+                "CERTIFICATE_ISSUED",
+                certId,
+                `Issued encrypted KEK Certificate ${certId} for ${course.class_id} (${quizAvg}%)`
+            );
+            return certDoc;
+        }
+
+        function renderMyCertificatesStrip() {
+            const strip = document.getElementById("my-certificates-strip");
+            if (!strip) return;
+            const certs = Array.from(myCertificatesByClassId.values()).filter(c => c && c.status !== "revoked");
+            if (certs.length === 0) {
+                strip.style.display = "none";
+                strip.innerHTML = "";
+                return;
+            }
+            window.__portalCertMap = Object.fromEntries(certs.map(c => [c.cert_id, c]));
+            strip.style.display = "block";
+            strip.innerHTML = `
+                <div style="background:linear-gradient(135deg,#071a30 0%,#0b6b45 100%);color:#f8fafc;border:2px solid var(--gold);border-radius:12px;padding:18px 20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                        <div>
+                            <div style="font-size:0.74rem;font-weight:800;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.06em;">🎓 Earned &amp; Cryptographically Sealed KEK Certificates (${certs.length})</div>
+                            <div style="font-size:0.84rem;color:#cbd5e1;">Publicly searchable &amp; verifiable at <a href="verify/" style="color:var(--gold-bright);font-weight:700;">kingdomekklesiaskoinonia.org/verify/</a></div>
+                        </div>
+                        <a href="verify/?cert=${encodeURIComponent(currentProfile.kek_id)}" class="btn-outline-gold" style="text-decoration:none;font-size:0.8rem;">🔍 Verify All My Certificates ↗</a>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+                        ${certs.map(c => `
+                            <div style="background:rgba(6,17,36,0.68);border:1px solid rgba(240,207,101,0.45);border-radius:10px;padding:13px 15px;">
+                                <div style="font-family:monospace;font-size:0.78rem;color:#86efac;font-weight:700;">✅ ${escHtml(c.cert_id)}</div>
+                                <div style="font-weight:800;font-size:0.95rem;margin:4px 0;">${escHtml(c.class_id)} — ${escHtml(c.class_title)}</div>
+                                <div style="font-size:0.77rem;color:#cbd5e1;margin-bottom:10px;">Score: ${Math.round(Number(c.score_pct) || 100)}% &bull; Issued: ${escHtml(String(c.issued_at_iso || "").slice(0, 10))}</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                                    <button type="button" class="btn-gold" style="padding:6px 11px;font-size:0.76rem;" onclick="window.KEKAcademy.downloadCertificatePng(window.__portalCertMap['${escHtml(c.cert_id)}'], './')">⬇️ PNG</button>
+                                    <button type="button" class="btn-outline-gold" style="padding:6px 11px;font-size:0.76rem;" onclick="window.KEKAcademy.openPrintableCertificate(window.__portalCertMap['${escHtml(c.cert_id)}'])">🖨️ PDF</button>
+                                    <a href="verify/?cert=${encodeURIComponent(c.cert_id)}" class="btn-navy" style="padding:6px 11px;font-size:0.76rem;text-decoration:none;">🔍 Verify</a>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openApplicationForm(preselectClassId) {
+            const box = document.getElementById("academy-apply-box");
+            const sel = document.getElementById("acad-app-course");
+            if (!box || !sel) return;
+            sel.innerHTML = academyCoursesCache.map(c =>
+                `<option value="${escHtml(c.class_id)}"${c.class_id === preselectClassId ? " selected" : ""}>${escHtml(c.class_id)} — ${escHtml(c.title)} (${c.auto_approve === false ? "Cohort Approval" : "Instant Enrollment"})</option>`
+            ).join("");
+            document.getElementById("acad-app-name").value = currentProfile?.full_name || "";
+            document.getElementById("acad-app-whatsapp").value = currentProfile?.whatsapp || "";
+            document.getElementById("acad-app-location").value = currentProfile?.location || "";
+            clearStatus("acad-app-status");
+            box.style.display = "block";
+            if (window.KEKFormAutofill && typeof window.KEKFormAutofill.scanForms === "function") {
+                window.KEKFormAutofill.scanForms();
+            }
+            box.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        document.getElementById("acad-apply-close-btn")?.addEventListener("click", () => {
+            document.getElementById("academy-apply-box").style.display = "none";
+        });
+
+        document.getElementById("kek-academy-application-form")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearStatus("acad-app-status");
+            const classId = document.getElementById("acad-app-course").value;
+            const course = academyCoursesCache.find(c => c.class_id === classId);
+            if (!course) return;
+            if (enrollmentsByClassId.has(classId)) {
+                document.getElementById("academy-apply-box").style.display = "none";
+                openInteractiveClassroom(classId, 0);
+                return;
+            }
+            const fullName = document.getElementById("acad-app-name").value.trim() || currentProfile.full_name;
+            const whatsapp = document.getElementById("acad-app-whatsapp").value.trim();
+            const location = document.getElementById("acad-app-location").value.trim();
+            const goal = document.getElementById("acad-app-goal").value.trim();
+            const initialStatus = course.auto_approve === false ? "Pending" : "Enrolled";
+            const enrollDocId = `${currentUser.uid}_${classId}`;
+            const nowIso = new Date().toISOString();
+            const btn = document.getElementById("acad-app-submit-btn");
+            btn.disabled = true;
+            btn.textContent = "⏳ Submitting Application...";
+
+            try {
+                const modsCount = Array.isArray(course.modules) ? course.modules.length : 1;
+                await setDoc(doc(db, "class_enrollments", enrollDocId), {
+                    uid: currentUser.uid,
+                    kek_id: currentProfile.kek_id,
+                    full_name: fullName,
+                    email: currentProfile.email || currentUser.email || "",
+                    whatsapp,
+                    location,
+                    learning_goal: goal,
+                    class_id: classId,
+                    class_title: course.title,
+                    track: String(course.track || "").slice(0, 120),
+                    status: initialStatus,
+                    progress_pct: 0,
+                    completed_modules: [],
+                    module_scores: {},
+                    module_reflections: {},
+                    quiz_score_pct: 0,
+                    total_modules: modsCount,
+                    enrolled_at_iso: nowIso,
+                    last_activity_iso: nowIso,
+                    enrolled_at: serverTimestamp()
+                });
+
+                if (fullName !== currentProfile.full_name || whatsapp || location) {
+                    const profPatch = {
+                        full_name: fullName,
+                        ...(whatsapp ? { whatsapp } : {}),
+                        ...(location ? { location } : {})
+                    };
+                    await setDoc(doc(db, "members", currentUser.uid), profPatch, { merge: true }).catch(() => {});
+                    currentProfile = { ...currentProfile, ...profPatch };
+                    document.getElementById("dash-name").textContent = currentProfile.full_name;
+                }
+
+                await writeAuditLog(
+                    currentUser.uid,
+                    currentProfile.kek_id,
+                    initialStatus === "Pending" ? "CLASS_APPLIED" : "CLASS_ENROLLED",
+                    classId,
+                    `${initialStatus === "Pending" ? "Applied for" : "Enrolled in"} ${course.title}`
+                );
+
+                notifyAcademyMilestoneEmail({
+                    milestone: initialStatus === "Pending" ? "applied" : "enrolled",
+                    kek_id: currentProfile.kek_id,
+                    holder_name: fullName,
+                    to_email: currentProfile.email || currentUser.email || "",
+                    class_id: classId,
+                    class_title: course.title,
+                    track: course.track || ""
+                });
+
+                document.getElementById("academy-apply-box").style.display = "none";
+                await loadCoursesAndEnrollments();
+                await loadAuditLogs();
+                if (initialStatus === "Enrolled") {
+                    openInteractiveClassroom(classId, 0);
+                }
+            } catch (err) {
+                showStatus("acad-app-status", "Enrollment error: " + err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "✅ Confirm Application & Enter Class";
+            }
+        });
+
+        function openInteractiveClassroom(classId, moduleIdx = 0) {
+            const box = document.getElementById("academy-classroom-box");
+            const course = academyCoursesCache.find(c => c.class_id === classId);
+            const enrollment = enrollmentsByClassId.get(classId);
+            if (!box || !course || !enrollment) return;
+
+            activeClassroomCourseId = classId;
+            const modules = Array.isArray(course.modules) && course.modules.length > 0 ? course.modules : [];
+            activeModuleIndex = Math.max(0, Math.min(moduleIdx, modules.length - 1));
+            const mod = modules[activeModuleIndex];
+            const doneSet = new Set(Array.isArray(enrollment.completed_modules) ? enrollment.completed_modules : []);
+            const scores = enrollment.module_scores || {};
+            const reflections = enrollment.module_reflections || {};
+            const pct = Math.round(Number(enrollment.progress_pct) || 0);
+            const avg = Math.round(Number(enrollment.quiz_score_pct) || 0);
+            const passMin = Number(course.pass_score_pct || 80);
+            const cert = myCertificatesByClassId.get(classId);
+            const quizItems = Array.isArray(mod?.quiz) ? mod.quiz : [];
+
+            box.style.display = "block";
+            box.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:14px;margin-bottom:16px;">
+                    <div>
+                        <span style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:#0b6b45;letter-spacing:0.06em;">${escHtml(course.class_id)} &bull; ${escHtml(course.track || "Ekklesias Academy")}</span>
+                        <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:4px 0;">${escHtml(course.title)}</h3>
+                        <div style="font-size:0.82rem;color:var(--slate);">Facilitator: <strong>${escHtml(course.instructor)}</strong> &bull; ${escHtml(course.schedule || "")}</div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button type="button" id="cls-progress-report-btn" class="btn-navy" style="font-size:0.8rem;">📄 Progress Report (PDF)</button>
+                        <button type="button" id="cls-close-btn" class="btn-navy" style="font-size:0.8rem;">✕ Close Classroom</button>
+                    </div>
+                </div>
+
+                <!-- LIVE PROGRESS BAR -->
+                <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 15px;margin-bottom:16px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.83rem;font-weight:700;color:var(--navy);margin-bottom:6px;">
+                        <span>Overall Course Progress: ${pct}% (${doneSet.size} of ${modules.length} Modules Completed)</span>
+                        <span>Mastery Quiz Average: ${avg}% (Pass Threshold: ${passMin}%)</span>
+                    </div>
+                    <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#0b6b45 0%,#c99a24 100%);transition:width 0.25s ease;"></div>
+                    </div>
+                </div>
+
+                ${cert && cert.status !== "revoked" ? `
+                    <div style="background:#ecfdf5;border:1.5px solid #16a34a;border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                        <div>
+                            <strong style="color:#166534;">🎓 Congratulations! Official KEK Certificate Issued: <code>${escHtml(cert.cert_id)}</code></strong>
+                            <div style="font-size:0.8rem;color:#15803d;">Sealed with SHA-256 &amp; AES-GCM encryption and searchable on the public registry.</div>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                            <button type="button" id="cls-dl-cert-png" class="btn-gold" style="font-size:0.8rem;">⬇️ Download PNG</button>
+                            <button type="button" id="cls-print-cert-pdf" class="btn-navy" style="font-size:0.8rem;">🖨️ Print / Save PDF</button>
+                            <a href="verify/?cert=${encodeURIComponent(cert.cert_id)}" class="btn-navy" style="font-size:0.8rem;text-decoration:none;">🔍 Verify Publicly ↗</a>
+                        </div>
+                    </div>
+                ` : ""}
+
+                <!-- MODULE SELECTOR PILLS -->
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+                    ${modules.map((m, idx) => {
+                        const isCur = idx === activeModuleIndex;
+                        const isDone = doneSet.has(m.id);
+                        return `<button type="button" class="cls-mod-tab" data-mod-idx="${idx}" style="padding:8px 13px;border-radius:8px;border:1.5px solid ${isCur ? "var(--navy)" : (isDone ? "#16a34a" : "#cbd5e1")};background:${isCur ? "var(--navy)" : (isDone ? "#f0fdf4" : "#ffffff")};color:${isCur ? "var(--gold-bright)" : "var(--navy)"};font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            ${isDone ? "✅" : `📖`} ${idx + 1}. ${escHtml(m.title.replace(/^Module\s+\d+:\s*/i, ""))}
+                        </button>`;
+                    }).join("")}
+                </div>
+
+                ${mod ? `
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--gold);border-radius:10px;padding:18px;margin-bottom:18px;">
+                        <div style="font-size:0.76rem;font-weight:800;color:#8a6508;text-transform:uppercase;">${doneSet.has(mod.id) ? `✅ Completed (Score: ${Math.round(Number(scores[mod.id] || 100))}%)` : "Active Lesson Module"}</div>
+                        <h4 style="font-family:'Cinzel',serif;color:var(--navy);font-size:1.15rem;margin:4px 0 8px;">${escHtml(mod.title)}</h4>
+                        ${mod.scripture ? `<div style="font-size:0.83rem;color:#0b6b45;font-weight:700;margin-bottom:10px;">📖 Scripture Anchors: ${escHtml(mod.scripture)}</div>` : ""}
+                        <p style="font-size:0.92rem;color:#1e293b;line-height:1.68;white-space:pre-line;margin:0 0 14px;">${escHtml(mod.lesson_notes || mod.summary || "")}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                            ${mod.video_url ? `<a href="${escHtml(mod.video_url)}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="text-decoration:none;font-size:0.82rem;">▶️ Watch Video Teaching ↗</a>` : ""}
+                            ${mod.pdf_url ? `<a href="${escHtml(mod.pdf_url)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">📄 Open Study PDF / Handbook ↗</a>` : ""}
+                            ${course.meet_link ? `<a href="${escHtml(course.meet_link)}" target="_blank" rel="noopener noreferrer" class="btn-navy" style="text-decoration:none;font-size:0.82rem;">🎥 Join Live Class Room ↗</a>` : ""}
+                        </div>
+                    </div>
+
+                    <form id="cls-module-mastery-form" data-no-ai-assist="1" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;">
+                        <h4 style="font-family:'Cinzel',serif;color:var(--navy);margin:0 0 6px;">📝 Module Mastery Check &amp; Alignment Note</h4>
+                        <p style="font-size:0.83rem;color:var(--slate);margin:0 0 14px;">Score at least <strong>${passMin}%</strong> to mark this module complete (unlimited retries). Completing all modules automatically issues your encrypted KEK Certificate.</p>
+
+                        ${quizItems.map((qz, qi) => `
+                            <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;">
+                                <div style="font-weight:700;font-size:0.88rem;color:var(--navy);margin-bottom:8px;">${qi + 1}. ${escHtml(qz.q)}</div>
+                                ${(qz.options || []).map((opt, oi) => `
+                                    <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.85rem;color:#334155;margin-bottom:6px;cursor:pointer;">
+                                        <input type="radio" name="mod_q_${qi}" value="${oi}" required style="margin-top:3px;">
+                                        <span>${escHtml(opt)}</span>
+                                    </label>
+                                `).join("")}
+                            </div>
+                        `).join("")}
+
+                        <div class="form-group">
+                            <label for="cls-mod-reflection">Your Personal Key Takeaway or Courtroom Decree (Saved to Progress Report)</label>
+                            <input type="text" id="cls-mod-reflection" maxlength="500" value="${escHtml(reflections[mod.id] || "")}" placeholder="e.g. Applying Colossians 2:14 & the Blood of Jesus over our household scroll">
+                        </div>
+
+                        <button type="submit" id="cls-submit-quiz-btn" class="btn-gold">✅ Submit Mastery Check &amp; Save Progress</button>
+                        <div id="cls-quiz-feedback" class="status-banner"></div>
+                    </form>
+                ` : "<p>Lesson modules will appear here as soon as published.</p>"}
+            `;
+
+            box.querySelector("#cls-close-btn")?.addEventListener("click", () => {
+                box.style.display = "none";
+            });
+            box.querySelector("#cls-progress-report-btn")?.addEventListener("click", () => {
+                window.KEKAcademy.openPrintableProgressReport(course, enrollment, currentProfile);
+            });
+            box.querySelector("#cls-dl-cert-png")?.addEventListener("click", () => {
+                if (cert) window.KEKAcademy.downloadCertificatePng(cert, "./");
+            });
+            box.querySelector("#cls-print-cert-pdf")?.addEventListener("click", () => {
+                if (cert) window.KEKAcademy.openPrintableCertificate(cert);
+            });
+            box.querySelectorAll(".cls-mod-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    openInteractiveClassroom(classId, Number(tab.getAttribute("data-mod-idx")));
+                });
+            });
+
+            box.querySelector("#cls-module-mastery-form")?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                let correct = 0;
+                quizItems.forEach((qz, qi) => {
+                    const chosen = box.querySelector(`input[name="mod_q_${qi}"]:checked`);
+                    if (chosen && Number(chosen.value) === Number(qz.answer_index)) correct++;
+                });
+                const modScore = quizItems.length > 0 ? Math.round((correct / quizItems.length) * 100) : 100;
+                if (modScore < passMin) {
+                    showStatus("cls-quiz-feedback", `You scored ${modScore}% (${correct}/${quizItems.length}). Review the lesson notes above and retry to reach ${passMin}%.`, "error");
+                    return;
+                }
+
+                const submitBtn = box.querySelector("#cls-submit-quiz-btn");
+                submitBtn.disabled = true;
+                submitBtn.textContent = "⏳ Saving Progress...";
+
+                try {
+                    const nextScores = { ...(enrollment.module_scores || {}), [mod.id]: Math.max(modScore, Number(scores[mod.id] || 0)) };
+                    const reflVal = (box.querySelector("#cls-mod-reflection")?.value || "").trim();
+                    const nextRefl = { ...(enrollment.module_reflections || {}), ...(reflVal ? { [mod.id]: reflVal } : {}) };
+                    doneSet.add(mod.id);
+                    const completedArr = modules.map(m => m.id).filter(id => doneSet.has(id));
+                    const nextPct = Math.round((completedArr.length / Math.max(1, modules.length)) * 100);
+                    const scoredVals = completedArr.map(id => Number(nextScores[id] ?? 100));
+                    const nextAvg = Math.round(scoredVals.reduce((a, b) => a + b, 0) / Math.max(1, scoredVals.length));
+                    const nowIso = new Date().toISOString();
+                    const nextStatus = nextPct >= 100 && nextAvg >= passMin ? "Completed" : "Enrolled";
+
+                    const patch = {
+                        completed_modules: completedArr,
+                        module_scores: nextScores,
+                        module_reflections: nextRefl,
+                        progress_pct: nextPct,
+                        quiz_score_pct: nextAvg,
+                        total_modules: modules.length,
+                        status: nextStatus,
+                        last_activity_iso: nowIso,
+                        updated_at_iso: nowIso,
+                        ...(nextStatus === "Completed" ? { completed_at_iso: enrollment.completed_at_iso || nowIso } : {}),
+                        updated_at: serverTimestamp()
+                    };
+
+                    await updateDoc(doc(db, "class_enrollments", enrollment.id), patch);
+                    Object.assign(enrollment, patch);
+
+                    if (nextPct >= 100 && nextAvg >= passMin) {
+                        await ensureCertificateIssued(course, enrollment);
+                    } else if (nextPct >= 50 && completedArr.length === Math.ceil(modules.length / 2)) {
+                        notifyAcademyMilestoneEmail({
+                            milestone: "progress",
+                            kek_id: currentProfile.kek_id,
+                            holder_name: enrollment.full_name || currentProfile.full_name,
+                            to_email: currentProfile.email || currentUser.email || "",
+                            class_id: course.class_id,
+                            class_title: course.title,
+                            progress_pct: nextPct,
+                            score_pct: nextAvg
+                        });
+                    }
+
+                    await loadCoursesAndEnrollments();
+                    await loadAuditLogs();
+                    const nextModIdx = activeModuleIndex + 1 < modules.length ? activeModuleIndex + 1 : activeModuleIndex;
+                    openInteractiveClassroom(classId, nextModIdx);
+                } catch (err) {
+                    showStatus("cls-quiz-feedback", "Error saving progress: " + err.message, "error");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "✅ Submit Mastery Check & Save Progress";
+                }
+            });
+
+            box.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
 
         async function loadCoursesAndEnrollments() {
             const grid = document.getElementById("courses-grid");
-            let courses = [...CORE_COURSES];
-
+            const firestoreCourses = [];
             try {
                 const catSnap = await getDocs(collection(db, "classes_catalog"));
-                catSnap.forEach(d => {
-                    const data = d.data();
-                    if (!courses.some(c => c.class_id === data.class_id)) {
-                        courses.push(data);
+                catSnap.forEach(d => firestoreCourses.push(d.data()));
+            } catch (_) {}
+
+            academyCoursesCache = await window.KEKAcademy.loadMergedCurriculum("./", firestoreCourses);
+
+            enrollmentsByClassId = new Map();
+            try {
+                const q = query(collection(db, "class_enrollments"), where("uid", "==", currentUser.uid));
+                const enrSnap = await getDocs(q);
+                enrSnap.forEach(d => {
+                    const data = { id: d.id, ...d.data() };
+                    enrollmentsByClassId.set(String(data.class_id || "").toUpperCase(), data);
+                });
+            } catch (_) {}
+
+            myCertificatesByClassId = new Map();
+            try {
+                const cq = query(collection(db, "kek_certificates"), where("kek_id", "==", currentProfile.kek_id));
+                const cSnap = await getDocs(cq);
+                cSnap.forEach(d => {
+                    const cData = d.data();
+                    if (cData && cData.class_id) {
+                        myCertificatesByClassId.set(String(cData.class_id).toUpperCase(), cData);
                     }
                 });
             } catch (_) {}
 
-            const enrolledIds = new Set();
-            try {
-                const q = query(collection(db, "class_enrollments"), where("uid", "==", currentUser.uid));
-                const enrSnap = await getDocs(q);
-                enrSnap.forEach(d => enrolledIds.add(d.data().class_id));
-            } catch (_) {}
+            for (const c of academyCoursesCache) {
+                const enr = enrollmentsByClassId.get(c.class_id);
+                if (enr && Number(enr.progress_pct) >= 100 && Number(enr.quiz_score_pct) >= Number(c.pass_score_pct || 80) && !myCertificatesByClassId.has(c.class_id)) {
+                    await ensureCertificateIssued(c, enr).catch(() => {});
+                }
+            }
 
-            grid.innerHTML = courses.map(c => {
-                const isEnrolled = enrolledIds.has(c.class_id);
-                const isExternal = /^https?:\/\//i.test(c.meet_link);
-                const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+            renderMyCertificatesStrip();
+
+            grid.innerHTML = academyCoursesCache.map(c => {
+                const enr = enrollmentsByClassId.get(c.class_id);
+                const cert = myCertificatesByClassId.get(c.class_id);
+                const modCount = Array.isArray(c.modules) ? c.modules.length : 1;
+                const pct = enr ? Math.round(Number(enr.progress_pct) || 0) : 0;
+                const status = enr ? (enr.status || "Enrolled") : "";
+
                 return `
                     <div class="course-card">
                         <div>
-                            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--gold); letter-spacing: 0.8px;">
-                                ${c.class_id} &bull; ${c.track}
-                            </span>
-                            <h3 style="font-family: 'Cinzel', serif; color: var(--navy); margin: 8px 0; font-size: 1.1rem;">${c.title}</h3>
-                            <p style="color: var(--slate); font-size: 0.86rem; line-height: 1.55;">${c.description}</p>
-                        </div>
-                        <div style="margin-top: 14px;">
-                            <div style="font-size: 0.78rem; color: #334155; margin-bottom: 12px;">
-                                <strong>Schedule:</strong> ${c.schedule}<br>
-                                <strong>Facilitator:</strong> ${c.instructor}
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                                <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:0.8px;">
+                                    ${escHtml(c.class_id)} &bull; ${escHtml(c.track)}
+                                </span>
+                                <span style="font-size:0.71rem;font-weight:700;background:#f1f5f9;color:var(--navy);padding:2px 8px;border-radius:999px;">
+                                    ${modCount} Module${modCount === 1 ? "" : "s"}
+                                </span>
                             </div>
-                            ${isEnrolled ? `
-                                <div style="display: flex; gap: 8px;">
-                                    <a href="${c.meet_link}" ${targetAttr} class="btn-gold" style="flex: 1;">Schedule / Enter</a>
-                                    <a href="${c.drive_url}" class="btn-navy">Materials</a>
+                            <h3 style="font-family:'Cinzel',serif;color:var(--navy);margin:8px 0;font-size:1.08rem;">${escHtml(c.title)}</h3>
+                            <p style="color:var(--slate);font-size:0.85rem;line-height:1.55;">${escHtml(c.description)}</p>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <div style="font-size:0.78rem;color:#334155;margin-bottom:10px;">
+                                <strong>Schedule:</strong> ${escHtml(c.schedule)}<br>
+                                <strong>Facilitator:</strong> ${escHtml(c.instructor)}
+                            </div>
+                            ${enr ? `
+                                <div style="margin-bottom:10px;">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;color:${status === "Pending" ? "#b45309" : "#0b6b45"};margin-bottom:4px;">
+                                        <span>${status === "Pending" ? "⏳ Application Pending Approval" : (cert && cert.status !== "revoked" ? "🎓 Graduated & Certified" : `📈 Progress: ${pct}%`)}</span>
+                                        ${enr.quiz_score_pct ? `<span>Quiz: ${Math.round(Number(enr.quiz_score_pct))}%</span>` : ""}
+                                    </div>
+                                    <div style="height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#0b6b45,#c99a24);"></div>
+                                    </div>
                                 </div>
+                                ${status === "Pending" ? `
+                                    <button type="button" class="btn-navy" disabled style="width:100%;opacity:0.75;">⏳ Awaiting Admin Approval</button>
+                                ` : `
+                                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                                        <button type="button" class="btn-gold open-classroom-btn" data-id="${escHtml(c.class_id)}" style="flex:1;">
+                                            ${pct >= 100 ? "📖 Review Class" : (pct > 0 ? "▶ Continue Learning" : "▶ Start Module 1")}
+                                        </button>
+                                        <button type="button" class="btn-navy open-progress-btn" data-id="${escHtml(c.class_id)}" title="View Printable Progress Report">📄 Report</button>
+                                    </div>
+                                `}
                             ` : `
-                                <button type="button" class="btn-gold enroll-btn" data-id="${c.class_id}" data-title="${c.title}" style="width: 100%;">
-                                    Enroll in Class
+                                <button type="button" class="btn-gold apply-course-btn" data-id="${escHtml(c.class_id)}" style="width:100%;">
+                                    ✍️ Apply &amp; Enroll ${c.auto_approve === false ? "(Cohort)" : "(Instant Start)"}
                                 </button>
                             `}
                         </div>
@@ -1245,31 +1773,18 @@
                 `;
             }).join("");
 
-            document.querySelectorAll(".enroll-btn").forEach(btn => {
-                btn.addEventListener("click", async () => {
-                    const classId = btn.getAttribute("data-id");
-                    const classTitle = btn.getAttribute("data-title");
-                    btn.disabled = true;
-                    btn.textContent = "Enrolling...";
-                    try {
-                        await addDoc(collection(db, "class_enrollments"), {
-                            uid: currentUser.uid,
-                            kek_id: currentProfile.kek_id,
-                            full_name: currentProfile.full_name,
-                            email: currentProfile.email,
-                            class_id: classId,
-                            class_title: classTitle,
-                            status: "Enrolled",
-                            enrolled_at: serverTimestamp()
-                        });
-                        await writeAuditLog(currentUser.uid, currentProfile.kek_id, "CLASS_ENROLLED", classId, `Enrolled in ${classTitle}`);
-                        await loadCoursesAndEnrollments();
-                        await loadAuditLogs();
-                    } catch (err) {
-                        alert("Enrollment error: " + err.message);
-                        btn.disabled = false;
-                        btn.textContent = "Enroll in Class";
-                    }
+            grid.querySelectorAll(".apply-course-btn").forEach(btn => {
+                btn.addEventListener("click", () => openApplicationForm(btn.getAttribute("data-id")));
+            });
+            grid.querySelectorAll(".open-classroom-btn").forEach(btn => {
+                btn.addEventListener("click", () => openInteractiveClassroom(btn.getAttribute("data-id"), 0));
+            });
+            grid.querySelectorAll(".open-progress-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const cid = btn.getAttribute("data-id");
+                    const course = academyCoursesCache.find(x => x.class_id === cid);
+                    const enr = enrollmentsByClassId.get(cid);
+                    if (course && enr) window.KEKAcademy.openPrintableProgressReport(course, enr, currentProfile);
                 });
             });
         }
@@ -1452,6 +1967,7 @@
       <h4>Community &amp; Portals</h4>
       <ul>
         <li><a href="./portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+        <li><a href="./verify/">🔐 Verify Official KEK Certificate</a></li>
         <li><a href="./downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
         <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
         <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>
@@ -1472,6 +1988,7 @@
 </footer>
 <!-- KEK:PRERENDER:FOOTER:END -->
 </div>
+    <script src="assets/kek-academy.js"></script>
     <script src="assets/kek-ai-config.js"></script>
     <script src="assets/kek-shell.js"></script>
 </body>

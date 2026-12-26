@@ -59,7 +59,8 @@ function doGet() {
       "sendVerdictEmail",
       "sendTestimonyRequest",
       "sendAppointmentUpdate",
-      "cancelAppointment"
+      "cancelAppointment",
+      "academyNotification"
     ]
   });
 }
@@ -72,6 +73,14 @@ function doPost(e) {
 
     if (action === "concierge") {
       return jsonResponse(handleConcierge(body));
+    }
+
+    if (action === "academyNotification") {
+      const userCheck = verifyFirebaseAnyUserToken(body.idToken);
+      if (!userCheck.ok) {
+        return jsonResponse({ ok: false, status: 403, error: userCheck.error });
+      }
+      return jsonResponse(handleAcademyNotification(body, userCheck));
     }
 
     // All other actions are strictly Admin-only and require a verified Firebase Admin ID token
@@ -172,6 +181,33 @@ function verifyFirebaseAdminToken(idToken) {
   }
 
   return { ok: true, email: email, uid: user.localId || "" };
+}
+
+function verifyFirebaseAnyUserToken(idToken) {
+  if (!idToken || typeof idToken !== "string" || idToken.length < 40) {
+    return { ok: false, error: "Missing Firebase authentication token." };
+  }
+  const props = PropertiesService.getScriptProperties();
+  const webApiKey = props.getProperty("FIREBASE_WEB_API_KEY") || KEK_FIREBASE_API_KEY_FALLBACK;
+  const url = "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + encodeURIComponent(webApiKey);
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    headers: { Referer: KEK_SITE_BASE + "/" },
+    payload: JSON.stringify({ idToken: idToken }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    return { ok: false, error: "Invalid or expired Firebase session." };
+  }
+  const data = JSON.parse(res.getContentText() || "{}");
+  const user = data && Array.isArray(data.users) && data.users[0];
+  if (!user || !user.localId) {
+    return { ok: false, error: "Unable to resolve Firebase user identity." };
+  }
+  const email = String(user.email || "").toLowerCase();
+  const isAdmin = getAdminEmailList().indexOf(email) !== -1;
+  return { ok: true, email: email, uid: user.localId, isAdmin: isAdmin };
 }
 
 // ============================================================================
@@ -1340,5 +1376,122 @@ function handleCancelAppointment(body, adminEmail) {
     cancelledBy: adminEmail,
     calendarStatus: calendarStatus,
     calendarError: calendarError
+  };
+}
+
+// ============================================================================
+// 7. EKKLESIAS ACADEMY ENROLLMENT, PROGRESS & SERVER-SIGNED CERTIFICATE SEAL
+// ============================================================================
+function getOrCreateCertHmacSecret() {
+  const props = PropertiesService.getScriptProperties();
+  let secret = props.getProperty("KEK_CERT_SECRET") || "";
+  if (!secret) {
+    secret = "KEK_HMAC_" + Utilities.getUuid().replace(/-/g, "") + "_" + Utilities.getUuid().replace(/-/g, "");
+    props.setProperty("KEK_CERT_SECRET", secret);
+  }
+  return secret;
+}
+
+function computeServerCertHmac(certId, kekId, classId, sha256Seal) {
+  const secret = getOrCreateCertHmacSecret();
+  const msg = [
+    String(certId || "").toUpperCase(),
+    String(kekId || "").toUpperCase(),
+    String(classId || "").toUpperCase(),
+    String(sha256Seal || "").toLowerCase()
+  ].join("|");
+  const sigBytes = Utilities.computeHmacSha256Signature(msg, secret);
+  return sigBytes.map(function (b) {
+    const v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? "0" + v : v;
+  }).join("");
+}
+
+function handleAcademyNotification(body, userCheck) {
+  const milestone = String(body.milestone || "enrolled").toLowerCase();
+  const holderName = String(body.holder_name || "KEK Citizen").trim();
+  const kekId = String(body.kek_id || "").trim();
+  const classId = String(body.class_id || "").trim().toUpperCase();
+  const classTitle = String(body.class_title || classId).trim();
+  const track = String(body.track || "Apostolic Governance").trim();
+  const scorePct = Math.round(Number(body.score_pct) || 100);
+  const progressPct = Math.round(Number(body.progress_pct) || (milestone === "graduated" ? 100 : 0));
+  const certId = String(body.cert_id || "").trim().toUpperCase();
+  const sha256Seal = String(body.sha256_seal || "").trim().toLowerCase();
+
+  // Non-admins can only trigger notifications for their own authenticated email
+  const targetEmail = userCheck.isAdmin
+    ? String(body.to_email || userCheck.email || "").trim()
+    : String(userCheck.email || "").trim();
+
+  let serverSignature = "";
+  if (milestone === "graduated" && certId && sha256Seal) {
+    serverSignature = computeServerCertHmac(certId, kekId, classId, sha256Seal);
+  }
+
+  let emailSent = false;
+  let emailError = "";
+  if (targetEmail && targetEmail.indexOf("@") !== -1) {
+    const verifyUrl = certId
+      ? KEK_SITE_BASE + "/verify/?cert=" + encodeURIComponent(certId)
+      : KEK_SITE_BASE + "/portal.html";
+
+    let subject = "Enrolled: " + classId + " — " + classTitle + " | KEK Ekklesias Academy";
+    let heading = "Welcome to Ekklesias Academy";
+    let lead = "Your enrollment in <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong> is active. You can begin studying your modules and completing mastery checks inside the KEK Portal.";
+
+    if (milestone === "applied") {
+      subject = "Application Received: " + classId + " | KEK Ekklesias Academy";
+      heading = "Cohort Application Received";
+      lead = "Your application for <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong> has been logged under Citizen ID <strong>" + escapeHtml(kekId) + "</strong>.";
+    } else if (milestone === "progress") {
+      subject = "Progress Report (" + progressPct + "%): " + classId + " | KEK Ekklesias Academy";
+      heading = "Academic Progress Milestone Reached (" + progressPct + "%)";
+      lead = "Well done! You have reached <strong>" + progressPct + "% completion</strong> (Mastery Average: <strong>" + scorePct + "%</strong>) in <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong>. Complete the remaining modules to receive your encrypted KEK Certificate.";
+    } else if (milestone === "graduated") {
+      subject = "Official KEK Certificate Issued [" + certId + "] — " + classId;
+      heading = "Congratulations! Official KEK Certificate Issued";
+      lead = "You have completed <strong>100%</strong> of <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong> with a mastery score of <strong>" + scorePct + "%</strong>. Your official encrypted KEK Certificate has been sealed in the registry.";
+    }
+
+    const htmlBody =
+      '<div style="font-family:Montserrat,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f3f6f8;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
+        '<div style="background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);color:#ffffff;padding:22px 26px;border-bottom:4px solid #c99a24;">' +
+          '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia &bull; Ekklesias Academy</div>' +
+          '<h1 style="font-family:Georgia,serif;margin:6px 0 2px;font-size:20px;color:#ffffff;">' + heading + '</h1>' +
+        '</div>' +
+        '<div style="padding:22px 26px;color:#132235;line-height:1.65;font-size:14px;">' +
+          '<p>Shalom <strong>' + escapeHtml(holderName) + '</strong> (' + escapeHtml(kekId) + '),</p>' +
+          '<p>' + lead + '</p>' +
+          (certId ? '<div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0b6b45;border-radius:8px;padding:14px 16px;margin:14px 0;">' +
+            '<div><strong>Certificate Number:</strong> ' + escapeHtml(certId) + '</div>' +
+            '<div><strong>Track:</strong> ' + escapeHtml(track) + '</div>' +
+            '<div><strong>SHA-256 Cryptographic Seal:</strong> <code style="font-size:11px;">' + escapeHtml(sha256Seal) + '</code></div>' +
+          '</div>' : '') +
+          '<div style="margin:18px 0;">' +
+            '<a href="' + escapeHtml(verifyUrl) + '" style="display:inline-block;background:#c99a24;color:#0a1a33;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;">' +
+              (certId ? "🔐 View &amp; Verify Official Certificate" : "📚 Open Ekklesias Academy Classroom") +
+            '</a>' +
+          '</div>' +
+          '<p style="font-size:12px;color:#475569;margin-top:18px;">Kingdom Ekklesias Koinonia (KEK) &bull; Nairobi, Kenya &bull; WhatsApp: +254 727 953 458</p>' +
+        '</div>' +
+      '</div>';
+
+    const plainBody = "Shalom " + holderName + " (" + kekId + "),\n\n" + heading + "\nCourse: " + classId + " - " + classTitle + (certId ? "\nCertificate ID: " + certId + "\nVerify Online: " + verifyUrl : "\nClassroom: " + KEK_SITE_BASE + "/portal.html");
+
+    try {
+      dispatchMinistryEmail(targetEmail, subject, htmlBody, plainBody, milestone === "graduated" ? getAdminNotifyRecipients() : []);
+      emailSent = true;
+    } catch (err) {
+      emailError = String(err && err.message ? err.message : err);
+    }
+  }
+
+  return {
+    ok: true,
+    milestone: milestone,
+    emailSent: emailSent,
+    emailError: emailError,
+    server_signature: serverSignature
   };
 }

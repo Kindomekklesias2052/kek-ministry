@@ -101,10 +101,11 @@ const PUBLIC_ROUTES = [
   { path: "/giving/", canonical: "https://kingdomekklesiaskoinonia.org/giving/", minLinks: 6, requireJsonLd: true },
   { path: "/testimonies/", canonical: "https://kingdomekklesiaskoinonia.org/testimonies/", minLinks: 6, requireJsonLd: true },
   { path: "/portal.html", canonical: "https://kingdomekklesiaskoinonia.org/portal.html", minLinks: 2, requireJsonLd: true },
+  { path: "/verify/", canonical: "https://kingdomekklesiaskoinonia.org/verify/", minLinks: 6, requireJsonLd: true },
   { path: "/privacy.html", canonical: "https://kingdomekklesiaskoinonia.org/privacy.html", minLinks: 6, requireJsonLd: false }
 ];
 
-const SLASHLESS_ROUTES = ["/about", "/book-session", "/watches", "/resources", "/aaron-and-hur", "/giving", "/testimonies", "/newsletter", "/newsletters"];
+const SLASHLESS_ROUTES = ["/about", "/book-session", "/watches", "/resources", "/aaron-and-hur", "/giving", "/testimonies", "/newsletter", "/newsletters", "/verify"];
 
 const REDIRECT_STUBS = [
   { path: "/partners/", expectTarget: "aaron-and-hur/" },

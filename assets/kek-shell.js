@@ -139,7 +139,8 @@
         { icon: "📰", label: "Daily KEK Newsletters", href: `${ROOT}newsletters.html`, route: "newsletters" },
         { icon: "▶️", label: "Teachings & Video Broadcasts", href: `${ROOT}#teachings` },
         { icon: "🙌", label: "Breakthrough Testimonies", href: `${ROOT}testimonies/`, route: "testimonies" },
-        { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" }
+        { icon: "🎓", label: "Member & Academy Portal", href: `${ROOT}portal.html`, route: "portal" },
+        { icon: "🔐", label: "Verify KEK Certificate", href: `${ROOT}verify/`, route: "verify" }
       ]
     },
     {
@@ -382,6 +383,7 @@
             <h4>Community &amp; Portals</h4>
             <ul>
               <li><a href="${ROOT}portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+              <li><a href="${ROOT}verify/">🔐 Verify Official KEK Certificate</a></li>
               <li><a href="${ROOT}downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
               <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
               <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>
@@ -438,15 +440,15 @@
     window.KEKFormatTrackTitle = formatTrackTitle;
 
     const DEFAULT_PLAYLIST = window.KEK_FALLBACK_TRACKS || [
-      { id: "kek-01", title: TRACK_TITLE_MAP["2023-03-14 21.14.55 Governing Lord"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
-      { id: "kek-02", title: TRACK_TITLE_MAP["2023-03-19 07.54.07 AFRICA"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
-      { id: "kek-03", title: TRACK_TITLE_MAP["2023-03-19 21.46.56 AFRICA"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
-      { id: "kek-04", title: TRACK_TITLE_MAP["2023-04-22 22.06.35 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
-      { id: "kek-05", title: TRACK_TITLE_MAP["2023-04-29 22.20.34 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
-      { id: "kek-06", title: TRACK_TITLE_MAP["2023-05-04 20.21.23 KEF"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
-      { id: "kek-07", title: TRACK_TITLE_MAP["2023-05-06 21.52.19 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
-      { id: "kek-08", title: TRACK_TITLE_MAP["2023-05-13 22.15.46 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
-      { id: "kek-09", title: TRACK_TITLE_MAP["2023-05-27 21.37.53 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
+      { id: "kek-01", title: TRACK_TITLE_MAP["2023-03-14 21.14.55 Governing Lord"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 4046 },
+      { id: "kek-02", title: TRACK_TITLE_MAP["2023-03-19 07.54.07 AFRICA"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3285 },
+      { id: "kek-03", title: TRACK_TITLE_MAP["2023-03-19 21.46.56 AFRICA"], url: "https://archive.org/download/2023-03-19-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA".replace("2023-03-19-22.15.46", "2023-05-13-22.15.46"), durationSec: 2127 },
+      { id: "kek-04", title: TRACK_TITLE_MAP["2023-04-22 22.06.35 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2830 },
+      { id: "kek-05", title: TRACK_TITLE_MAP["2023-04-29 22.20.34 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3272 },
+      { id: "kek-06", title: TRACK_TITLE_MAP["2023-05-04 20.21.23 KEF"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 4383 },
+      { id: "kek-07", title: TRACK_TITLE_MAP["2023-05-06 21.52.19 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3431 },
+      { id: "kek-08", title: TRACK_TITLE_MAP["2023-05-13 22.15.46 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4888 },
+      { id: "kek-09", title: TRACK_TITLE_MAP["2023-05-27 21.37.53 Kingdom Equipping Center"], url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2902 }
     ];
 
     let navPlaylist = [...DEFAULT_PLAYLIST];
@@ -503,6 +505,7 @@
       <div class="kek-radio-inner">
         <div class="kek-radio-controls">
           <button type="button" class="kek-radio-btn" id="kek-radio-play-btn">▶ Listen 24/7</button>
+          <button type="button" class="kek-radio-btn-secondary" id="kek-radio-next-btn" title="Skip to Next Altar Teaching" aria-label="Next Altar Teaching">⏭</button>
           <button type="button" class="kek-radio-btn-secondary" id="kek-radio-mute-btn" aria-label="Mute or Unmute">🔊</button>
         </div>
         <div class="kek-radio-meta" id="kek-radio-track-info"><strong>24/7 Altar:</strong> Synchronizing...</div>
@@ -521,10 +524,71 @@
     audio.volume = 0.85;
 
     const playBtn = document.getElementById("kek-radio-play-btn");
+    const nextBtn = document.getElementById("kek-radio-next-btn");
     const muteBtn = document.getElementById("kek-radio-mute-btn");
     const trackInfo = document.getElementById("kek-radio-track-info");
     const watchBadge = document.getElementById("kek-active-watch-badge");
     const volSlider = document.getElementById("kek-radio-vol");
+    let stallWatchdogTimer = null;
+    let manualOverrideMode = false;
+
+    function clearStallWatchdog() {
+      if (stallWatchdogTimer) {
+        clearTimeout(stallWatchdogTimer);
+        stallWatchdogTimer = null;
+      }
+    }
+
+    function armStallWatchdog() {
+      clearStallWatchdog();
+      stallWatchdogTimer = setTimeout(() => {
+        if (!wantPlaying || hasHubMaster() || isLiveNow()) return;
+        // Re-trigger stream or advance if stalled on 3G/4G for > 12s
+        const resumeAt = audio.currentTime || 0;
+        if (resumeAt > 5) {
+          pendingSeekSec = resumeAt;
+          try { audio.load(); audio.play().catch(() => loadAndPlay(true)); } catch (_) { loadAndPlay(true); }
+        } else {
+          loadAndPlay(true);
+        }
+      }, 12000);
+    }
+
+    function updateMediaSessionMeta(rawTitle, playingState) {
+      if (!("mediaSession" in navigator)) return;
+      try {
+        if (typeof MediaMetadata === "function") {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: formatTrackTitle(rawTitle),
+            artist: "Apostle Elizaphan Kamau Mwangi • KEK",
+            album: "Kingdom Ekklesias Koinonia 24/7 Altar",
+            artwork: [
+              { src: "https://kingdomekklesiaskoinonia.org/kek-icon-192.png", sizes: "192x192", type: "image/png" },
+              { src: "https://kingdomekklesiaskoinonia.org/kek-emblem.png", sizes: "512x512", type: "image/png" }
+            ]
+          });
+        }
+        navigator.mediaSession.playbackState = playingState ? "playing" : "paused";
+      } catch (_) {}
+    }
+
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler("play", () => loadAndPlay(false));
+        navigator.mediaSession.setActionHandler("pause", () => {
+          wantPlaying = false;
+          clearStallWatchdog();
+          audio.pause();
+          playBtn.textContent = "▶ Listen 24/7";
+          updateMediaSessionMeta(null, false);
+        });
+        navigator.mediaSession.setActionHandler("stop", () => hardStopPlaylist());
+        navigator.mediaSession.setActionHandler("nexttrack", () => {
+          manualOverrideMode = true;
+          loadAndPlay(true);
+        });
+      } catch (_) {}
+    }
 
     function hasHubMaster() {
       return Boolean(window.KEK_HUB_RADIO_CONTROL && typeof window.KEK_HUB_RADIO_CONTROL.toggle === "function");
@@ -584,6 +648,7 @@
     function hardStopPlaylist() {
       wantPlaying = false;
       pendingSeekSec = null;
+      clearStallWatchdog();
       if (errorRetryTimer) { clearTimeout(errorRetryTimer); errorRetryTimer = null; }
       audio.pause();
       if (audio.getAttribute("src")) {
@@ -591,6 +656,7 @@
         try { audio.load(); } catch (_) {}
       }
       playBtn.textContent = "▶ Listen 24/7";
+      updateMediaSessionMeta(null, false);
     }
 
     function applyPendingSeek() {
@@ -641,11 +707,14 @@
 
       // Call play() ONCE synchronously inside the user gesture so desktop & mobile Safari/Chrome unlock audio cleanly
       const playPromise = audio.play();
+      armStallWatchdog();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise.then(() => {
           if (!wantPlaying) { audio.pause(); return; }
+          clearStallWatchdog();
           applyPendingSeek();
           playBtn.textContent = "⏸ Pause Radio";
+          updateMediaSessionMeta(target.title, true);
           tickClocks();
         }).catch((err) => {
           if (!wantPlaying) return;
@@ -659,22 +728,40 @@
     }
 
     audio.addEventListener("loadedmetadata", () => {
+      const list = navPlaylist.length > 0 ? navPlaylist : DEFAULT_PLAYLIST;
+      if (list[activeTrackIndex] && Number.isFinite(audio.duration) && audio.duration > 60) {
+        list[activeTrackIndex].durationSec = Math.round(audio.duration);
+      }
       if (wantPlaying) applyPendingSeek();
     });
     audio.addEventListener("playing", () => {
+      clearStallWatchdog();
       if (wantPlaying) {
+        const list = navPlaylist.length > 0 ? navPlaylist : DEFAULT_PLAYLIST;
         playBtn.textContent = "⏸ Pause Radio";
+        updateMediaSessionMeta(list[activeTrackIndex]?.title, true);
         tickClocks();
       }
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (wantPlaying && !audio.paused) clearStallWatchdog();
     });
     audio.addEventListener("waiting", () => {
       if (wantPlaying && !audio.paused) {
         playBtn.textContent = "⏳ Buffering...";
+        armStallWatchdog();
+      }
+    });
+    audio.addEventListener("stalled", () => {
+      if (wantPlaying && !audio.paused) {
+        armStallWatchdog();
       }
     });
     audio.addEventListener("pause", () => {
+      clearStallWatchdog();
       if (!wantPlaying) {
         playBtn.textContent = "▶ Listen 24/7";
+        updateMediaSessionMeta(null, false);
       }
     });
     audio.addEventListener("ended", () => {
@@ -704,6 +791,15 @@
       } else {
         loadAndPlay(false);
       }
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      if (hasHubMaster() && typeof window.KEK_HUB_RADIO_CONTROL.next === "function") {
+        window.KEK_HUB_RADIO_CONTROL.next();
+        return;
+      }
+      manualOverrideMode = true;
+      loadAndPlay(true);
     });
 
     muteBtn.addEventListener("click", () => {
@@ -742,10 +838,13 @@
         const label = hubDetail.isLive ? `🔴 LIVE: ${hubDetail.liveHost}` : formatTrackTitle(hubDetail.trackTitle || "24/7 Altar");
         trackInfo.innerHTML = `<strong>EAT:</strong> ${tz.nairobi.time} &bull; <strong>IST:</strong> ${tz.jerusalem.time} &bull; <strong>24/7 Altar:</strong> ${label}`;
       } else {
-        const s = getSyncedTrack();
+        const list = navPlaylist.length > 0 ? navPlaylist : DEFAULT_PLAYLIST;
+        const activeTitle = (wantPlaying && manualOverrideMode && list[activeTrackIndex])
+          ? list[activeTrackIndex].title
+          : getSyncedTrack().track.title;
         const label = isLiveNow()
           ? `🔴 LIVE PRAYER: ${remoteLive.host_name || "Watchman"} — <a href="${ROOT}watches/" style="color:#fde047;">Join Hub</a>`
-          : formatTrackTitle(s.track.title);
+          : formatTrackTitle(activeTitle);
         trackInfo.innerHTML = `<strong>EAT:</strong> ${tz.nairobi.time} &bull; <strong>IST:</strong> ${tz.jerusalem.time} &bull; <strong>24/7 Altar:</strong> ${label}`;
       }
       window.dispatchEvent(new CustomEvent("kek:watch-tick", { detail: info }));

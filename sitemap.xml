@@ -56,9 +56,15 @@
   </url>
   <url>
     <loc>https://kingdomekklesiaskoinonia.org/portal.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kingdomekklesiaskoinonia.org/verify/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kingdomekklesiaskoinonia.org/privacy.html</loc>

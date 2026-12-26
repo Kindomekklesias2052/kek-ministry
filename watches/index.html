@@ -2833,15 +2833,15 @@
         };
 
         const DEFAULT_FALLBACK_TRACKS = [
-            { id: "kek-01", title: "Apostolic Governance: The Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 3600 },
-            { id: "kek-02", title: "Apostolic Governance & Courtroom Prayer (Africa Watch I)", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3000 },
-            { id: "kek-03", title: "Territorial Alignment & Intercession (Africa Watch II)", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2100 },
-            { id: "kek-04", title: "Kingdom Equipping: Courts of Heaven Protocols", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2700 },
-            { id: "kek-05", title: "Kingdom Equipping: Priesthood & Melchizedek Order", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3000 },
-            { id: "kek-06", title: "Ekklesia Legislative Assembly & Territorial Watch", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 3900 },
-            { id: "kek-07", title: "Kingdom Equipping: Sonship & Governance Maturity", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3100 },
-            { id: "kek-08", title: "Kingdom Equipping: Goshen Cities & Covenant Builders", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4200 },
-            { id: "kek-09", title: "Kingdom Equipping: Binding, Loosing & Altar Decrees", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2700 }
+            { id: "kek-01", title: "Apostolic Governance: The Governing Lord", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-14%2021.14.55%20Governing%20Lord", durationSec: 4046 },
+            { id: "kek-02", title: "Apostolic Governance & Courtroom Prayer (Africa Watch I)", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2007.54.07%20AFRICA", durationSec: 3285 },
+            { id: "kek-03", title: "Territorial Alignment & Intercession (Africa Watch II)", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-03-19%2021.46.56%20AFRICA", durationSec: 2127 },
+            { id: "kek-04", title: "Kingdom Equipping: Courts of Heaven Protocols", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-22%2022.06.35%20Kingdom%20Equipping%20Center", durationSec: 2830 },
+            { id: "kek-05", title: "Kingdom Equipping: Priesthood & Melchizedek Order", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-04-29%2022.20.34%20Kingdom%20Equipping%20Center", durationSec: 3272 },
+            { id: "kek-06", title: "Ekklesia Legislative Assembly & Territorial Watch", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-04%2020.21.23%20KEF", durationSec: 4383 },
+            { id: "kek-07", title: "Kingdom Equipping: Sonship & Governance Maturity", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-06%2021.52.19%20Kingdom%20Equipping%20Center", durationSec: 3431 },
+            { id: "kek-08", title: "Kingdom Equipping: Goshen Cities & Covenant Builders", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-13%2022.15.46%20Kingdom%20Equipping%20Center", durationSec: 4888 },
+            { id: "kek-09", title: "Kingdom Equipping: Binding, Loosing & Altar Decrees", url: "https://archive.org/download/2023-05-13-22.15.46-kingdom-ekklesias-koinonia/2023-05-27%2021.37.53%20Kingdom%20Equipping%20Center", durationSec: 2902 }
         ];
 
         let currentUser = null;
@@ -3106,8 +3106,23 @@
                 }
 
                 playlistAudio.play().then(() => {
-                    nowPlayingText.textContent = `🔊 LIVE 24/7 ALTAR (Synced): ${formatTrackTitle(targetTrack.title)}`;
-                    broadcastHubStateToNav(formatTrackTitle(targetTrack.title));
+                    const cleanTitle = formatTrackTitle(targetTrack.title);
+                    nowPlayingText.textContent = `🔊 LIVE 24/7 ALTAR (Synced): ${cleanTitle}`;
+                    if ("mediaSession" in navigator && typeof MediaMetadata === "function") {
+                        try {
+                            navigator.mediaSession.metadata = new MediaMetadata({
+                                title: cleanTitle,
+                                artist: "Apostle Elizaphan Kamau Mwangi • KEK",
+                                album: "Kingdom Ekklesias Koinonia 24/7 Altar",
+                                artwork: [
+                                    { src: "https://kingdomekklesiaskoinonia.org/kek-icon-192.png", sizes: "192x192", type: "image/png" },
+                                    { src: "https://kingdomekklesiaskoinonia.org/kek-emblem.png", sizes: "512x512", type: "image/png" }
+                                ]
+                            });
+                            navigator.mediaSession.playbackState = "playing";
+                        } catch (_) {}
+                    }
+                    broadcastHubStateToNav(cleanTitle);
                 }).catch(async () => {
                     await startAmbientSoakingPad();
                     nowPlayingText.textContent = `🔊 Buffering (${formatTrackTitle(targetTrack.title)}) — Playing Sanctuary Harmonic Fallback`;
@@ -3259,6 +3274,10 @@
             toggle: () => {
                 listenerTunedIn = !listenerTunedIn;
                 syncAudioPlaybackState();
+            },
+            next: () => {
+                listenerTunedIn = true;
+                playSynchronizedAltarStream(true);
             },
             setVolume: (vol) => {
                 const clamped = Math.max(0, Math.min(1, Number(vol)));
@@ -3781,6 +3800,7 @@
       <h4>Community &amp; Portals</h4>
       <ul>
         <li><a href="../portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+        <li><a href="../verify/">🔐 Verify Official KEK Certificate</a></li>
         <li><a href="../downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
         <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
         <li><a href="https://www.facebook.com/kamaumwangi012" target="_blank" rel="noopener noreferrer">Facebook (@kamaumwangi012) ↗</a></li>

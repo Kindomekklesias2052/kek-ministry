@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kek-portal-v38';
+const CACHE_NAME = 'kek-portal-v39';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,10 +11,13 @@ const CORE_ASSETS = [
   './testimonies/',
   './newsletters.html',
   './data/newsletters.json',
+  './data/academy-curriculum.json',
   './portal.html',
+  './verify/',
   './privacy.html',
   './assets/kek-theme.css',
   './assets/kek-shell.js',
+  './assets/kek-academy.js',
   './assets/kek-video-facade.js',
   './assets/kek-ai-config.js',
   './assets/img/kek-emblem.webp',
@@ -42,6 +45,15 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  // Never intercept cross-origin requests (Archive.org audio streams, Firebase, VDO.Ninja, Apps Script)
+  // or HTTP byte-range / media streaming requests so 206 Partial Content seeking works natively on Android & iOS.
+  if (reqUrl.origin !== self.location.origin) return;
+  if (event.request.headers.has('range')) return;
+  const dest = event.request.destination || '';
+  if (dest === 'audio' || dest === 'video') return;
+  if (/\.apk$/i.test(reqUrl.pathname)) return;
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {

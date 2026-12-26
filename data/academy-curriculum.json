@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "note": "Data-driven curriculum for KEK Ekklesias Academy. Course titles, lesson plans, modules, and quizzes can be updated here or published live from /admin/ -> Academy.",
+  "courses": [
+    {
+      "class_id": "KEK-101",
+      "track": "Judicial Governance",
+      "title": "Courts of Heaven 101: Foundational Protocol",
+      "instructor": "Apostle Elizaphan Kamau Mwangi",
+      "schedule": "Self-Paced Modules + Thursdays • 8:00 PM EAT Live Lab",
+      "level": "Foundation",
+      "duration_weeks": 4,
+      "auto_approve": true,
+      "pass_score_pct": 80,
+      "certificate_enabled": true,
+      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
+      "drive_url": "resources/",
+      "description": "Master biblical courtroom protocol, silencing bloodline accusations, revoking adversarial legal grounds, and presenting petitions before the Righteous Judge.",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Module 1: Approaching God as the Righteous Judge",
+          "summary": "Understanding the distinction between the Battlefield, the Father's House, and the Courtroom of Heaven.",
+          "scripture": "Genesis 18:25 • Luke 18:1–8 • Hebrews 12:22–24",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "pdf_url": "courtroom-petition-handbook.pdf",
+          "lesson_notes": "Spiritual delay is frequently an unresolved legal matter rather than a lack of effort. Before executing warfare on the battlefield, Sons of God enter the Courts of Heaven to silence legal accusations through the Blood of Jesus (Revelation 12:10–11) and secure a righteous verdict.",
+          "quiz": [
+            {
+              "q": "In Luke 18:1–8, what posture and setting does Jesus use to teach persistent prayer for justice?",
+              "options": [
+                "A petitioner presenting a legal case before a judge until a verdict is granted",
+                "Merely repeating emotional complaints without legal basis",
+                "Ignoring adversarial accusations altogether"
+              ],
+              "answer_index": 0
+            },
+            {
+              "q": "Who stands as our Advocate in the Courts of Heaven under the New Covenant (1 John 2:1)?",
+              "options": [
+                "Human merit and personal works",
+                "Jesus Christ the Righteous, pleading His Blood",
+                "Earthly traditions"
+              ],
+              "answer_index": 1
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "title": "Module 2: Revoking Legal Grounds & Generational Covenants",
+          "summary": "Identifying and renouncing bloodline covenants, iniquities, and spiritual liens through repentance and the Cross.",
+          "scripture": "Leviticus 26:40 • Colossians 2:14 • 1 John 1:9",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "pdf_url": "Legislation_in_the_Courts_of_Heaven.pdf",
+          "lesson_notes": "Colossians 2:14 declares that Christ wiped out the handwriting of requirements that was against us, nailing it to His cross. Through specific repentance for personal and generational iniquity, every legal foothold of the accuser is annulled.",
+          "quiz": [
+            {
+              "q": "According to Colossians 2:14, how were the legal ordinances written against us removed?",
+              "options": [
+                "Through time passing automatically",
+                "Wiped out and nailed to the Cross of Christ",
+                "By ignoring family history"
+              ],
+              "answer_index": 1
+            },
+            {
+              "q": "What role does the Holy Spirit (Paracletos) play during courtroom alignment?",
+              "options": [
+                "Divine Co-Counsel who reveals specific areas needing repentance and scripture alignment",
+                "A passive observer",
+                "An accuser of the brethren"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "title": "Module 3: Securing Verdicts, Scrolls & Sevenfold Restitution",
+          "summary": "Petitioning from your divine scroll (Psalm 139:16) and enforcing judicial orders of restitution.",
+          "scripture": "Psalm 139:16 • Isaiah 43:26 • Proverbs 6:31 • Job 22:28",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "pdf_url": "Courts_of_Heaven_Financial_Decree.pdf",
+          "lesson_notes": "Once accusations are silenced and dismissed, we put the Lord in remembrance of His Word (Isaiah 43:26), align with our pre-ordained Kingdom scroll, and decree verdicts and sevenfold restitution on earth (Job 22:28).",
+          "quiz": [
+            {
+              "q": "After a courtroom verdict is granted in heaven, how is it enforced in our jurisdiction (Job 22:28)?",
+              "options": [
+                "By decreeing a thing in alignment with the verdict so it is established",
+                "By waiting passively without faith or obedience",
+                "By returning to old covenants"
+              ],
+              "answer_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": "KEK-201",
+      "track": "Territorial Stewardship",
+      "title": "Goshen Pillars: Kingdom Economics & Covenant Governance",
+      "instructor": "Apostle Elizaphan Kamau Mwangi",
+      "schedule": "Self-Paced Modules + Saturdays • 10:00 AM EAT Live Lab",
+      "level": "Intermediate",
+      "duration_weeks": 4,
+      "auto_approve": true,
+      "pass_score_pct": 80,
+      "certificate_enabled": true,
+      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
+      "drive_url": "resources/",
+      "description": "Transition out of extractive Babylonian systems into the Melchizedek & Goshen covenantal economy—building resilient households, trusts, and Kingdom enterprises.",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Module 1: Babylon vs. New Jerusalem & Melchizedek Order",
+          "summary": "Discerning extractive Babylonian economics versus the life-giving Melchizedek priesthood.",
+          "scripture": "Genesis 14:18–20 • Hebrews 11:10 • Revelation 18:4",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "pdf_url": "heavenly_governance_legislation.pdf",
+          "lesson_notes": "Babylon operates through self-exaltation, debt bondage, and extraction. New Jerusalem and the Melchizedek priesthood operate as life-givers, atmospheric architects, and servant-hearted stewards building according to heavenly patterns.",
+          "quiz": [
+            {
+              "q": "What distinguishes the Melchizedek priesthood (Genesis 14:18–20) from the Babylonian system?",
+              "options": [
+                "Releasing divine life, blessing, and covenant stewardship rather than extracting from others",
+                "Building monuments to self-exaltation",
+                "Operating through debt and bondage"
+              ],
+              "answer_index": 0
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "title": "Module 2: The Goshen Ecosystem & Heavenly Wealth Blueprints",
+          "summary": "Establishing insulated covenant households, agricultural sanctuaries, and generational stewardship.",
+          "scripture": "Exodus 8:22 • Exodus 25:40 • Deuteronomy 8:18",
+          "video_url": "https://youtu.be/9LS2HtYcJHg",
+          "pdf_url": "Legislative_Blueprint_Debt_Discharge.pdf",
+          "lesson_notes": "Goshen represents a functioning divine economy insulated from worldly plagues where God's people steward land, enterprise, liquidity, and generational inheritance strictly according to the pattern shown on the mountain (Exodus 25:40).",
+          "quiz": [
+            {
+              "q": "According to Deuteronomy 8:18, why does the Lord give power to get wealth?",
+              "options": [
+                "For personal pride alone",
+                "That He may establish His covenant which He swore to our fathers",
+                "To imitate Babylonian systems"
+              ],
+              "answer_index": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": "KEK-301",
+      "track": "Altar & Watchman Order",
+      "title": "Tabernacle of David: 24/7 Watchman Legislation",
+      "instructor": "KEK Apostolic Council",
+      "schedule": "Self-Paced Modules + Daily 3:00 PM & Midnight EAT Watches",
+      "level": "Commissioning",
+      "duration_weeks": 3,
+      "auto_approve": true,
+      "pass_score_pct": 80,
+      "certificate_enabled": true,
+      "meet_link": "https://meet.google.com/efz-ntwv-ipt",
+      "drive_url": "watches/",
+      "description": "Stand your 3-hour territorial watch across the 8 biblical watches anchored to Jerusalem (IST) and Nairobi (EAT), governing gates in corporate unity.",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Module 1: The 8 Biblical Watches & Jerusalem-Nairobi Alignment",
+          "summary": "Operating the continuous 24-hour Tabernacle of David altar starting at 18:00 IST (1st Evening Watch).",
+          "scripture": "Isaiah 62:6–7 • Amos 9:11 • Acts 15:16 • Psalm 134",
+          "video_url": "https://youtu.be/xFaAPr7XNHo",
+          "pdf_url": "national_legislative_protocols_brief.pdf",
+          "lesson_notes": "Biblical days begin at evening (18:00 Jerusalem Standard Time) and divide into eight 3-hour watches. Watchmen stand in triads (Primary, Aaron, and Hur) to maintain unbroken worship, intercession, and territorial legislation.",
+          "quiz": [
+            {
+              "q": "In the Tabernacle of David watch grid, how are watchmen structured for covering?",
+              "options": [
+                "Isolated individuals without accountability",
+                "United watch triads (Primary, Aaron, and Hur) across eight 3-hour watches anchored to Jerusalem IST",
+                "Once a year only"
+              ],
+              "answer_index": 1
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "title": "Module 2: Legislating at Territorial Gates & Decrees",
+          "summary": "Issuing scriptural decrees at the gates and aligning regional territories with heaven's calendar.",
+          "scripture": "Psalm 24:7–10 • Matthew 16:18–19 • Isaiah 22:22",
+          "video_url": "https://youtu.be/DNvJuzzAXJ0",
+          "pdf_url": "Threshold_of_5787_KEK_Royal_Summons.pdf",
+          "lesson_notes": "Jesus promised that the gates of Hades shall not prevail against His Ekklesia, entrusting us with the keys of the Kingdom to bind what is unlawful in heaven and loose what is decreed in heaven.",
+          "quiz": [
+            {
+              "q": "In Matthew 16:18–19, what authority did Jesus confer upon the Ekklesia?",
+              "options": [
+                "The keys of the Kingdom of Heaven to bind and loose in alignment with Heaven",
+                "Passive retreat from territorial gates",
+                "Ceremonial titles without spiritual responsibility"
+              ],
+              "answer_index": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

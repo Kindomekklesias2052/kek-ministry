@@ -28,7 +28,9 @@
 - [Love Offering, Love Gift & Co-partnership](https://kingdomekklesiaskoinonia.org/giving/): Direct Kenya NCBA M-Pesa Paybill (880100, Acc: 879346 — Kingdom Ekklesias Investments), NCBA Bank (9535560015), M-Pesa Global (+254 727 953 458), and International Card / Online Giving (USD/GBP/EUR).
 - [Verified Breakthrough Testimonies](https://kingdomekklesiaskoinonia.org/testimonies/): Moderated praise reports from Courts of Heaven sessions, 24/7 watches, and Aaron & Hur covering, plus privacy-safe testimony submission.
 - [Resources, Handbooks & Decrees](https://kingdomekklesiaskoinonia.org/resources/): Searchable library of official KEK handbooks, decrees, and blueprints.
-- [Member & Ekklesias Academy Portal](https://kingdomekklesiaskoinonia.org/portal.html): Registered citizen portal and Kingdom governance courses.
+- [Member & Ekklesias Academy Portal](https://kingdomekklesiaskoinonia.org/portal.html): Registered citizen portal, automated class enrollment, interactive modules, academic progress reports, and encrypted KEK Certificates.
+- [Official KEK Certificate Verification Registry](https://kingdomekklesiaskoinonia.org/verify/): Public cryptographic SHA-256 & AES-GCM verification portal for official Ekklesias Academy certificates (`KEK-CERT-...`).
+- [Daily KEK Newsletters & Publications](https://kingdomekklesiaskoinonia.org/newsletters.html): Official daily apostolic-prophetic governance newsletters, Courts of Heaven dispatches, and Goshen updates.
 - [Privacy & Pastoral Confidentiality](https://kingdomekklesiaskoinonia.org/privacy.html): Confidentiality and data protection commitments.
 
 ## Foundational Resources & Official Publications
