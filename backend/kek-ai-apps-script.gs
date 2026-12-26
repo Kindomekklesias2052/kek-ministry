@@ -728,7 +728,7 @@ function handleConcierge(body) {
     "- Resources, Handbooks & Legislative Decrees Library: https://kingdomekklesiaskoinonia.org/resources/\n" +
     "- Verified Breakthrough Testimonies & Testimony Submission: https://kingdomekklesiaskoinonia.org/testimonies/\n" +
     "- About KEK, Mandates, Goshen Pillars & Functional Pillars: https://kingdomekklesiaskoinonia.org/about/\n" +
-    "- Member & Ekklesias Academy Portal: https://kingdomekklesiaskoinonia.org/portal.html\n" +
+    "- Member & Journey of Sonship Academy Portal: https://kingdomekklesiaskoinonia.org/portal.html\n" +
     "- Direct Apostolic & Pastoral Care: ekmwangi@kingdomekklesiaskoinonia.org | WhatsApp +254 727 953 458\n\n" +
     "CONVERSATION & GROUNDING RULES:\n" +
     "1. NEVER refer visitors to 'Google Calendar Booking Engine', Calendly, 'intake.html', '/partners/', or Juja — even if an older retrieved document mentions them. ALWAYS override outdated references with the live KEK Website Directory above.\n" +
@@ -1380,7 +1380,7 @@ function handleCancelAppointment(body, adminEmail) {
 }
 
 // ============================================================================
-// 7. EKKLESIAS ACADEMY ENROLLMENT, PROGRESS & SERVER-SIGNED CERTIFICATE SEAL
+// 7. JOURNEY OF SONSHIP ACADEMY ENROLLMENT, PROGRESS & SERVER-SIGNED CERTIFICATE SEAL
 // ============================================================================
 function getOrCreateCertHmacSecret() {
   const props = PropertiesService.getScriptProperties();
@@ -1436,16 +1436,16 @@ function handleAcademyNotification(body, userCheck) {
       ? KEK_SITE_BASE + "/verify/?cert=" + encodeURIComponent(certId)
       : KEK_SITE_BASE + "/portal.html";
 
-    let subject = "Enrolled: " + classId + " — " + classTitle + " | KEK Ekklesias Academy";
-    let heading = "Welcome to Ekklesias Academy";
+    let subject = "Enrolled: " + classId + " — " + classTitle + " | KEK Journey of Sonship Academy";
+    let heading = "Welcome to Journey of Sonship Academy";
     let lead = "Your enrollment in <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong> is active. You can begin studying your modules and completing mastery checks inside the KEK Portal.";
 
     if (milestone === "applied") {
-      subject = "Application Received: " + classId + " | KEK Ekklesias Academy";
+      subject = "Application Received: " + classId + " | KEK Journey of Sonship Academy";
       heading = "Cohort Application Received";
       lead = "Your application for <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong> has been logged under Citizen ID <strong>" + escapeHtml(kekId) + "</strong>.";
     } else if (milestone === "progress") {
-      subject = "Progress Report (" + progressPct + "%): " + classId + " | KEK Ekklesias Academy";
+      subject = "Progress Report (" + progressPct + "%): " + classId + " | KEK Journey of Sonship Academy";
       heading = "Academic Progress Milestone Reached (" + progressPct + "%)";
       lead = "Well done! You have reached <strong>" + progressPct + "% completion</strong> (Mastery Average: <strong>" + scorePct + "%</strong>) in <strong>" + escapeHtml(classId + " — " + classTitle) + "</strong>. Complete the remaining modules to receive your encrypted KEK Certificate.";
     } else if (milestone === "graduated") {
@@ -1457,7 +1457,7 @@ function handleAcademyNotification(body, userCheck) {
     const htmlBody =
       '<div style="font-family:Montserrat,Arial,sans-serif;max-width:620px;margin:0 auto;background:#f3f6f8;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
         '<div style="background:linear-gradient(135deg,#0a1a33 0%,#0b6b45 100%);color:#ffffff;padding:22px 26px;border-bottom:4px solid #c99a24;">' +
-          '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia &bull; Ekklesias Academy</div>' +
+          '<div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#f0cf65;font-weight:700;">Kingdom Ekklesias Koinonia &bull; Journey of Sonship Academy</div>' +
           '<h1 style="font-family:Georgia,serif;margin:6px 0 2px;font-size:20px;color:#ffffff;">' + heading + '</h1>' +
         '</div>' +
         '<div style="padding:22px 26px;color:#132235;line-height:1.65;font-size:14px;">' +
@@ -1470,7 +1470,7 @@ function handleAcademyNotification(body, userCheck) {
           '</div>' : '') +
           '<div style="margin:18px 0;">' +
             '<a href="' + escapeHtml(verifyUrl) + '" style="display:inline-block;background:#c99a24;color:#0a1a33;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:7px;font-size:13px;">' +
-              (certId ? "🔐 View &amp; Verify Official Certificate" : "📚 Open Ekklesias Academy Classroom") +
+              (certId ? "🔐 View &amp; Verify Official Certificate" : "📚 Open Journey of Sonship Academy Classroom") +
             '</a>' +
           '</div>' +
           '<p style="font-size:12px;color:#475569;margin-top:18px;">Kingdom Ekklesias Koinonia (KEK) &bull; Nairobi, Kenya &bull; WhatsApp: +254 727 953 458</p>' +

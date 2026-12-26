@@ -382,7 +382,7 @@
           <div>
             <h4>Community &amp; Portals</h4>
             <ul>
-              <li><a href="${ROOT}portal.html">Member &amp; Ekklesias Academy Portal</a></li>
+              <li><a href="${ROOT}portal.html">Member &amp; Journey of Sonship Academy Portal</a></li>
               <li><a href="${ROOT}verify/">🔐 Verify Official KEK Certificate</a></li>
               <li><a href="${ROOT}downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>
               <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>
@@ -904,7 +904,7 @@
       { key: "newsletters", label: "📰 Daily KEK Newsletters", path: "/newsletters.html", title: "Daily Newsletters & Publications | Kingdom Ekklesias Koinonia (KEK)", text: "Shalom! Read the latest daily Kingdom Ekklesias Koinonia newsletters, Courts of Heaven dispatches & Goshen updates:" },
       { key: "resources", label: "📚 Resources & Decrees", path: "/resources/", title: "KEK Handbooks, Blueprints & Decrees Library", text: "Shalom! Download official Kingdom Ekklesias Koinonia handbooks, decrees, and Goshen blueprints:" },
       { key: "testimonies", label: "🙌 Breakthrough Testimonies", path: "/testimonies/?request=1", title: "Verified Breakthrough Testimonies | KEK", text: "Shalom! Read verified Courts of Heaven breakthrough testimonies or share what the Lord has done:" },
-      { key: "portal", label: "🎓 Member & Academy Portal", path: "/portal.html", title: "KEK Member & Ekklesias Academy Portal", text: "Shalom! Access your KEK Digital Citizen ID, Member Dossier, and Ekklesias Academy classes:" },
+      { key: "portal", label: "🎓 Member & Academy Portal", path: "/portal.html", title: "KEK Member & Journey of Sonship Academy Portal", text: "Shalom! Access your KEK Digital Citizen ID, Member Dossier, and Journey of Sonship Academy classes:" },
       { key: "home", label: "🏛️ Main KEK Website", path: "/", title: "Kingdom Ekklesias Koinonia (KEK)", text: "Shalom! Visit Kingdom Ekklesias Koinonia (KEK) — Courts of Heaven, 24/7 Watch Hub & Goshen Ecosystem:" }
     ];
 

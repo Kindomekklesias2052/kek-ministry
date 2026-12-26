@@ -84,7 +84,7 @@ export function renderFooterHtml(root = "./") {
     `    <div>`,
     `      <h4>Community &amp; Portals</h4>`,
     `      <ul>`,
-    `        <li><a href="${root}portal.html">Member &amp; Ekklesias Academy Portal</a></li>`,
+    `        <li><a href="${root}portal.html">Member &amp; Journey of Sonship Academy Portal</a></li>`,
     `        <li><a href="${root}verify/">🔐 Verify Official KEK Certificate</a></li>`,
     `        <li><a href="${root}downloads/KEK-Portal.apk" download="KEK-Portal.apk">📲 Download KEK Android App (.apk)</a></li>`,
     `        <li><a href="https://youtube.com/@KingdomEkklesiasKoinonia" target="_blank" rel="noopener noreferrer">YouTube (@KingdomEkklesiasKoinonia) ↗</a></li>`,

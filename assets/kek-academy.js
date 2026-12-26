@@ -1,5 +1,5 @@
 /**
- * Kingdom Ekklesias Koinonia (KEK) — Ekklesias Academy & Cryptographic Certificate Engine
+ * Kingdom Ekklesias Koinonia (KEK) — Journey of Sonship Academy & Cryptographic Certificate Engine
  * Provides:
  *  1. Data-driven curriculum loader (data/academy-curriculum.json + Firestore classes_catalog merge)
  *  2. AES-GCM 256-bit Encrypted Certificate Token + Canonical SHA-256 Integrity Seal (Web Crypto API)
@@ -353,7 +353,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = "#0b6b45";
     ctx.font = "700 22px 'Cinzel', Georgia, serif";
-    ctx.fillText("KINGDOM EKKLESIAS KOINONIA (KEK) • EKKLESIAS ACADEMY", 800, 260);
+    ctx.fillText("KINGDOM EKKLESIAS KOINONIA (KEK) • JOURNEY OF SONSHIP ACADEMY", 800, 260);
 
     ctx.fillStyle = "#0a1a33";
     ctx.font = "800 48px 'Cinzel', Georgia, serif";
@@ -481,7 +481,7 @@
 <body>
   <div class="noprint"><button onclick="window.print()">🖨️ Print / Save as Official PDF</button></div>
   <div class="sheet">
-    <div class="kicker">KINGDOM EKKLESIAS KOINONIA (KEK) &bull; EKKLESIAS ACADEMY</div>
+    <div class="kicker">KINGDOM EKKLESIAS KOINONIA (KEK) &bull; JOURNEY OF SONSHIP ACADEMY</div>
     <h1>Certificate of Completion &amp; Commissioning</h1>
     <div style="font-size:14px;color:#475569;">This officially certifies before the Assembly that</div>
     <div><span class="name">${escHtml(cert.holder_name)}</span></div>
@@ -540,7 +540,7 @@
 <body>
   <div class="noprint"><button class="btn" onclick="window.print()">🖨️ Print / Save Progress Transcript (PDF)</button></div>
   <div class="head">
-    <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;">Kingdom Ekklesias Koinonia (KEK) &bull; Ekklesias Academy</div>
+    <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;">Kingdom Ekklesias Koinonia (KEK) &bull; Journey of Sonship Academy</div>
     <h1>Official Student Academic Progress Report</h1>
     <div style="font-size:13px;color:#cbd5e1;">Generated: ${escHtml(new Date().toISOString().replace("T", " ").slice(0, 19))} UTC</div>
   </div>

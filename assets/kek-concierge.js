@@ -1150,14 +1150,14 @@
       {
         key: "academy-application",
         icon: "🎓",
-        title: "Ekklesias Academy Class Application",
+        title: "Journey of Sonship Academy Class Application",
         pagePath: "portal.html",
         formId: "kek-academy-application-form",
         activateSelector: ".apply-course-btn",
         fields: [
           {
             key: "acad-app-course",
-            label: "Selected Ekklesias Academy Course",
+            label: "Selected Journey of Sonship Academy Course",
             type: "select",
             required: true,
             options: [
@@ -1723,15 +1723,15 @@
         rx: /\b(testimon(?:y|ies)|praise\s*reports?|share\s*(?:my|a)\s*testimony)\b/i
       },
       {
-        name: "Member & Ekklesias Academy Portal",
+        name: "Member & Journey of Sonship Academy Portal",
         path: "portal.html",
-        desc: "Sign in to access your KEK Digital Citizen ID, Member Dossier, Ekklesias Academy classes, progress reports & certificates.",
-        rx: /\b(member\s*portal|academy\s*portal|citizen\s*id|portal\s*page|sign\s*in|login\s*page|classes|enroll\s*in\s*class)\b/i
+        desc: "Sign in to access your KEK Digital Citizen ID, Member Dossier, Journey of Sonship Academy classes, progress reports & certificates.",
+        rx: /\b(member\s*portal|academy\s*portal|journey\s*of\s*sonship|sonship\s*academy|citizen\s*id|portal\s*page|sign\s*in|login\s*page|classes|enroll\s*in\s*class)\b/i
       },
       {
         name: "Verify Official KEK Certificate",
         path: "verify/",
-        desc: "Search and cryptographically verify any official Ekklesias Academy Certificate by Certificate ID (KEK-CERT-...) or KEK Citizen ID.",
+        desc: "Search and cryptographically verify any official Journey of Sonship Academy Certificate by Certificate ID (KEK-CERT-...) or KEK Citizen ID.",
         rx: /\b(verify\s*(?:a\s*)?certificate|certificate\s*verification|check\s*certificate|kek-cert|search\s*certificate)\b/i
       },
       {
